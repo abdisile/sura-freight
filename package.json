@@ -1,0 +1,31 @@
+{
+  "name": "freight-ethiopia",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Freight Ethiopia (working name): operator-managed freight booking. Monorepo: Next.js website, Expo mobile apps, shared package, Supabase backend.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "env:sync": "node scripts/sync-env.mjs",
+    "dev:web": "npm run env:sync && npm run dev -w @freight/web",
+    "dev:mobile": "npm run env:sync && npm run start -w @freight/mobile",
+    "build:web": "npm run env:sync && npm run build -w @freight/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test:i18n",
+    "test:i18n": "node scripts/check-i18n.mjs",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts"
+  },
+  "devDependencies": {
+    "supabase": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

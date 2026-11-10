@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Freight Ethiopia",
+    "tagline": "በኢትዮጵያ ውስጥ የጭነት ማጓጓዣ ያስይዙ"
+  },
+  "welcome": {
+    "subtitle": "ለደንበኞችና ለአሽከርካሪዎች በኦፕሬተር የሚተዳደር ቦታ ማስያዣ።",
+    "devNotice": "የሙከራ ስሪት። የሐሰት መረጃ ብቻ።"
+  },
+  "auth": {
+    "signIn": "ግባ",
+    "signUp": "መለያ ፍጠር",
+    "signOut": "ውጣ"
+  },
+  "role": {
+    "customer": "ደንበኛ",
+    "driver": "አሽከርካሪ",
+    "admin": "አስተዳደር"
+  },
+  "language": {
+    "label": "ቋንቋ"
+  },
+  "placeholder": {
+    "comingSoon": "ይህ ገጽ ገና አልተሰራም።"
+  }
+}

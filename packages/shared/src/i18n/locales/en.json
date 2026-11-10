@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Freight Ethiopia",
+    "tagline": "Book freight transport across Ethiopia"
+  },
+  "welcome": {
+    "subtitle": "Operator-managed bookings for customers and drivers.",
+    "devNotice": "Development version. Fake data only."
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out"
+  },
+  "role": {
+    "customer": "Customer",
+    "driver": "Driver",
+    "admin": "Administration"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "placeholder": {
+    "comingSoon": "This screen is not built yet."
+  }
+}

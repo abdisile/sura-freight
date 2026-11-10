@@ -1,0 +1,6 @@
+{
+  "_note": "Machine-drafted translations must be reviewed by a fluent speaker (DECISIONS.md D-48). List keys still needing review; '*' means every key in that language.",
+  "en": { "needsReview": [] },
+  "om": { "needsReview": ["*"], "reviewer": null },
+  "am": { "needsReview": ["*"], "reviewer": null }
+}

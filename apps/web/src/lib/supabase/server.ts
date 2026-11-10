@@ -1,0 +1,30 @@
+import 'server-only';
+
+import { createServerClient } from '@supabase/ssr';
+import { cookies } from 'next/headers';
+import { assertSupabaseConfigured, SUPABASE_ANON_KEY, SUPABASE_URL } from './env';
+
+/**
+ * Supabase client for Server Components, Server Actions and Route Handlers.
+ * Acts as the signed-in user (anon key + session cookie), never as the service role.
+ * With Cache Components, call this inside a <Suspense> boundary because it reads cookies.
+ */
+export async function createClient() {
+  assertSupabaseConfigured();
+  const cookieStore = await cookies();
+
+  return createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    cookies: {
+      getAll() {
+        return cookieStore.getAll();
+      },
+      setAll(cookiesToSet) {
+        try {
+          for (const { name, value, options } of cookiesToSet) cookieStore.set(name, value, options);
+        } catch {
+          // Called from a Server Component, where cookies are read-only. The proxy refreshes the session instead.
+        }
+      },
+    },
+  });
+}

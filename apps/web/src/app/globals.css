@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --muted: #5b6470;
+  --brand: #1f4d3f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  /* Latin text uses Noto Sans; Ethiopic script (Amharic) falls through to Noto Sans Ethiopic. */
+  --font-sans: var(--font-noto-sans), var(--font-noto-ethiopic), system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0e1412;
+    --foreground: #ecefed;
+    --muted: #9aa5a0;
+    --brand: #7fc4a8;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

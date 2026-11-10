@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+
+# env files: real values are NEVER committed. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+
+# build output
+.next/
+out/
+dist/
+build/
+web-build/
+.expo/
+expo-env.d.ts
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+
+# Expo native (Continuous Native Generation)
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# deployment
+.vercel/
+
+# misc
+.DS_Store
+npm-debug.log*
+.metro-health-check*

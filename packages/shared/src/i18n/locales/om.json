@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Freight Ethiopia",
+    "tagline": "Geejjiba fe'umsaa Itoophiyaa keessatti qabsiisi"
+  },
+  "welcome": {
+    "subtitle": "Qabsiisa operaatarri bulchu maamiltootaa fi konkolaachiftootaaf.",
+    "devNotice": "Gosa qorannoo. Ragaa sobaa qofa."
+  },
+  "auth": {
+    "signIn": "Seeni",
+    "signUp": "Herrega uumi",
+    "signOut": "Ba'i"
+  },
+  "role": {
+    "customer": "Maamila",
+    "driver": "Konkolaachisaa",
+    "admin": "Bulchiinsa"
+  },
+  "language": {
+    "label": "Afaan"
+  },
+  "placeholder": {
+    "comingSoon": "Fuulli kun ammaaf hin hojjetamne."
+  }
+}

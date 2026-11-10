@@ -1,0 +1,14 @@
+{
+  "name": "@freight/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Code shared by the Next.js website and the Expo apps: translations, constants, types. No secrets, no server-only code.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}
