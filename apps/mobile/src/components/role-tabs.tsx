@@ -3,25 +3,23 @@ import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/hooks/use-theme';
 
-export type RoleTab = { name: string; titleKey: string };
+import { TabBar, type TabIcon } from './tab-bar';
 
-/**
- * Bottom tabs for a role area (ARCHITECTURE.md §7). Text-only for now; icons come with the real screens.
- * Labels re-render when the language changes.
- */
+export type RoleTab = { name: string; titleKey: string; icon: TabIcon };
+
+/** Bottom tabs for a role area (ARCHITECTURE.md §7), using the custom animated tab bar. */
 export function RoleTabs({ tabs }: { tabs: RoleTab[] }) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const icons = Object.fromEntries(tabs.map((tab) => [tab.name, tab.icon]));
+
   return (
     <Tabs
+      tabBar={(props) => <TabBar {...props} icons={icons} />}
       screenOptions={{
         headerShown: false,
-        tabBarIcon: () => null,
-        tabBarIconStyle: { display: 'none' },
-        tabBarActiveTintColor: theme.text,
-        tabBarInactiveTintColor: theme.textSecondary,
-        tabBarStyle: { backgroundColor: theme.background },
-        tabBarLabelStyle: { fontFamily: 'NotoSansEthiopic_600SemiBold', fontSize: 12 },
+        animation: 'shift',
+        sceneStyle: { backgroundColor: theme.background },
       }}
     >
       {tabs.map((tab) => (

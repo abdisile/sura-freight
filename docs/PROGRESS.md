@@ -18,6 +18,12 @@
 
 ## Log
 
+### 2026-11-11 — Design pass: fonts and motion (your request)
+- Fonts on web and mobile: Bricolage Grotesque (headlines), Fraunces italic (accents), Plus Jakarta Sans (body); Amharic switches to Noto Sans Ethiopic. All bundled or self-hosted.
+- Web: staggered hero entrance, drifting glows, self-drawing underline, animated route in the example card, marquee, scroll reveal, hover lifts, button light sweep, blurred sticky header. Honors reduced-motion; content shows without JavaScript.
+- Mobile: `Button` component (primary/secondary/outline/ghost, spring press, haptic tap, loading state), custom tab bar (icon + label, pink pill on the active tab, spring animation, selection haptic, safe-area padding), animated welcome screen with a moving route card, animated placeholder screens, cross-fade/slide screen transitions.
+- Verified with typecheck, lint, Android/iOS bundles and browser previews. Not yet seen on a physical phone: haptics and native transitions need a look in Expo Go.
+
 ### 2026-11-11 — M2 task 2.8
 - API test harness: `tests/api/helpers` creates fake customer, driver and admin users, signs in through the public API with the anon key, and can upgrade an admin to MFA (TOTP). `npm run test:api` (14 tests) and `npm run test:all`.
 - Tests found a real bug: an admin who had changed a setting could not be deleted (the "updated by" reference blocked it), which left two fake admins behind. Fixed in migration `20261111190614_deleted_user_references.sql`; cleanup now fails loudly; leftovers deleted. Dev project has 0 users.

@@ -2,5 +2,5 @@ import { PlaceholderScreen } from '@/components/placeholder-screen';
 
 // PLACEHOLDER: built in a later milestone (see docs/MILESTONES.md).
 export default function CustomerNewRequestScreen() {
-  return <PlaceholderScreen titleKey="nav.customer.newRequest" />;
+  return <PlaceholderScreen titleKey="nav.customer.newRequest" icon="add-circle" />;
 }

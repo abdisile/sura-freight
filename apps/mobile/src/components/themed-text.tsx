@@ -1,6 +1,7 @@
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
 import { Fonts, ThemeColor } from '@/constants/theme';
+import { useTypeface, type Typeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
@@ -8,62 +9,33 @@ export type ThemedTextProps = TextProps & {
   themeColor?: ThemeColor;
 };
 
+const familyFor = (type: NonNullable<ThemedTextProps['type']>, face: Typeface) =>
+  ({
+    title: face.display,
+    subtitle: face.display,
+    smallBold: face.bodyBold,
+    linkPrimary: face.bodyBold,
+    default: face.body,
+    small: face.body,
+    link: face.bodyMedium,
+    code: Fonts?.mono,
+  })[type];
+
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const theme = useTheme();
-
-  const bold = type === 'title' || type === 'subtitle' || type === 'smallBold' || type === 'linkPrimary';
+  const face = useTypeface();
   const color = themeColor ? theme[themeColor] : type === 'linkPrimary' ? theme.accentText : theme.text;
-  return (
-    <Text
-      style={[
-        { color },
-        styles[type],
-        // Bundled Noto Sans Ethiopic covers Ethiopic and Latin script, so all three languages render alike.
-        type !== 'code' && { fontFamily: bold ? 'NotoSansEthiopic_600SemiBold' : 'NotoSansEthiopic_400Regular' },
-        style,
-      ]}
-      {...rest}
-    />
-  );
+
+  return <Text style={[{ color, fontFamily: familyFor(type, face) }, styles[type], style]} {...rest} />;
 }
 
 const styles = StyleSheet.create({
-  small: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 500,
-  },
-  smallBold: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: 700,
-  },
-  default: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontWeight: 500,
-  },
-  title: {
-    fontSize: 48,
-    fontWeight: 600,
-    lineHeight: 52,
-  },
-  subtitle: {
-    fontSize: 32,
-    lineHeight: 44,
-    fontWeight: 600,
-  },
-  link: {
-    lineHeight: 30,
-    fontSize: 14,
-  },
-  linkPrimary: {
-    lineHeight: 30,
-    fontSize: 14,
-  },
-  code: {
-    fontFamily: Fonts.mono,
-    fontWeight: Platform.select({ android: 700 }) ?? 500,
-    fontSize: 12,
-  },
+  small: { fontSize: 14, lineHeight: 20 },
+  smallBold: { fontSize: 14, lineHeight: 20 },
+  default: { fontSize: 16, lineHeight: 25 },
+  title: { fontSize: 44, lineHeight: 48, letterSpacing: -1 },
+  subtitle: { fontSize: 30, lineHeight: 36, letterSpacing: -0.6 },
+  link: { lineHeight: 30, fontSize: 14 },
+  linkPrimary: { lineHeight: 30, fontSize: 14 },
+  code: { fontWeight: Platform.select({ android: 700 }) ?? 500, fontSize: 12 },
 });
