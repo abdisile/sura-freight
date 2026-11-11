@@ -54,7 +54,7 @@ Approvals only. No env values.
 **Deliverables:** git repo, local Supabase stack, dev cloud project (fake data only), Expo app skeleton on web/Android/iOS, i18n from day one, foundation migration (roles, settings, audit log, RLS helpers), test harness, CI, hosting plan, and a portability spike on self-hosted Supabase.
 
 ### Tasks
-- [ ] 2.1 `[YOU]` Create a business-owned private repository (GitHub/GitLab org) and give access (D-54).
+- [x] 2.1 `[YOU]` Repository created: https://github.com/abdisile/sura-freight (2026-11-11). Ownership by the business is still part of D-54.
 - [ ] 2.2 `[YOU]` Install **Docker Desktop** (Node 24 and git are installed; the Supabase CLI is a project dev dependency, run it with `npx supabase`).
 - [ ] 2.3 `[YOU]` Create the Supabase cloud **dev** project (fake data only). Give me the values listed under "Needed from you".
 - [x] 2.4 `[CODE]` `git init`, `.gitignore` (all `.env*` except `.env.example`), `.env.example`, `scripts/sync-env.mjs`, README with setup steps. Connect the remote once 2.1 is done.

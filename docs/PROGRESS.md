@@ -8,7 +8,6 @@
 ## Blocked / waiting on you
 - **2.3** Root `.env` values (see `.env.example`; each line says where to find it in the Supabase dashboard).
 - **2.2** Docker Desktop is not installed. The local Supabase stack (`npm run db:start`) and the database tests need it.
-- **2.1** A business-owned remote repository. The local git repo exists; nothing has been pushed.
 - **Launch gates:** D-00 (Ethiopian production hosting; demo uses Supabase cloud + Vercel with fake data) and D-01 (legal review).
 
 ## Known limitations
@@ -19,6 +18,9 @@
 ---
 
 ## Log
+
+### 2026-11-11 — M2 task 2.1
+- Pushed to https://github.com/abdisile/sura-freight (`main`). D-54 still open: confirm the repo should end up under a business-owned account.
 
 ### 2026-11-10 — M2 tasks 2.4, 2.5, 2.6, 2.7a
 - Decisions recorded: D-03 Next.js website, D-00 demo on Vercel, D-05 sign-up with email + phone + password and sign-in with either (phone sign-in via Edge Function; new D-05a on SMS verification), D-10 health certificate collected, D-39 approved, new D-57 production website hosting. Docs updated to match.
