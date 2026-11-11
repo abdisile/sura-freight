@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { GlassCard } from '@/components/GlassCard';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Reveal } from '@/components/Reveal';
 import { StickyHeader } from '@/components/StickyHeader';
@@ -26,7 +27,7 @@ export default async function LandingPage() {
   ];
 
   return (
-    <div className="theme-fixed flex flex-1 flex-col overflow-x-clip bg-white text-navy">
+    <div className="theme-night flex flex-1 flex-col overflow-x-clip">
       <StickyHeader>
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link href={`/${lang}`} className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
@@ -53,9 +54,12 @@ export default async function LandingPage() {
       </StickyHeader>
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-navy pt-20 text-white">
+      <section
+        className="relative overflow-hidden pt-20 text-white"
+        style={{ background: 'linear-gradient(135deg, #3b1b5a 0%, #0f1b3d 42%, #0a1330 100%)' }}
+      >
         <Aurora />
-        <GridBackdrop />
+        <Stars />
 
         <div className="relative mx-auto w-full max-w-6xl px-4 pb-6 pt-12 text-center sm:px-6 sm:pt-20">
           <p
@@ -74,7 +78,7 @@ export default async function LandingPage() {
             style={rise(120)}
           >
             {t('landing.hero.title1')}{' '}
-            <span className="relative inline-block font-serif font-normal italic tracking-[-0.02em] text-pink">
+            <span className="text-sheen relative inline-block pb-1 font-serif font-normal italic tracking-[-0.02em]">
               {t('landing.hero.title2')}
               <Squiggle />
             </span>
@@ -95,20 +99,21 @@ export default async function LandingPage() {
         </div>
 
         <HeroVisual t={t} />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0a1330]/80" />
       </section>
 
       {/* ── Marquee ──────────────────────────────────────────────────────── */}
-      <div className="relative overflow-hidden border-b border-line bg-white py-5" aria-hidden>
+      <div className="relative overflow-hidden border-y border-white/10 bg-white/[0.03] py-5" aria-hidden>
         <div className="flex w-max animate-marquee gap-10 pr-10 hover:[animation-play-state:paused]">
           {[...marquee, ...marquee].map((item, i) => (
-            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-lg font-semibold text-navy/80">
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-lg font-semibold text-white/70">
               {item}
               <span className="h-1.5 w-1.5 rounded-full bg-pink" />
             </span>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-white to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0a1330] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0a1330] to-transparent" />
       </div>
 
       {/* ── How it works ─────────────────────────────────────────────────── */}
@@ -120,16 +125,16 @@ export default async function LandingPage() {
           <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {(['s1', 's2', 's3', 's4'] as const).map((step, i) => (
               <Reveal as="li" key={step} delay={i * 110}>
-                <div className="card-lift group h-full rounded-3xl border border-line bg-white p-7">
+                <GlassCard className="group h-full p-7">
                   <span
-                    className="inline-block font-serif text-5xl italic text-pink transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-6deg]"
+                    className="text-sheen inline-block font-serif text-6xl italic transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:rotate-[-6deg]"
                     aria-hidden
                   >
                     0{i + 1}
                   </span>
                   <h3 className="mt-5 text-xl font-bold tracking-tight">{t(`landing.how.${step}.title`)}</h3>
                   <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{t(`landing.how.${step}.body`)}</p>
-                </div>
+                </GlassCard>
               </Reveal>
             ))}
           </ol>
@@ -137,7 +142,7 @@ export default async function LandingPage() {
       </section>
 
       {/* ── Customers & drivers ──────────────────────────────────────────── */}
-      <section className="bg-mist px-4 py-24 sm:px-6">
+      <section className="px-4 py-24 sm:px-6">
         <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
           <Reveal>
             <AudienceCard
@@ -172,7 +177,7 @@ export default async function LandingPage() {
             {(['verified', 'payments', 'privacy', 'languages'] as const).map((item, i) => (
               <Reveal key={item} delay={i * 100}>
                 <div className="group relative pt-6">
-                  <span className="absolute inset-x-0 top-0 h-0.5 bg-line" aria-hidden />
+                  <span className="absolute inset-x-0 top-0 h-px bg-white/15" aria-hidden />
                   <span
                     className="absolute left-0 top-0 h-0.5 w-10 bg-pink transition-[width] duration-700 ease-out-expo group-hover:w-full"
                     aria-hidden
@@ -189,9 +194,8 @@ export default async function LandingPage() {
       {/* ── Final call to action ─────────────────────────────────────────── */}
       <section className="px-4 pb-24 sm:px-6">
         <Reveal>
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-navy px-6 py-16 text-center text-white sm:px-12 sm:py-20">
-            <Aurora />
-            <GridBackdrop />
+          <div className="ring-glow mx-auto max-w-6xl">
+            <div className="ring-inner relative overflow-hidden px-6 py-16 text-center text-white sm:px-12 sm:py-24">
             <h2 className="relative mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
               {t('landing.final.title')}
             </h2>
@@ -203,12 +207,13 @@ export default async function LandingPage() {
               </Link>
               <Link href={signUp('driver')} className="btn btn-ghost">{t('landing.hero.ctaSecondary')}</Link>
             </div>
+            </div>
           </div>
         </Reveal>
       </section>
 
       {/* ── Footer ───────────────────────────────────────────────────────── */}
-      <footer className="mt-auto bg-navy-deep px-4 py-10 text-white sm:px-6">
+      <footer className="mt-auto border-t border-white/10 bg-black/20 px-4 py-10 text-white sm:px-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2.5 font-display font-bold">
@@ -286,18 +291,22 @@ function Aurora() {
   );
 }
 
-function GridBackdrop() {
+/** A few softly twinkling points of light. Positions are fixed so server and browser render the same. */
+function Stars() {
+  const stars = [
+    [8, 22, 0], [17, 58, 1.2], [26, 12, 2.1], [34, 40, 0.6], [44, 8, 1.8], [57, 30, 0.3], [63, 14, 2.6],
+    [72, 46, 1.1], [81, 10, 0.9], [88, 34, 2.2], [94, 20, 1.5], [12, 78, 2.8], [90, 66, 0.4], [50, 62, 1.9],
+  ] as const;
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 opacity-[0.06]"
-      style={{
-        backgroundImage:
-          'linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)',
-        backgroundSize: '56px 56px',
-        maskImage: 'radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%)',
-      }}
-    />
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      {stars.map(([left, top, delay]) => (
+        <span
+          key={`${left}-${top}`}
+          className="absolute h-1 w-1 animate-twinkle rounded-full bg-white"
+          style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${delay}s` }}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -325,24 +334,12 @@ function AudienceCard({
   points: string[];
   cta: { href: string; label: string };
 }) {
-  const navy = tone === 'navy';
+  const pink = tone === 'navy';
   return (
-    <article
-      id={id}
-      className={`group relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[2.5rem] p-8 transition-transform duration-700 ease-out-expo hover:-translate-y-1.5 sm:p-11 ${
-        navy ? 'bg-navy text-white' : 'border border-line bg-white'
-      }`}
-    >
-      {/* glow that follows the hover state */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-3xl transition-opacity duration-700 ${
-          navy ? 'bg-pink/40 opacity-60 group-hover:opacity-100' : 'bg-pink/20 opacity-0 group-hover:opacity-100'
-        }`}
-      />
-      <h2 className="relative text-4xl font-extrabold tracking-[-0.03em]">{title}</h2>
-      <p className={`relative mt-3 text-lg ${navy ? 'text-white/70' : 'text-muted'}`}>{body}</p>
-      <ul className="relative mt-9 space-y-4">
+    <GlassCard id={id} tone={pink ? 'pink' : 'default'} className="flex h-full scroll-mt-24 flex-col p-8 sm:p-11">
+      <h2 className="text-4xl font-extrabold tracking-[-0.03em]">{title}</h2>
+      <p className="mt-3 text-lg text-white/70">{body}</p>
+      <ul className="mt-9 space-y-4">
         {points.map((point) => (
           <li key={point} className="flex items-start gap-3">
             <Check className="mt-0.5 text-pink" />
@@ -350,13 +347,13 @@ function AudienceCard({
           </li>
         ))}
       </ul>
-      <div className="relative mt-11">
-        <Link href={cta.href} className={`btn ${navy ? 'btn-pink' : 'btn-navy'}`}>
+      <div className="mt-11">
+        <Link href={cta.href} className={`btn ${pink ? 'btn-pink' : 'btn-white'}`}>
           {cta.label}
           <Arrow />
         </Link>
       </div>
-    </article>
+    </GlassCard>
   );
 }
 
@@ -391,12 +388,12 @@ function HeroVisual({ t }: { t: T }) {
       </div>
 
       {/* phone */}
-      <div className="relative w-[300px] animate-phone rounded-[2.75rem] border-[10px] border-navy-soft bg-navy-soft shadow-[0_40px_120px_-20px_rgb(255_61_139/0.35)] sm:w-[330px]">
-        <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-navy" aria-hidden />
-        <div className="overflow-hidden rounded-[2rem] bg-white px-5 pb-16 pt-10 text-left text-navy">
+      <div className="relative w-[300px] animate-phone rounded-[2.75rem] border-[10px] border-[#1c2a55] bg-[#1c2a55] shadow-[0_40px_120px_-20px_rgb(255_61_139/0.35)] sm:w-[330px]">
+        <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black/60" aria-hidden />
+        <div className="overflow-hidden rounded-[2rem] bg-[#0b1433] px-5 pb-16 pt-10 text-left text-white">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-muted">{t('landing.mock.booking')}</span>
-            <span className="rounded-full bg-mist px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-muted">
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white/80">
               {t('landing.mock.example')}
             </span>
           </div>
@@ -404,7 +401,7 @@ function HeroVisual({ t }: { t: T }) {
           <p className="mt-3 font-display text-xl font-extrabold leading-snug tracking-tight">{t('landing.mock.route')}</p>
 
           {/* animated route: dashed road with a marker travelling along it */}
-          <div className="relative mt-4 overflow-hidden rounded-2xl bg-navy p-4 text-white">
+          <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-white">
             <svg viewBox="0 0 260 60" className="h-14 w-full" aria-hidden>
               <path d={routePath} fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 6" className="animate-dash" />
               <circle cx="14" cy="46" r="5" fill="#fff" />
@@ -429,14 +426,14 @@ function HeroVisual({ t }: { t: T }) {
           <ol className="mt-5 space-y-3">
             {steps.map((step) => (
               <li key={step.label} className="flex items-center gap-3 text-sm">
-                {step.state === 'done' && <Check className="text-navy [&_path]:stroke-white" />}
+                {step.state === 'done' && <Check className="text-white" />}
                 {step.state === 'current' && (
                   <span className="relative grid h-5 w-5 place-items-center" aria-hidden>
                     <span className="absolute h-3 w-3 animate-pulse-ring rounded-full bg-pink" />
                     <span className="relative h-2.5 w-2.5 rounded-full bg-pink" />
                   </span>
                 )}
-                {step.state === 'todo' && <span className="h-5 w-5 rounded-full border-2 border-line" aria-hidden />}
+                {step.state === 'todo' && <span className="h-5 w-5 rounded-full border-2 border-white/25" aria-hidden />}
                 <span className={step.state === 'todo' ? 'text-muted' : 'font-bold'}>{step.label}</span>
               </li>
             ))}
