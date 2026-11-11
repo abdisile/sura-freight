@@ -2,12 +2,11 @@
 
 ## Status
 - **Current milestone:** M2 — Hosting and security foundation (M1 decisions recorded 2026-11-10; M1 open items continue in parallel)
-- **Current task:** 2.3 — you create the Supabase dev project and paste values into the root `.env`
-- **Next code task:** 2.7 — foundation migration (profiles, roles, settings, audit log, RLS helpers)
+- **Current task:** 2.8 — Vitest API test helpers and fake seed users
+- **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
-- **2.3** Root `.env` values (see `.env.example`; each line says where to find it in the Supabase dashboard).
-- **2.2** Docker Desktop is not installed. The local Supabase stack (`npm run db:start`) and the database tests need it.
+- **2.2** Docker Desktop is not installed. Until it is, migrations go straight to the cloud dev project and database tests run with `npm run db:test:remote` (a Docker-free stopgap runner).
 - **Launch gates:** D-00 (Ethiopian production hosting; demo uses Supabase cloud + Vercel with fake data) and D-01 (legal review).
 
 ## Known limitations
@@ -18,6 +17,12 @@
 ---
 
 ## Log
+
+### 2026-11-11 — M2 tasks 2.3, 2.7
+- Root `.env` filled in by you; all six values verified (API, CLI link, database password) without displaying them.
+- Migration `20261111175222_foundation.sql` applied to the dev project: least-privilege defaults (anon gets nothing), private `app` schema with role helpers (roles read live from `profiles`; admin requires MFA `aal2`), `profiles` (unique E.164 phone, required for customers/drivers), `staff_permissions`, `app_settings` (30 settings, one per open decision), append-only `audit_log`, sign-up trigger that can only create customers or drivers, `admin_update_setting` RPC (permission-checked, audited).
+- Tests: `000_rls_enabled_everywhere` (4) and `001_foundation` (20) all pass against the dev project. Anonymous REST calls to every table and the admin RPC are refused.
+- First push failed on a check rule in my migration (digits in setting keys); it rolled back cleanly and was fixed before re-applying.
 
 ### 2026-11-11 — M2 task 2.1
 - Pushed to https://github.com/abdisile/sura-freight (`main`). D-54 still open: confirm the repo should end up under a business-owned account.

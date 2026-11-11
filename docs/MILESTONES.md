@@ -56,13 +56,13 @@ Approvals only. No env values.
 ### Tasks
 - [x] 2.1 `[YOU]` Repository created: https://github.com/abdisile/sura-freight (2026-11-11). Ownership by the business is still part of D-54.
 - [ ] 2.2 `[YOU]` Install **Docker Desktop** (Node 24 and git are installed; the Supabase CLI is a project dev dependency, run it with `npx supabase`).
-- [ ] 2.3 `[YOU]` Create the Supabase cloud **dev** project (fake data only). Give me the values listed under "Needed from you".
+- [x] 2.3 `[YOU]` Create the Supabase cloud **dev** project (fake data only). Give me the values listed under "Needed from you".
 - [x] 2.4 `[CODE]` `git init`, `.gitignore` (all `.env*` except `.env.example`), `.env.example`, `scripts/sync-env.mjs`, README with setup steps. Connect the remote once 2.1 is done.
 - [x] 2.5 `[CODE]` Scaffold the npm-workspaces monorepo: `apps/web` (Next.js App Router; `/customer`, `/driver`, `/admin` placeholder areas; Supabase browser/server clients with `@supabase/ssr`), `apps/mobile` (Expo Router; `(customer)`, `(driver)` placeholders; Supabase client), `packages/shared`.
 - [x] 2.6 `[CODE]` i18n: shared `en/om/am` locale files in `packages/shared` with `needsReview` markers; i18next in both apps (expo-localization on mobile, cookie/Accept-Language on web); Noto Sans Ethiopic (bundled on mobile, self-hosted via `next/font` on web); `scripts/check-i18n.mjs` fails on missing or empty keys.
 - [x] 2.7a `[CODE]` `supabase init` and `config.toml` (password ≥ 8, TOTP MFA on, 10 MiB upload cap, local site URL).
-- [ ] 2.7 `[CODE]` Foundation migration: enums, `profiles` + sign-up trigger (customer/driver only), `staff_permissions`, `app_settings` (seeded with every config key from DECISIONS.md), `audit_log` (append-only), `app.*` helper functions, revoke all from `anon`.
-- [ ] 2.8 `[CODE]` Test harness: pgTAP test `000_rls_enabled_everywhere`, Vitest API helpers (`createTestUser(role)`, `signInAs`), fake seed users, `npm test` running everything against the local stack.
+- [x] 2.7 `[CODE]` Foundation migration: enums, `profiles` + sign-up trigger (customer/driver only), `staff_permissions`, `app_settings` (seeded with every config key from DECISIONS.md), `audit_log` (append-only), `app.*` helper functions, revoke all from `anon`.
+- [ ] 2.8 `[CODE]` Test harness (pgTAP `000_rls_enabled_everywhere` + `scripts/run-sql-tests.mjs` done in 2.7; remaining: Vitest API helpers and fake seed users): pgTAP test `000_rls_enabled_everywhere`, Vitest API helpers (`createTestUser(role)`, `signInAs`), fake seed users, `npm test` running everything against the local stack.
 - [ ] 2.9 `[CODE]` CI workflow: install, lint, typecheck, start Supabase, run migrations + all tests.
 - [ ] 2.9a `[YOU]` Connect the repo to Vercel for the website demo (root directory `apps/web`); add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel → Project → Settings → Environment Variables. Fake data only.
 - [ ] 2.10 `[CODE]` Portability spike: run the official self-hosted Supabase Docker Compose locally, apply our migrations, run the API tests against it, and document any gaps.
