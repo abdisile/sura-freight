@@ -1,25 +1,34 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
-
-
+/** Brand palette (chosen 2026-11-11, same as the website): navy #0F1B3D, white, hot pink #FF3D8B. */
 import { Platform } from 'react-native';
+
+export const Brand = {
+  navy: '#0F1B3D',
+  navySoft: '#1A2852',
+  pink: '#FF3D8B',
+  white: '#FFFFFF',
+} as const;
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: Brand.navy,
+    background: Brand.white,
+    backgroundElement: '#F4F6FB',
+    backgroundSelected: '#E3E7F0',
+    textSecondary: '#55607D',
+    // Pink text on white needs a darker shade to meet WCAG AA contrast.
+    accentText: '#D81B6A',
+    accent: Brand.pink,
+    onAccent: Brand.navy,
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: Brand.white,
+    background: Brand.navy,
+    backgroundElement: Brand.navySoft,
+    backgroundSelected: '#2A3A66',
+    textSecondary: '#AAB3CC',
+    accentText: Brand.pink,
+    accent: Brand.pink,
+    onAccent: Brand.navy,
   },
 } as const;
 

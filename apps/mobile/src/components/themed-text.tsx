@@ -11,11 +11,12 @@ export type ThemedTextProps = TextProps & {
 export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
   const theme = useTheme();
 
-  const bold = type === 'title' || type === 'subtitle' || type === 'smallBold';
+  const bold = type === 'title' || type === 'subtitle' || type === 'smallBold' || type === 'linkPrimary';
+  const color = themeColor ? theme[themeColor] : type === 'linkPrimary' ? theme.accentText : theme.text;
   return (
     <Text
       style={[
-        { color: theme[themeColor ?? 'text'] },
+        { color },
         styles[type],
         // Bundled Noto Sans Ethiopic covers Ethiopic and Latin script, so all three languages render alike.
         type !== 'code' && { fontFamily: bold ? 'NotoSansEthiopic_600SemiBold' : 'NotoSansEthiopic_400Regular' },
@@ -59,7 +60,6 @@ const styles = StyleSheet.create({
   linkPrimary: {
     lineHeight: 30,
     fontSize: 14,
-    color: '#3c87f7',
   },
   code: {
     fontFamily: Fonts.mono,

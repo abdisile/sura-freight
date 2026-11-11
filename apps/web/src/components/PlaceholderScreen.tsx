@@ -8,7 +8,7 @@ export async function PlaceholderScreen({ titleKey, path }: { titleKey: string; 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <Link href={`/${lang}`} className="font-semibold text-brand">
+        <Link href={`/${lang}`} className="font-semibold text-foreground">
           {t('app.name')}
         </Link>
         <LanguageSwitcher current={lang} path={path} label={t('language.label')} />

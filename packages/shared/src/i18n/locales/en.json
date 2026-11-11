@@ -38,5 +38,95 @@
       "account": "Account"
     },
     "backToStart": "Back to start"
+  },
+  "landing": {
+    "nav": {
+      "how": "How it works",
+      "customers": "For customers",
+      "drivers": "For drivers"
+    },
+    "hero": {
+      "badge": "Operator-managed freight across Ethiopia",
+      "title1": "Move your goods across Ethiopia",
+      "title2": "without the guesswork.",
+      "subtitle": "Tell us what you are sending. We find a verified driver, give you one clear price, and keep you updated until delivery.",
+      "ctaPrimary": "Request transport",
+      "ctaSecondary": "Drive with us",
+      "note": "Pay by bank transfer or mobile money."
+    },
+    "how": {
+      "title": "How it works",
+      "s1": {
+        "title": "Send your request",
+        "body": "Describe the goods, weight and size, and drop pins for pickup and delivery."
+      },
+      "s2": {
+        "title": "We find the right driver",
+        "body": "Verified drivers bid privately. Our team picks the best fit for your load, not just the lowest price."
+      },
+      "s3": {
+        "title": "Get one clear price",
+        "body": "You receive a single quote. Pay by bank transfer or mobile money using your booking reference."
+      },
+      "s4": {
+        "title": "Track it to the door",
+        "body": "Follow your goods on the map once the journey starts, until delivery is confirmed."
+      }
+    },
+    "customers": {
+      "title": "For customers",
+      "body": "From small vans to lorries, the right vehicle for your load.",
+      "p1": "One price, no haggling",
+      "p2": "Small vans, medium trucks and lorries",
+      "p3": "Your phone number stays private",
+      "p4": "Support from our team, in your language"
+    },
+    "drivers": {
+      "title": "For drivers",
+      "body": "Find jobs that fit your vehicle and bid your own price.",
+      "p1": "Jobs matched to your vehicle",
+      "p2": "Bid your own price, privately",
+      "p3": "Advance paid before collection",
+      "p4": "Balance paid after delivery",
+      "cta": "Register as a driver"
+    },
+    "trust": {
+      "title": "Built on trust",
+      "verified": {
+        "title": "Verified drivers",
+        "body": "Licences and vehicles are checked by our team before a driver can bid."
+      },
+      "payments": {
+        "title": "Payments checked by people",
+        "body": "Every payment is confirmed against our account before your goods move."
+      },
+      "privacy": {
+        "title": "Private by design",
+        "body": "Customers and drivers never see each other's phone numbers."
+      },
+      "languages": {
+        "title": "Three languages",
+        "body": "English, Afaan Oromoo and Amharic."
+      }
+    },
+    "final": {
+      "title": "Ready to move something?",
+      "body": "Send your request today. We handle the rest."
+    },
+    "footer": {
+      "rights": "Freight Ethiopia (working name)"
+    },
+    "mock": {
+      "example": "Example",
+      "booking": "Booking",
+      "route": "Adama → Addis Ababa",
+      "inTransit": "In transit",
+      "updated": "Updated 2 minutes ago",
+      "paid": "Payment verified",
+      "collected": "Collected",
+      "delivered": "Delivered",
+      "total": "Total price",
+      "amount": "11,500 birr"
+    }
   }
 }

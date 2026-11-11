@@ -38,5 +38,95 @@
       "account": "Herrega"
     },
     "backToStart": "Gara jalqabaatti deebi'i"
+  },
+  "landing": {
+    "nav": {
+      "how": "Akkamitti hojjeta",
+      "customers": "Maamiltootaaf",
+      "drivers": "Konkolaachiftootaaf"
+    },
+    "hero": {
+      "badge": "Geejjiba fe'umsaa operaatarri bulchu, Itoophiyaa guutuu keessatti",
+      "title1": "Meeshaa kee Itoophiyaa guutuu keessa geejjibsiisi",
+      "title2": "shakkii tokko malee.",
+      "subtitle": "Maal akka ergitu nutti himi. Konkolaachisaa mirkanaa'e ni barbaadna, gatii ifa tokko siif kennina, hanga dhaqqabutti odeeffannoo siif kennina.",
+      "ctaPrimary": "Geejjiba gaafadhu",
+      "ctaSecondary": "Nu waliin konkolaachisi",
+      "note": "Dabarsa baankii ykn maallaqa moobaayilaan kaffali."
+    },
+    "how": {
+      "title": "Akkamitti hojjeta",
+      "s1": {
+        "title": "Gaaffii kee ergi",
+        "body": "Meeshaa, ulfaatina fi hamma isaa ibsi; iddoo fe'umsaa fi dhaqqabsiisaa kaartaa irratti agarsiisi."
+      },
+      "s2": {
+        "title": "Konkolaachisaa sirrii argina",
+        "body": "Konkolaachiftoonni mirkanaa'an gatii dhuunfaan dhiyeessu. Gareen keenya gatii gadi aanaa qofa osoo hin taane, kan fe'umsa keetiif ta'u filata."
+      },
+      "s3": {
+        "title": "Gatii ifa tokko argadhu",
+        "body": "Gatiin tokko siif ergama. Lakkoofsa qabsiisa keetiin dabarsa baankii ykn maallaqa moobaayilaan kaffali."
+      },
+      "s4": {
+        "title": "Hanga balbalaatti hordofi",
+        "body": "Erga imalli jalqabee booda, hanga dhaqqabuun mirkanaa'utti meeshaa kee kaartaa irratti hordofi."
+      }
+    },
+    "customers": {
+      "title": "Maamiltootaaf",
+      "body": "Konkolaataa xiqqaa irraa hanga loorii gurguddaatti, kan fe'umsa keetiif ta'u.",
+      "p1": "Gatii tokko, falmii malee",
+      "p2": "Konkolaattota xixiqqoo, fe'umsaa giddu-galeessaa fi loorii",
+      "p3": "Lakkoofsi bilbila keetii dhoksaan eegama",
+      "p4": "Deeggarsa garee keenyaa afaan keetiin"
+    },
+    "drivers": {
+      "title": "Konkolaachiftootaaf",
+      "body": "Hojiiwwan konkolaataa kee waliin walsimatan argadhu; gatii mataa keetii dhiyeessi.",
+      "p1": "Hojiiwwan konkolaataa kee waliin walsimatan",
+      "p2": "Gatii mataa keetii dhoksaan dhiyeessi",
+      "p3": "Kaffaltii duraa fe'uu dura",
+      "p4": "Kaffaltii hafe erga dhaqqabsiisee booda",
+      "cta": "Akka konkolaachisaatti galmaa'i"
+    },
+    "trust": {
+      "title": "Amanamummaa irratti kan ijaarame",
+      "verified": {
+        "title": "Konkolaachiftoota mirkanaa'an",
+        "body": "Konkolaachisaan gatii osoo hin dhiyeessin dura, hayyamni konkolaachisuu fi konkolaataan garee keenyaan ni qoratama."
+      },
+      "payments": {
+        "title": "Kaffaltiin namaan mirkanaa'a",
+        "body": "Meeshaan kee osoo hin sochoo'in dura, kaffaltiin hundi herrega keenya irratti ni mirkanaa'a."
+      },
+      "privacy": {
+        "title": "Dhuunfaan eegame",
+        "body": "Maamiltoonni fi konkolaachiftoonni lakkoofsa bilbilaa walii hin argan."
+      },
+      "languages": {
+        "title": "Afaanota sadii",
+        "body": "Ingiliffa, Afaan Oromoo fi Amaariffa."
+      }
+    },
+    "final": {
+      "title": "Waan geejjibsiiftu qabdaa?",
+      "body": "Har'a gaaffii kee ergi; kan hafe nuti ni raawwanna."
+    },
+    "footer": {
+      "rights": "Freight Ethiopia (maqaa hojii)"
+    },
+    "mock": {
+      "example": "Fakkeenya",
+      "booking": "Qabsiisa",
+      "route": "Adaamaa → Finfinnee",
+      "inTransit": "Imala irra",
+      "updated": "Daqiiqaa 2 dura haaromfame",
+      "paid": "Kaffaltiin mirkanaa'e",
+      "collected": "Fe'ame",
+      "delivered": "Dhaqqabe",
+      "total": "Gatii waliigalaa",
+      "amount": "Birrii 11,500"
+    }
   }
 }

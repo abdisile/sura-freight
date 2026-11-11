@@ -18,6 +18,12 @@
 
 ## Log
 
+### 2026-11-11 — Landing page and brand palette (your request)
+- Website landing page at `/en`, `/om`, `/am`: navy hero with bold Inter Tight + Instrument Serif italic accent, pink calls to action, example tracking card (clearly labelled "Example", never live data), how it works, customers/drivers, trust, final CTA, footer. No invented ratings, reviews or statistics.
+- 54 landing strings added in en/om/am (om/am machine drafts, flagged for review).
+- Mobile app: same palette in the theme; branded welcome screen.
+- Checked with headless Edge screenshots at desktop and narrow widths, light and dark mode.
+
 ### 2026-11-11 — M2 task 2.5 (mobile navigation skeleton)
 - Expo app now has the customer tabs (Bookings, New request, Support, Account) and driver tabs (Status, Jobs, My bids, Deliveries, Account) from ARCHITECTURE §7, as placeholder screens. Tab labels in en/om/am (om/am flagged for review).
 - Chosen language is remembered on the device (AsyncStorage).
