@@ -22,11 +22,15 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts",
     "db:push": "supabase db push --remote",
-    "db:test:remote": "node scripts/run-sql-tests.mjs"
+    "db:test:remote": "node scripts/run-sql-tests.mjs",
+    "test:api": "vitest run",
+    "test:all": "npm run test:i18n && npm run db:test:remote && npm run test:api"
   },
   "devDependencies": {
+    "otpauth": "^9.6.0",
     "pg": "^8.23.1",
-    "supabase": "^3.1.0"
+    "supabase": "^3.1.0",
+    "vitest": "^5.1.0"
   },
   "engines": {
     "node": ">=20"

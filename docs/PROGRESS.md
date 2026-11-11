@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M2 — Hosting and security foundation (M1 decisions recorded 2026-11-10; M1 open items continue in parallel)
-- **Current task:** 2.8 — Vitest API test helpers and fake seed users
+- **Current task:** 2.9 — CI workflow on GitHub (also the place to run the Docker-based portability check, 2.10)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,11 @@
 ---
 
 ## Log
+
+### 2026-11-11 — M2 task 2.8
+- API test harness: `tests/api/helpers` creates fake customer, driver and admin users, signs in through the public API with the anon key, and can upgrade an admin to MFA (TOTP). `npm run test:api` (14 tests) and `npm run test:all`.
+- Tests found a real bug: an admin who had changed a setting could not be deleted (the "updated by" reference blocked it), which left two fake admins behind. Fixed in migration `20261111190614_deleted_user_references.sql`; cleanup now fails loudly; leftovers deleted. Dev project has 0 users.
+- Note: API tests leave audit rows behind (the audit log is append-only by design). They are labelled "API test".
 
 ### 2026-11-11 — Landing page and brand palette (your request)
 - Website landing page at `/en`, `/om`, `/am`: navy hero with bold Inter Tight + Instrument Serif italic accent, pink calls to action, example tracking card (clearly labelled "Example", never live data), how it works, customers/drivers, trust, final CTA, footer. No invented ratings, reviews or statistics.

@@ -70,7 +70,8 @@ select is((select count(*)::int from public.profiles where id in (
   'an MFA-verified admin sees all profiles');
 select lives_ok($$ select public.admin_update_setting('tracking.interval_s', '30', 'test change') $$,
   'an MFA-verified admin with manage_settings can change a setting');
-select is((select count(*)::int from public.audit_log where action = 'setting.update' and entity_id = 'tracking.interval_s'), 1,
+select is((select count(*)::int from public.audit_log where action = 'setting.update' and entity_id = 'tracking.interval_s'
+            and actor_id = '00000000-0000-0000-0000-0000000000c1'), 1,
   'the setting change is audited');
 
 -- Append-only, even for the database owner -----------------------------------
