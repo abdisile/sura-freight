@@ -22,5 +22,21 @@
   },
   "placeholder": {
     "comingSoon": "This screen is not built yet."
+  },
+  "nav": {
+    "customer": {
+      "bookings": "Bookings",
+      "newRequest": "New request",
+      "support": "Support",
+      "account": "Account"
+    },
+    "driver": {
+      "status": "Status",
+      "jobs": "Jobs",
+      "bids": "My bids",
+      "deliveries": "Deliveries",
+      "account": "Account"
+    },
+    "backToStart": "Back to start"
   }
 }

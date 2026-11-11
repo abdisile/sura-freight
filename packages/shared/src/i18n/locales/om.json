@@ -22,5 +22,21 @@
   },
   "placeholder": {
     "comingSoon": "Fuulli kun ammaaf hin hojjetamne."
+  },
+  "nav": {
+    "customer": {
+      "bookings": "Qabsiisota",
+      "newRequest": "Gaaffii haaraa",
+      "support": "Deeggarsa",
+      "account": "Herrega"
+    },
+    "driver": {
+      "status": "Haala",
+      "jobs": "Hojiiwwan",
+      "bids": "Gatii dhiyeessa koo",
+      "deliveries": "Geejjiboota",
+      "account": "Herrega"
+    },
+    "backToStart": "Gara jalqabaatti deebi'i"
   }
 }

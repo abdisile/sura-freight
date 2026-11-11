@@ -22,5 +22,21 @@
   },
   "placeholder": {
     "comingSoon": "ይህ ገጽ ገና አልተሰራም።"
+  },
+  "nav": {
+    "customer": {
+      "bookings": "ቦታ ማስያዣዎች",
+      "newRequest": "አዲስ ጥያቄ",
+      "support": "ድጋፍ",
+      "account": "መለያ"
+    },
+    "driver": {
+      "status": "ሁኔታ",
+      "jobs": "ሥራዎች",
+      "bids": "የእኔ ዋጋ ቅናሾች",
+      "deliveries": "ማድረሻዎች",
+      "account": "መለያ"
+    },
+    "backToStart": "ወደ መጀመሪያ ተመለስ"
   }
 }

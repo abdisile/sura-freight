@@ -6,7 +6,7 @@
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
-- **2.2** Docker Desktop is not installed. Until it is, migrations go straight to the cloud dev project and database tests run with `npm run db:test:remote` (a Docker-free stopgap runner).
+- **2.2** No Docker on this machine (your choice, 2026-11-11). Migrations go straight to the cloud dev project (`npm run db:push`) and database tests run with `npm run db:test:remote`. **Task 2.10 (portability spike on self-hosted Supabase) needs Docker somewhere**: options are installing Docker later, running it in CI (GitHub Actions has Docker), or a small Linux server.
 - **Launch gates:** D-00 (Ethiopian production hosting; demo uses Supabase cloud + Vercel with fake data) and D-01 (legal review).
 
 ## Known limitations
@@ -17,6 +17,11 @@
 ---
 
 ## Log
+
+### 2026-11-11 — M2 task 2.5 (mobile navigation skeleton)
+- Expo app now has the customer tabs (Bookings, New request, Support, Account) and driver tabs (Status, Jobs, My bids, Deliveries, Account) from ARCHITECTURE §7, as placeholder screens. Tab labels in en/om/am (om/am flagged for review).
+- Chosen language is remembered on the device (AsyncStorage).
+- Verified: typecheck, lint, Android and iOS JS bundles. Pushed M2.7 to GitHub.
 
 ### 2026-11-11 — M2 tasks 2.3, 2.7
 - Root `.env` filled in by you; all six values verified (API, CLI link, database password) without displaying them.
