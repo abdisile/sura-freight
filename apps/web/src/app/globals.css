@@ -3,6 +3,7 @@
 /* Brand palette (chosen 2026-11-11): navy, white, hot pink. */
 :root {
   --navy: #0f1b3d;
+  --navy-deep: #0a1330;
   --navy-soft: #1a2852;
   --navy-line: #2a3a66;
   --pink: #ff3d8b;
@@ -14,6 +15,10 @@
   --foreground: var(--navy);
   --muted: #55607d;
   --line: #e3e7f0;
+
+  /* Motion tokens: one easing family for the whole site. */
+  --motion-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +40,7 @@
 
 @theme inline {
   --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
   --color-navy-soft: var(--navy-soft);
   --color-navy-line: var(--navy-line);
   --color-pink: var(--pink);
@@ -44,12 +50,53 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  /* Brand is the old name used by placeholder screens. */
   --color-brand: var(--pink);
 
-  /* Latin: Inter Tight / Instrument Serif. Ethiopic script falls through to Noto. */
-  --font-sans: var(--font-inter-tight), var(--font-noto-sans-ethiopic), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), var(--font-noto-serif-ethiopic), Georgia, serif;
+  /* Body: Plus Jakarta Sans. Display: Bricolage Grotesque. Accent: Fraunces italic.
+     Ethiopic script falls through to Noto Ethiopic in every stack. */
+  --font-sans: var(--font-body-latin), var(--font-noto-sans-ethiopic), system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-noto-sans-ethiopic), system-ui, sans-serif;
+  --font-serif: var(--font-accent-latin), var(--font-noto-serif-ethiopic), Georgia, serif;
+
+  --ease-out-expo: var(--motion-out);
+  --ease-spring: var(--motion-spring);
+
+  --animate-rise: rise 0.9s var(--motion-out) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite reverse;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2s var(--motion-out) infinite;
+  --animate-dash: dash 1.4s linear infinite;
+  --animate-phone: phone-in 1.2s var(--motion-out) 0.35s both;
+  --animate-spin-slow: spin 14s linear infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes phone-in {
+  from { opacity: 0; transform: translateY(120px) scale(0.94); }
+  to { opacity: 1; transform: translateY(2.5rem) scale(1); }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+@keyframes drift {
+  from { transform: translate3d(-6%, -4%, 0) scale(1); }
+  to { transform: translate3d(8%, 6%, 0) scale(1.15); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -16; }
 }
 
 body {
@@ -58,16 +105,113 @@ body {
   font-family: var(--font-sans);
 }
 
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
 :focus-visible {
   outline: 2px solid var(--pink);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 html {
   scroll-behavior: smooth;
 }
+
+/* ── Scroll reveal (see components/Reveal.tsx) ─────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s var(--motion-out),
+    transform 0.9s var(--motion-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition:
+    transform 0.35s var(--motion-spring),
+    box-shadow 0.35s var(--motion-out),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+.btn .btn-arrow { transition: transform 0.35s var(--motion-spring); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+/* Navy text on pink: white on #FF3D8B is below WCAG AA contrast for normal-size text. */
+.btn-pink {
+  background: var(--pink);
+  color: var(--navy);
+  box-shadow: 0 10px 30px -10px rgb(255 61 139 / 0.7);
+}
+.btn-pink:hover { box-shadow: 0 18px 40px -12px rgb(255 61 139 / 0.85); }
+/* Light sweep across the button on hover. */
+.btn-pink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--motion-out);
+}
+.btn-pink:hover::after { transform: translateX(120%); }
+
+.btn-ghost {
+  border: 1px solid rgb(255 255 255 / 0.3);
+  color: var(--white);
+  backdrop-filter: blur(6px);
+}
+.btn-ghost:hover { border-color: var(--white); background: rgb(255 255 255 / 0.08); }
+
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-navy:hover { background: var(--navy-soft); box-shadow: 0 16px 34px -14px rgb(15 27 61 / 0.6); }
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.card-lift {
+  transition:
+    transform 0.5s var(--motion-out),
+    box-shadow 0.5s var(--motion-out),
+    border-color 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  border-color: var(--pink);
+  box-shadow: 0 24px 50px -24px rgb(15 27 61 / 0.35);
+}
+
+/* Animated underline for text links. */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.4s var(--motion-out), color 0.2s ease;
+}
+.link-underline:hover { background-size: 100% 1.5px; }
+
+/* ── Respect people who turn animations off ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }

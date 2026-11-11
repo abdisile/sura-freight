@@ -1,19 +1,21 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Inter_Tight, Noto_Sans_Ethiopic, Noto_Serif_Ethiopic } from 'next/font/google';
+import { Bricolage_Grotesque, Fraunces, Noto_Sans_Ethiopic, Noto_Serif_Ethiopic, Plus_Jakarta_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { BRAND_NAME, isLanguage, LANGUAGES } from '@freight/shared';
 import '../globals.css';
 
 // next/font downloads these at build time and serves them from our own domain,
 // so visitors' browsers never contact Google Fonts (ARCHITECTURE.md §9).
-// Inter Tight + Instrument Serif have no Ethiopic letters, so Amharic falls through to Noto Ethiopic.
-const interTight = Inter_Tight({ variable: '--font-inter-tight', subsets: ['latin', 'latin-ext'] });
-const instrumentSerif = Instrument_Serif({
-  variable: '--font-instrument-serif',
+// Display: Bricolage Grotesque. Accent: Fraunces italic. Body: Plus Jakarta Sans.
+// None of them has Ethiopic letters, so Amharic falls through to Noto Ethiopic.
+const display = Bricolage_Grotesque({ variable: '--font-display-latin', subsets: ['latin', 'latin-ext'] });
+const accent = Fraunces({
+  variable: '--font-accent-latin',
   subsets: ['latin', 'latin-ext'],
-  weight: '400',
   style: ['normal', 'italic'],
+  axes: ['SOFT', 'WONK', 'opsz'],
 });
+const body = Plus_Jakarta_Sans({ variable: '--font-body-latin', subsets: ['latin', 'latin-ext'] });
 const notoSansEthiopic = Noto_Sans_Ethiopic({ variable: '--font-noto-sans-ethiopic', subsets: ['ethiopic'] });
 const notoSerifEthiopic = Noto_Serif_Ethiopic({ variable: '--font-noto-serif-ethiopic', subsets: ['ethiopic'] });
 
@@ -31,10 +33,16 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
 
-  const fonts = [interTight, instrumentSerif, notoSansEthiopic, notoSerifEthiopic].map((f) => f.variable).join(' ');
+  const fonts = [display, accent, body, notoSansEthiopic, notoSerifEthiopic].map((f) => f.variable).join(' ');
   return (
     <html lang={lang} className={`${fonts} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Without JavaScript the scroll-reveal never runs, so show everything. */}
+        <noscript>
+          <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }
