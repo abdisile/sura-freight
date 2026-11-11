@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck, lint, translations, web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:i18n
+      # No secrets are needed: the site builds without Supabase values.
+      - run: npm run build:web
+
+  database:
+    name: Database and API tests (local Supabase in Docker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # A throwaway Supabase stack on the runner: every migration is applied from scratch,
+      # which also proves the schema does not depend on anything set up by hand in a dashboard.
+      - name: Start local Supabase and apply migrations
+        run: npx supabase start -x studio,imgproxy,logflare,vector,supavisor,realtime,edge-runtime
+
+      - name: Database tests (pgTAP)
+        run: npx supabase test db
+
+      - name: Export local keys for the API tests
+        run: |
+          npx supabase status -o env > "$RUNNER_TEMP/supabase.env"
+          set -a; . "$RUNNER_TEMP/supabase.env"; set +a
+          {
+            echo "SUPABASE_URL=${API_URL}"
+            echo "SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}"
+            echo "SUPABASE_SERVICE_ROLE_KEY=${SERVICE_ROLE_KEY:-$SECRET_KEY}"
+          } >> "$GITHUB_ENV"
+
+      - name: API tests (sign in as each role)
+        run: npm run test:api
+
+      - name: Stop Supabase
+        if: always()
+        run: npx supabase stop --no-backup
