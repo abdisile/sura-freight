@@ -11,7 +11,6 @@ import { TextField } from '@/components/text-field';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
-import { selectionFeedback } from '@/lib/haptics';
 import { getSupabase } from '@/lib/supabase';
 
 type Method = 'email' | 'phone';
@@ -65,7 +64,6 @@ export default function SignInScreen() {
               accessibilityRole="tab"
               accessibilityState={{ selected }}
               onPress={() => {
-                if (!selected) selectionFeedback();
                 setMethod(option);
               }}
               style={[styles.segmentItem, selected && { backgroundColor: theme.text }]}

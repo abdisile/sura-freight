@@ -4,7 +4,6 @@ import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View, type TextInputInstance } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AuthLayout, AuthSwitch } from '@/components/auth-layout';
@@ -171,9 +170,9 @@ function CheckEmail({ email }: { email: string }) {
   return (
     <AuthLayout title={t('auth.checkEmailTitle')}>
       <View style={styles.center}>
-        <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.iconCircle}>
+        <View style={styles.iconCircle}>
           <Ionicons name="mail-open" size={40} color={Brand.navy} />
-        </Animated.View>
+        </View>
         <Text style={[styles.body, { color: theme.textSecondary, fontFamily: type.body }]}>{t('auth.checkEmailBody', { email })}</Text>
       </View>
       <Button label={t('auth.backToSignIn')} variant="outline" onPress={() => router.replace('/sign-in')} />

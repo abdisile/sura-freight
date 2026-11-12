@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Brand } from '@/constants/theme';
@@ -19,21 +18,21 @@ export function PlaceholderScreen({ titleKey, icon = 'construct' }: { titleKey: 
     <ThemedView style={styles.container}>
       <SafeAreaView edges={['top', 'left', 'right']} style={styles.container}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Animated.View entering={FadeInDown.duration(500).springify().damping(18)}>
+          <View>
             <ThemedText type="title">{t(titleKey)}</ThemedText>
-          </Animated.View>
+          </View>
 
-          <Animated.View
-            entering={FadeInDown.delay(120).duration(500).springify().damping(18)}
+          <View
+           
             style={[styles.card, { backgroundColor: theme.backgroundElement }]}
           >
-            <Animated.View entering={ZoomIn.delay(260).springify().damping(12)} style={styles.iconCircle}>
+            <View style={styles.iconCircle}>
               <Ionicons name={icon} size={30} color={Brand.navy} />
-            </Animated.View>
+            </View>
             <ThemedText themeColor="textSecondary" style={styles.cardText}>
               {t('placeholder.comingSoon')}
             </ThemedText>
-          </Animated.View>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </ThemedView>

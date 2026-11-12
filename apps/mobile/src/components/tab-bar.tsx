@@ -1,21 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
-import { selectionFeedback } from '@/lib/haptics';
 
 export type TabIcon = { idle: keyof typeof Ionicons.glyphMap; active: keyof typeof Ionicons.glyphMap };
 
 /**
  * Bottom navigation bar following current platform guidance: 3–5 destinations, icon + always-visible
  * label, a filled icon and a pill highlight for the active tab (Material 3 style, also at home on iOS),
- * 48pt+ touch targets, safe-area padding, and a selection haptic. The pill and icon spring between states.
+ * 48pt+ touch targets and safe-area padding.
  */
 export function TabBar({
   state,
@@ -42,7 +39,6 @@ export function TabBar({
         const onPress = () => {
           const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!focused && !event.defaultPrevented) {
-            selectionFeedback();
             navigateToTab(route.key);
           }
         };
@@ -77,24 +73,6 @@ function TabItem({
 }) {
   const theme = useTheme();
   const type = useTypeface();
-  const progress = useSharedValue(focused ? 1 : 0);
-  const press = useSharedValue(0);
-
-  useEffect(() => {
-    progress.value = withSpring(focused ? 1 : 0, { damping: 16, stiffness: 220 });
-  }, [focused, progress]);
-
-  const pill = useAnimatedStyle(() => ({
-    opacity: progress.value,
-    transform: [{ scaleX: interpolate(progress.value, [0, 1], [0.4, 1]) }],
-  }));
-  const iconStyle = useAnimatedStyle(() => ({
-    transform: [
-      { translateY: interpolate(progress.value, [0, 1], [0, -1]) },
-      { scale: withSpring(1 - press.value * 0.12, { damping: 14, stiffness: 300 }) },
-    ],
-  }));
-
   const color = focused ? theme.text : theme.textSecondary;
 
   return (
@@ -104,15 +82,13 @@ function TabItem({
       accessibilityLabel={label}
       onPress={onPress}
       onLongPress={onLongPress}
-      onPressIn={() => (press.value = 1)}
-      onPressOut={() => (press.value = 0)}
       style={styles.item}
     >
       <View style={styles.iconWrap}>
-        <Animated.View style={[styles.pill, pill]} />
-        <Animated.View style={iconStyle}>
+        {focused && <View style={styles.pill} />}
+        <View>
           <Ionicons name={focused ? (icon?.active ?? 'ellipse') : (icon?.idle ?? 'ellipse-outline')} size={22} color={focused ? Brand.navy : color} />
-        </Animated.View>
+        </View>
       </View>
       <Text
         numberOfLines={1}

@@ -3,7 +3,6 @@ import { formatEthiopianPhone } from '@freight/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Brand } from '@/constants/theme';
@@ -40,11 +39,11 @@ export function AccountScreen() {
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Animated.Text entering={FadeInDown.duration(450)} style={[styles.title, { color: theme.text, fontFamily: type.display }]}>
+          <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>
             {t('account.title')}
-          </Animated.Text>
+          </Text>
 
-          <Animated.View entering={FadeInDown.delay(80).duration(450)} style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+          <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
             <View style={styles.avatar}>
               <Text style={[styles.initials, { fontFamily: type.display }]}>{initials || '?'}</Text>
             </View>
@@ -56,9 +55,9 @@ export function AccountScreen() {
                 </View>
               )}
             </View>
-          </Animated.View>
+          </View>
 
-          <Animated.View entering={FadeInDown.delay(160).duration(450)} style={[styles.list, { backgroundColor: theme.backgroundElement }]}>
+          <View style={[styles.list, { backgroundColor: theme.backgroundElement }]}>
             {rows.map((row, index) => (
               <View key={row.label} style={[styles.row, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.backgroundSelected }]}>
                 <Ionicons name={row.icon} size={20} color={theme.textSecondary} />
@@ -68,14 +67,14 @@ export function AccountScreen() {
                 </View>
               </View>
             ))}
-          </Animated.View>
+          </View>
 
-          <Animated.View entering={FadeInDown.delay(240).duration(450)} style={styles.section}>
+          <View style={styles.section}>
             <Text style={[styles.rowLabel, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{t('account.language')}</Text>
             <LanguageSwitcher />
-          </Animated.View>
+          </View>
 
-          <Animated.View entering={FadeInDown.delay(320).duration(450)}>
+          <View>
             <Button
               label={t('auth.signOut')}
               variant="outline"
@@ -87,7 +86,7 @@ export function AccountScreen() {
                 await signOut();
               }}
             />
-          </Animated.View>
+          </View>
         </ScrollView>
       </SafeAreaView>
     </View>

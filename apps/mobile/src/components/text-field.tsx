@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { forwardRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
-import Animated, { FadeIn, FadeOut, useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
@@ -18,8 +17,8 @@ export type TextFieldProps = Omit<TextInputProps, 'style'> & {
 };
 
 /**
- * Labelled text input. The border animates to coral on focus and to the error colour when
- * invalid; errors fade in under the field and are announced to screen readers.
+ * Labelled text input. The border turns coral on focus and to the error colour when invalid;
+ * errors show under the field and are announced to screen readers.
  */
 export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function TextField(
   { label, error, hint, icon, secure = false, onFocus, onBlur, ...rest },
@@ -32,12 +31,11 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
   const [hidden, setHidden] = useState(true);
 
   const borderColor = error ? theme.accentText : focused ? theme.accent : theme.backgroundSelected;
-  const border = useAnimatedStyle(() => ({ borderColor: withTiming(borderColor, { duration: 180 }) }), [borderColor]);
 
   return (
     <View style={styles.wrap}>
       <Text style={[styles.label, { color: theme.text, fontFamily: type.bodyMedium }]}>{label}</Text>
-      <Animated.View style={[styles.box, { backgroundColor: theme.backgroundElement }, border]}>
+      <View style={[styles.box, { backgroundColor: theme.backgroundElement, borderColor }]}>
         {icon && <Ionicons name={icon} size={19} color={focused ? theme.text : theme.textSecondary} />}
         <TextInput
           ref={ref}
@@ -67,14 +65,14 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
             <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color={theme.textSecondary} />
           </Pressable>
         )}
-      </Animated.View>
+      </View>
       {error ? (
-        <Animated.View entering={FadeIn.duration(180)} exiting={FadeOut.duration(120)} style={styles.messageRow}>
+        <View style={styles.messageRow}>
           <Ionicons name="alert-circle" size={15} color={theme.accentText} />
           <Text accessibilityLiveRegion="polite" style={[styles.message, { color: theme.accentText, fontFamily: type.bodyMedium }]}>
             {t(error)}
           </Text>
-        </Animated.View>
+        </View>
       ) : hint ? (
         <Text style={[styles.message, styles.hint, { color: theme.textSecondary, fontFamily: type.body }]}>{hint}</Text>
       ) : null}

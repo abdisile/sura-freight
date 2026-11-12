@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTypeface } from '@/constants/typography';
@@ -55,18 +54,18 @@ export function AuthLayout({
               <LanguageSwitcher />
             </View>
 
-            <Animated.View entering={FadeInDown.duration(500).springify().damping(18)} style={styles.header}>
+            <View style={styles.header}>
               <Text accessibilityRole="header" style={[styles.title, { color: theme.text, fontFamily: type.display }]}>
                 {title}
               </Text>
               {subtitle && <Text style={[styles.subtitle, { color: theme.textSecondary, fontFamily: type.body }]}>{subtitle}</Text>}
-            </Animated.View>
+            </View>
 
-            <Animated.View entering={FadeInDown.delay(110).duration(500).springify().damping(18)} style={styles.form}>
+            <View style={styles.form}>
               {children}
-            </Animated.View>
+            </View>
 
-            {footer && <Animated.View entering={FadeInDown.delay(220).duration(500)}>{footer}</Animated.View>}
+            {footer && <View>{footer}</View>}
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>

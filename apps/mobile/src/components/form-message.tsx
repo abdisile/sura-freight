@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text } from 'react-native';
-import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
@@ -12,9 +11,9 @@ export function FormMessage({ tone, children }: { tone: 'error' | 'success' | 'i
   const type = useTypeface();
   const error = tone === 'error';
   return (
-    <Animated.View
-      entering={FadeInDown.duration(260).springify().damping(18)}
-      exiting={FadeOut.duration(150)}
+    <View
+     
+     
       accessibilityLiveRegion="polite"
       style={[
         styles.box,
@@ -29,7 +28,7 @@ export function FormMessage({ tone, children }: { tone: 'error' | 'success' | 'i
         color={error ? theme.accentText : tone === 'success' ? Brand.coral : theme.textSecondary}
       />
       <Text style={[styles.text, { color: theme.text, fontFamily: type.bodyMedium }]}>{children}</Text>
-    </Animated.View>
+    </View>
   );
 }
 

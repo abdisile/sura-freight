@@ -1,12 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, withSpring, withTiming } from 'react-native-reanimated';
 
 import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
-import { selectionFeedback } from '@/lib/haptics';
 
 export type SignUpRole = 'customer' | 'driver';
 
@@ -40,7 +38,6 @@ export function RolePicker({
             title={t(`role.${option.role}`)}
             hint={t(option.hintKey)}
             onPress={() => {
-              if (value !== option.role) selectionFeedback();
               onChange(option.role);
             }}
           />
@@ -66,14 +63,6 @@ function RoleCard({
 }) {
   const theme = useTheme();
   const type = useTypeface();
-  const idleBorder = theme.backgroundSelected;
-  const card = useAnimatedStyle(
-    () => ({
-      borderColor: withTiming(selected ? Brand.coral : idleBorder, { duration: 180 }),
-      transform: [{ scale: withSpring(selected ? 1 : 0.98, { damping: 16, stiffness: 260 }) }],
-    }),
-    [selected, idleBorder],
-  );
   return (
     <Pressable
       accessibilityRole="radio"
@@ -82,7 +71,7 @@ function RoleCard({
       onPress={onPress}
       style={styles.flex}
     >
-      <Animated.View style={[styles.card, { backgroundColor: theme.backgroundElement }, card]}>
+      <View style={[styles.card, { backgroundColor: theme.backgroundElement, borderColor: selected ? Brand.coral : theme.backgroundSelected }]}>
         <View style={[styles.iconCircle, { backgroundColor: selected ? Brand.coral : theme.backgroundSelected }]}>
           <Ionicons name={icon} size={20} color={selected ? Brand.navy : theme.text} />
         </View>
@@ -93,7 +82,7 @@ function RoleCard({
             <Ionicons name="checkmark-circle" size={22} color={Brand.coral} />
           </View>
         )}
-      </Animated.View>
+      </View>
     </Pressable>
   );
 }
