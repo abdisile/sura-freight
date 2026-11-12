@@ -1,8 +1,10 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
-// The app only ever receives the public URL and anon key (CLAUDE.md). Never put the service role key here.
+import { authStorage } from './secure-storage';
+
+// The app only ever receives the public URL and anon (publishable) key (CLAUDE.md).
+// Never put the service role / secret key here.
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
@@ -10,11 +12,7 @@ export const supabaseConfigured = Boolean(url && anonKey);
 
 let client: SupabaseClient | null = null;
 
-/**
- * Lazily creates the Supabase client so the app still opens before .env is filled in.
- * Session storage: AsyncStorage for now. M3 task 3.1 switches native session storage to an
- * encrypted store (SecureStore-held key) before real sign-in is enabled.
- */
+/** Lazily created so the app still opens (with a clear message) before .env is filled in. */
 export function getSupabase(): SupabaseClient {
   if (!supabaseConfigured) {
     throw new Error('Supabase is not configured: fill in the root .env and run `npm run env:sync`.');
@@ -22,9 +20,10 @@ export function getSupabase(): SupabaseClient {
   if (!client) {
     client = createClient(url, anonKey, {
       auth: {
-        storage: AsyncStorage,
+        storage: authStorage,
         autoRefreshToken: true,
         persistSession: true,
+        // Links from emails (confirmation, password reset) are handled by the reset-password screen.
         detectSessionInUrl: false,
       },
     });

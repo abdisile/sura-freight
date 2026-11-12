@@ -94,8 +94,8 @@ D-00 (plan only, not the build), D-03, D-52.
 **Deliverables:** auth for all roles, admin MFA, driver profile/vehicle/documents, driver-documents bucket + audited viewer, admin driver review, shipments + files + buckets, customer request form and booking list.
 
 ### Tasks
-- [ ] 3.1 `[CODE]` Profiles phone column (E.164, unique) + sign-up with email, phone and password (customer/driver) on web and mobile; email + password sign-in; sign out, reset password, session restore, role-based redirects (D-05).
-- [ ] 3.1a `[CODE]` `phone-sign-in` Edge Function (phone + password → session; identical errors for unknown phone or wrong password; rate limit) + phone sign-in on web and mobile + API tests (D-05).
+- [x] 3.1 `[CODE]` Profiles phone column (E.164, unique) + sign-up with email, phone and password (customer/driver) in the mobile app (web customer/driver screens: M7, D-58); email + password sign-in; sign out, reset password, session restore, role-based redirects (D-05).
+- [ ] 3.1a `[CODE]` `phone-sign-in` Edge Function (phone + password → session; identical errors for unknown phone or wrong password; rate limit) + phone sign-in in the mobile app + API tests (D-05).
 - [ ] 3.2 `[CODE]` `scripts/create-admin.ts` (local, service role). Admin TOTP MFA enrolment screen. `app.is_admin()` requires `aal2` (D-49). Tests.
 - [ ] 3.3 `[CODE]` Migration: `driver_profiles`, `vehicle_categories`, `vehicles` + RLS + column grants + pgTAP tests.
 - [ ] 3.4 `[CODE]` Driver registration form (personal, emergency contact, experience, regions) with zod validation and i18n errors.
@@ -224,6 +224,7 @@ D-39, D-40, D-41 (tracking stop on cancellation), D-42, D-43, D-44, D-17 (map di
 - [ ] 7.3 `[OWNER]` Fluent reviewers correct the CSV (D-48). `[CODE]` imports it and clears the markers.
 - [ ] 7.4 `[CODE]` Date, number and calendar formatting per D-47. Ethiopic font check on every screen.
 - [ ] 7.5 `[CODE]` Responsive pass on the Next.js website: customer and driver flows at phone, tablet and desktop widths. Admin desktop layout.
+- [ ] 7.5a `[CODE]` Customer and driver website screens required by page 2 of the brief, reusing the shared API helpers and validation from the app (moved here by D-58).
 - [ ] 7.6 `[CODE]` Poor-connectivity pass: offline banner, retry queue for actions, resumable uploads, session restore after app kill. Tests.
 - [ ] 7.7 `[CODE]` Push notifications (if D-45 approved): `push_tokens`, `notify` Edge Function, generic payloads.
 - [ ] 7.8 `[YOU]` Create business-owned Google Play and Apple Developer accounts. Confirm app identifiers (D-53, after D-02).

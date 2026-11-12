@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M2 — Hosting and security foundation (M1 decisions recorded 2026-11-10; M1 open items continue in parallel)
-- **Current task:** waiting for your answer on website scope and Milestone 2 approval (2.11 hosting plan document still to write)
+- **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
+- **Current task:** 3.1a — phone + password sign-in (Edge Function), then 3.2 admin MFA
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,14 @@
 ---
 
 ## Log
+
+### 2026-11-12 — M3 task 3.1 (mobile)
+- App flow: animated brand splash → three-slide onboarding (swipe, parallax, animated dots) → sign up (role cards, name, email, Ethiopian phone, password) / sign in (email; phone tab explains 3.1a) / forgot + reset password (email link opens the app) → customer or driver tabs. Admins see "use the website".
+- Route guards (expo-router `Stack.Protected`) by sign-in state and role; the database still enforces everything.
+- Login tokens stored in the iOS Keychain / Android Keystore (chunked expo-secure-store), not plain storage.
+- Account tab: name, role, email, phone, language (saved to the profile), sign out.
+- Shared (`packages/shared`): phone normalisation, zod validation, auth error mapping that never reveals whether an account exists. 27 unit tests.
+- Checked against the dev project: sign-in, own profile read, language update, wrong password, duplicate phone refused. Email confirmation is ON there; Supabase's built-in mailer only delivers to team addresses.
 
 ### 2026-11-12 — M2 task 2.10
 - `deploy/supabase`: pinned self-hosted release, settings overlay (phone provider off, password length 8, MFA on, 10 MiB uploads, database ports on 127.0.0.1 only, pooler file limit), install / migrate / check-settings scripts, operator README.

@@ -15,9 +15,15 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Platform, useColorScheme } from 'react-native';
 
+import { AnimatedSplash } from '@/components/animated-splash';
+import { AuthLayout } from '@/components/auth-layout';
+import { Button } from '@/components/button';
+import { FormMessage } from '@/components/form-message';
 import { Colors } from '@/constants/theme';
+import { AuthProvider, useAuth } from '@/lib/auth';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -35,11 +41,14 @@ export default function RootLayout() {
     NotoSansEthiopic_800ExtraBold,
   });
 
-  useEffect(() => {
-    if (fontsLoaded || fontError) SplashScreen.hideAsync();
-  }, [fontsLoaded, fontError]);
+  const ready = fontsLoaded || !!fontError;
 
-  if (!fontsLoaded && !fontError) return null;
+  // The animated splash (same navy background) takes over from the native one seamlessly.
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
 
   const colors = Colors[scheme];
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -47,20 +56,71 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={theme}>
-      <StatusBar style="auto" />
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
-          // Native transitions: iOS push by default, a matching slide on Android.
-          animation: Platform.OS === 'android' ? 'slide_from_right' : 'default',
-        }}
-      >
-        {/* Switching between the welcome screen and a role area cross-fades instead of pushing. */}
-        <Stack.Screen name="index" options={{ animation: 'fade' }} />
-        <Stack.Screen name="customer" options={{ animation: 'fade' }} />
-        <Stack.Screen name="driver" options={{ animation: 'fade' }} />
-      </Stack>
+      <AuthProvider>
+        <StatusBar style="auto" />
+        <RootNavigator background={colors.background} />
+      </AuthProvider>
     </ThemeProvider>
+  );
+}
+
+/**
+ * Screens available depend on who is signed in (expo-router route guards). This is for
+ * usability only: the database enforces every rule again (RLS), whatever the app shows.
+ */
+function RootNavigator({ background }: { background: string }) {
+  const { status, profile, profileError } = useAuth();
+  const signedIn = status === 'signedIn';
+  const role = profile?.role;
+  // Keep the splash up until we know which area to open.
+  const ready = status !== 'loading' && (!signedIn || !!profile || profileError);
+
+  return (
+    <>
+      {signedIn && !profile && profileError ? (
+        <AccountProblem />
+      ) : (
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: background },
+            // Native transitions: iOS push by default, a matching slide on Android.
+            animation: Platform.OS === 'android' ? 'slide_from_right' : 'default',
+          }}
+        >
+          <Stack.Protected guard={!signedIn}>
+            <Stack.Screen name="index" options={{ animation: 'fade' }} />
+            <Stack.Screen name="sign-in" />
+            <Stack.Screen name="sign-up" />
+            <Stack.Screen name="forgot-password" />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn && role === 'customer'}>
+            <Stack.Screen name="customer" options={{ animation: 'fade' }} />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn && role === 'driver'}>
+            <Stack.Screen name="driver" options={{ animation: 'fade' }} />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn && role === 'admin'}>
+            <Stack.Screen name="admin-on-web" options={{ animation: 'fade' }} />
+          </Stack.Protected>
+          {/* Opened from the password-reset email, signed in or not. */}
+          <Stack.Screen name="reset-password" />
+        </Stack>
+      )}
+      <AnimatedSplash ready={ready} />
+    </>
+  );
+}
+
+/** Signed in, but the account details could not be loaded (usually no connection). */
+function AccountProblem() {
+  const { t } = useTranslation();
+  const { reloadProfile, signOut } = useAuth();
+  return (
+    <AuthLayout title={t('onboarding.accountLoadFailed')} showBack={false}>
+      <FormMessage tone="error">{t('errors.network')}</FormMessage>
+      <Button label={t('onboarding.retry')} icon="refresh" onPress={reloadProfile} />
+      <Button label={t('auth.signOut')} variant="ghost" size="md" onPress={signOut} />
+    </AuthLayout>
   );
 }

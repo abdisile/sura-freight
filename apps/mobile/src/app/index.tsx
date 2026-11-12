@@ -1,22 +1,24 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
+  Extrapolation,
   FadeIn,
   FadeInDown,
-  FadeInUp,
+  interpolate,
+  useAnimatedRef,
+  useAnimatedScrollHandler,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  withDelay,
   withRepeat,
-  withSequence,
   withTiming,
+  type SharedValue,
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -24,216 +26,238 @@ import { Button } from '@/components/button';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
+import { selectionFeedback } from '@/lib/haptics';
 
-/** One spring-in step of the staggered entrance. */
-const enter = (index: number) => FadeInDown.delay(80 + index * 90).duration(600).springify().damping(18);
+const SLIDES: { key: 's1' | 's2' | 's3'; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { key: 's1', icon: 'cube' },
+  { key: 's2', icon: 'shield-checkmark' },
+  { key: 's3', icon: 'navigate' },
+];
 
-/** Welcome screen in the brand style of the website (navy, cream, coral). */
+/** Onboarding for signed-out people: three swipeable slides, then sign up or sign in. */
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const type = useTypeface();
+  const { width } = useWindowDimensions();
+  const scrollX = useSharedValue(0);
+  const listRef = useAnimatedRef<Animated.ScrollView>();
+  const [page, setPage] = useState(0);
+  const lastPage = SLIDES.length - 1;
+
+  const onScroll = useAnimatedScrollHandler((event) => {
+    scrollX.value = event.contentOffset.x;
+  });
+
+  const goTo = (index: number) => listRef.current?.scrollTo({ x: index * width, animated: true });
 
   return (
     <View style={styles.screen}>
       <StatusBar style="light" />
-      <LinearGradient colors={['#2A3B66', Brand.navy, '#0E1830']} locations={[0, 0.42, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      <Glow />
+      <LinearGradient
+        colors={['#22335C', Brand.navy, '#0E1830']}
+        locations={[0, 0.5, 1]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0.6, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
+      <RisingGlow />
 
       <SafeAreaView style={styles.safe}>
-        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-          <Animated.View entering={FadeIn.duration(500)} style={styles.topRow}>
-            <View style={styles.brandRow}>
-              <View style={styles.logo}>
-                <Ionicons name="cube" size={18} color={Brand.navy} />
-              </View>
-              <Text style={[styles.brand, { fontFamily: type.displayMedium }]}>{t('app.name')}</Text>
+        <Animated.View entering={FadeIn.duration(500)} style={styles.topRow}>
+          <View style={styles.brandRow}>
+            <View style={styles.logo}>
+              <Ionicons name="cube" size={17} color={Brand.navy} />
             </View>
+            <Text style={[styles.brand, { fontFamily: type.displayMedium }]}>{t('app.name')}</Text>
+          </View>
+          {page < lastPage && (
+            <Pressable accessibilityRole="button" hitSlop={10} onPress={() => goTo(lastPage)}>
+              <Text style={[styles.skip, { fontFamily: type.bodyMedium }]}>{t('onboarding.skip')}</Text>
+            </Pressable>
+          )}
+        </Animated.View>
+
+        <Animated.View entering={FadeIn.delay(150).duration(500)} style={styles.languages}>
+          <LanguageSwitcher onDark />
+        </Animated.View>
+
+        <Animated.ScrollView
+          ref={listRef}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+          onMomentumScrollEnd={(event) => {
+            const next = Math.round(event.nativeEvent.contentOffset.x / width);
+            if (next !== page) selectionFeedback();
+            setPage(next);
+          }}
+          style={styles.pager}
+        >
+          {SLIDES.map((slide, index) => (
+            <Slide key={slide.key} index={index} width={width} scrollX={scrollX} icon={slide.icon}>
+              <Text style={[styles.slideTitle, { fontFamily: type.display }]}>{t(`onboarding.${slide.key}Title`)}</Text>
+              <Text style={[styles.slideBody, { fontFamily: type.body }]}>{t(`onboarding.${slide.key}Body`)}</Text>
+            </Slide>
+          ))}
+        </Animated.ScrollView>
+
+        <View style={styles.bottom}>
+          <View style={styles.dots} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: SLIDES.length, now: page + 1 }}>
+            {SLIDES.map((slide, index) => (
+              <Dot key={slide.key} index={index} width={width} scrollX={scrollX} />
+            ))}
+          </View>
+
+          <Animated.View entering={FadeInDown.delay(300).duration(600).springify().damping(18)} style={styles.actions}>
+            {page < lastPage ? (
+              <Button label={t('onboarding.next')} icon="arrow-forward" onPress={() => goTo(page + 1)} />
+            ) : (
+              <Button label={t('onboarding.getStarted')} icon="arrow-forward" onPress={() => router.push('/sign-up')} />
+            )}
+            <Button label={t('onboarding.haveAccount')} variant="ghost" size="md" onDark onPress={() => router.push('/sign-in')} />
           </Animated.View>
-
-          <Animated.View entering={enter(0)}>
-            <LanguageSwitcher onDark />
-          </Animated.View>
-
-          <Animated.View entering={enter(1)} style={styles.badge}>
-            <PulseDot />
-            <Text style={[styles.badgeText, { fontFamily: type.bodyMedium }]}>{t('landing.hero.badge')}</Text>
-          </Animated.View>
-
-          <Animated.Text entering={enter(2)} style={[styles.title, { fontFamily: type.display }]}>
-            {t('landing.hero.title1')}{' '}
-            <Text style={[styles.titleAccent, { fontFamily: type.accent }]}>{t('landing.hero.title2')}</Text>
-          </Animated.Text>
-
-          <Animated.Text entering={enter(3)} style={[styles.subtitle, { fontFamily: type.body }]}>
-            {t('landing.hero.subtitle')}
-          </Animated.Text>
-
-          <Animated.View entering={enter(4)}>
-            <RouteCard />
-          </Animated.View>
-
-          <Animated.View entering={FadeInUp.delay(560).duration(600).springify().damping(18)} style={styles.actions}>
-            {/* Both lead to sign-up; the role choice is part of the sign-up form (M3). */}
-            <Button label={t('landing.hero.ctaPrimary')} icon="arrow-forward" onPress={() => router.push('/sign-up')} />
-            <Button label={t('landing.hero.ctaSecondary')} variant="outline" onDark onPress={() => router.push('/sign-up')} />
-            <Button label={t('auth.signIn')} variant="ghost" size="md" onDark onPress={() => router.push('/sign-in')} />
-          </Animated.View>
-
-          <Animated.View entering={FadeIn.delay(800).duration(600)} style={styles.footer}>
-            <Text style={[styles.note, { fontFamily: type.body }]}>{t('landing.hero.note')}</Text>
-            {/* Development navigation to placeholder areas; replaced by sign-in and role routing in M3. */}
-            <View style={styles.devLinks}>
-              <Link href="/customer"><Text style={[styles.devLink, { fontFamily: type.bodyMedium }]}>{t('role.customer')}</Text></Link>
-              <Link href="/driver"><Text style={[styles.devLink, { fontFamily: type.bodyMedium }]}>{t('role.driver')}</Text></Link>
-            </View>
-            <Text style={[styles.devNotice, { fontFamily: type.body }]}>{t('welcome.devNotice')}</Text>
-          </Animated.View>
-        </ScrollView>
+        </View>
       </SafeAreaView>
     </View>
   );
 }
 
-/** Slow-breathing coral glow in the top-left corner, behind the content. */
-function Glow() {
-  const reduced = useReducedMotion();
-  const { width, height } = useWindowDimensions();
-  const breath = useSharedValue(0);
-  useEffect(() => {
-    if (reduced) return;
-    breath.value = withRepeat(withTiming(1, { duration: 6000, easing: Easing.inOut(Easing.quad) }), -1, true);
-  }, [breath, reduced]);
-  const style = useAnimatedStyle(() => ({ opacity: 0.35 + breath.value * 0.3 }));
-
-  // A diagonal coral-to-transparent gradient gives a soft glow without needing blur. The box is
-  // larger than the screen and the colour has fully faded long before the box ends, so no edge
-  // of the box is ever visible.
-  const size = Math.max(width, height) * 1.2;
+/** One page: an illustration that parallaxes and fades with the swipe, then title and text. */
+function Slide({
+  index,
+  width,
+  scrollX,
+  icon,
+  children,
+}: {
+  index: number;
+  width: number;
+  scrollX: SharedValue<number>;
+  icon: keyof typeof Ionicons.glyphMap;
+  children: React.ReactNode;
+}) {
+  const range = [(index - 1) * width, index * width, (index + 1) * width];
+  const art = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollX.value, range, [0, 1, 0], Extrapolation.CLAMP),
+    transform: [
+      { translateX: interpolate(scrollX.value, range, [width * 0.35, 0, -width * 0.35], Extrapolation.CLAMP) },
+      { scale: interpolate(scrollX.value, range, [0.7, 1, 0.7], Extrapolation.CLAMP) },
+    ],
+  }));
+  const text = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollX.value, range, [0, 1, 0], Extrapolation.CLAMP),
+    transform: [{ translateY: interpolate(scrollX.value, range, [24, 0, 24], Extrapolation.CLAMP) }],
+  }));
   return (
-    <Animated.View pointerEvents="none" style={[styles.glow, { width: size, height: size }, style]}>
-      <LinearGradient
-        colors={['rgba(255,107,91,0.9)', 'rgba(255,107,91,0.3)', 'rgba(255,107,91,0)']}
-        locations={[0, 0.12, 0.28]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={StyleSheet.absoluteFill}
-      />
+    <View style={[styles.slide, { width }]}>
+      <Animated.View style={[styles.artWrap, art]}>
+        <Orbit />
+        <View style={styles.artCircle}>
+          <Ionicons name={icon} size={56} color={Brand.navy} />
+        </View>
+      </Animated.View>
+      <Animated.View style={[styles.slideText, text]}>{children}</Animated.View>
+    </View>
+  );
+}
+
+/** Slowly turning dashed ring around each illustration. */
+function Orbit() {
+  const reduced = useReducedMotion();
+  const turn = useSharedValue(0);
+  const started = useRef(false);
+  useEffect(() => {
+    if (reduced || started.current) return;
+    started.current = true;
+    turn.value = withRepeat(withTiming(1, { duration: 16000, easing: Easing.linear }), -1, false);
+  }, [turn, reduced]);
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
+  return (
+    <Animated.View style={[styles.orbit, style]}>
+      <View style={[styles.orbitDot, { top: -5, left: '50%' }]} />
+      <View style={[styles.orbitDot, styles.orbitDotSmall, { bottom: 18, right: 6 }]} />
     </Animated.View>
   );
 }
 
-/** coral dot with an expanding ring. */
-function PulseDot({ size = 8 }: { size?: number }) {
-  const reduced = useReducedMotion();
-  const ring = useSharedValue(0);
-  useEffect(() => {
-    if (reduced) return;
-    ring.value = withRepeat(withTiming(1, { duration: 1800, easing: Easing.out(Easing.cubic) }), -1, false);
-  }, [ring, reduced]);
-  const ringStyle = useAnimatedStyle(() => ({ opacity: 0.7 * (1 - ring.value), transform: [{ scale: 1 + ring.value * 2.2 }] }));
-  const dot = { width: size, height: size, borderRadius: size / 2, backgroundColor: Brand.coral };
-  return (
-    <View style={{ width: size, height: size }}>
-      <Animated.View style={[dot, StyleSheet.absoluteFill, ringStyle]} />
-      <View style={dot} />
-    </View>
-  );
+/** Pagination dot that stretches into a pill for the current page. */
+function Dot({ index, width, scrollX }: { index: number; width: number; scrollX: SharedValue<number> }) {
+  const range = [(index - 1) * width, index * width, (index + 1) * width];
+  const style = useAnimatedStyle(() => ({
+    width: interpolate(scrollX.value, range, [8, 28, 8], Extrapolation.CLAMP),
+    opacity: interpolate(scrollX.value, range, [0.35, 1, 0.35], Extrapolation.CLAMP),
+  }));
+  return <Animated.View style={[styles.dot, style]} />;
 }
 
-/** Example booking card with a marker travelling along the route. Labelled as an example, never live data. */
-function RouteCard() {
-  const { t } = useTranslation();
-  const type = useTypeface();
+/**
+ * Soft coral light rising from the bottom centre, like the website hero. Built from stacked
+ * translucent circles (a fake radial gradient), so it has no visible edge and needs no blur.
+ */
+function RisingGlow() {
   const reduced = useReducedMotion();
-  const travel = useSharedValue(reduced ? 0.7 : 0);
-
+  const { width, height } = useWindowDimensions();
+  const rise = useSharedValue(0);
   useEffect(() => {
     if (reduced) return;
-    travel.value = withDelay(
-      900,
-      withRepeat(
-        withSequence(
-          withTiming(0.72, { duration: 3600, easing: Easing.inOut(Easing.cubic) }),
-          withDelay(1600, withTiming(0, { duration: 900, easing: Easing.inOut(Easing.cubic) })),
-        ),
-        -1,
-      ),
-    );
-  }, [travel, reduced]);
-
-  const marker = useAnimatedStyle(() => ({ left: `${travel.value * 100}%` }));
-  const progress = useAnimatedStyle(() => ({ width: `${travel.value * 100}%` }));
-
+    rise.value = withRepeat(withTiming(1, { duration: 7000, easing: Easing.inOut(Easing.quad) }), -1, true);
+  }, [rise, reduced]);
+  const style = useAnimatedStyle(() => ({
+    opacity: 0.75 + rise.value * 0.25,
+    transform: [{ translateY: -rise.value * height * 0.1 }, { scale: 1 + rise.value * 0.08 }],
+  }));
+  const largest = width * 1.5;
+  const rings = 14;
   return (
-    <View style={styles.card}>
-      <View style={styles.cardHeader}>
-        <Text style={[styles.cardRef, { fontFamily: type.bodyMedium }]}>FE-2611-00042-K</Text>
-        <View style={styles.exampleTag}>
-          <Text style={[styles.exampleText, { fontFamily: type.bodyBold }]}>{t('landing.mock.example')}</Text>
-        </View>
-      </View>
-      <Text style={[styles.cardRoute, { fontFamily: type.displayMedium }]}>{t('landing.mock.route')}</Text>
-
-      <View style={styles.track}>
-        <View style={styles.trackLine} />
-        <Animated.View style={[styles.trackFill, progress]} />
-        <View style={[styles.stop, styles.stopStart]} />
-        <View style={[styles.stop, styles.stopEnd]} />
-        <Animated.View style={[styles.marker, marker]}>
-          <PulseDot size={12} />
-        </Animated.View>
-      </View>
-
-      <View style={styles.cardFooter}>
-        <View>
-          <Text style={[styles.cardLabel, { fontFamily: type.body }]}>{t('landing.mock.total')}</Text>
-          <Text style={[styles.cardAmount, { fontFamily: type.display }]}>{t('landing.mock.amount')}</Text>
-        </View>
-        <View style={styles.statusPill}>
-          <Text style={[styles.statusText, { fontFamily: type.bodyBold }]}>{t('landing.mock.inTransit')}</Text>
-        </View>
-      </View>
-    </View>
+    <Animated.View
+      pointerEvents="none"
+      style={[{ position: 'absolute', width: largest, height: largest, left: (width - largest) / 2, top: height - largest * 0.38 }, style]}
+    >
+      {Array.from({ length: rings }, (_, i) => {
+        const size = largest * (1 - i / rings);
+        return (
+          <View
+            key={i}
+            style={{
+              position: 'absolute',
+              width: size,
+              height: size,
+              left: (largest - size) / 2,
+              top: (largest - size) / 2,
+              borderRadius: size / 2,
+              backgroundColor: Brand.coral,
+              opacity: 0.045,
+            }}
+          />
+        );
+      })}
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Brand.navy },
   safe: { flex: 1 },
-  content: { padding: 22, paddingBottom: 36, gap: 20 },
-  glow: { position: 'absolute', top: 0, left: 0 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 22, paddingTop: 8, minHeight: 44 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logo: { width: 36, height: 36, borderRadius: 11, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center' },
-  brand: { color: Brand.cream, fontSize: 18, letterSpacing: -0.3 },
-  badge: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)', backgroundColor: 'rgba(255,255,255,0.07)', paddingHorizontal: 14, paddingVertical: 7, marginTop: 6 },
-  badgeText: { color: 'rgba(255,255,255,0.88)', fontSize: 12.5, flexShrink: 1 },
-  title: { color: Brand.cream, fontSize: 42, lineHeight: 46, letterSpacing: -1.2 },
-  titleAccent: { color: Brand.coral, letterSpacing: -0.5 },
-  subtitle: { color: 'rgba(255,255,255,0.72)', fontSize: 16, lineHeight: 25 },
-  actions: { gap: 12, marginTop: 4 },
-  footer: { gap: 10, alignItems: 'center', marginTop: 4 },
-  note: { color: 'rgba(255,255,255,0.5)', fontSize: 13, textAlign: 'center' },
-  devLinks: { flexDirection: 'row', gap: 22 },
-  devLink: { color: 'rgba(255,255,255,0.65)', fontSize: 13, textDecorationLine: 'underline' },
-  devNotice: { color: 'rgba(255,255,255,0.4)', fontSize: 12, textAlign: 'center' },
-
-  card: { borderRadius: 26, padding: 20, gap: 12, backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
-  cardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  cardRef: { color: 'rgba(255,255,255,0.7)', fontSize: 12.5, letterSpacing: 0.4 },
-  exampleTag: { backgroundColor: 'rgba(255,255,255,0.14)', borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 },
-  exampleText: { color: 'rgba(255,255,255,0.85)', fontSize: 10.5, letterSpacing: 0.6, textTransform: 'uppercase' },
-  cardRoute: { color: Brand.cream, fontSize: 21, letterSpacing: -0.4 },
-  track: { height: 28, justifyContent: 'center', marginHorizontal: 6 },
-  trackLine: { position: 'absolute', left: 0, right: 0, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.18)' },
-  trackFill: { position: 'absolute', left: 0, height: 3, borderRadius: 2, backgroundColor: Brand.coral },
-  stop: { position: 'absolute', width: 12, height: 12, borderRadius: 6, marginLeft: -6 },
-  stopStart: { left: 0, backgroundColor: Brand.cream },
-  stopEnd: { left: '100%', borderWidth: 2.5, borderColor: Brand.cream, backgroundColor: Brand.navy },
-  marker: { position: 'absolute', marginLeft: -6 },
-  cardFooter: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
-  cardLabel: { color: 'rgba(255,255,255,0.6)', fontSize: 12 },
-  cardAmount: { color: Brand.cream, fontSize: 26, letterSpacing: -0.6 },
-  statusPill: { backgroundColor: Brand.coral, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-  statusText: { color: Brand.navy, fontSize: 12 },
+  logo: { width: 34, height: 34, borderRadius: 10, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center' },
+  brand: { color: Brand.cream, fontSize: 17, letterSpacing: -0.3 },
+  skip: { color: 'rgba(244,237,224,0.75)', fontSize: 15 },
+  languages: { paddingHorizontal: 22, paddingTop: 14 },
+  pager: { flexGrow: 1 },
+  slide: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28, gap: 36 },
+  artWrap: { width: 200, height: 200, alignItems: 'center', justifyContent: 'center' },
+  orbit: { position: 'absolute', width: 200, height: 200, borderRadius: 100, borderWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(244,237,224,0.25)' },
+  orbitDot: { position: 'absolute', width: 10, height: 10, marginLeft: -5, borderRadius: 5, backgroundColor: Brand.coral },
+  orbitDotSmall: { width: 7, height: 7, borderRadius: 4, backgroundColor: Brand.cream, opacity: 0.7 },
+  artCircle: { width: 128, height: 128, borderRadius: 40, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] },
+  slideText: { gap: 14, alignItems: 'center' },
+  slideTitle: { color: Brand.cream, fontSize: 32, lineHeight: 38, letterSpacing: -0.8, textAlign: 'center' },
+  slideBody: { color: 'rgba(244,237,224,0.75)', fontSize: 16, lineHeight: 24, textAlign: 'center', maxWidth: 340 },
+  bottom: { paddingHorizontal: 22, paddingBottom: 12, gap: 22 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
+  dot: { height: 8, borderRadius: 4, backgroundColor: Brand.coral },
+  actions: { gap: 6 },
 });

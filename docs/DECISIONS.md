@@ -75,6 +75,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 | D-55 | Launch regions, volume, budget, launch date | Owner | M8 | OPEN |
 | D-56 | Automatic payment integration (later) | Owner | Post-launch | OPEN |
 | D-57 | Production hosting for the Next.js website | Owner + You | M8 | OPEN |
+| D-58 | Order of building: apps before customer/driver website screens | You | M3–M7 | APPROVED 2026-11-12 |
 
 ---
 
@@ -407,6 +408,11 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Question:** Where does the website run in production? Vercel serves pages from outside Ethiopia, and server-rendered pages pass personal data through its servers.
 - **Suggested default:** Run the Next.js standalone build in Docker next to self-hosted Supabase on the Ethiopian host. Vercel stays for demos with fake data.
 - **Blocks:** M8.
+
+### D-58 Order of building: apps before customer/driver website screens
+- **Source:** Your instruction (2026-11-12) compared with page 2 of the brief ("Required website screens" for customer, driver and administration).
+- **APPROVED 2026-11-12 (sequencing only, not a scope change):** customer and driver features are built in the **mobile app first**. The website gets the landing page and the **admin area** now. The customer and driver website screens the brief requires move to Milestone 7, so the brief is still met before launch.
+- **If the owner later wants web = landing + admin only**, that is a scope change to the brief and must be approved by Sura.
 
 ### D-53 App release order, store accounts, app identifiers
 - **Source:** Page 8 "Apps".
