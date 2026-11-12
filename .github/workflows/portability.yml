@@ -1,0 +1,108 @@
+name: Portability (self-hosted Supabase)
+
+# Rehearses the production deployment: installs the official self-hosted Supabase release with
+# the same scripts an operator runs on the server (deploy/supabase), applies every migration,
+# and runs every database and API test against it. The brief requires Ethiopian hosting, so
+# nothing may depend on Supabase's cloud (docs/ARCHITECTURE.md, section 8).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'deploy/supabase/**'
+      - 'tests/api/**'
+      - 'scripts/run-sql-tests.mjs'
+      - '.github/workflows/portability.yml'
+
+concurrency:
+  group: portability-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  self-hosted:
+    name: Install, migrate and test on self-hosted Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Install the pinned Supabase release with our settings
+        run: |
+          echo "Supabase release: $(cat deploy/supabase/SUPABASE_VERSION)"
+          # The setup script prints the freshly generated secrets. They only protect this
+          # throwaway stack, but keep them out of the public build log anyway.
+          status=0
+          sh deploy/supabase/install.sh --yes --skip-deps --parent-dir "$RUNNER_TEMP/selfhost" > "$RUNNER_TEMP/install.log" 2>&1 || status=$?
+          grep -vE '^[A-Z0-9_]+=' "$RUNNER_TEMP/install.log" || true
+          [ "$status" -eq 0 ]
+          echo "PROJECT_DIR=$RUNNER_TEMP/selfhost/supabase-project" >> "$GITHUB_ENV"
+
+      - name: Start the stack
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          sh run.sh config
+          sh run.sh start
+          sh run.sh status
+
+      # Supabase's own end-to-end check of a self-hosted install: sign-in, REST API, private
+      # files with signed links, resumable uploads, edge functions, realtime and the pooler.
+      - name: Supabase smoke test
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: sh tests/test-self-hosted.sh
+
+      - name: Freight Ethiopia settings are active
+        run: sh deploy/supabase/check-settings.sh "$PROJECT_DIR"
+
+      - name: Apply all migrations
+        run: sh deploy/supabase/migrate.sh "$PROJECT_DIR"
+
+      - name: Applying again changes nothing
+        run: |
+          sh deploy/supabase/migrate.sh "$PROJECT_DIR" --dry-run 2>&1 | tee "$RUNNER_TEMP/second-push.txt"
+          grep -qi 'up to date' "$RUNNER_TEMP/second-push.txt"
+
+      - name: Database tests (pgTAP)
+        run: SUPABASE_DB_URL="$(node deploy/supabase/db-url.mjs "$PROJECT_DIR")" node scripts/run-sql-tests.mjs
+
+      - name: API tests with the new publishable / secret keys
+        run: |
+          key() { grep "^$1=" "$PROJECT_DIR/.env" | head -n1 | cut -d= -f2-; }
+          SUPABASE_URL=http://localhost:8000 \
+          SUPABASE_ANON_KEY="$(key SUPABASE_PUBLISHABLE_KEY)" \
+          SUPABASE_SERVICE_ROLE_KEY="$(key SUPABASE_SECRET_KEY)" \
+          npm run test:api
+
+      - name: API tests with the legacy anon / service_role keys
+        run: |
+          key() { grep "^$1=" "$PROJECT_DIR/.env" | head -n1 | cut -d= -f2-; }
+          SUPABASE_URL=http://localhost:8000 \
+          SUPABASE_ANON_KEY="$(key ANON_KEY)" \
+          SUPABASE_SERVICE_ROLE_KEY="$(key SERVICE_ROLE_KEY)" \
+          npm run test:api
+
+      - name: Versions that were tested
+        if: always() && env.PROJECT_DIR != ''
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: docker compose ps -a --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}'
+
+      - name: Service logs (only when something failed)
+        if: failure() && env.PROJECT_DIR != ''
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 120 auth rest api-gw supavisor storage db
+
+      - name: Stop and remove the stack
+        if: always() && env.PROJECT_DIR != ''
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: docker compose down -v --remove-orphans

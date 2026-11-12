@@ -1,0 +1,62 @@
+# Freight Ethiopia settings for self-hosted Supabase.
+#
+# Layered on top of the official docker-compose.yml (see install.sh). Every value here mirrors
+# supabase/config.toml, so local development, CI and the production server behave the same.
+# Nothing in this file is a secret: secrets and site-specific values (domain, SMTP) live in .env.
+#
+# Keep in sync with: supabase/config.toml. Checked by: check-settings.sh and the
+# "Portability" GitHub workflow.
+
+services:
+
+  auth:
+    environment:
+      # [auth] minimum_password_length = 8   (the service default is 6)
+      GOTRUE_PASSWORD_MIN_LENGTH: "8"
+
+      # [auth.sms] disabled. Phone + password sign-in goes through our own phone-sign-in
+      # Edge Function (DECISIONS D-05), so the built-in phone provider must stay off.
+      # The upstream default is ON with auto-confirm, which would let anyone register
+      # an unverified phone number directly.
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+      GOTRUE_SMS_AUTOCONFIRM: "false"
+
+      # [auth] enable_anonymous_sign_ins = false
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+
+      # [auth.mfa.totp] on, [auth.mfa.phone] off. Admin actions require a TOTP-verified
+      # session (DECISIONS D-49).
+      GOTRUE_MFA_TOTP_ENROLL_ENABLED: "true"
+      GOTRUE_MFA_TOTP_VERIFY_ENABLED: "true"
+      GOTRUE_MFA_PHONE_ENROLL_ENABLED: "false"
+      GOTRUE_MFA_PHONE_VERIFY_ENABLED: "false"
+      GOTRUE_MFA_MAX_ENROLLED_FACTORS: "10"
+
+      # [auth] enable_refresh_token_rotation = true, refresh_token_reuse_interval = 10
+      # The 10-second grace period lets a phone on a poor connection retry a refresh.
+      GOTRUE_SECURITY_REFRESH_TOKEN_ROTATION_ENABLED: "true"
+      GOTRUE_SECURITY_REFRESH_TOKEN_REUSE_INTERVAL: "10"
+
+      # [auth.email] double_confirm_changes = true
+      GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED: "true"
+
+  rest:
+    environment:
+      # [api] schemas, extra_search_path, max_rows. The private `app` schema is never exposed.
+      PGRST_DB_SCHEMAS: "public,graphql_public"
+      PGRST_DB_EXTRA_SEARCH_PATH: "public,extensions"
+      PGRST_DB_MAX_ROWS: "1000"
+
+  storage:
+    environment:
+      # [storage] file_size_limit = "10MiB" (DECISIONS D-12). Per-bucket limits and allowed
+      # file types are set in the database migrations.
+      FILE_SIZE_LIMIT: "10485760"
+
+  supavisor:
+    # The database must never be reachable from the internet. Upstream publishes these ports
+    # on every network interface; here they listen on the server itself only. Administrators
+    # connect through an SSH tunnel.
+    ports: !override
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+      - "127.0.0.1:${POOLER_PROXY_PORT_TRANSACTION}:6543"
