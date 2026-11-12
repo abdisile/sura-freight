@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M2 — Hosting and security foundation (M1 decisions recorded 2026-11-10; M1 open items continue in parallel)
-- **Current task:** 2.10 — full self-hosted Supabase Docker Compose run (in CI), then 2.11 hosting plan document
+- **Current task:** waiting for your answer on website scope and Milestone 2 approval (2.11 hosting plan document still to write)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,11 @@
 ---
 
 ## Log
+
+### 2026-11-12 — M2 task 2.10
+- `deploy/supabase`: pinned self-hosted release, settings overlay (phone provider off, password length 8, MFA on, 10 MiB uploads, database ports on 127.0.0.1 only, pooler file limit), install / migrate / check-settings scripts, operator README.
+- "Portability" workflow passes end to end on a fresh self-hosted install. First run found the pooler crashing on GitHub's open-files limit; fixed in the overlay.
+- Mobile: coral glow no longer shows a box edge; light-mode cards use cream tones.
 
 ### 2026-11-12 — New palette and hero (your request); M2 task 2.9
 - Palette changed to navy #14213D, cream #F4EDE0, coral #FF6B5B on web and mobile.
