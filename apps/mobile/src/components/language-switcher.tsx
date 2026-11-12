@@ -15,7 +15,7 @@ export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
 
   const idleBorder = onDark ? 'rgba(255,255,255,0.25)' : theme.backgroundSelected;
   const idleText = onDark ? 'rgba(255,255,255,0.8)' : theme.textSecondary;
-  const activeBg = onDark ? Brand.white : theme.text;
+  const activeBg = onDark ? Brand.cream : theme.text;
   const activeText = onDark ? Brand.navy : theme.background;
 
   return (

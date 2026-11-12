@@ -1,27 +1,27 @@
-/** Brand palette (chosen 2026-11-11, same as the website): navy #14213D, cream #F4EDE0, coral #FF6B5B. */
+/** Brand palette (revised 2026-11-12, same as the website): navy #14213D, cream #F4EDE0, coral #FF6B5B. */
 import { Platform } from 'react-native';
 
 export const Brand = {
   navy: '#14213D',
   navySoft: '#1F2F55',
   coral: '#FF6B5B',
-  white: '#F4EDE0',
+  cream: '#F4EDE0',
 } as const;
 
 export const Colors = {
   light: {
     text: Brand.navy,
-    background: Brand.white,
-    backgroundElement: '#F4F6FB',
-    backgroundSelected: '#E3E7F0',
+    background: Brand.cream,
+    backgroundElement: '#EAE1D0',
+    backgroundSelected: '#DCD1BC',
     textSecondary: '#55607D',
-    // coral text on white needs a darker shade to meet WCAG AA contrast.
-    accentText: '#C8402F',
+    // Coral text on cream needs a darker shade to meet WCAG AA contrast (5.1:1).
+    accentText: '#B5382A',
     accent: Brand.coral,
     onAccent: Brand.navy,
   },
   dark: {
-    text: Brand.white,
+    text: Brand.cream,
     background: Brand.navy,
     backgroundElement: Brand.navySoft,
     backgroundSelected: '#2A3A66',

@@ -54,6 +54,13 @@ services:
       FILE_SIZE_LIMIT: "10485760"
 
   supavisor:
+    # The pooler raises its open-files limit to 100000 at start-up (RLIMIT_NOFILE) and exits if the
+    # container's hard limit is lower, which is the case on some Docker hosts (seen on GitHub's
+    # runners). Grant the limit explicitly so it starts the same everywhere.
+    ulimits:
+      nofile:
+        soft: 100000
+        hard: 100000
     # The database must never be reachable from the internet. Upstream publishes these ports
     # on every network interface; here they listen on the server itself only. Administrators
     # connect through an SSH tunnel.

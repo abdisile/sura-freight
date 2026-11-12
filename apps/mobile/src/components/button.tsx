@@ -50,7 +50,7 @@ export function Button({
     opacity: withTiming(inactive ? 0.5 : 1 - pressed.value * 0.08, { duration: 120 }),
   }));
 
-  const text = onDark ? Brand.white : theme.text;
+  const text = onDark ? Brand.cream : theme.text;
   const palette = {
     primary: { bg: Brand.coral, fg: Brand.navy, border: 'transparent' },
     secondary: { bg: text, fg: onDark ? Brand.navy : theme.background, border: 'transparent' },
