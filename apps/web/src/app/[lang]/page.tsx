@@ -68,7 +68,7 @@ export default async function LandingPage() {
       </StickyHeader>
 
       {/* ── Hero: navy field, coral light rising from the bottom centre ───── */}
-      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-navy text-white">
+      <section className="relative flex min-h-[min(100svh,60rem)] flex-col overflow-hidden bg-navy text-white">
         <HeroGlow />
 
         <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-24 sm:px-8">

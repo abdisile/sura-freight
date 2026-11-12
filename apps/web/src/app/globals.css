@@ -167,14 +167,14 @@ html {
 .hero-glow {
   bottom: -12%;
   width: min(74rem, 130vw);
-  height: 88vh;
+  height: 88%;
   background: radial-gradient(closest-side, rgb(255 107 91 / 1), rgb(255 107 91 / 0.6) 50%, transparent 80%);
   filter: blur(64px);
 }
 .hero-glow-core {
   bottom: 2%;
   width: min(36rem, 80vw);
-  height: 52vh;
+  height: 52%;
   background: radial-gradient(closest-side, rgb(255 150 130 / 0.9), rgb(255 107 91 / 0.35) 55%, transparent 80%);
   filter: blur(50px);
   animation-duration: 2.6s, 7s;
