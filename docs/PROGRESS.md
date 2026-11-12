@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.1a — phone + password sign-in (Edge Function), then 3.2 admin MFA
+- **Current task:** 3.2 — admin account script and admin MFA (website)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,12 @@
 ---
 
 ## Log
+
+### 2026-11-12 — M3 task 3.1a and design feedback
+- Phone + password sign-in: `phone-sign-in` Edge Function (deployed to the dev project), migration `20261112172120_phone_sign_in.sql` (service-role-only lookup, attempt log, limits in app_settings). App sign-in has Email / Phone tabs.
+- 6 API tests: session works, unknown phone and wrong password answer identically, bad input, admins refused, block after 5 failures, attempt log private. App path checked with the publishable key.
+- CI now runs Edge Functions in the local stack; the self-hosted rehearsal installs them (`deploy/supabase/functions.sh`).
+- Your feedback: compact language picker (one button + list), decorative animations removed, no vibration on tabs.
 
 ### 2026-11-12 — M3 task 3.1 (mobile)
 - App flow: animated brand splash → three-slide onboarding (swipe, parallax, animated dots) → sign up (role cards, name, email, Ethiopian phone, password) / sign in (email; phone tab explains 3.1a) / forgot + reset password (email link opens the app) → customer or driver tabs. Admins see "use the website".

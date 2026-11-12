@@ -150,6 +150,8 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
   - Phone + password goes through an Edge Function `phone-sign-in`. It looks up the account for that phone server-side, signs in with the password, and returns the session. It never reveals whether a phone or email exists: unknown phone and wrong password give the same error. Attempts are rate-limited.
   - This avoids needing an SMS provider (which would send data abroad, D-50) and works on self-hosted Supabase.
 - **Limitation:** the phone number is **not verified** by SMS, so someone could register another person's number. See D-05a.
+- **Built 2026-11-12 (M3.1a):** `supabase/functions/phone-sign-in`. Failed attempts are limited to 5 per phone number and 20 per network address per 15 minutes (`app_settings`, adjustable). Admin accounts cannot sign in by phone.
+- **To check before launch (M8):** the per-address limit trusts the first `X-Forwarded-For` value. On Supabase cloud and behind our own proxy this must be the real caller's address, otherwise an attacker could vary it. The per-phone limit does not depend on it. Also confirm that Supabase Auth's own per-address sign-in limit sees the caller's address, not the function's (load test).
 
 ### D-05a Phone number verification by SMS
 - **Question:** Must phone numbers be verified with an SMS code before launch?

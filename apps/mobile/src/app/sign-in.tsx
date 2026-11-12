@@ -1,4 +1,4 @@
-import { authErrorKey, fieldErrors, signInWithEmailSchema } from '@freight/shared';
+import { authErrorKey, fieldErrors, signInWithEmailSchema, signInWithPhoneSchema } from '@freight/shared';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,7 @@ import { TextField } from '@/components/text-field';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
+import { signInWithPhone } from '@/lib/phone-sign-in';
 import { getSupabase } from '@/lib/supabase';
 
 type Method = 'email' | 'phone';
@@ -24,6 +25,7 @@ export default function SignInScreen() {
 
   const [method, setMethod] = useState<Method>('email');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -31,7 +33,8 @@ export default function SignInScreen() {
 
   async function submit() {
     setFormError(null);
-    const parsed = signInWithEmailSchema.safeParse({ email, password });
+    const parsed =
+      method === 'email' ? signInWithEmailSchema.safeParse({ email, password }) : signInWithPhoneSchema.safeParse({ phone, password });
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error));
       return;
@@ -42,10 +45,14 @@ export default function SignInScreen() {
       return;
     }
     setBusy(true);
-    const { error } = await getSupabase().auth.signInWithPassword(parsed.data);
-    setBusy(false);
     // On success the auth listener switches to the customer or driver area automatically.
-    if (error) setFormError(authErrorKey(error));
+    if ('email' in parsed.data) {
+      const { error } = await getSupabase().auth.signInWithPassword(parsed.data);
+      setFormError(error ? authErrorKey(error) : null);
+    } else {
+      setFormError(await signInWithPhone(parsed.data.phone, parsed.data.password));
+    }
+    setBusy(false);
   }
 
   return (
@@ -54,7 +61,7 @@ export default function SignInScreen() {
       subtitle={t('auth.signInSubtitle')}
       footer={<AuthSwitch question={t('auth.noAccount')} action={t('auth.createAccount')} onPress={() => router.replace('/sign-up')} />}
     >
-      {/* Email or phone (phone + password sign-in arrives with task 3.1a, D-05). */}
+      {/* Email or phone number, each with the password (D-05). */}
       <View accessibilityRole="tablist" style={[styles.segment, { backgroundColor: theme.backgroundElement }]}>
         {(['email', 'phone'] as const).map((option) => {
           const selected = method === option;
@@ -65,6 +72,8 @@ export default function SignInScreen() {
               accessibilityState={{ selected }}
               onPress={() => {
                 setMethod(option);
+                setErrors({});
+                setFormError(null);
               }}
               style={[styles.segmentItem, selected && { backgroundColor: theme.text }]}
             >
@@ -76,44 +85,56 @@ export default function SignInScreen() {
         })}
       </View>
 
-      {method === 'phone' ? (
-        <FormMessage tone="info">{t('auth.phoneSignInSoon')}</FormMessage>
+      {formError && <FormMessage tone="error">{t(formError)}</FormMessage>}
+      {method === 'email' ? (
+        <TextField
+          key="email"
+          label={t('auth.email')}
+          icon="mail-outline"
+          value={email}
+          onChangeText={setEmail}
+          error={errors.email}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="email"
+          textContentType="emailAddress"
+          keyboardType="email-address"
+          returnKeyType="next"
+          onSubmitEditing={() => passwordRef.current?.focus()}
+        />
       ) : (
-        <>
-          {formError && <FormMessage tone="error">{t(formError)}</FormMessage>}
-          <TextField
-            label={t('auth.email')}
-            icon="mail-outline"
-            value={email}
-            onChangeText={setEmail}
-            error={errors.email}
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="email"
-            textContentType="emailAddress"
-            keyboardType="email-address"
-            returnKeyType="next"
-            onSubmitEditing={() => passwordRef.current?.focus()}
-          />
-          <TextField
-            ref={passwordRef}
-            label={t('auth.password')}
-            icon="lock-closed-outline"
-            secure
-            value={password}
-            onChangeText={setPassword}
-            error={errors.password}
-            autoComplete="current-password"
-            textContentType="password"
-            returnKeyType="go"
-            onSubmitEditing={submit}
-          />
-          <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push('/forgot-password')} style={styles.forgot}>
-            <Text style={{ color: theme.accentText, fontFamily: type.bodyBold, fontSize: 14 }}>{t('auth.forgotPassword')}</Text>
-          </Pressable>
-          <Button label={t('auth.signIn')} icon="arrow-forward" loading={busy} onPress={submit} />
-        </>
+        <TextField
+          key="phone"
+          label={t('auth.phone')}
+          icon="call-outline"
+          hint={t('auth.phoneHint')}
+          value={phone}
+          onChangeText={setPhone}
+          error={errors.phone}
+          autoComplete="tel"
+          textContentType="telephoneNumber"
+          keyboardType="phone-pad"
+          returnKeyType="next"
+          onSubmitEditing={() => passwordRef.current?.focus()}
+        />
       )}
+      <TextField
+        ref={passwordRef}
+        label={t('auth.password')}
+        icon="lock-closed-outline"
+        secure
+        value={password}
+        onChangeText={setPassword}
+        error={errors.password}
+        autoComplete="current-password"
+        textContentType="password"
+        returnKeyType="go"
+        onSubmitEditing={submit}
+      />
+      <Pressable accessibilityRole="link" hitSlop={8} onPress={() => router.push('/forgot-password')} style={styles.forgot}>
+        <Text style={{ color: theme.accentText, fontFamily: type.bodyBold, fontSize: 14 }}>{t('auth.forgotPassword')}</Text>
+      </Pressable>
+      <Button label={t('auth.signIn')} icon="arrow-forward" loading={busy} onPress={submit} />
     </AuthLayout>
   );
 }

@@ -31,7 +31,6 @@
     "signUpSubtitle": "It takes a minute. We never share your phone number with drivers or customers.",
     "withEmail": "Email",
     "withPhone": "Phone",
-    "phoneSignInSoon": "Signing in with your phone number is coming soon. Use your email for now.",
     "checkEmailTitle": "Check your email",
     "checkEmailBody": "We sent a confirmation link to {{email}}. Open it on this phone to finish creating your account.",
     "resetTitle": "Reset your password",
@@ -194,7 +193,8 @@
     "network": "No connection. Check your internet and try again.",
     "unknown": "Something went wrong. Please try again.",
     "notConfigured": "The app is not connected to the server yet.",
-    "emailNotAuthorized": "This test server can't send email to that address yet. Use an approved address or ask the team."
+    "emailNotAuthorized": "This test server can't send email to that address yet. Use an approved address or ask the team.",
+    "invalidPhoneCredentials": "Phone number or password is incorrect."
   },
   "onboarding": {
     "s1Title": "Send goods anywhere in Ethiopia",

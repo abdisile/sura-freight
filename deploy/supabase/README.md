@@ -10,6 +10,7 @@ The same scripts run in GitHub on every change to the database (workflow "Portab
 | `docker-compose.freight.yml` | Project settings layered on Supabase's own compose file. Mirrors `supabase/config.toml`. No secrets. |
 | `install.sh` | Runs Supabase's setup script for the pinned release (new secrets, images), then adds our settings. |
 | `migrate.sh` | Applies `supabase/migrations` to the running install. Safe to repeat. |
+| `functions.sh` | Installs `supabase/functions/*` (e.g. phone sign-in) into the install and restarts the functions service. |
 | `check-settings.sh` | Confirms our settings are active on a running install. |
 | `db-url.mjs` | Prints the local database address for the scripts above (contains the password: never log it). |
 
@@ -55,6 +56,7 @@ Load the database and check the result:
 ```sh
 cd ~/sura-freight
 sh deploy/supabase/migrate.sh /opt/supabase-project
+sh deploy/supabase/functions.sh /opt/supabase-project
 sh deploy/supabase/check-settings.sh /opt/supabase-project https://api.<your-domain>
 ```
 
@@ -75,6 +77,7 @@ cd ~/sura-freight && git pull && npm ci
 # take a backup first (docs/HOSTING_PLAN.md)
 sh deploy/supabase/migrate.sh /opt/supabase-project --dry-run   # shows what would change
 sh deploy/supabase/migrate.sh /opt/supabase-project
+sh deploy/supabase/functions.sh /opt/supabase-project
 ```
 
 ## Upgrading Supabase

@@ -55,6 +55,11 @@ export const signInWithEmailSchema = z.object({
   password: z.string().min(1, 'errors.required'),
 });
 
+export const signInWithPhoneSchema = z.object({
+  phone,
+  password: z.string().min(1, 'errors.required'),
+});
+
 export const resetRequestSchema = z.object({ email });
 
 export const newPasswordSchema = z

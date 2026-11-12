@@ -31,7 +31,6 @@
     "signUpSubtitle": "Daqiiqaa tokko qofa fudhata. Lakkoofsa bilbila keetii konkolaachiftootaaf ykn maamiltootaaf hin qoodnu.",
     "withEmail": "Imeelii",
     "withPhone": "Bilbila",
-    "phoneSignInSoon": "Lakkoofsa bilbilaatiin seenuun dhiyootti dhufa. Amma imeelii kee fayyadami.",
     "checkEmailTitle": "Imeelii kee ilaali",
     "checkEmailBody": "Geessituu mirkaneessaa gara {{email}} ergineerra. Herrega kee xumuruuf bilbila kana irratti bani.",
     "resetTitle": "Jecha icciitii kee jijjiiri",
@@ -194,7 +193,8 @@
     "network": "Walqunnamtiin hin jiru. Interneetii kee mirkaneessii irra deebi'ii yaali.",
     "unknown": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
     "notConfigured": "Appiin ammaaf tajaajila waliin hin walqunnamne.",
-    "emailNotAuthorized": "Tajaajilli qorannoo kun ammaaf teessoo kanatti imeelii erguu hin danda'u. Teessoo hayyamame fayyadami ykn garee gaafadhu."
+    "emailNotAuthorized": "Tajaajilli qorannoo kun ammaaf teessoo kanatti imeelii erguu hin danda'u. Teessoo hayyamame fayyadami ykn garee gaafadhu.",
+    "invalidPhoneCredentials": "Lakkoofsi bilbilaa ykn jechi icciitii sirrii miti."
   },
   "onboarding": {
     "s1Title": "Meeshaa Itoophiyaa keessatti bakka barbaadde ergi",
