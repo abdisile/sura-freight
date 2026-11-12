@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-/* Brand palette (chosen 2026-11-11): navy, white, hot pink. */
+/* Brand palette (revised 2026-11-12): navy #14213D, cream #F4EDE0, coral #FF6B5B. */
 :root {
-  --navy: #0f1b3d;
-  --navy-deep: #0a1330;
-  --navy-soft: #1a2852;
+  --navy: #14213d;
+  --navy-deep: #0e1830;
+  --navy-soft: #1f2f55;
   --navy-line: #2a3a66;
-  --pink: #ff3d8b;
-  --pink-soft: #ffe3ee;
-  --white: #ffffff;
+  --coral: #ff6b5b;
+  --coral-soft: #ffe1dc;
+  --white: #f4ede0;
   --mist: #f4f6fb;
 
   --background: var(--white);
@@ -37,26 +37,29 @@
   --muted: #aab3cc;
   --line: rgb(255 255 255 / 0.1);
   background:
-    radial-gradient(60rem 40rem at 85% 18%, rgb(79 107 255 / 0.16), transparent 60%),
-    radial-gradient(50rem 36rem at 10% 42%, rgb(255 61 139 / 0.1), transparent 60%),
-    radial-gradient(60rem 40rem at 80% 78%, rgb(140 82 255 / 0.14), transparent 60%),
-    linear-gradient(180deg, #0a1330 0%, #070d22 100%);
+    radial-gradient(60rem 40rem at 85% 18%, rgb(244 237 224 / 0.16), transparent 60%),
+    radial-gradient(50rem 36rem at 10% 42%, rgb(255 107 91 / 0.1), transparent 60%),
+    radial-gradient(60rem 40rem at 80% 78%, rgb(255 107 91 / 0.14), transparent 60%),
+    linear-gradient(180deg, #0e1830 0%, #0a1226 100%);
   color: var(--white);
 }
 
 @theme inline {
+  /* Three-colour palette: every `white` utility renders as cream. */
+  --color-white: var(--white);
+  --color-cream: var(--white);
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-navy-soft: var(--navy-soft);
   --color-navy-line: var(--navy-line);
-  --color-pink: var(--pink);
-  --color-pink-soft: var(--pink-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
   --color-mist: var(--mist);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-brand: var(--pink);
+  --color-brand: var(--coral);
 
   /* Body: Plus Jakarta Sans. Display: Bricolage Grotesque. Accent: Fraunces italic.
      Ethiopic script falls through to Noto Ethiopic in every stack. */
@@ -121,13 +124,75 @@ h1, h2, h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--pink);
+  outline: 2px solid var(--coral);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ── Hero light (HeroGlow in page.tsx) ─────────────────────────────────── */
+@keyframes glow-enter {
+  from { transform: translate(-50%, 70%) scale(0.7); opacity: 0; }
+  to { transform: translate(-50%, 12%) scale(0.92); opacity: 0.85; }
+}
+@keyframes glow-rise {
+  from { transform: translate(-50%, 12%) scale(0.92); opacity: 0.85; }
+  to { transform: translate(-50%, -16%) scale(1.08); opacity: 1; }
+}
+@keyframes haze-breathe {
+  from { opacity: 0.55; transform: scale(1); }
+  to { opacity: 0.9; transform: scale(1.08); }
+}
+/* Cool, lighter-navy haze around the coral light. */
+.hero-haze {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 62% at 50% 72%, rgb(122 146 196 / 0.55), rgb(70 96 150 / 0.25) 55%, transparent 78%);
+  animation: haze-breathe 11s ease-in-out infinite alternate;
+}
+/* Big soft coral light: enters from below, then floats between the bottom and the middle. */
+.hero-glow,
+.hero-glow-core {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation:
+    glow-enter 2.6s var(--motion-out) both,
+    glow-rise 10s ease-in-out 2.6s infinite alternate;
+}
+.hero-glow {
+  bottom: -12%;
+  width: min(74rem, 130vw);
+  height: 88vh;
+  background: radial-gradient(closest-side, rgb(255 107 91 / 1), rgb(255 107 91 / 0.6) 50%, transparent 80%);
+  filter: blur(64px);
+}
+.hero-glow-core {
+  bottom: 2%;
+  width: min(36rem, 80vw);
+  height: 52vh;
+  background: radial-gradient(closest-side, rgb(255 150 130 / 0.9), rgb(255 107 91 / 0.35) 55%, transparent 80%);
+  filter: blur(50px);
+  animation-duration: 2.6s, 7s;
+}
+/* Fine vertical "fluted glass" lines. */
+.hero-ribs {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.055) 0 1px, transparent 1px 5px, rgb(0 0 0 / 0.05) 5px 6px, transparent 6px 9px);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 88%, transparent 100%);
+}
+/* Keeps the top (navigation) and the bottom-left text readable. */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(20 33 61 / 0.9) 0%, rgb(20 33 61 / 0.25) 30%, transparent 55%),
+    linear-gradient(90deg, rgb(20 33 61 / 0.55) 0%, transparent 45%, transparent 70%, rgb(20 33 61 / 0.35) 100%);
 }
 
 /* ── Scroll reveal (see components/Reveal.tsx) ─────────────────────────── */
@@ -168,15 +233,15 @@ html {
 .btn .btn-arrow { transition: transform 0.35s var(--motion-spring); }
 .btn:hover .btn-arrow { transform: translateX(4px); }
 
-/* Navy text on pink: white on #FF3D8B is below WCAG AA contrast for normal-size text. */
-.btn-pink {
-  background: var(--pink);
+/* Navy text on coral: white on #FF6B5B is below WCAG AA contrast for normal-size text. */
+.btn-coral {
+  background: var(--coral);
   color: var(--navy);
-  box-shadow: 0 10px 30px -10px rgb(255 61 139 / 0.7);
+  box-shadow: 0 10px 30px -10px rgb(255 107 91 / 0.7);
 }
-.btn-pink:hover { box-shadow: 0 18px 40px -12px rgb(255 61 139 / 0.85); }
+.btn-coral:hover { box-shadow: 0 18px 40px -12px rgb(255 107 91 / 0.85); }
 /* Light sweep across the button on hover. */
-.btn-pink::after {
+.btn-coral::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -184,7 +249,7 @@ html {
   transform: translateX(-120%);
   transition: transform 0.8s var(--motion-out);
 }
-.btn-pink:hover::after { transform: translateX(120%); }
+.btn-coral:hover::after { transform: translateX(120%); }
 
 .btn-ghost {
   border: 1px solid rgb(255 255 255 / 0.3);
@@ -194,10 +259,10 @@ html {
 .btn-ghost:hover { border-color: var(--white); background: rgb(255 255 255 / 0.08); }
 
 .btn-white { background: var(--white); color: var(--navy); }
-.btn-white:hover { background: var(--pink); box-shadow: 0 16px 34px -14px rgb(255 61 139 / 0.7); }
+.btn-white:hover { background: var(--coral); box-shadow: 0 16px 34px -14px rgb(255 107 91 / 0.7); }
 
 .btn-navy { background: var(--navy); color: var(--white); }
-.btn-navy:hover { background: var(--navy-soft); box-shadow: 0 16px 34px -14px rgb(15 27 61 / 0.6); }
+.btn-navy:hover { background: var(--navy-soft); box-shadow: 0 16px 34px -14px rgb(20 33 61 / 0.6); }
 
 /* ── Glass cards (components/GlassCard.tsx) ───────────────────────────── */
 .glass {
@@ -215,8 +280,8 @@ html {
 }
 .glass:hover {
   transform: translateY(-6px);
-  border-color: rgb(255 61 139 / 0.55);
-  box-shadow: 0 30px 80px -30px rgb(255 61 139 / 0.45);
+  border-color: rgb(255 107 91 / 0.55);
+  box-shadow: 0 30px 80px -30px rgb(255 107 91 / 0.45);
 }
 /* Light that follows the cursor. */
 .glass::before {
@@ -224,14 +289,14 @@ html {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(22rem circle at var(--mx) var(--my), rgb(255 61 139 / 0.22), transparent 60%);
+  background: radial-gradient(22rem circle at var(--mx) var(--my), rgb(255 107 91 / 0.22), transparent 60%);
   opacity: 0;
   transition: opacity 0.5s ease;
 }
 .glass:hover::before { opacity: 1; }
-.glass-pink {
-  border-color: rgb(255 61 139 / 0.35);
-  background: linear-gradient(150deg, rgb(255 61 139 / 0.22), rgb(120 70 255 / 0.1) 55%, rgb(255 255 255 / 0.03));
+.glass-coral {
+  border-color: rgb(255 107 91 / 0.35);
+  background: linear-gradient(150deg, rgb(255 107 91 / 0.22), rgb(244 237 224 / 0.1) 55%, rgb(255 255 255 / 0.03));
 }
 
 /* Slowly rotating gradient border (final call to action). */
@@ -247,13 +312,13 @@ html {
   position: relative;
   border-radius: 2.5rem;
   padding: 1.5px;
-  background: conic-gradient(from var(--angle), rgb(255 61 139 / 0.9), rgb(79 107 255 / 0.5), rgb(255 255 255 / 0.08), rgb(140 82 255 / 0.7), rgb(255 61 139 / 0.9));
+  background: conic-gradient(from var(--angle), rgb(255 107 91 / 0.9), rgb(244 237 224 / 0.5), rgb(255 255 255 / 0.08), rgb(255 107 91 / 0.7), rgb(255 107 91 / 0.9));
   animation: rotate-angle 9s linear infinite;
-  box-shadow: 0 40px 120px -40px rgb(255 61 139 / 0.5);
+  box-shadow: 0 40px 120px -40px rgb(255 107 91 / 0.5);
 }
 .ring-glow > .ring-inner {
   border-radius: calc(2.5rem - 1.5px);
-  background: radial-gradient(40rem 20rem at 20% 0%, rgb(255 61 139 / 0.25), transparent 60%), radial-gradient(40rem 24rem at 90% 100%, rgb(79 107 255 / 0.25), transparent 60%), #0b1433;
+  background: radial-gradient(40rem 20rem at 20% 0%, rgb(255 107 91 / 0.25), transparent 60%), radial-gradient(40rem 24rem at 90% 100%, rgb(244 237 224 / 0.25), transparent 60%), #101b36;
 }
 
 /* Headline words filled with a moving gradient. */
@@ -261,7 +326,7 @@ html {
   to { background-position: 200% 50%; }
 }
 .text-sheen {
-  background: linear-gradient(100deg, #ff3d8b 0%, #ff8fbd 25%, #b79bff 50%, #ff8fbd 75%, #ff3d8b 100%);
+  background: linear-gradient(100deg, #ff6b5b 0%, #ffb3a8 25%, #f4ede0 50%, #ffb3a8 75%, #ff6b5b 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;

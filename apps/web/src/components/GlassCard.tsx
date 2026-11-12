@@ -15,7 +15,7 @@ export function GlassCard({
   children: ReactNode;
   className?: string;
   id?: string;
-  tone?: 'default' | 'pink';
+  tone?: 'default' | 'coral';
 }) {
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== 'mouse') return;
@@ -28,7 +28,7 @@ export function GlassCard({
     <div
       id={id}
       onPointerMove={onPointerMove}
-      className={`glass ${tone === 'pink' ? 'glass-pink' : ''} ${className}`}
+      className={`glass ${tone === 'coral' ? 'glass-coral' : ''} ${className}`}
       style={{ '--mx': '50%', '--my': '0px' } as CSSProperties}
     >
       {children}

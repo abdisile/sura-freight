@@ -18,6 +18,11 @@
 
 ## Log
 
+### 2026-11-12 — New palette and hero (your request); M2 task 2.9
+- Palette changed to navy #14213D, cream #F4EDE0, coral #FF6B5B on web and mobile.
+- Landing hero rebuilt after your reference: full-height navy field, animated coral light floating from the bottom centre to the middle, fine vertical lines, centred pill navigation, glass example-booking panel top-right, headline bottom-left, coral call to action, feature row.
+- CI workflow added (2.9). First run: database + API tests passed on a Docker-based local Supabase on GitHub; the typecheck job failed because Next.js route types are generated at build time. Fixed with `next typegen` before `tsc`.
+
 ### 2026-11-11 — Design pass: fonts and motion (your request)
 - Fonts on web and mobile: Bricolage Grotesque (headlines), Fraunces italic (accents), Plus Jakarta Sans (body); Amharic switches to Noto Sans Ethiopic. All bundled or self-hosted.
 - Web: staggered hero entrance, drifting glows, self-drawing underline, animated route in the example card, marquee, scroll reveal, hover lifts, button light sweep, blurred sticky header. Honors reduced-motion; content shows without JavaScript.

@@ -11,7 +11,7 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
   label: string;
-  /** primary = pink call to action; secondary = solid neutral; outline = bordered; ghost = text only. */
+  /** primary = coral call to action; secondary = solid neutral; outline = bordered; ghost = text only. */
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   size?: 'md' | 'lg';
   icon?: keyof typeof Ionicons.glyphMap;
@@ -24,7 +24,7 @@ export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
 
 /**
  * The app's one button. Springs down on press with a light haptic tap, shows a spinner while
- * loading, and keeps a 48pt+ touch target. Pink buttons use navy text for readable contrast.
+ * loading, and keeps a 48pt+ touch target. coral buttons use navy text for readable contrast.
  */
 export function Button({
   label,
@@ -52,7 +52,7 @@ export function Button({
 
   const text = onDark ? Brand.white : theme.text;
   const palette = {
-    primary: { bg: Brand.pink, fg: Brand.navy, border: 'transparent' },
+    primary: { bg: Brand.coral, fg: Brand.navy, border: 'transparent' },
     secondary: { bg: text, fg: onDark ? Brand.navy : theme.background, border: 'transparent' },
     outline: { bg: 'transparent', fg: text, border: onDark ? 'rgba(255,255,255,0.35)' : theme.backgroundSelected },
     ghost: { bg: 'transparent', fg: text, border: 'transparent' },
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   content: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   label: { letterSpacing: -0.1 },
   primaryShadow: {
-    shadowColor: Brand.pink,
+    shadowColor: Brand.coral,
     shadowOpacity: 0.45,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 8 },

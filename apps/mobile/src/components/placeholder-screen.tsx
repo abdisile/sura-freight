@@ -89,6 +89,6 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
   back: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: 28, padding: 28, alignItems: 'center', gap: 16 },
-  iconCircle: { width: 68, height: 68, borderRadius: 34, backgroundColor: Brand.pink, alignItems: 'center', justifyContent: 'center' },
+  iconCircle: { width: 68, height: 68, borderRadius: 34, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center' },
   cardText: { textAlign: 'center' },
 });

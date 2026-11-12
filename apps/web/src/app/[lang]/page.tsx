@@ -15,6 +15,14 @@ export default async function LandingPage() {
   const [lang, t] = await Promise.all([getLanguage(), getT()]);
   const signUp = (role: 'customer' | 'driver') => `/${lang}/sign-up?role=${role}`;
 
+  const heroFeatures = [
+    { label: t('landing.how.s1.title'), icon: 'M4 12l16-8-6 16-3-7-7-1z' },
+    { label: t('landing.how.s2.title'), icon: 'M16 19v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M9.5 10a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM16 11l2 2 4-4' },
+    { label: t('landing.how.s3.title'), icon: 'M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01' },
+    { label: t('landing.how.s4.title'), icon: 'M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z' },
+    { label: t('landing.trust.languages.title'), icon: 'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z' },
+  ];
+
   const marquee = [
     t('landing.customers.p1'),
     t('landing.trust.verified.title'),
@@ -29,77 +37,81 @@ export default async function LandingPage() {
   return (
     <div className="theme-night flex flex-1 flex-col overflow-x-clip">
       <StickyHeader>
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href={`/${lang}`} className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <Link href={`/${lang}`} className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight">
             <LogoMark />
             <span>{t('app.name')}</span>
           </Link>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-white/75 md:flex" aria-label={t('landing.nav.how')}>
-            <a href="#how" className="link-underline hover:text-white">{t('landing.nav.how')}</a>
-            <a href="#customers" className="link-underline hover:text-white">{t('landing.nav.customers')}</a>
-            <a href="#drivers" className="link-underline hover:text-white">{t('landing.nav.drivers')}</a>
+          <nav
+            className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.07] p-1 text-sm font-medium text-white/80 backdrop-blur-md md:flex"
+            aria-label={t('landing.nav.how')}
+          >
+            <a href="#how" className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-white transition-colors duration-300 hover:bg-white/20">
+              <span className="h-1.5 w-1.5 rounded-full bg-coral" aria-hidden />
+              {t('landing.nav.how')}
+            </a>
+            <a href="#customers" className="rounded-full px-4 py-1.5 transition-colors duration-300 hover:bg-white/10 hover:text-white">{t('landing.nav.customers')}</a>
+            <a href="#drivers" className="rounded-full px-4 py-1.5 transition-colors duration-300 hover:bg-white/10 hover:text-white">{t('landing.nav.drivers')}</a>
           </nav>
-          <div className="flex items-center gap-4">
-            <Link href={`/${lang}/sign-in`} className="link-underline text-sm font-semibold text-white/90 hover:text-white">
-              {t('auth.signIn')}
-            </Link>
+          <div className="flex items-center gap-3">
+            <div className="hidden lg:block">
+              <LanguageSwitcher current={lang} label={t('language.label')} tone="onNavy" />
+            </div>
             <Link
-              href={signUp('customer')}
-              className="hidden rounded-full bg-white px-4 py-2 text-sm font-bold text-navy transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-pink sm:inline-flex"
+              href={`/${lang}/sign-in`}
+              className="rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 text-sm font-semibold text-white backdrop-blur-md transition duration-300 ease-out-expo hover:-translate-y-0.5 hover:bg-white hover:text-navy"
             >
-              {t('landing.hero.ctaPrimary')}
+              {t('auth.signIn')}
             </Link>
           </div>
         </div>
       </StickyHeader>
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section
-        className="relative overflow-hidden pt-20 text-white"
-        style={{ background: 'linear-gradient(135deg, #3b1b5a 0%, #0f1b3d 42%, #0a1330 100%)' }}
-      >
-        <Aurora />
-        <Stars />
+      {/* ── Hero: navy field, coral light rising from the bottom centre ───── */}
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-navy text-white">
+        <HeroGlow />
 
-        <div className="relative mx-auto w-full max-w-6xl px-4 pb-6 pt-12 text-center sm:px-6 sm:pt-20">
-          <p
-            className="mx-auto inline-flex animate-rise items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pl-1 pr-3.5 text-xs font-medium text-white/85 backdrop-blur sm:text-sm"
-            style={rise(0)}
-          >
-            <span className="relative grid h-6 w-6 place-items-center">
-              <span className="absolute inset-1 animate-pulse-ring rounded-full bg-pink" aria-hidden />
-              <span className="relative h-2.5 w-2.5 rounded-full bg-pink" aria-hidden />
-            </span>
-            {t('landing.hero.badge')}
-          </p>
-
-          <h1
-            className="mx-auto mt-7 max-w-5xl animate-rise text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-7xl lg:text-[5.5rem]"
-            style={rise(120)}
-          >
-            {t('landing.hero.title1')}{' '}
-            <span className="text-sheen relative inline-block pb-1 font-serif font-normal italic tracking-[-0.02em]">
-              {t('landing.hero.title2')}
-              <Squiggle />
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-7 max-w-2xl animate-rise text-base leading-relaxed text-white/70 sm:text-lg" style={rise(260)}>
-            {t('landing.hero.subtitle')}
-          </p>
-
-          <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3" style={rise(380)}>
-            <Link href={signUp('customer')} className="btn btn-pink">
-              {t('landing.hero.ctaPrimary')}
-              <Arrow />
-            </Link>
-            <Link href={signUp('driver')} className="btn btn-ghost">{t('landing.hero.ctaSecondary')}</Link>
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-24 sm:px-8">
+          <div className="hidden md:absolute md:right-5 md:top-24 md:block lg:right-8">
+            <BookingPanel t={t} />
           </div>
-          <p className="mt-5 animate-rise text-sm text-white/50" style={rise(480)}>{t('landing.hero.note')}</p>
-        </div>
 
-        <HeroVisual t={t} />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0a1330]/80" />
+          <div className="mt-auto grid items-end gap-10 pb-9 pt-16 lg:grid-cols-[1.7fr_1fr]">
+            <div>
+              <h1
+                className="max-w-[52rem] animate-rise text-[2.7rem] font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[4.1rem]"
+                style={rise(150)}
+              >
+                {t('landing.hero.title1')} {t('landing.hero.title2')}
+              </h1>
+              <p className="mt-6 max-w-md animate-rise text-sm leading-relaxed text-white/75 sm:text-base" style={rise(320)}>
+                {t('landing.hero.subtitle')}
+              </p>
+            </div>
+            <div className="flex animate-rise flex-wrap items-center gap-x-7 gap-y-4 lg:justify-end" style={rise(460)}>
+              <Link href={signUp('customer')} className="btn btn-coral">
+                {t('landing.hero.ctaPrimary')}
+                <Arrow />
+              </Link>
+              <Link href={signUp('driver')} className="link-underline group inline-flex items-center gap-2 text-sm font-semibold text-white">
+                {t('landing.hero.ctaSecondary')}
+                <Arrow />
+              </Link>
+            </div>
+          </div>
+
+          <ul className="grid animate-rise grid-cols-2 gap-x-6 border-t border-white/15 sm:grid-cols-3 lg:grid-cols-5" style={rise(600)}>
+            {heroFeatures.map((feature, i) => (
+              <li key={feature.label} className={`relative pb-7 pt-4 text-[0.8rem] leading-snug ${i === 0 ? 'text-coral' : 'text-white/75'}`}>
+                {i === 0 && <span className="absolute -top-px left-0 h-px w-full bg-coral" aria-hidden />}
+                <svg viewBox="0 0 24 24" className="mb-2 h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d={feature.icon} />
+                </svg>
+                <span className="block max-w-[11rem]">{feature.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* ── Marquee ──────────────────────────────────────────────────────── */}
@@ -108,12 +120,12 @@ export default async function LandingPage() {
           {[...marquee, ...marquee].map((item, i) => (
             <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-lg font-semibold text-white/70">
               {item}
-              <span className="h-1.5 w-1.5 rounded-full bg-pink" />
+              <span className="h-1.5 w-1.5 rounded-full bg-coral" />
             </span>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0a1330] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0a1330] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#0e1830] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0e1830] to-transparent" />
       </div>
 
       {/* ── How it works ─────────────────────────────────────────────────── */}
@@ -179,7 +191,7 @@ export default async function LandingPage() {
                 <div className="group relative pt-6">
                   <span className="absolute inset-x-0 top-0 h-px bg-white/15" aria-hidden />
                   <span
-                    className="absolute left-0 top-0 h-0.5 w-10 bg-pink transition-[width] duration-700 ease-out-expo group-hover:w-full"
+                    className="absolute left-0 top-0 h-0.5 w-10 bg-coral transition-[width] duration-700 ease-out-expo group-hover:w-full"
                     aria-hidden
                   />
                   <h3 className="text-xl font-bold tracking-tight">{t(`landing.trust.${item}.title`)}</h3>
@@ -201,7 +213,7 @@ export default async function LandingPage() {
             </h2>
             <p className="relative mx-auto mt-5 max-w-xl text-lg text-white/70">{t('landing.final.body')}</p>
             <div className="relative mt-9 flex flex-wrap justify-center gap-3">
-              <Link href={signUp('customer')} className="btn btn-pink">
+              <Link href={signUp('customer')} className="btn btn-coral">
                 {t('landing.hero.ctaPrimary')}
                 <Arrow />
               </Link>
@@ -232,7 +244,7 @@ export default async function LandingPage() {
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
     <h2 className="flex items-center gap-4 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
-      <span className="h-3 w-3 shrink-0 rounded-full bg-pink" aria-hidden />
+      <span className="h-3 w-3 shrink-0 rounded-full bg-coral" aria-hidden />
       {children}
     </h2>
   );
@@ -242,7 +254,7 @@ function LogoMark() {
   return (
     <span
       aria-hidden
-      className="grid h-9 w-9 place-items-center rounded-xl bg-pink text-navy transition-transform duration-500 ease-spring group-hover:rotate-[-8deg] group-hover:scale-110"
+      className="grid h-9 w-9 place-items-center rounded-xl bg-coral text-navy transition-transform duration-500 ease-spring group-hover:rotate-[-8deg] group-hover:scale-110"
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
@@ -261,51 +273,18 @@ function Arrow() {
   );
 }
 
-/** Hand-drawn underline that draws itself under the accent words. */
-function Squiggle() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 300 14"
-      preserveAspectRatio="none"
-      className="absolute -bottom-2 left-0 h-3 w-full text-pink/70"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-    >
-      <path d="M3 9c40-8 70 6 110 0s70-8 110-1 50 3 74-2" pathLength="1" strokeDasharray="1" strokeDashoffset="1">
-        <animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.1s" begin="0.9s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1" />
-      </path>
-    </svg>
-  );
-}
-
-/** Soft moving colour glows behind the hero. */
-function Aurora() {
+/**
+ * Hero background: a soft coral light that drifts up from the bottom centre toward the middle,
+ * seen through fine vertical "fluted glass" lines. Pure CSS (see .hero-* in globals.css).
+ */
+function HeroGlow() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] animate-drift rounded-full bg-pink/25 blur-[120px]" />
-      <div className="absolute -right-32 top-1/3 h-[30rem] w-[30rem] animate-drift rounded-full bg-[#4f6bff]/25 blur-[120px] [animation-delay:-6s] [animation-direction:alternate-reverse]" />
-    </div>
-  );
-}
-
-/** A few softly twinkling points of light. Positions are fixed so server and browser render the same. */
-function Stars() {
-  const stars = [
-    [8, 22, 0], [17, 58, 1.2], [26, 12, 2.1], [34, 40, 0.6], [44, 8, 1.8], [57, 30, 0.3], [63, 14, 2.6],
-    [72, 46, 1.1], [81, 10, 0.9], [88, 34, 2.2], [94, 20, 1.5], [12, 78, 2.8], [90, 66, 0.4], [50, 62, 1.9],
-  ] as const;
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      {stars.map(([left, top, delay]) => (
-        <span
-          key={`${left}-${top}`}
-          className="absolute h-1 w-1 animate-twinkle rounded-full bg-white"
-          style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${delay}s` }}
-        />
-      ))}
+      <div className="hero-haze" />
+      <div className="hero-glow" />
+      <div className="hero-glow-core" />
+      <div className="hero-ribs" />
+      <div className="hero-vignette" />
     </div>
   );
 }
@@ -314,7 +293,7 @@ function Check({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 20 20" className={`h-5 w-5 shrink-0 ${className}`} aria-hidden>
       <circle cx="10" cy="10" r="10" className="fill-current" />
-      <path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#0f1b3d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#14213d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -334,21 +313,21 @@ function AudienceCard({
   points: string[];
   cta: { href: string; label: string };
 }) {
-  const pink = tone === 'navy';
+  const coral = tone === 'navy';
   return (
-    <GlassCard id={id} tone={pink ? 'pink' : 'default'} className="flex h-full scroll-mt-24 flex-col p-8 sm:p-11">
+    <GlassCard id={id} tone={coral ? 'coral' : 'default'} className="flex h-full scroll-mt-24 flex-col p-8 sm:p-11">
       <h2 className="text-4xl font-extrabold tracking-[-0.03em]">{title}</h2>
       <p className="mt-3 text-lg text-white/70">{body}</p>
       <ul className="mt-9 space-y-4">
         {points.map((point) => (
           <li key={point} className="flex items-start gap-3">
-            <Check className="mt-0.5 text-pink" />
+            <Check className="mt-0.5 text-coral" />
             <span className="font-semibold">{point}</span>
           </li>
         ))}
       </ul>
       <div className="mt-11">
-        <Link href={cta.href} className={`btn ${pink ? 'btn-pink' : 'btn-white'}`}>
+        <Link href={cta.href} className={`btn ${coral ? 'btn-coral' : 'btn-white'}`}>
           {cta.label}
           <Arrow />
         </Link>
@@ -357,89 +336,67 @@ function AudienceCard({
   );
 }
 
-/** Illustration of the customer tracking screen. Clearly labelled as an example: never shown as live data. */
-function HeroVisual({ t }: { t: T }) {
+/** Glass example-booking panel in the hero. Clearly labelled as an example: never shown as live data. */
+function BookingPanel({ t }: { t: T }) {
   const steps = [
-    { label: t('landing.mock.paid'), state: 'done' },
-    { label: t('landing.mock.collected'), state: 'done' },
-    { label: t('landing.mock.inTransit'), state: 'current' },
-    { label: t('landing.mock.delivered'), state: 'todo' },
-  ] as const;
-  const routePath = 'M14 46 C 60 4, 96 60, 138 28 S 214 6, 246 30';
-
+    { label: t('landing.mock.paid'), done: true },
+    { label: t('landing.mock.collected'), done: true },
+    { label: t('landing.mock.inTransit'), done: false, current: true },
+    { label: t('landing.mock.delivered'), done: false },
+  ];
   return (
-    <div className="relative mx-auto mt-8 flex w-full max-w-6xl justify-center px-4 sm:px-6">
-      {/* floating chips (decorative) */}
-      <div aria-hidden className="absolute left-4 top-28 hidden animate-float md:block lg:left-24">
-        <div className="flex rotate-[-5deg] items-center gap-2 rounded-2xl bg-white px-4 py-3 text-sm font-bold text-navy shadow-2xl">
-          <Check className="text-pink" />
-          {t('landing.mock.paid')}
+    <div className="w-[21rem] animate-rise" style={rise(700)}>
+      <div className="animate-float-slow rounded-3xl border border-white/15 bg-white/[0.08] p-3 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] backdrop-blur-xl">
+        <div className="flex items-center justify-between px-2 pb-2.5 pt-1 text-xs text-white/75">
+          <span className="flex items-center gap-1.5">
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            {t('landing.mock.route')}
+          </span>
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">{t('landing.mock.example')}</span>
         </div>
-      </div>
-      <div aria-hidden className="absolute right-4 top-14 hidden animate-float-slow md:block lg:right-28">
-        <div className="relative grid h-28 w-28 place-items-center">
-          <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow text-white/40">
-            <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 6" />
-          </svg>
-          <div className="grid h-24 w-24 rotate-[8deg] place-items-center rounded-full bg-pink p-3 text-center font-display text-sm font-extrabold leading-tight text-navy shadow-2xl">
-            {t('landing.mock.inTransit')}
-          </div>
-        </div>
-      </div>
 
-      {/* phone */}
-      <div className="relative w-[300px] animate-phone rounded-[2.75rem] border-[10px] border-[#1c2a55] bg-[#1c2a55] shadow-[0_40px_120px_-20px_rgb(255_61_139/0.35)] sm:w-[330px]">
-        <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-black/60" aria-hidden />
-        <div className="overflow-hidden rounded-[2rem] bg-[#0b1433] px-5 pb-16 pt-10 text-left text-white">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-muted">{t('landing.mock.booking')}</span>
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white/80">
-              {t('landing.mock.example')}
+        <div className="rounded-2xl bg-navy/60 p-4">
+          <div className="flex items-center justify-between text-[11px] text-white/60">
+            <span>{t('landing.mock.booking')}</span>
+            <span className="font-mono">FE-2611-00042-K</span>
+          </div>
+          <div className="mt-2 flex items-end justify-between">
+            <div>
+              <p className="text-[11px] text-white/60">{t('landing.mock.total')}</p>
+              <p className="font-display text-2xl font-semibold tracking-tight">{t('landing.mock.amount')}</p>
+            </div>
+            <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">
+              <span className="relative grid h-2 w-2 place-items-center">
+                <span className="absolute h-2 w-2 animate-pulse-ring rounded-full bg-coral" />
+                <span className="relative h-2 w-2 rounded-full bg-coral" />
+              </span>
+              {t('landing.mock.inTransit')}
             </span>
           </div>
-          <p className="mt-1 font-mono text-sm font-semibold">FE-2611-00042-K</p>
-          <p className="mt-3 font-display text-xl font-extrabold leading-snug tracking-tight">{t('landing.mock.route')}</p>
-
-          {/* animated route: dashed road with a marker travelling along it */}
-          <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-white">
-            <svg viewBox="0 0 260 60" className="h-14 w-full" aria-hidden>
-              <path d={routePath} fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="2 6" className="animate-dash" />
-              <circle cx="14" cy="46" r="5" fill="#fff" />
-              <circle cx="246" cy="30" r="5" fill="none" stroke="#fff" strokeWidth="2.5" />
-              <g>
-                <circle r="10" fill="#ff3d8b" opacity="0.3">
-                  <animate attributeName="r" values="7;14;7" dur="1.8s" repeatCount="indefinite" />
-                </circle>
-                <circle r="5.5" fill="#ff3d8b" stroke="#fff" strokeWidth="2" />
-                <animateMotion dur="7s" repeatCount="indefinite" path={routePath} keyPoints="0;0.78;0.78;0" keyTimes="0;0.7;0.9;1" calcMode="spline" keySplines="0.4 0 0.2 1;0 0 1 1;0.4 0 0.2 1" />
-              </g>
-            </svg>
-            <div className="mt-2 flex items-end justify-between">
-              <div>
-                <p className="text-xs text-white/60">{t('landing.mock.total')}</p>
-                <p className="font-display text-2xl font-extrabold tracking-tight">{t('landing.mock.amount')}</p>
-              </div>
-              <span className="rounded-full bg-pink px-2.5 py-1 text-xs font-extrabold text-navy">{t('landing.mock.inTransit')}</span>
-            </div>
-          </div>
-
-          <ol className="mt-5 space-y-3">
-            {steps.map((step) => (
-              <li key={step.label} className="flex items-center gap-3 text-sm">
-                {step.state === 'done' && <Check className="text-white" />}
-                {step.state === 'current' && (
-                  <span className="relative grid h-5 w-5 place-items-center" aria-hidden>
-                    <span className="absolute h-3 w-3 animate-pulse-ring rounded-full bg-pink" />
-                    <span className="relative h-2.5 w-2.5 rounded-full bg-pink" />
-                  </span>
-                )}
-                {step.state === 'todo' && <span className="h-5 w-5 rounded-full border-2 border-white/25" aria-hidden />}
-                <span className={step.state === 'todo' ? 'text-muted' : 'font-bold'}>{step.label}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-5 text-xs text-muted">{t('landing.mock.updated')}</p>
         </div>
+
+        <ol className="mt-2 grid grid-cols-2 gap-2">
+          {steps.map((step) => (
+            <li
+              key={step.label}
+              className={`flex items-center gap-2 rounded-2xl px-3 py-2.5 text-[11px] font-medium ${
+                step.current ? 'bg-coral text-navy' : 'bg-navy/60 text-white/80'
+              }`}
+            >
+              {step.done ? (
+                <Check className="!h-4 !w-4 text-white" />
+              ) : (
+                <span className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 ${step.current ? 'border-navy' : 'border-white/30'}`} aria-hidden />
+              )}
+              {step.label}
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-2.5 px-2 pb-1 text-[11px] text-white/55">{t('landing.mock.updated')}</p>
       </div>
     </div>
   );

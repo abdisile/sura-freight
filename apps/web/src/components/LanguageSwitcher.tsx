@@ -23,7 +23,7 @@ export function LanguageSwitcher({
           href={`/${code}${path}`}
           lang={code}
           aria-current={code === current ? 'page' : undefined}
-          className={code === current ? `font-semibold underline decoration-pink decoration-2 underline-offset-4 ${active}` : idle}
+          className={code === current ? `font-semibold underline decoration-coral decoration-2 underline-offset-4 ${active}` : idle}
         >
           {LANGUAGE_NAMES[code]}
         </Link>

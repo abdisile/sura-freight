@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, paddingHorizontal: 6 },
   item: { flex: 1, alignItems: 'center', gap: 4, minHeight: 52 },
   iconWrap: { width: 60, height: 32, alignItems: 'center', justifyContent: 'center' },
-  // Pink pill behind the active icon; the icon turns navy for contrast on pink.
-  pill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 16, backgroundColor: Brand.pink },
+  // coral pill behind the active icon; the icon turns navy for contrast on coral.
+  pill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 16, backgroundColor: Brand.coral },
   label: { fontSize: 11.5, letterSpacing: 0.1 },
 });

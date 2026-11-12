@@ -28,7 +28,7 @@ import { useTypeface } from '@/constants/typography';
 /** One spring-in step of the staggered entrance. */
 const enter = (index: number) => FadeInDown.delay(80 + index * 90).duration(600).springify().damping(18);
 
-/** Welcome screen in the brand style of the website hero (navy, white, hot pink). */
+/** Welcome screen in the brand style of the website hero (navy, white, hot coral). */
 export default function WelcomeScreen() {
   const { t } = useTranslation();
   const type = useTypeface();
@@ -36,7 +36,7 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.screen}>
       <StatusBar style="light" />
-      <LinearGradient colors={['#3B1B5A', Brand.navy, '#0A1330']} locations={[0, 0.42, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#2A3B66', Brand.navy, '#0E1830']} locations={[0, 0.42, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <Glow />
 
       <SafeAreaView style={styles.safe}>
@@ -94,7 +94,7 @@ export default function WelcomeScreen() {
   );
 }
 
-/** Slow-breathing pink glow behind the content. */
+/** Slow-breathing coral glow behind the content. */
 function Glow() {
   const reduced = useReducedMotion();
   const breath = useSharedValue(0);
@@ -106,11 +106,11 @@ function Glow() {
     opacity: 0.35 + breath.value * 0.3,
     transform: [{ scale: 1 + breath.value * 0.15 }],
   }));
-  // A diagonal pink-to-transparent gradient gives a soft-edged glow without needing blur.
+  // A diagonal coral-to-transparent gradient gives a soft-edged glow without needing blur.
   return (
     <Animated.View pointerEvents="none" style={[styles.glow, style]}>
       <LinearGradient
-        colors={['rgba(255,61,139,0.9)', 'rgba(255,61,139,0.25)', 'rgba(255,61,139,0)']}
+        colors={['rgba(255,107,91,0.9)', 'rgba(255,107,91,0.25)', 'rgba(255,107,91,0)']}
         locations={[0, 0.4, 0.75]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
@@ -120,7 +120,7 @@ function Glow() {
   );
 }
 
-/** Pink dot with an expanding ring. */
+/** coral dot with an expanding ring. */
 function PulseDot({ size = 8 }: { size?: number }) {
   const reduced = useReducedMotion();
   const ring = useSharedValue(0);
@@ -129,7 +129,7 @@ function PulseDot({ size = 8 }: { size?: number }) {
     ring.value = withRepeat(withTiming(1, { duration: 1800, easing: Easing.out(Easing.cubic) }), -1, false);
   }, [ring, reduced]);
   const ringStyle = useAnimatedStyle(() => ({ opacity: 0.7 * (1 - ring.value), transform: [{ scale: 1 + ring.value * 2.2 }] }));
-  const dot = { width: size, height: size, borderRadius: size / 2, backgroundColor: Brand.pink };
+  const dot = { width: size, height: size, borderRadius: size / 2, backgroundColor: Brand.coral };
   return (
     <View style={{ width: size, height: size }}>
       <Animated.View style={[dot, StyleSheet.absoluteFill, ringStyle]} />
@@ -202,12 +202,12 @@ const styles = StyleSheet.create({
   glow: { position: 'absolute', top: 0, left: 0, width: 420, height: 420 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logo: { width: 36, height: 36, borderRadius: 11, backgroundColor: Brand.pink, alignItems: 'center', justifyContent: 'center' },
+  logo: { width: 36, height: 36, borderRadius: 11, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center' },
   brand: { color: Brand.white, fontSize: 18, letterSpacing: -0.3 },
   badge: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)', backgroundColor: 'rgba(255,255,255,0.07)', paddingHorizontal: 14, paddingVertical: 7, marginTop: 6 },
   badgeText: { color: 'rgba(255,255,255,0.88)', fontSize: 12.5, flexShrink: 1 },
   title: { color: Brand.white, fontSize: 42, lineHeight: 46, letterSpacing: -1.2 },
-  titleAccent: { color: Brand.pink, letterSpacing: -0.5 },
+  titleAccent: { color: Brand.coral, letterSpacing: -0.5 },
   subtitle: { color: 'rgba(255,255,255,0.72)', fontSize: 16, lineHeight: 25 },
   actions: { gap: 12, marginTop: 4 },
   footer: { gap: 10, alignItems: 'center', marginTop: 4 },
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
   cardRoute: { color: Brand.white, fontSize: 21, letterSpacing: -0.4 },
   track: { height: 28, justifyContent: 'center', marginHorizontal: 6 },
   trackLine: { position: 'absolute', left: 0, right: 0, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.18)' },
-  trackFill: { position: 'absolute', left: 0, height: 3, borderRadius: 2, backgroundColor: Brand.pink },
+  trackFill: { position: 'absolute', left: 0, height: 3, borderRadius: 2, backgroundColor: Brand.coral },
   stop: { position: 'absolute', width: 12, height: 12, borderRadius: 6, marginLeft: -6 },
   stopStart: { left: 0, backgroundColor: Brand.white },
   stopEnd: { left: '100%', borderWidth: 2.5, borderColor: Brand.white, backgroundColor: Brand.navy },
@@ -232,6 +232,6 @@ const styles = StyleSheet.create({
   cardFooter: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   cardLabel: { color: 'rgba(255,255,255,0.6)', fontSize: 12 },
   cardAmount: { color: Brand.white, fontSize: 26, letterSpacing: -0.6 },
-  statusPill: { backgroundColor: Brand.pink, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+  statusPill: { backgroundColor: Brand.coral, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   statusText: { color: Brand.navy, fontSize: 12 },
 });

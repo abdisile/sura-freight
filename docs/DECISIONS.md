@@ -107,7 +107,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Why it matters:** App identifiers (D-53), store listings, domain, email sender and translated brand strings all depend on it.
 - **Blocks:** M7 store builds, M8.
 - **Suggested default:** Keep "Freight Ethiopia" as a placeholder. Keep the brand name in one i18n key and one config constant.
-- **Visual identity APPROVED 2026-11-11 (by you):** palette navy `#0F1B3D`, white `#FFFFFF`, hot pink `#FF3D8B`; fonts (revised the same day at your request) Bricolage Grotesque for headlines, Fraunces italic for accents and Plus Jakarta Sans for body text, on both website and app, with Noto Sans/Serif Ethiopic for Amharic. Pink buttons use navy text for contrast. The name, logo and domain are still open.
+- **Visual identity (by you, revised 2026-11-12):** palette navy `#14213D`, cream `#F4EDE0`, coral `#FF6B5B` on website and app (replaces the navy/white/hot-pink palette of 2026-11-11). Landing hero: coral light rising from the bottom centre through fine vertical lines, headline bottom-left. Fonts: Bricolage Grotesque (headlines), Fraunces italic (accents), Plus Jakarta Sans (body), Noto Ethiopic for Amharic. Coral buttons use navy text for contrast. The name, logo and domain are still open.
 
 ### D-03 Website approach: Expo web (same codebase) vs separate Next.js app
 - **Source:** Your instruction. Page 2 recommends one secured backend for web and apps.
