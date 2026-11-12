@@ -63,9 +63,9 @@ Approvals only. No env values.
 - [x] 2.7a `[CODE]` `supabase init` and `config.toml` (password ≥ 8, TOTP MFA on, 10 MiB upload cap, local site URL).
 - [x] 2.7 `[CODE]` Foundation migration: enums, `profiles` + sign-up trigger (customer/driver only), `staff_permissions`, `app_settings` (seeded with every config key from DECISIONS.md), `audit_log` (append-only), `app.*` helper functions, revoke all from `anon`.
 - [x] 2.8 `[CODE]` Test harness (pgTAP `000_rls_enabled_everywhere` + `scripts/run-sql-tests.mjs` done in 2.7; remaining: Vitest API helpers and fake seed users): pgTAP test `000_rls_enabled_everywhere`, Vitest API helpers (`createTestUser(role)`, `signInAs`), fake seed users, `npm test` running everything against the local stack.
-- [ ] 2.9 `[CODE]` CI workflow: install, lint, typecheck, start Supabase, run migrations + all tests.
+- [x] 2.9 `[CODE]` CI workflow: install, lint, typecheck, start Supabase, run migrations + all tests.
 - [ ] 2.9a `[YOU]` Connect the repo to Vercel for the website demo (root directory `apps/web`); add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel → Project → Settings → Environment Variables. Fake data only.
-- [ ] 2.10 `[CODE]` Portability spike: run the official self-hosted Supabase Docker Compose locally, apply our migrations, run the API tests against it, and document any gaps.
+- [ ] 2.10 `[CODE]` Portability spike (partly covered: CI already applies all migrations from scratch and runs every test on a Docker-based local Supabase, which uses the same service images as self-hosting; the full self-hosted Docker Compose run is still to do): run the official self-hosted Supabase Docker Compose locally, apply our migrations, run the API tests against it, and document any gaps.
 - [ ] 2.11 `[CODE]` Write `docs/HOSTING_PLAN.md`: self-hosted topology, sizing assumptions, TLS, backups (pg_dump + WAL archiving to a second Ethiopian site), storage backup, restore runbook draft, monitoring, credential ownership (D-52).
 - [ ] 2.12 `[YOU]`/`[OWNER]` Ask shortlisted Ethiopian providers for written evidence of where servers, replicas, backups and logs are located, and their staff-access terms (D-00). Record the replies in DECISIONS.md.
 - [ ] 2.13 `[OWNER]` Approve or adjust the hosting plan and the security baseline (D-49 staff MFA).

@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M2 — Hosting and security foundation (M1 decisions recorded 2026-11-10; M1 open items continue in parallel)
-- **Current task:** 2.9 — CI workflow on GitHub (also the place to run the Docker-based portability check, 2.10)
+- **Current task:** 2.10 — full self-hosted Supabase Docker Compose run (in CI), then 2.11 hosting plan document
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
