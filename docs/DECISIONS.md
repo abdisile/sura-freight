@@ -34,7 +34,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 | D-14 | Vehicles per driver account | Owner | M3 | OPEN |
 | D-15 | Driver approval checks | Owner | M3 | OPEN |
 | D-16 | Units for weight, dimensions, mileage | Owner | M3 | OPEN |
-| D-17 | Map provider and location capture | Owner + You | M3 | OPEN |
+| D-17 | Map provider and location capture | Owner + You | M3 | APPROVED 2026-11-14: as suggested (tile provider follows D-50) |
 | D-18 | Collection window rules | Owner | M3 | OPEN |
 | D-19 | Permitted and restricted cargo; handling, loading, insurance | Owner + Legal | M3 (fields), M8 (launch) | OPEN |
 | D-20 | Cargo documents required at checkpoints | Owner + Legal | M6, M8 | OPEN |
@@ -76,7 +76,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 | D-56 | Automatic payment integration (later) | Owner | Post-launch | OPEN |
 | D-57 | Production hosting for the Next.js website | Owner + You | M8 | OPEN |
 | D-58 | Order of building: apps before customer/driver website screens | You | M3–M7 | APPROVED 2026-11-12 |
-| D-59 | Is a goods receipt required for every shipment request? | Owner | M3 (config), M4 (enforced) | OPEN |
+| D-59 | Is a goods receipt required for every shipment request? | Owner | M3 | APPROVED 2026-11-14: no, optional |
 
 ---
 
@@ -219,7 +219,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Source:** Page 3 ("Google Maps links or map pins", "do not assume a URL automatically gives usable coordinates"), page 6.
 - **Why it matters:** Google Maps (and most tile providers) send user locations abroad (D-50). A map pin picker needs a tile provider; tracking display needs one too.
 - **Suggested default:** Store both the pasted maps link and explicit latitude/longitude. Coordinates come from (1) the device "use my location" button (expo-location, no external service), (2) a pin picker, or (3) manual entry. Links are parsed only for an obvious `@lat,lng`/`q=lat,lng` pattern and are otherwise flagged "coordinates missing" for admin review. Choose the tile provider after D-50; options include self-hosted OpenStreetMap tiles in Ethiopia.
-- **Meanwhile:** No map tiles in M3. The pin picker is a `PLACEHOLDER(D-17)`.
+- **APPROVED 2026-11-14:** as suggested. Places are captured with the maps link, "use my location" and typed coordinates; links give coordinates only when they plainly contain them, otherwise "coordinates missing" for staff. The map pin picker and any map display wait for the tile provider, which is chosen under D-50 (preferably self-hosted OpenStreetMap tiles in Ethiopia, so locations do not leave the country). Until then the pin picker stays `PLACEHOLDER(D-17)`.
 
 ### D-18 Collection window rules
 - **Source:** Page 3.
@@ -428,4 +428,4 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Source:** Page 3 lists a goods receipt upload but does not say whether every request must have one.
 - **Why it matters:** If required, staff cannot publish a job without it, and customers without a receipt cannot book.
 - **Suggested default:** Optional for the customer; staff ask for it during review when the cargo needs it.
-- **Meanwhile:** `config: shipments.goods_receipt_required = false`. Files are uploaded right after the request is created (they need its id), so the rule is enforced when staff publish the job (M4), not at submission.
+- **APPROVED 2026-11-14:** no. The goods receipt stays optional for the customer (`shipments.goods_receipt_required = false`); staff can ask for one during review. The setting remains so this can be changed later without a release.

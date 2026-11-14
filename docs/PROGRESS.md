@@ -18,6 +18,10 @@
 
 ## Log
 
+### 2026-11-14 — Decisions
+- D-59 approved: the goods receipt stays optional (as built).
+- D-17 approved as suggested: maps link, "use my location" and typed coordinates now; the map pin picker waits for the tile provider chosen under D-50.
+
 ### 2026-11-14 — Fix: document links on self-hosted Supabase (found by the GitHub checks)
 - The document-url function returned a full link built from its own Supabase address. Inside a self-hosted stack (and the local test stack) that address is internal (`http://kong:8000`, `http://api-gw:8000`), so no browser could open it; on Supabase cloud it happened to work. The function now returns only the link's path, and the website puts its own Supabase address in front. Found by CI and the Portability workflow, which run the API tests on self-hosted Supabase.
 
