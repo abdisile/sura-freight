@@ -44,7 +44,7 @@ function fakePhone() {
 
 /**
  * Creates a fake confirmed user through the Auth admin API (no email is sent) and signs them in.
- * Admins are created as customers and promoted, the same way scripts/create-admin.ts will do it.
+ * Admins are created the same way scripts/create-admin.mjs does it.
  */
 export async function createTestUser(
   role: Role,
@@ -54,28 +54,30 @@ export async function createTestUser(
   const password = randomBytes(18).toString('base64url');
   const phone = role === 'admin' ? null : fakePhone();
 
+  if (role === 'admin') {
+    const { error: pendingError } = await serviceClient.from('pending_admins').upsert({ email });
+    if (pendingError) throw new Error(`pending admin failed: ${pendingError.message}`);
+  }
   const { data, error } = await serviceClient.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
     user_metadata: {
-      role: role === 'admin' ? 'customer' : role,
-      phone: phone ?? fakePhone(),
+      role: role === 'admin' ? undefined : role,
+      phone: phone ?? undefined,
       full_name: options.fullName ?? `Fake ${role}`,
     },
+    // Admins are created exactly like scripts/create-admin.mjs does it: a server-only marker.
+    app_metadata: role === 'admin' ? { freight_role: 'admin' } : undefined,
   });
   if (error || !data.user) throw new Error(`createUser failed: ${error?.message}`);
   const id = data.user.id;
   created.push(id);
 
-  if (role === 'admin') {
-    const { error: promoteError } = await serviceClient.from('profiles').update({ role: 'admin', phone: null }).eq('id', id);
-    if (promoteError) throw new Error(`promote admin failed: ${promoteError.message}`);
-    if (options.permissions?.length) {
-      const rows = options.permissions.map((permission) => ({ user_id: id, permission }));
-      const { error: permError } = await serviceClient.from('staff_permissions').insert(rows);
-      if (permError) throw new Error(`grant permissions failed: ${permError.message}`);
-    }
+  if (role === 'admin' && options.permissions?.length) {
+    const rows = options.permissions.map((permission) => ({ user_id: id, permission }));
+    const { error: permError } = await serviceClient.from('staff_permissions').insert(rows);
+    if (permError) throw new Error(`grant permissions failed: ${permError.message}`);
   }
 
   const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, noSession);

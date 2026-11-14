@@ -2,7 +2,10 @@
 -- All users are fake and the transaction is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(23);
+
+-- The phone rule is checked at commit; check it per statement inside this test.
+set constraints profiles_phone_required immediate;
 
 -- Fake users ---------------------------------------------------------------
 insert into auth.users (id, email, aud, role, raw_user_meta_data) values
@@ -31,6 +34,18 @@ select throws_ok(
      values ('00000000-0000-0000-0000-0000000000e1', 'dup@example.test', 'authenticated', 'authenticated',
              '{"role":"customer","phone":"+251900000001"}') $$,
   '23505', null, 'a phone number can belong to only one account');
+
+-- 21–23: admins come only from the service-role staff list (scripts/create-admin.mjs)
+insert into public.pending_admins (email) values ('admin.f@example.test');
+insert into auth.users (id, email, aud, role, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000f1', 'admin.f@example.test', 'authenticated', 'authenticated',
+   '{"full_name":"Fake Admin F","role":"customer"}');
+select is((select role::text from public.profiles where id = '00000000-0000-0000-0000-0000000000f1'), 'admin',
+  'an email on the staff list becomes an admin account');
+select is((select phone from public.profiles where id = '00000000-0000-0000-0000-0000000000f1'), null,
+  'admins get no phone (no phone sign-in for admins)');
+select is((select role::text from public.profiles where id = '00000000-0000-0000-0000-0000000000a1'), 'customer',
+  'asking for admin in client-controlled metadata still creates a customer');
 
 -- Promote C to admin the way scripts/create-admin.ts will (service-side, not via the API).
 update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000000c1';
