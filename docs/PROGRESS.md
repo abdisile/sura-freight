@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.6 — storage buckets, driver documents table and storage access rules
+- **Current task:** 3.7 — upload module (retries, resumable uploads) and the driver documents screen (3.8)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,12 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.6
+- Migration `20261114083355_storage_and_driver_documents.sql`: five private buckets (driver-documents, shipment-photos, goods-receipts, payment-proofs, delivery-evidence), each limited to 10 MB and to JPEG/PNG/WebP (plus PDF for documents, receipts and payment proofs). No public links.
+- `driver_documents` table (licence, health certificate, vehicle registration, other; status pending review / approved / rejected; expiry date). Rows are added only by `driver_add_document()`, which checks that the file really exists in the driver's own folder and takes its type and size from Storage, not from the app. Audited.
+- Storage rules: a driver uploads only into their own folder and only while their registration is editable; a recorded document cannot be deleted. Staff see the document list but open files only through the audited document-url function (task 3.9). `document_access_log` is ready for it.
+- Tests: 10 database checks (003_storage.sql), 9 API tests (storage.test.ts), including other drivers, customers and anonymous visitors being refused, no public link, wrong file type refused.
 
 ### 2026-11-14 — Fix: email confirmation link (your report)
 - The confirmation itself worked; the link then opened the project's default Site URL (`http://localhost:3000`), which a phone cannot load. Now the link opens `/<lang>/auth/confirmed` on the website at `PUBLIC_SITE_URL` (dev: this computer's Wi-Fi address), which says "confirmed, sign in in the app" or explains an expired link.
