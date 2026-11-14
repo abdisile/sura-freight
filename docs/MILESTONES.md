@@ -109,7 +109,7 @@ D-00 (plan only, not the build), D-03, D-52.
 - [x] 3.12 `[CODE]` Customer request form part 1: goods (description, category, weight + unit, dimensions, quantity, photos).
 - [x] 3.13 `[CODE]` Customer request form part 2: pickup and delivery (maps link, use my location, lat/lng; pin picker placeholder per D-17), directions/landmarks, coords-missing flag, preferred date/window (D-18), handling notes, goods receipt, entitlement confirmation, review and submit.
 - [x] 3.14 `[CODE]` Customer booking list + booking detail (status and timeline only) + support screen placeholder (D-46).
-- [ ] 3.15 `[CODE]` API security tests for M3 (see Done when). Run the portability check on self-hosted Docker.
+- [x] 3.15 `[CODE]` API security tests for M3 (see Done when). Run the portability check on self-hosted Docker.
 - [ ] 3.16 `[YOU]` Hands-on test on web and one phone using the steps in the milestone summary.
 
 ### Done when

@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.15 — M3 security tests and portability check; then 3.16 (your hands-on test)
+- **Current task:** 3.16 — your hands-on test of milestone 3 (steps in the M3 summary)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,11 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.15
+- `tests/api/m3-security.test.ts`: a signed link works, then really stops working after it expires; an upload interrupted after its first 6 MB chunk resumes from there (only the remaining ~1 MB is sent) and the whole file passes the server check.
+- The other "Done when" checks already run with their features: customers cannot read other customers' shipments, files or profiles (shipments, foundation); drivers get zero rows from shipments and cannot read other drivers' documents, profiles or vehicles, or approve themselves (shipments, drivers, storage); validation in app and server with translated errors (unit + API); no file reachable without a valid signed link, health-certificate access logged, admin actions without MFA refused (storage, driver-review, foundation).
+- Portability: migrations and API tests run on self-hosted Supabase in the Portability GitHub workflow on every push.
 
 ### 2026-11-14 — M3 tasks 3.12, 3.13, 3.14 (mobile)
 - **New request** tab, 5 steps with a progress bar: (1) goods: description, type (restricted types are not offered), weight in kg or tonnes, number of items, optional size, up to 8 photos; (2) pickup and (3) delivery: region, town, directions and landmarks, optional maps link, "Use my location" (asks permission only when tapped; foreground only) or typed coordinates; (4) preferred date (at least 24 h ahead) and morning / afternoon / any time, handling notes, "this is a preference" note; (5) optional goods receipt (photo or PDF), a summary with Edit links, the entitlement confirmation, Send.
