@@ -70,14 +70,17 @@ export default function RootLayout() {
  */
 function RootNavigator({ background }: { background: string }) {
   const { status, profile, profileError } = useAuth();
-  const signedIn = status === 'signedIn';
+  // For navigation, someone counts as signed in only once their role is known. Otherwise, in the
+  // moment between sign-in and the profile arriving, no area would be open and the router would
+  // jump to the only unguarded screen (reset-password) and stay there.
+  const signedIn = status === 'signedIn' && !!profile;
   const role = profile?.role;
   // Keep the splash up until we know which area to open.
-  const ready = status !== 'loading' && (!signedIn || !!profile || profileError);
+  const ready = status !== 'loading' && (status !== 'signedIn' || !!profile || profileError);
 
   return (
     <>
-      {signedIn && !profile && profileError ? (
+      {status === 'signedIn' && !profile && profileError ? (
         <AccountProblem />
       ) : (
         <Stack
@@ -99,6 +102,8 @@ function RootNavigator({ background }: { background: string }) {
           </Stack.Protected>
           <Stack.Protected guard={signedIn && role === 'driver'}>
             <Stack.Screen name="driver" options={{ animation: 'fade' }} />
+            <Stack.Screen name="driver-details" />
+            <Stack.Screen name="driver-vehicle" />
           </Stack.Protected>
           <Stack.Protected guard={signedIn && role === 'admin'}>
             <Stack.Screen name="admin-on-web" options={{ animation: 'fade' }} />

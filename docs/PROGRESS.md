@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.4/3.5 — driver registration and vehicle screens in the app
+- **Current task:** 3.6 — storage buckets, driver documents table and storage access rules
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,13 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 tasks 3.4 and 3.5 (mobile)
+- Driver Status tab is now the registration checklist: status card (draft, under review, changes requested with the team's note, approved, paused, not approved), steps (details, vehicle, documents "coming soon"), Submit for review.
+- Details form: licence number, expiry (phone's own date picker), years of experience, freight experience, regions (chips, 14 regions), routes, emergency contact. Vehicle form: type, brand, model, plate, capacity in kg or tonnes (stored as kg), cargo space in cm, mileage in km or miles.
+- Shared zod rules + 9 new unit tests; all text in en/om/am (om/am drafts for review).
+- Bug found by the browser check and fixed: right after sign-in the app could jump to the reset-password screen (no role area open until the profile loaded). Navigation now switches only once the role is known.
+- Checked end to end on the app's web preview with a fake driver: sign-in, checklist, field errors, vehicle saved, submit, "Under review", details locked.
 
 ### 2026-11-14 — M3 task 3.3
 - Migration `20261114080908_drivers_and_vehicles.sql` (+ fix `20261114081039`): `regions` (14 Ethiopian regions and chartered cities), `vehicle_categories` (small van, medium truck, lorry, other), `driver_profiles` (created automatically as a draft for every driver), `vehicles` (plate stored normalised and unique, capacity > 0, limit per driver from settings), `driver_submit_for_review()` RPC (checks completeness, locks details while pending, audited).

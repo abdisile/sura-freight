@@ -224,7 +224,16 @@
     "unknown": "Something went wrong. Please try again.",
     "notConfigured": "The app is not connected to the server yet.",
     "emailNotAuthorized": "This test server can't send email to that address yet. Use an approved address or ask the team.",
-    "invalidPhoneCredentials": "Phone number or password is incorrect."
+    "invalidPhoneCredentials": "Phone number or password is incorrect.",
+    "numberInvalid": "Enter a number.",
+    "mustBePositive": "Must be more than 0.",
+    "dateInPast": "This date has already passed.",
+    "plateInvalid": "Use letters, numbers and dashes only, for example AA 3 12345.",
+    "plateTaken": "This number plate is already registered.",
+    "tooLong": "This is too long.",
+    "chooseOne": "Choose at least one.",
+    "phoneAnyInvalid": "Enter a phone number with country code, e.g. +251 91 123 4567.",
+    "tooLarge": "This number is too large."
   },
   "onboarding": {
     "s1Title": "Send goods anywhere in Ethiopia",
@@ -240,5 +249,104 @@
     "loadingAccount": "Loading your account…",
     "accountLoadFailed": "We couldn't load your account.",
     "retry": "Try again"
+  },
+  "driver": {
+    "status": {
+      "draft": "Finish your registration",
+      "pending": "Under review",
+      "changes_requested": "Changes requested",
+      "approved": "Approved",
+      "suspended": "Paused",
+      "rejected": "Not approved"
+    },
+    "statusBody": {
+      "draft": "Complete the steps below, then submit. Our team checks every driver before they can bid on jobs.",
+      "pending": "Thanks! Our team is checking your details. We'll let you know when you can start bidding.",
+      "changes_requested": "Our team asked for changes. Update your details and submit again.",
+      "approved": "You can now see and bid on jobs.",
+      "suspended": "Your account is paused. Please contact support.",
+      "rejected": "Your registration was not approved. Please contact support."
+    },
+    "reviewNote": "Note from our team",
+    "steps": {
+      "details": "Your details",
+      "detailsHint": "Licence, experience, regions, emergency contact",
+      "vehicle": "Your vehicle",
+      "vehicleHint": "Type, number plate, capacity",
+      "documents": "Documents",
+      "documentsHint": "Driving licence and health certificate"
+    },
+    "stepDone": "Done",
+    "stepTodo": "To do",
+    "stepSoon": "Coming soon",
+    "submit": "Submit for review",
+    "submitted": "Submitted for review.",
+    "incomplete": "Please complete: {{items}}",
+    "missing": {
+      "licence_number": "licence number",
+      "licence_expiry": "a valid licence expiry date",
+      "driving_experience_years": "years of experience",
+      "familiar_regions": "regions",
+      "emergency_contact": "emergency contact",
+      "vehicle": "your vehicle"
+    },
+    "details": {
+      "title": "Your details",
+      "licenceNumber": "Driving licence number",
+      "licenceExpiry": "Licence expiry date",
+      "experienceYears": "Years of driving experience",
+      "freightExperience": "Previous freight experience",
+      "freightExperienceHint": "For example: goods you carried, companies, routes",
+      "regions": "Regions you know well",
+      "routes": "Routes you know (optional)",
+      "emergencyTitle": "Emergency contact",
+      "emergencyName": "Name",
+      "emergencyRelationship": "Relationship",
+      "emergencyPhone": "Phone number",
+      "save": "Save",
+      "saved": "Saved",
+      "selectDate": "Select a date",
+      "locked": "Your details are being reviewed and cannot be changed right now."
+    },
+    "vehicle": {
+      "title": "Your vehicle",
+      "category": "Vehicle type",
+      "brand": "Brand",
+      "model": "Model",
+      "plate": "Number plate",
+      "plateHint": "For example AA 3 12345",
+      "capacity": "Load capacity",
+      "unitKg": "kg",
+      "unitTonnes": "tonnes",
+      "dimensions": "Cargo space (optional)",
+      "length": "Length (cm)",
+      "width": "Width (cm)",
+      "height": "Height (cm)",
+      "odometer": "Current mileage",
+      "unitKm": "km",
+      "unitMi": "miles"
+    }
+  },
+  "region": {
+    "addis_ababa": "Addis Ababa",
+    "afar": "Afar",
+    "amhara": "Amhara",
+    "benishangul_gumuz": "Benishangul-Gumuz",
+    "central_ethiopia": "Central Ethiopia",
+    "dire_dawa": "Dire Dawa",
+    "gambela": "Gambela",
+    "harari": "Harari",
+    "oromia": "Oromia",
+    "sidama": "Sidama",
+    "somali": "Somali",
+    "south_ethiopia": "South Ethiopia",
+    "south_west_ethiopia": "South West Ethiopia",
+    "tigray": "Tigray"
+  },
+  "vehicleCategory": {
+    "small_van": "Small van",
+    "medium_truck": "Medium truck",
+    "lorry": "Lorry",
+    "other": "Other"
   }
 }

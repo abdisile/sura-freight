@@ -224,7 +224,16 @@
     "unknown": "Rakkoon uumameera. Maaloo irra deebi'ii yaali.",
     "notConfigured": "Appiin ammaaf tajaajila waliin hin walqunnamne.",
     "emailNotAuthorized": "Tajaajilli qorannoo kun ammaaf teessoo kanatti imeelii erguu hin danda'u. Teessoo hayyamame fayyadami ykn garee gaafadhu.",
-    "invalidPhoneCredentials": "Lakkoofsi bilbilaa ykn jechi icciitii sirrii miti."
+    "invalidPhoneCredentials": "Lakkoofsi bilbilaa ykn jechi icciitii sirrii miti.",
+    "numberInvalid": "Lakkoofsa galchi.",
+    "mustBePositive": "0 caaluu qaba.",
+    "dateInPast": "Guyyaan kun darbeera.",
+    "plateInvalid": "Qubee, lakkoofsaa fi sarara qofa fayyadami, fkn. AA 3 12345.",
+    "plateTaken": "Lakkoofsi gabatee kun duraan galmaa'eera.",
+    "tooLong": "Kun baay'ee dheeraadha.",
+    "chooseOne": "Yoo xiqqaate tokko filadhu.",
+    "phoneAnyInvalid": "Lakkoofsa bilbilaa koodii biyyaa waliin galchi, fkn. +251 91 123 4567.",
+    "tooLarge": "Lakkoofsi kun baay'ee guddaadha."
   },
   "onboarding": {
     "s1Title": "Meeshaa Itoophiyaa keessatti bakka barbaadde ergi",
@@ -240,5 +249,104 @@
     "loadingAccount": "Herregni kee fe'amaa jira…",
     "accountLoadFailed": "Herrega kee fe'uu hin dandeenye.",
     "retry": "Irra deebi'ii yaali"
+  },
+  "driver": {
+    "status": {
+      "draft": "Galmee kee xumuri",
+      "pending": "Madaallii irra jira",
+      "changes_requested": "Sirreeffamni gaafatameera",
+      "approved": "Mirkanaa'eera",
+      "suspended": "Dhaabbateera",
+      "rejected": "Hin mirkanoofne"
+    },
+    "statusBody": {
+      "draft": "Tarkaanfiiwwan armaan gadii xumuriitii galchi. Gareen keenya konkolaachisaa hunda osoo gatii hin dhiyeessin dura ni qorata.",
+      "pending": "Galatoomi! Gareen keenya odeeffannoo kee qorachaa jira. Yeroo gatii dhiyeessuu dandeessu sitti beeksifna.",
+      "changes_requested": "Gareen keenya sirreeffama gaafateera. Odeeffannoo kee sirreessiitii irra deebi'ii galchi.",
+      "approved": "Amma hojiiwwan arguu fi gatii dhiyeessuu dandeessa.",
+      "suspended": "Herregni kee dhaabbateera. Maaloo deeggarsa qunnami.",
+      "rejected": "Galmeen kee hin mirkanoofne. Maaloo deeggarsa qunnami."
+    },
+    "reviewNote": "Yaadannoo garee keenyaa",
+    "steps": {
+      "details": "Odeeffannoo kee",
+      "detailsHint": "Hayyama konkolaachisuu, muuxannoo, naannolee, nama yeroo rakkoo",
+      "vehicle": "Konkolaataa kee",
+      "vehicleHint": "Gosa, lakkoofsa gabatee, dandeettii baachuu",
+      "documents": "Ragaalee",
+      "documentsHint": "Hayyama konkolaachisuu fi ragaa fayyaa"
+    },
+    "stepDone": "Xumurameera",
+    "stepTodo": "Hafeera",
+    "stepSoon": "Dhiyootti",
+    "submit": "Madaalliif galchi",
+    "submitted": "Madaalliif galfameera.",
+    "incomplete": "Maaloo xumuri: {{items}}",
+    "missing": {
+      "licence_number": "lakkoofsa hayyamaa",
+      "licence_expiry": "guyyaa dhumaa hayyamaa sirrii",
+      "driving_experience_years": "waggoota muuxannoo",
+      "familiar_regions": "naannolee",
+      "emergency_contact": "nama yeroo rakkoo",
+      "vehicle": "konkolaataa kee"
+    },
+    "details": {
+      "title": "Odeeffannoo kee",
+      "licenceNumber": "Lakkoofsa hayyama konkolaachisuu",
+      "licenceExpiry": "Guyyaa hayyamni itti dhumu",
+      "experienceYears": "Waggoota muuxannoo konkolaachisuu",
+      "freightExperience": "Muuxannoo fe'umsaa duraanii",
+      "freightExperienceHint": "Fakkeenyaaf: meeshaalee baatte, dhaabbilee, karaalee",
+      "regions": "Naannolee sirriitti beektu",
+      "routes": "Karaalee beektu (dirqama miti)",
+      "emergencyTitle": "Nama yeroo rakkoo",
+      "emergencyName": "Maqaa",
+      "emergencyRelationship": "Hariiroo",
+      "emergencyPhone": "Lakkoofsa bilbilaa",
+      "save": "Olkaa'i",
+      "saved": "Olkaa'ameera",
+      "selectDate": "Guyyaa filadhu",
+      "locked": "Odeeffannoon kee madaalamaa jira; amma jijjiiramuu hin danda'u."
+    },
+    "vehicle": {
+      "title": "Konkolaataa kee",
+      "category": "Gosa konkolaataa",
+      "brand": "Maqaa daldalaa",
+      "model": "Moodeela",
+      "plate": "Lakkoofsa gabatee",
+      "plateHint": "Fakkeenyaaf AA 3 12345",
+      "capacity": "Dandeettii baachuu",
+      "unitKg": "kg",
+      "unitTonnes": "toonii",
+      "dimensions": "Bakka fe'umsaa (dirqama miti)",
+      "length": "Dheerina (cm)",
+      "width": "Bal'ina (cm)",
+      "height": "Ol-dheerina (cm)",
+      "odometer": "Kiloomeetira ammaa",
+      "unitKm": "km",
+      "unitMi": "maayilii"
+    }
+  },
+  "region": {
+    "addis_ababa": "Finfinnee",
+    "afar": "Affaar",
+    "amhara": "Amaaraa",
+    "benishangul_gumuz": "Beenishaangul Gumuz",
+    "central_ethiopia": "Itoophiyaa Giddugaleessaa",
+    "dire_dawa": "Dirre Dhawaa",
+    "gambela": "Gaambeellaa",
+    "harari": "Hararii",
+    "oromia": "Oromiyaa",
+    "sidama": "Sidaamaa",
+    "somali": "Somaalee",
+    "south_ethiopia": "Itoophiyaa Kibbaa",
+    "south_west_ethiopia": "Itoophiyaa Kibba Lixaa",
+    "tigray": "Tigraay"
+  },
+  "vehicleCategory": {
+    "small_van": "Konkolaataa xiqqaa (vaanii)",
+    "medium_truck": "Konkolaataa fe'umsaa giddu-galeessaa",
+    "lorry": "Loorii",
+    "other": "Kan biraa"
   }
 }

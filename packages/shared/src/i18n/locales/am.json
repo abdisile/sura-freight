@@ -224,7 +224,16 @@
     "unknown": "የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
     "notConfigured": "መተግበሪያው ገና ከአገልጋዩ ጋር አልተገናኘም።",
     "emailNotAuthorized": "ይህ የሙከራ አገልጋይ ወደዚህ አድራሻ ገና ኢሜይል መላክ አይችልም። የተፈቀደ አድራሻ ይጠቀሙ ወይም ቡድኑን ይጠይቁ።",
-    "invalidPhoneCredentials": "ስልክ ቁጥር ወይም የይለፍ ቃል ትክክል አይደለም።"
+    "invalidPhoneCredentials": "ስልክ ቁጥር ወይም የይለፍ ቃል ትክክል አይደለም።",
+    "numberInvalid": "ቁጥር ያስገቡ።",
+    "mustBePositive": "ከ0 በላይ መሆን አለበት።",
+    "dateInPast": "ይህ ቀን አልፏል።",
+    "plateInvalid": "ፊደላት፣ ቁጥሮችና ሰረዝ ብቻ ይጠቀሙ፤ ለምሳሌ AA 3 12345።",
+    "plateTaken": "ይህ የሰሌዳ ቁጥር አስቀድሞ ተመዝግቧል።",
+    "tooLong": "ይህ በጣም ረጅም ነው።",
+    "chooseOne": "ቢያንስ አንዱን ይምረጡ።",
+    "phoneAnyInvalid": "ስልክ ቁጥር ከአገር ኮድ ጋር ያስገቡ፤ ለምሳሌ +251 91 123 4567።",
+    "tooLarge": "ይህ ቁጥር በጣም ትልቅ ነው።"
   },
   "onboarding": {
     "s1Title": "ዕቃዎን በመላው ኢትዮጵያ ይላኩ",
@@ -240,5 +249,104 @@
     "loadingAccount": "መለያዎ በመጫን ላይ…",
     "accountLoadFailed": "መለያዎን መጫን አልቻልንም።",
     "retry": "እንደገና ይሞክሩ"
+  },
+  "driver": {
+    "status": {
+      "draft": "ምዝገባዎን ያጠናቅቁ",
+      "pending": "በግምገማ ላይ",
+      "changes_requested": "ማስተካከያ ተጠይቋል",
+      "approved": "ጸድቋል",
+      "suspended": "ታግዷል",
+      "rejected": "አልጸደቀም"
+    },
+    "statusBody": {
+      "draft": "ከታች ያሉትን ደረጃዎች ያጠናቅቁ፣ ከዚያም ያስገቡ። ቡድናችን እያንዳንዱን አሽከርካሪ ዋጋ ከማቅረቡ በፊት ይመረምራል።",
+      "pending": "እናመሰግናለን! ቡድናችን ዝርዝሮችዎን እየመረመረ ነው። ዋጋ ማቅረብ ሲችሉ እናሳውቅዎታለን።",
+      "changes_requested": "ቡድናችን ማስተካከያ ጠይቋል። ዝርዝሮችዎን አስተካክለው እንደገና ያስገቡ።",
+      "approved": "አሁን ሥራዎችን ማየትና ዋጋ ማቅረብ ይችላሉ።",
+      "suspended": "መለያዎ ታግዷል። እባክዎ ድጋፍን ያግኙ።",
+      "rejected": "ምዝገባዎ አልጸደቀም። እባክዎ ድጋፍን ያግኙ።"
+    },
+    "reviewNote": "ከቡድናችን የተሰጠ ማስታወሻ",
+    "steps": {
+      "details": "የእርስዎ ዝርዝሮች",
+      "detailsHint": "መንጃ ፈቃድ፣ ልምድ፣ ክልሎች፣ የአደጋ ጊዜ ተጠሪ",
+      "vehicle": "ተሽከርካሪዎ",
+      "vehicleHint": "አይነት፣ የሰሌዳ ቁጥር፣ የመጫን አቅም",
+      "documents": "ሰነዶች",
+      "documentsHint": "መንጃ ፈቃድ እና የጤና ምስክር ወረቀት"
+    },
+    "stepDone": "ተጠናቋል",
+    "stepTodo": "ይቀራል",
+    "stepSoon": "በቅርቡ",
+    "submit": "ለግምገማ አስገባ",
+    "submitted": "ለግምገማ ገብቷል።",
+    "incomplete": "እባክዎ ያጠናቅቁ፦ {{items}}",
+    "missing": {
+      "licence_number": "የመንጃ ፈቃድ ቁጥር",
+      "licence_expiry": "ትክክለኛ የመንጃ ፈቃድ ማብቂያ ቀን",
+      "driving_experience_years": "የልምድ ዓመታት",
+      "familiar_regions": "ክልሎች",
+      "emergency_contact": "የአደጋ ጊዜ ተጠሪ",
+      "vehicle": "ተሽከርካሪዎ"
+    },
+    "details": {
+      "title": "የእርስዎ ዝርዝሮች",
+      "licenceNumber": "የመንጃ ፈቃድ ቁጥር",
+      "licenceExpiry": "የመንጃ ፈቃድ ማብቂያ ቀን",
+      "experienceYears": "የማሽከርከር ልምድ (ዓመታት)",
+      "freightExperience": "ቀደም ሲል የጭነት ልምድ",
+      "freightExperienceHint": "ለምሳሌ፦ የጫኗቸው ዕቃዎች፣ ድርጅቶች፣ መስመሮች",
+      "regions": "በደንብ የሚያውቋቸው ክልሎች",
+      "routes": "የሚያውቋቸው መስመሮች (አማራጭ)",
+      "emergencyTitle": "የአደጋ ጊዜ ተጠሪ",
+      "emergencyName": "ስም",
+      "emergencyRelationship": "ዝምድና",
+      "emergencyPhone": "ስልክ ቁጥር",
+      "save": "አስቀምጥ",
+      "saved": "ተቀምጧል",
+      "selectDate": "ቀን ይምረጡ",
+      "locked": "ዝርዝሮችዎ በግምገማ ላይ ስለሆኑ አሁን መቀየር አይቻልም።"
+    },
+    "vehicle": {
+      "title": "ተሽከርካሪዎ",
+      "category": "የተሽከርካሪ አይነት",
+      "brand": "ምርት",
+      "model": "ሞዴል",
+      "plate": "የሰሌዳ ቁጥር",
+      "plateHint": "ለምሳሌ AA 3 12345",
+      "capacity": "የመጫን አቅም",
+      "unitKg": "ኪ.ግ",
+      "unitTonnes": "ቶን",
+      "dimensions": "የጭነት ቦታ (አማራጭ)",
+      "length": "ርዝመት (ሴ.ሜ)",
+      "width": "ስፋት (ሴ.ሜ)",
+      "height": "ቁመት (ሴ.ሜ)",
+      "odometer": "አሁን ያለው ኪሎሜትር",
+      "unitKm": "ኪ.ሜ",
+      "unitMi": "ማይል"
+    }
+  },
+  "region": {
+    "addis_ababa": "አዲስ አበባ",
+    "afar": "አፋር",
+    "amhara": "አማራ",
+    "benishangul_gumuz": "ቤኒሻንጉል ጉሙዝ",
+    "central_ethiopia": "ማዕከላዊ ኢትዮጵያ",
+    "dire_dawa": "ድሬዳዋ",
+    "gambela": "ጋምቤላ",
+    "harari": "ሐረሪ",
+    "oromia": "ኦሮሚያ",
+    "sidama": "ሲዳማ",
+    "somali": "ሶማሌ",
+    "south_ethiopia": "ደቡብ ኢትዮጵያ",
+    "south_west_ethiopia": "ደቡብ ምዕራብ ኢትዮጵያ",
+    "tigray": "ትግራይ"
+  },
+  "vehicleCategory": {
+    "small_van": "ትንሽ ቫን",
+    "medium_truck": "መካከለኛ የጭነት መኪና",
+    "lorry": "ከባድ የጭነት መኪና",
+    "other": "ሌላ"
   }
 }

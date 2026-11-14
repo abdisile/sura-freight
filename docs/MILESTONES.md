@@ -98,8 +98,8 @@ D-00 (plan only, not the build), D-03, D-52.
 - [x] 3.1a `[CODE]` `phone-sign-in` Edge Function (phone + password → session; identical errors for unknown phone or wrong password; rate limit) + phone sign-in in the mobile app + API tests (D-05).
 - [x] 3.2 `[CODE]` `scripts/create-admin.ts` (local, service role). Admin TOTP MFA enrolment screen. `app.is_admin()` requires `aal2` (D-49). Tests.
 - [x] 3.3 `[CODE]` Migration: `driver_profiles`, `vehicle_categories`, `vehicles` + RLS + column grants + pgTAP tests.
-- [ ] 3.4 `[CODE]` Driver registration form (personal, emergency contact, experience, regions) with zod validation and i18n errors.
-- [ ] 3.5 `[CODE]` Vehicle form (category, brand, model, plate, capacity with kg/t, cargo dimensions, odometer + unit) with positive-capacity validation.
+- [x] 3.4 `[CODE]` Driver registration form (personal, emergency contact, experience, regions) with zod validation and i18n errors.
+- [x] 3.5 `[CODE]` Vehicle form (category, brand, model, plate, capacity with kg/t, cargo dimensions, odometer + unit) with positive-capacity validation.
 - [ ] 3.6 `[CODE]` Migration: storage buckets (all five, private, size/mime limits) + `driver_documents` + storage policies + `document_access_log`. Tests for public URL denial.
 - [ ] 3.7 `[CODE]` Shared upload module: client type/size check, resumable upload with retry and resume, progress, `upload-finalise` Edge Function (magic bytes; scanning hook behind D-12).
 - [ ] 3.8 `[CODE]` Driver documents screen (licence, health certificate, vehicle registration, expiry dates) + driver approval-status screen.
