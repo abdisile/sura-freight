@@ -153,6 +153,8 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Built 2026-11-12 (M3.1a):** `supabase/functions/phone-sign-in`. Failed attempts are limited to 5 per phone number and 20 per network address per 15 minutes (`app_settings`, adjustable). Admin accounts cannot sign in by phone.
 - **To check before launch (M8):** the per-address limit trusts the first `X-Forwarded-For` value. On Supabase cloud and behind our own proxy this must be the real caller's address, otherwise an attacker could vary it. The per-phone limit does not depend on it. Also confirm that Supabase Auth's own per-address sign-in limit sees the caller's address, not the function's (load test).
 
+- **Development setting (your choice, 2026-11-14):** email confirmation is **off** on the dev project, so sign-ups log straight in. **It must be on in production** (checked at M8; the self-hosted overlay keeps Supabase's default `ENABLE_EMAIL_AUTOCONFIRM=false`). The confirmation page `/<lang>/auth/confirmed` is ready for when it is on.
+
 ### D-05a Phone number verification by SMS
 - **Question:** Must phone numbers be verified with an SMS code before launch?
 - **Why it matters:** Without it, a wrong or someone else's phone number can be registered, and support staff may call the wrong person.

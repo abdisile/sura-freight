@@ -20,6 +20,7 @@
 
 ### 2026-11-14 — Fix: email confirmation link (your report)
 - The confirmation itself worked; the link then opened the project's default Site URL (`http://localhost:3000`), which a phone cannot load. Now the link opens `/<lang>/auth/confirmed` on the website at `PUBLIC_SITE_URL` (dev: this computer's Wi-Fi address), which says "confirmed, sign in in the app" or explains an expired link.
+- Email confirmation turned OFF on the dev project at your request (sign-ups log straight in); must be ON in production (D-05, M8.4).
 - Dev project Auth settings updated through the Management API (same as the dashboard's URL Configuration): Site URL = PUBLIC_SITE_URL; Redirect URLs = PUBLIC_SITE_URL/**, localhost:3000/**, exp://**, freightet://**. Mirrored in supabase/config.toml and documented in README.
 
 ### 2026-11-14 — M3 tasks 3.4 and 3.5 (mobile)
