@@ -21,7 +21,9 @@ async function documentUrl(user: TestUser | null, documentId: string) {
     headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: JSON.stringify({ documentId, purpose: 'driver review' }),
   });
-  return { status: res.status, body: (await res.json()) as { url?: string; expiresIn?: number; mimeType?: string; code?: string } };
+  const body = (await res.json()) as { path?: string; expiresIn?: number; mimeType?: string; code?: string };
+  // The function returns the link's path; like the website, put our own Supabase URL in front.
+  return { status: res.status, body: { ...body, url: body.path ? `${SUPABASE_URL}${body.path}` : undefined } };
 }
 
 const review = (user: TestUser, action: string, note?: string, checklist: Record<string, boolean> = {}) =>

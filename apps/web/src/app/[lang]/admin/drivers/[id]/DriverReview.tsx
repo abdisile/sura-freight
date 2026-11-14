@@ -9,6 +9,7 @@ import { AdminShell } from '@/components/admin/AdminShell';
 import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { createClient } from '@/lib/supabase/client';
+import { SUPABASE_URL } from '@/lib/supabase/env';
 
 type Status = 'draft' | 'pending' | 'changes_requested' | 'approved' | 'suspended' | 'rejected';
 type DocStatus = 'pending_scan' | 'pending_review' | 'approved' | 'rejected';
@@ -106,7 +107,7 @@ export function DriverReview() {
   async function openDocument(doc: DriverDoc) {
     setBusy(`view-${doc.id}`);
     setMessage(null);
-    const { data: result, error } = await createClient().functions.invoke<{ url: string; mimeType: string }>('document-url', {
+    const { data: result, error } = await createClient().functions.invoke<{ path: string; mimeType: string }>('document-url', {
       body: { documentId: doc.id, purpose: 'driver review' },
     });
     setBusy(null);
@@ -114,7 +115,7 @@ export function DriverReview() {
       setMessage({ tone: 'error', text: t('admin.review.errors.viewFailed') });
       return;
     }
-    setViewer({ docId: doc.id, url: result.url, mime: result.mimeType });
+    setViewer({ docId: doc.id, url: `${SUPABASE_URL.replace(/\/+$/, '')}${result.path}`, mime: result.mimeType });
   }
 
   async function reviewDocument(doc: DriverDoc, decision: 'approved' | 'rejected') {

@@ -5,7 +5,9 @@
 // every time. Only then is a signed URL made, valid for storage.signed_url_ttl_s seconds (120).
 //
 // Request:  POST { documentId, purpose? }   (Authorization: Bearer <user token>)
-// Response: 200 { url, mimeType, expiresIn }
+// Response: 200 { path, mimeType, expiresIn }   path = /storage/v1/object/sign/...?token=...; the client
+//           puts its own Supabase URL in front (inside a self-hosted stack the function only knows the
+//           internal address, e.g. http://kong:8000, which no browser can reach).
 //           400 { code: "validation_failed" | "pending_scan" }   401 { code: "not_signed_in" }
 //           403 { code: "not_allowed" }
 import { createClient } from 'npm:@supabase/supabase-js@2';
@@ -64,5 +66,6 @@ Deno.serve(async (req) => {
     console.error('signing failed', signed.error?.message);
     return json(500, { code: 'server_error' });
   }
-  return json(200, { url: signed.data.signedUrl, mimeType: row.mime_type, expiresIn: row.ttl_seconds });
+  const signedUrl = new URL(signed.data.signedUrl);
+  return json(200, { path: `${signedUrl.pathname}${signedUrl.search}`, mimeType: row.mime_type, expiresIn: row.ttl_seconds });
 });

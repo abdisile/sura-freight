@@ -18,6 +18,9 @@
 
 ## Log
 
+### 2026-11-14 — Fix: document links on self-hosted Supabase (found by the GitHub checks)
+- The document-url function returned a full link built from its own Supabase address. Inside a self-hosted stack (and the local test stack) that address is internal (`http://kong:8000`, `http://api-gw:8000`), so no browser could open it; on Supabase cloud it happened to work. The function now returns only the link's path, and the website puts its own Supabase address in front. Found by CI and the Portability workflow, which run the API tests on self-hosted Supabase.
+
 ### 2026-11-14 — M3 task 3.15
 - `tests/api/m3-security.test.ts`: a signed link works, then really stops working after it expires; an upload interrupted after its first 6 MB chunk resumes from there (only the remaining ~1 MB is sent) and the whole file passes the server check.
 - The other "Done when" checks already run with their features: customers cannot read other customers' shipments, files or profiles (shipments, foundation); drivers get zero rows from shipments and cannot read other drivers' documents, profiles or vehicles, or approve themselves (shipments, drivers, storage); validation in app and server with translated errors (unit + API); no file reachable without a valid signed link, health-certificate access logged, admin actions without MFA refused (storage, driver-review, foundation).
