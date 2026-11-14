@@ -206,6 +206,73 @@
       "shipments": "ግምገማ የሚጠብቁ ጥያቄዎች",
       "payments": "የሚረጋገጡ ክፍያዎች",
       "comingIn": "በደረጃ {{milestone}} ይመጣል"
+    },
+    "drivers": {
+      "title": "አሽከርካሪዎች",
+      "subtitle": "ምዝገባዎችን እና ሰነዶችን ይገምግሙ።",
+      "filter": "በሁኔታ ያጣሩ",
+      "empty": "እዚህ ምንም አሽከርካሪ የለም።",
+      "name": "ስም",
+      "phone": "ስልክ",
+      "vehicle": "ተሽከርካሪ",
+      "submitted": "የቀረበው",
+      "open": "ይገምግሙ",
+      "statuses": {
+        "draft": "ያልቀረበ",
+        "pending": "በግምገማ ላይ",
+        "changes_requested": "ለውጥ ተጠይቋል",
+        "approved": "ጸድቋል",
+        "suspended": "ታግዷል",
+        "rejected": "ውድቅ ተደርጓል"
+      }
+    },
+    "checklist": {
+      "licence_valid": "መንጃ ፈቃዱ የሚሰራ ነው",
+      "licence_matches_name": "መንጃ ፈቃዱ ከአሽከርካሪው ስም ጋር ይዛመዳል",
+      "vehicle_details_plausible": "የተሽከርካሪው መረጃ አሳማኝ ነው",
+      "phone_verified_by_call": "ስልክ ቁጥሩ በጥሪ ተረጋግጧል"
+    },
+    "review": {
+      "person": "አሽከርካሪ",
+      "language": "ቋንቋ",
+      "joined": "የተቀላቀለው",
+      "cargoSpace": "የጭነት ቦታ",
+      "photo": "ፎቶ",
+      "older": "የቀድሞ",
+      "viewerNotice": "ሰነድ በከፈቱ ቁጥር በስምዎ ይመዘገባል።",
+      "view": "ይመልከቱ",
+      "approveDocument": "ይቀበሉ",
+      "rejectDocument": "ተቀባይነት የለውም",
+      "rejectReason": "ምክንያት (ለአሽከርካሪው ይታያል)",
+      "linkExpires": "ይህ ሊንክ ከ2 ደቂቃ በኋላ መስራት ያቆማል።",
+      "close": "ዝጋ",
+      "decision": "ውሳኔ",
+      "checklist": "ከማጽደቅ በፊት የሚደረጉ ማረጋገጫዎች",
+      "note": "ለአሽከርካሪው ማስታወሻ",
+      "notePlaceholder": "ለውጥ ለመጠየቅ፣ ውድቅ ለማድረግ ወይም ለማገድ ያስፈልጋል። አሽከርካሪው ያየዋል።",
+      "noActions": "በዚህ ሁኔታ ውሳኔ መስጠት አይቻልም።",
+      "actions": {
+        "approve": "አጽድቅ",
+        "request_changes": "ለውጥ ጠይቅ",
+        "reject": "ውድቅ አድርግ",
+        "suspend": "አግድ"
+      },
+      "done": {
+        "approve": "አሽከርካሪው ጸድቋል።",
+        "request_changes": "ለውጥ ተጠይቋል። አሽከርካሪው እንደገና ማስተካከል ይችላል።",
+        "reject": "አሽከርካሪው ውድቅ ተደርጓል።",
+        "suspend": "አሽከርካሪው ታግዷል።"
+      },
+      "errors": {
+        "notAllowed": "መለያዎ አሽከርካሪዎችን ለመገምገም ፈቃድ የለውም።",
+        "noteRequired": "መጀመሪያ ለአሽከርካሪው ማስታወሻ ያክሉ።",
+        "invalidTransition": "የዚህ አሽከርካሪ ሁኔታ ተቀይሯል። ገጹን ያድሱ።",
+        "pendingScan": "ይህ ፋይል አሁንም እየተፈተሸ ነው።",
+        "notReady": "ለማጽደቅ ዝግጁ አይደለም። አሁንም የሚያስፈልገው፦ {{items}}።",
+        "viewFailed": "ሰነዱ ሊከፈት አልቻለም። እንደገና ይሞክሩ።"
+      },
+      "details": "ዝርዝሮች",
+      "vehicle": "ተሽከርካሪ"
     }
   },
   "errors": {

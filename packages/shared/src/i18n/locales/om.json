@@ -206,6 +206,73 @@
       "shipments": "Gaaffiiwwan madaallii eegan",
       "payments": "Kaffaltiiwwan mirkanaa'uu qaban",
       "comingIn": "Sadarkaa {{milestone}} irratti dhufa"
+    },
+    "drivers": {
+      "title": "Konkolaachiftoota",
+      "subtitle": "Galmeewwanii fi sanadoota ilaali.",
+      "filter": "Haalaan calleessi",
+      "empty": "Konkolaachisaan asitti hin jiru.",
+      "name": "Maqaa",
+      "phone": "Bilbila",
+      "vehicle": "Konkolaataa",
+      "submitted": "Kan ergame",
+      "open": "Ilaali",
+      "statuses": {
+        "draft": "Hin ergamne",
+        "pending": "Ilaalamaa jira",
+        "changes_requested": "Jijjiiramni gaafatame",
+        "approved": "Raggaasifame",
+        "suspended": "Dhaabame",
+        "rejected": "Didame"
+      }
+    },
+    "checklist": {
+      "licence_valid": "Hayyamni seera qabeessa",
+      "licence_matches_name": "Hayyamni maqaa konkolaachisaa wajjin wal sima",
+      "vehicle_details_plausible": "Odeeffannoon konkolaataa amansiisaa dha",
+      "phone_verified_by_call": "Lakkoofsi bilbilaa bilbilaan mirkanaa’eera"
+    },
+    "review": {
+      "person": "Konkolaachisaa",
+      "language": "Afaan",
+      "joined": "Kan galmaa’e",
+      "cargoSpace": "Bakka fe’umsaa",
+      "photo": "Suuraa",
+      "older": "kan duraa",
+      "viewerNotice": "Yeroo sanada banattu hundaa maqaa keetiin galmaa’a.",
+      "view": "Ilaali",
+      "approveDocument": "Fudhadhu",
+      "rejectDocument": "Hin fudhatamne",
+      "rejectReason": "Sababa (konkolaachisaaf ni mul’ata)",
+      "linkExpires": "Liinkiin kun daqiiqaa 2 booda hojii dhaaba.",
+      "close": "Cufi",
+      "decision": "Murtoo",
+      "checklist": "Mirkaneessa osoo hin raggaasisin",
+      "note": "Yaada konkolaachisaaf",
+      "notePlaceholder": "Jijjiirama gaafachuuf, didduuf ykn dhaabuuf barbaachisa. Konkolaachisaan ni arga.",
+      "noActions": "Haala kana keessatti murtoon hin danda’amu.",
+      "actions": {
+        "approve": "Raggaasisi",
+        "request_changes": "Jijjiirama gaafadhu",
+        "reject": "Didi",
+        "suspend": "Dhaabi"
+      },
+      "done": {
+        "approve": "Konkolaachisaan raggaasifameera.",
+        "request_changes": "Jijjiiramni gaafatameera. Konkolaachisaan irra deebi’ee sirreessuu danda’a.",
+        "reject": "Konkolaachisaan didameera.",
+        "suspend": "Konkolaachisaan dhaabameera."
+      },
+      "errors": {
+        "notAllowed": "Herregni kee konkolaachiftoota ilaaluuf hayyama hin qabu.",
+        "noteRequired": "Dura yaada konkolaachisaaf barreessi.",
+        "invalidTransition": "Haalli konkolaachisaa kanaa jijjiirameera. Fuula haaromsi.",
+        "pendingScan": "Faayilli kun ammallee mirkanaa’aa jira.",
+        "notReady": "Raggaasisuuf qophii miti. Ammallee barbaachisa: {{items}}.",
+        "viewFailed": "Sanadni banamuu hin dandeenye. Irra deebi’ii yaali."
+      },
+      "details": "Odeeffannoo",
+      "vehicle": "Konkolaataa"
     }
   },
   "errors": {

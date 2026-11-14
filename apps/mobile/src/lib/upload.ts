@@ -162,8 +162,16 @@ export type UploadHandle = { promise: Promise<UploadState>; cancel: () => void }
 function runUpload(job: DriverDocumentJob, onState: (state: UploadState) => void): UploadHandle {
   let cancelled = false;
   let current: Upload | null = null;
+  let shown = 0;
   const report = (state: UploadState) => {
     if (!cancelled) onState(state);
+  };
+  // React Native's network layer can report more bytes sent than the file has (it counts its own
+  // overhead), so progress is capped at 99 until the server confirms, and never goes backwards.
+  const progressPercent = (sent: number, total: number) => {
+    const raw = total > 0 ? Math.floor((sent / total) * 100) : 0;
+    shown = Math.max(shown, Math.min(99, Math.max(0, raw)));
+    return shown;
   };
 
   const transfer = async (): Promise<void> => {
@@ -189,7 +197,7 @@ function runUpload(job: DriverDocumentJob, onState: (state: UploadState) => void
             req.setHeader('Authorization', `Bearer ${await accessToken()}`);
           },
           onShouldRetry: (err) => isTransient(err.originalResponse?.getStatus()),
-          onProgress: (sent, total) => report({ phase: 'uploading', percent: total ? Math.floor((sent / total) * 100) : 0 }),
+          onProgress: (sent, total) => report({ phase: 'uploading', percent: progressPercent(sent, total) }),
           onSuccess: () => resolve('ok'),
           onError: (err) => resolve((err as { originalResponse?: { getStatus(): number } }).originalResponse?.getStatus() ?? 0),
         });
@@ -205,7 +213,7 @@ function runUpload(job: DriverDocumentJob, onState: (state: UploadState) => void
       if (status === 'ok') return;
       if (!isTransient(status)) throw new UploadError(status === 413 ? 'upload.errors.tooLarge' : status === 415 ? 'upload.errors.type' : 'upload.errors.failed');
       // Offline or the server is busy: wait, then continue from where the upload stopped.
-      report({ phase: 'waiting', percent: 0 });
+      report({ phase: 'waiting', percent: shown });
       await sleep(WAIT_BETWEEN_ROUNDS_MS);
     }
     throw new UploadError('upload.errors.network');
@@ -233,7 +241,7 @@ function runUpload(job: DriverDocumentJob, onState: (state: UploadState) => void
   const promise = (async (): Promise<UploadState> => {
     try {
       if (!job.uploaded) {
-        report({ phase: 'uploading', percent: 0 });
+        report({ phase: 'uploading', percent: shown });
         await transfer();
         job.uploaded = true;
         await saveJob(job);

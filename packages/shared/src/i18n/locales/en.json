@@ -206,6 +206,73 @@
       "shipments": "Requests waiting for review",
       "payments": "Payments to verify",
       "comingIn": "Arrives in milestone {{milestone}}"
+    },
+    "drivers": {
+      "title": "Drivers",
+      "subtitle": "Review registrations and documents.",
+      "filter": "Filter by status",
+      "empty": "No drivers here.",
+      "name": "Name",
+      "phone": "Phone",
+      "vehicle": "Vehicle",
+      "submitted": "Submitted",
+      "open": "Review",
+      "statuses": {
+        "draft": "Not submitted",
+        "pending": "Under review",
+        "changes_requested": "Changes requested",
+        "approved": "Approved",
+        "suspended": "Suspended",
+        "rejected": "Rejected"
+      }
+    },
+    "checklist": {
+      "licence_valid": "Licence is valid",
+      "licence_matches_name": "Licence matches the driver’s name",
+      "vehicle_details_plausible": "Vehicle details are plausible",
+      "phone_verified_by_call": "Phone number confirmed by a call"
+    },
+    "review": {
+      "person": "Driver",
+      "language": "Language",
+      "joined": "Joined",
+      "cargoSpace": "Cargo space",
+      "photo": "Photo",
+      "older": "older upload",
+      "viewerNotice": "Each time you open a document it is logged with your name.",
+      "view": "View",
+      "approveDocument": "Accept",
+      "rejectDocument": "Not accepted",
+      "rejectReason": "Reason (shown to the driver)",
+      "linkExpires": "This link stops working after 2 minutes.",
+      "close": "Close",
+      "decision": "Decision",
+      "checklist": "Checks before approval",
+      "note": "Note to the driver",
+      "notePlaceholder": "Required to request changes, reject or suspend. The driver sees it.",
+      "noActions": "No decision is possible in this status.",
+      "actions": {
+        "approve": "Approve",
+        "request_changes": "Request changes",
+        "reject": "Reject",
+        "suspend": "Suspend"
+      },
+      "done": {
+        "approve": "Driver approved.",
+        "request_changes": "Changes requested. The driver can edit again.",
+        "reject": "Driver rejected.",
+        "suspend": "Driver suspended."
+      },
+      "errors": {
+        "notAllowed": "Your account doesn’t have permission to review drivers.",
+        "noteRequired": "Add a note for the driver first.",
+        "invalidTransition": "This driver’s status changed. Reload the page.",
+        "pendingScan": "This file is still being checked.",
+        "notReady": "Not ready to approve. Still needed: {{items}}.",
+        "viewFailed": "The document could not be opened. Try again."
+      },
+      "details": "Details",
+      "vehicle": "Vehicle"
     }
   },
   "errors": {

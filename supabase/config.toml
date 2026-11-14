@@ -433,3 +433,7 @@ verify_jwt = false
 # Identifies the caller from their own token inside the function (works with publishable keys).
 [functions.upload-finalise]
 verify_jwt = false
+
+# Runs the database check as the caller (their token is forwarded); see the function header.
+[functions.document-url]
+verify_jwt = false

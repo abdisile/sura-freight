@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.9 — document-url Edge Function (audited, short-lived links for staff)
+- **Current task:** 3.11 — shipments tables, reference numbers and the customer submit function
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,14 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 tasks 3.9 and 3.10, and an upload fix
+- Fix (your report): upload progress could show more than 100% on phones (React Native counts extra bytes). Progress is now capped at 99% until the server confirms, and never goes backwards.
+- 3.9 `document-url` Edge Function: the only way staff can open a driver's document. The database decides (the owner, or staff with `verify_documents` and two-step sign-in) and logs every opening in `document_access_log`; the link works for 2 minutes (`storage.signed_url_ttl_s`). Other drivers, customers, staff without the permission or without two-step sign-in, and visitors get nothing.
+- 3.10 website staff area: Drivers list (filter by status, oldest submission first, dashboard card shows how many wait) and a review page: personal details, experience, vehicle, documents with an in-page viewer, accept / not accept per document (reason shown to the driver), approval checklist (D-15 placeholder items) and Approve / Request changes / Reject / Suspend.
+- Rules in the database (`admin_review_driver`, `admin_review_document`): approve only when every checklist item is ticked and every required document is accepted and unexpired; request changes, reject and suspend need a note for the driver; only allowed status changes; the vehicle follows the decision; everything audited.
+- New guard test: visitors cannot run any security definer function. Tests: 90 unit/API (10 new for review and document links), 64 database checks.
+- Checked in a browser with a fake reviewer and driver: two-step sign-in, list, early approve refused with what is missing, document viewer, accept all, checklist, approve, suspend needs a note.
 
 ### 2026-11-14 — M3 task 3.8 (mobile)
 - New Documents screen (from the driver checklist): driving licence, health certificate, vehicle registration (required) and other (optional). Each card shows its state (not uploaded, being checked, waiting for review, approved, not accepted with the team's note, expired), upload and expiry dates, and Take photo / Choose a photo / Choose a PDF with a progress bar, "waiting for connection" and Cancel. Uploaded documents fold behind "Replace". Unfinished uploads continue when the screen opens again.

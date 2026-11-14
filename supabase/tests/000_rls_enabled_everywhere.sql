@@ -2,7 +2,7 @@
 -- Every table in `public` has RLS enabled and at least one policy, and `anon` has no table privileges.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(4);
+select plan(5);
 
 select is(
   (select array_agg(c.relname::text order by c.relname)
@@ -37,6 +37,15 @@ select is(
       and not exists (select 1 from unnest(coalesce(p.proconfig, '{}')) cfg where cfg = 'search_path=""')),
   null,
   'every security definer function pins search_path to empty'
+);
+
+select is(
+  (select array_agg(p.proname::text order by p.proname)
+     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname in ('public', 'app') and p.prosecdef and p.prorettype <> 'trigger'::regtype
+      and has_function_privilege('anon', p.oid, 'EXECUTE')),
+  null,
+  'anonymous visitors cannot run any security definer function'
 );
 
 select * from finish();
