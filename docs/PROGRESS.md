@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.3 — driver profile, vehicle categories and vehicles (database + RLS + tests)
+- **Current task:** 3.4/3.5 — driver registration and vehicle screens in the app
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,11 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.3
+- Migration `20261114080908_drivers_and_vehicles.sql` (+ fix `20261114081039`): `regions` (14 Ethiopian regions and chartered cities), `vehicle_categories` (small van, medium truck, lorry, other), `driver_profiles` (created automatically as a draft for every driver), `vehicles` (plate stored normalised and unique, capacity > 0, limit per driver from settings), `driver_submit_for_review()` RPC (checks completeness, locks details while pending, audited).
+- Access: drivers see and edit only their own data, only while draft or changes requested; approval fields and vehicle status are staff-only; customers and visitors see nothing.
+- Tests: 24 database checks (002_drivers.sql), 5 API tests (drivers.test.ts). A bug in the completeness check (array type) was caught by the tests and fixed.
 
 ### 2026-11-14 — M3 task 3.2
 - `scripts/create-admin.mjs`: creates a staff account with chosen permissions and a one-time password. Admins come only from a service-role staff list (`pending_admins`) consumed by the sign-up trigger; sign-up can never create an admin.
