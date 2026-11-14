@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.2 — admin account script and admin MFA (website)
+- **Current task:** 3.3 — driver profile, vehicle categories and vehicles (database + RLS + tests)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,12 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.2
+- `scripts/create-admin.mjs`: creates a staff account with chosen permissions and a one-time password. Admins come only from a service-role staff list (`pending_admins`) consumed by the sign-up trigger; sign-up can never create an admin.
+- Website staff area: `/[lang]/admin/sign-in` → `/setup-mfa` (QR code + key, first time) → `/verify` (every sign-in) → `/admin` dashboard shell (navigation, overview cards for coming queues, sign-out). Pages only open at MFA level aal2; the database enforces it regardless.
+- Bugs found and fixed while testing: a commit-time phone check briefly blocked all sign-ups (ran without table rights); a click before the page loaded could submit the form natively (now disabled until ready, and forms post); Next.js kept old admin pages alive with stale state (shared admin state, reset before each step) and a filled-in password after sign-out (forms now clear).
+- Checked in a real browser (Edge, scripted) end to end: redirects, wrong password, setup, wrong code, dashboard, sign-out, second sign-in asks only for the code, dashboard blocked without the code, Amharic.
 
 ### 2026-11-12 — M3 task 3.1a and design feedback
 - Phone + password sign-in: `phone-sign-in` Edge Function (deployed to the dev project), migration `20261112172120_phone_sign_in.sql` (service-role-only lookup, attempt log, limits in app_settings). App sign-in has Email / Phone tabs.

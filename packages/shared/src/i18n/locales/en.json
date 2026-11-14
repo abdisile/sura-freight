@@ -172,7 +172,37 @@
   },
   "admin": {
     "useWebsiteTitle": "Administration is on the website",
-    "useWebsiteBody": "For security, staff tools are only available on the website with two-step sign-in."
+    "useWebsiteBody": "For security, staff tools are only available on the website with two-step sign-in.",
+    "signInTitle": "Staff sign-in",
+    "signInSubtitle": "For Freight Ethiopia staff only.",
+    "notAdmin": "This account doesn't have staff access.",
+    "setupTitle": "Set up two-step sign-in",
+    "setupBody": "Scan this QR code with an authenticator app (for example Google or Microsoft Authenticator), then enter the 6-digit code it shows.",
+    "secretLabel": "Can't scan? Enter this key instead:",
+    "codeLabel": "6-digit code",
+    "verify": "Verify",
+    "verifyTitle": "Enter your code",
+    "verifyBody": "Open your authenticator app and enter the 6-digit code for Freight Ethiopia.",
+    "codeInvalid": "That code didn't work. Check the code in your authenticator app and try again.",
+    "welcome": "Welcome, {{name}}",
+    "dashboard": "Dashboard",
+    "signedInAs": "Signed in as {{email}}",
+    "nav": {
+      "dashboard": "Dashboard",
+      "drivers": "Drivers",
+      "shipments": "Shipments",
+      "jobs": "Jobs and bids",
+      "payments": "Payments",
+      "payouts": "Payouts",
+      "activity": "Activity",
+      "settings": "Settings"
+    },
+    "cards": {
+      "drivers": "Drivers waiting for review",
+      "shipments": "Requests waiting for review",
+      "payments": "Payments to verify",
+      "comingIn": "Arrives in milestone {{milestone}}"
+    }
   },
   "errors": {
     "required": "This field is required.",

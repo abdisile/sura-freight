@@ -172,7 +172,37 @@
   },
   "admin": {
     "useWebsiteTitle": "አስተዳደር በድረ-ገጹ ላይ ነው",
-    "useWebsiteBody": "ለደህንነት ሲባል የሰራተኞች መሳሪያዎች በሁለት ደረጃ መግቢያ በድረ-ገጹ ላይ ብቻ ይገኛሉ።"
+    "useWebsiteBody": "ለደህንነት ሲባል የሰራተኞች መሳሪያዎች በሁለት ደረጃ መግቢያ በድረ-ገጹ ላይ ብቻ ይገኛሉ።",
+    "signInTitle": "የሰራተኞች መግቢያ",
+    "signInSubtitle": "ለFreight Ethiopia ሰራተኞች ብቻ።",
+    "notAdmin": "ይህ መለያ የሰራተኛ ፈቃድ የለውም።",
+    "setupTitle": "የሁለት ደረጃ መግቢያ ያዘጋጁ",
+    "setupBody": "ይህን QR ኮድ በማረጋገጫ መተግበሪያ ይቃኙ (ለምሳሌ Google ወይም Microsoft Authenticator)፣ ከዚያም የሚያሳየውን ባለ 6 አሃዝ ኮድ ያስገቡ።",
+    "secretLabel": "መቃኘት አልቻሉም? ይህን ቁልፍ ያስገቡ፦",
+    "codeLabel": "ባለ 6 አሃዝ ኮድ",
+    "verify": "አረጋግጥ",
+    "verifyTitle": "ኮድዎን ያስገቡ",
+    "verifyBody": "የማረጋገጫ መተግበሪያዎን ይክፈቱ እና የFreight Ethiopia ባለ 6 አሃዝ ኮድ ያስገቡ።",
+    "codeInvalid": "ይህ ኮድ አልሰራም። በማረጋገጫ መተግበሪያዎ ያለውን ኮድ አረጋግጠው እንደገና ይሞክሩ።",
+    "welcome": "እንኳን ደህና መጡ፣ {{name}}",
+    "dashboard": "ዳሽቦርድ",
+    "signedInAs": "የገቡት እንደ {{email}}",
+    "nav": {
+      "dashboard": "ዳሽቦርድ",
+      "drivers": "አሽከርካሪዎች",
+      "shipments": "ጭነቶች",
+      "jobs": "ሥራዎችና ዋጋ ቅናሾች",
+      "payments": "ክፍያዎች",
+      "payouts": "የአሽከርካሪ ክፍያዎች",
+      "activity": "እንቅስቃሴ",
+      "settings": "ቅንብሮች"
+    },
+    "cards": {
+      "drivers": "ግምገማ የሚጠብቁ አሽከርካሪዎች",
+      "shipments": "ግምገማ የሚጠብቁ ጥያቄዎች",
+      "payments": "የሚረጋገጡ ክፍያዎች",
+      "comingIn": "በደረጃ {{milestone}} ይመጣል"
+    }
   },
   "errors": {
     "required": "ይህ መስክ ያስፈልጋል።",

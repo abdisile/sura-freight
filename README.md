@@ -21,6 +21,16 @@ Operator-managed freight booking for Ethiopia: customers, drivers and administra
 4. Mobile: `npm run dev:mobile`, then scan the QR code with Expo Go (background tracking later needs a development build).
 5. Local database (needs Docker Desktop): `npm run db:start`, then `npm run db:reset` applies all migrations.
 
+## Staff (admin) accounts
+
+Admins are never created by sign-up. Create one with the service role key from the root `.env`:
+
+```sh
+node scripts/create-admin.mjs --email you@example.com --name "Your Name"
+```
+
+It prints a one-time password. Open http://localhost:3000/en/admin, sign in, and connect an authenticator app (Google or Microsoft Authenticator) when asked. Every later sign-in asks for the 6-digit code.
+
 ## Checks
 
 - `npm run typecheck`: TypeScript in all packages

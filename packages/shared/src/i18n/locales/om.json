@@ -172,7 +172,37 @@
   },
   "admin": {
     "useWebsiteTitle": "Bulchiinsi weebsaayitii irratti argama",
-    "useWebsiteBody": "Nageenyaaf, meeshaaleen hojjettootaa weebsaayitii irratti seensa sadarkaa lamaan qofa argamu."
+    "useWebsiteBody": "Nageenyaaf, meeshaaleen hojjettootaa weebsaayitii irratti seensa sadarkaa lamaan qofa argamu.",
+    "signInTitle": "Seensa hojjettootaa",
+    "signInSubtitle": "Hojjettoota Freight Ethiopia qofaaf.",
+    "notAdmin": "Herregni kun hayyama hojjetaa hin qabu.",
+    "setupTitle": "Seensa sadarkaa lamaa qopheessi",
+    "setupBody": "Koodii QR kana appii mirkaneessaatiin (fkn. Google ykn Microsoft Authenticator) sakatta'i, achiis koodii lakkoofsa 6 inni agarsiisu galchi.",
+    "secretLabel": "Sakatta'uu hin dandeenyee? Furtuu kana galchi:",
+    "codeLabel": "Koodii lakkoofsa 6",
+    "verify": "Mirkaneessi",
+    "verifyTitle": "Koodii kee galchi",
+    "verifyBody": "Appii mirkaneessaa kee banii koodii lakkoofsa 6 Freight Ethiopia galchi.",
+    "codeInvalid": "Koodiin kun hin hojjenne. Koodii appii mirkaneessaa kee keessa jiru ilaalii irra deebi'ii yaali.",
+    "welcome": "Baga nagaan dhuftan, {{name}}",
+    "dashboard": "Gabatee",
+    "signedInAs": "Akka {{email}} seenteetta",
+    "nav": {
+      "dashboard": "Gabatee",
+      "drivers": "Konkolaachiftoota",
+      "shipments": "Fe'umsawwan",
+      "jobs": "Hojiiwwanii fi gatiiwwan",
+      "payments": "Kaffaltiiwwan",
+      "payouts": "Kaffaltii konkolaachiftootaa",
+      "activity": "Sochii",
+      "settings": "Qindaa'ina"
+    },
+    "cards": {
+      "drivers": "Konkolaachiftoota madaallii eegan",
+      "shipments": "Gaaffiiwwan madaallii eegan",
+      "payments": "Kaffaltiiwwan mirkanaa'uu qaban",
+      "comingIn": "Sadarkaa {{milestone}} irratti dhufa"
+    }
   },
   "errors": {
     "required": "Bakki kun barbaachisaadha.",
