@@ -1,5 +1,5 @@
-import type { DriverApprovalStatus } from '@freight/shared';
-import { todayIso } from '@freight/shared';
+import type { DriverApprovalStatus, DriverDocumentType } from '@freight/shared';
+import { DRIVER_DOCUMENT_TYPES, todayIso } from '@freight/shared';
 
 import { getSupabase } from './supabase';
 
@@ -33,27 +33,72 @@ export type Vehicle = {
   status: 'pending' | 'approved' | 'rejected';
 };
 
+export type DriverDocument = {
+  id: string;
+  doc_type: DriverDocumentType;
+  status: 'pending_scan' | 'pending_review' | 'approved' | 'rejected';
+  expiry_date: string | null;
+  review_note: string | null;
+  created_at: string;
+};
+
+export type Documents = {
+  /** Types the server currently requires (settings), in display order. */
+  required: DriverDocumentType[];
+  /** Newest upload of each type. */
+  latest: Partial<Record<DriverDocumentType, DriverDocument>>;
+};
+
 export type Registration = {
   profile: DriverProfile;
   vehicle: Vehicle | null;
+  documents: Documents;
   regions: string[];
   categories: string[];
 };
 
+/** Loads the driver's own documents (RLS returns only their rows) and the required types. */
+export async function loadDocuments(userId: string): Promise<Documents> {
+  const supabase = getSupabase();
+  const [required, rows] = await Promise.all([
+    supabase.rpc('driver_required_documents'),
+    supabase
+      .from('driver_documents')
+      .select('id, doc_type, status, expiry_date, review_note, created_at')
+      .eq('driver_id', userId)
+      .order('created_at', { ascending: false }),
+  ]);
+  const error = required.error ?? rows.error;
+  if (error) throw error;
+  const latest: Documents['latest'] = {};
+  for (const row of (rows.data ?? []) as DriverDocument[]) latest[row.doc_type] ??= row;
+  const requiredSet = new Set((required.data ?? []) as string[]);
+  return { required: DRIVER_DOCUMENT_TYPES.filter((t) => requiredSet.has(t)), latest };
+}
+
+export const documentExpired = (doc: DriverDocument) => !!doc.expiry_date && doc.expiry_date <= todayIso();
+
+/** Counts towards the registration: uploaded, not rejected, not expired (same rule as the server). */
+export const documentUsable = (doc: DriverDocument | undefined) => !!doc && doc.status !== 'rejected' && !documentExpired(doc);
+
+export const documentsComplete = (docs: Documents) => docs.required.every((t) => documentUsable(docs.latest[t]));
+
 /** Loads the signed-in driver's own registration. RLS only returns their own rows. */
 export async function loadRegistration(userId: string): Promise<Registration> {
   const supabase = getSupabase();
-  const [profile, vehicle, regions, categories] = await Promise.all([
+  const [profile, vehicle, regions, categories, documents] = await Promise.all([
     supabase.from('driver_profiles').select('*').eq('user_id', userId).single(),
     supabase.from('vehicles').select('*').eq('driver_id', userId).order('created_at').limit(1).maybeSingle(),
     supabase.from('regions').select('code').order('sort_order'),
     supabase.from('vehicle_categories').select('code').order('sort_order'),
+    loadDocuments(userId),
   ]);
   const error = profile.error ?? vehicle.error ?? regions.error ?? categories.error;
   if (error) throw error;
   return {
     profile: profile.data as DriverProfile,
     vehicle: (vehicle.data as Vehicle | null) ?? null,
+    documents,
     regions: (regions.data ?? []).map((r) => r.code as string),
     categories: (categories.data ?? []).map((c) => c.code as string),
   };

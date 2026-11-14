@@ -1,7 +1,7 @@
 -- M3.3 drivers and vehicles: who can see and change what. Fake data, rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(25);
 
 insert into auth.users (id, email, aud, role, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000d001', 'driver.one@example.test', 'authenticated', 'authenticated',
@@ -48,6 +48,17 @@ select throws_ok($$ insert into public.vehicles (driver_id, category_code, brand
   'a driver cannot add a vehicle to another driver');
 select throws_ok($$ update public.vehicles set status = 'approved' where driver_id = auth.uid() $$,
   '42501', null, 'a driver cannot approve their vehicle');
+
+select throws_ok($$ select public.driver_submit_for_review() $$, '23514', null,
+  'cannot submit for review without the required documents');
+
+-- Fake document records (as the database owner; in the app they come only through upload-finalise).
+reset role;
+insert into public.driver_documents (driver_id, doc_type, storage_path, mime_type, size_bytes, expiry_date)
+select '00000000-0000-0000-0000-00000000d001', t, '00000000-0000-0000-0000-00000000d001/' || t || '/fake.pdf', 'application/pdf', 100,
+       case when t = 'driving_licence' then current_date + 365 end
+  from unnest(app.required_driver_documents()) t;
+set local role authenticated;
 
 select is(public.driver_submit_for_review()::text, 'pending', 'a complete registration can be submitted');
 select is((select count(*)::int from public.audit_log where action = 'driver.submit'

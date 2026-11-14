@@ -102,7 +102,7 @@ D-00 (plan only, not the build), D-03, D-52.
 - [x] 3.5 `[CODE]` Vehicle form (category, brand, model, plate, capacity with kg/t, cargo dimensions, odometer + unit) with positive-capacity validation.
 - [x] 3.6 `[CODE]` Migration: storage buckets (all five, private, size/mime limits) + `driver_documents` + storage policies + `document_access_log`. Tests for public URL denial.
 - [x] 3.7 `[CODE]` Shared upload module: client type/size check, resumable upload with retry and resume, progress, `upload-finalise` Edge Function (magic bytes; scanning hook behind D-12).
-- [ ] 3.8 `[CODE]` Driver documents screen (licence, health certificate, vehicle registration, expiry dates) + driver approval-status screen.
+- [x] 3.8 `[CODE]` Driver documents screen (licence, health certificate, vehicle registration, expiry dates) + driver approval-status screen.
 - [ ] 3.9 `[CODE]` `document-url` Edge Function: permission check (owner, or `verify_documents` for identity/health documents), short-lived signed URL, access log row. Tests.
 - [ ] 3.10 `[CODE]` Admin web: driver list + review screen (details, document viewer, checklist, approve / request changes / reject / suspend via RPC + audit).
 - [ ] 3.11 `[CODE]` Migration: `shipments`, `cargo_categories` (placeholder seeds, D-19), `shipment_files`, reference generator (placeholder format, D-28), `customer_submit_shipment` RPC + RLS + tests.

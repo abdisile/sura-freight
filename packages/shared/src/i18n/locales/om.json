@@ -278,11 +278,10 @@
       "vehicle": "Konkolaataa kee",
       "vehicleHint": "Gosa, lakkoofsa gabatee, dandeettii baachuu",
       "documents": "Ragaalee",
-      "documentsHint": "Hayyama konkolaachisuu fi ragaa fayyaa"
+      "documentsHint": "Hayyama konkolaachisaa, ragaa fayyaa, galmee konkolaataa"
     },
     "stepDone": "Xumurameera",
     "stepTodo": "Hafeera",
-    "stepSoon": "Dhiyootti",
     "submit": "Madaalliif galchi",
     "submitted": "Madaalliif galfameera.",
     "incomplete": "Maaloo xumuri: {{items}}",
@@ -292,7 +291,10 @@
       "driving_experience_years": "waggoota muuxannoo",
       "familiar_regions": "naannolee",
       "emergency_contact": "nama yeroo rakkoo",
-      "vehicle": "konkolaataa kee"
+      "vehicle": "konkolaataa kee",
+      "doc_driving_licence": "sanada hayyama konkolaachisaa",
+      "doc_health_certificate": "ragaa fayyaa",
+      "doc_vehicle_registration": "sanada galmee konkolaataa"
     },
     "details": {
       "title": "Odeeffannoo kee",
@@ -329,6 +331,37 @@
       "odometer": "Kiloomeetira ammaa",
       "unitKm": "km",
       "unitMi": "maayilii"
+    },
+    "documents": {
+      "title": "Sanadoota",
+      "subtitle": "Suuraa ifaa ykn PDF. Ati fi hojjettoonni mirkaneessan qofatu arguu danda’a.",
+      "required": "Dirqama",
+      "optional": "Filannoo",
+      "expiry": "Guyyaa itti xumuramu",
+      "expiryOptional": "Guyyaa itti xumuramu (yoo qabaate)",
+      "uploadedOn": "Olkaa’ame {{date}}",
+      "expires": "xumurama {{date}}",
+      "types": {
+        "driving_licence": "Hayyama konkolaachisaa",
+        "health_certificate": "Ragaa fayyaa",
+        "vehicle_registration": "Galmee konkolaataa",
+        "other": "Sanada biraa"
+      },
+      "hints": {
+        "driving_licence": "Fuula duraa, barreeffamni hundi kan dubbifamu",
+        "health_certificate": "Dhaabbata fayyaa irraa",
+        "vehicle_registration": "Kitaaba galmee (liibre) konkolaataa keetii",
+        "other": "Waan garee irraa gaafatamu kamiyyuu"
+      },
+      "status": {
+        "none": "Hin olkaa’amne",
+        "pending_scan": "Mirkanaa’aa jira",
+        "pending_review": "Ilaalcha eeggachaa jira",
+        "approved": "Fudhatameera",
+        "rejected": "Hin fudhatamne: haaraa olkaa’i",
+        "expired": "Yeroon darbeera: haaraa olkaa’i"
+      },
+      "replace": "Bakka buusi"
     }
   },
   "region": {

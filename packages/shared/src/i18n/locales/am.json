@@ -278,11 +278,10 @@
       "vehicle": "ተሽከርካሪዎ",
       "vehicleHint": "አይነት፣ የሰሌዳ ቁጥር፣ የመጫን አቅም",
       "documents": "ሰነዶች",
-      "documentsHint": "መንጃ ፈቃድ እና የጤና ምስክር ወረቀት"
+      "documentsHint": "መንጃ ፈቃድ፣ የጤና ሰርተፊኬት፣ የተሽከርካሪ ምዝገባ"
     },
     "stepDone": "ተጠናቋል",
     "stepTodo": "ይቀራል",
-    "stepSoon": "በቅርቡ",
     "submit": "ለግምገማ አስገባ",
     "submitted": "ለግምገማ ገብቷል።",
     "incomplete": "እባክዎ ያጠናቅቁ፦ {{items}}",
@@ -292,7 +291,10 @@
       "driving_experience_years": "የልምድ ዓመታት",
       "familiar_regions": "ክልሎች",
       "emergency_contact": "የአደጋ ጊዜ ተጠሪ",
-      "vehicle": "ተሽከርካሪዎ"
+      "vehicle": "ተሽከርካሪዎ",
+      "doc_driving_licence": "የመንጃ ፈቃድ ሰነድ",
+      "doc_health_certificate": "የጤና ሰርተፊኬት",
+      "doc_vehicle_registration": "የተሽከርካሪ ምዝገባ ሰነድ"
     },
     "details": {
       "title": "የእርስዎ ዝርዝሮች",
@@ -329,6 +331,37 @@
       "odometer": "አሁን ያለው ኪሎሜትር",
       "unitKm": "ኪ.ሜ",
       "unitMi": "ማይል"
+    },
+    "documents": {
+      "title": "ሰነዶች",
+      "subtitle": "ግልጽ ፎቶዎች ወይም PDF። እርስዎ እና የሚያረጋግጡ ሠራተኞች ብቻ ማየት ይችላሉ።",
+      "required": "የግድ",
+      "optional": "አማራጭ",
+      "expiry": "የሚያበቃበት ቀን",
+      "expiryOptional": "የሚያበቃበት ቀን (ካለው)",
+      "uploadedOn": "የተጫነው {{date}}",
+      "expires": "የሚያበቃው {{date}}",
+      "types": {
+        "driving_licence": "መንጃ ፈቃድ",
+        "health_certificate": "የጤና ሰርተፊኬት",
+        "vehicle_registration": "የተሽከርካሪ ምዝገባ",
+        "other": "ሌላ ሰነድ"
+      },
+      "hints": {
+        "driving_licence": "የፊት ገጽ፣ ሁሉም ጽሑፍ የሚነበብ",
+        "health_certificate": "ከጤና ተቋም",
+        "vehicle_registration": "የተሽከርካሪዎ ሊብሬ",
+        "other": "ቡድኑ የሚጠይቀው ሌላ ማንኛውም"
+      },
+      "status": {
+        "none": "አልተጫነም",
+        "pending_scan": "በመፈተሽ ላይ",
+        "pending_review": "ግምገማ በመጠበቅ ላይ",
+        "approved": "ጸድቋል",
+        "rejected": "ተቀባይነት አላገኘም፤ አዲስ ይጫኑ",
+        "expired": "ጊዜው አልፏል፤ አዲስ ይጫኑ"
+      },
+      "replace": "ይተኩ"
     }
   },
   "region": {

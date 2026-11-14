@@ -2,7 +2,8 @@
 import { randomInt } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { anonClient, createTestUser, deleteTestUsers, type TestUser } from './helpers/users';
+import { addRequiredDocuments } from './helpers/documents';
+import { anonClient, createTestUser, deleteTestUsers, serviceClient, type TestUser } from './helpers/users';
 
 let driverA: TestUser;
 let driverB: TestUser;
@@ -29,7 +30,12 @@ beforeAll(async () => {
   if (error) throw new Error(error.message);
 });
 
-afterAll(deleteTestUsers);
+let documentPaths: string[] = [];
+
+afterAll(async () => {
+  if (documentPaths.length) await serviceClient.storage.from('driver-documents').remove(documentPaths);
+  await deleteTestUsers();
+});
 
 describe('driver details and vehicles', () => {
   it('each driver sees only their own driver profile and vehicle', async () => {
@@ -67,6 +73,14 @@ describe('driver details and vehicles', () => {
   it('submitting for review needs a complete registration, then locks it', async () => {
     const incomplete = await driverB.client.rpc('driver_submit_for_review');
     expect(incomplete.error?.hint).toBe('incomplete');
+
+    const noDocuments = await driverA.client.rpc('driver_submit_for_review');
+    expect(noDocuments.error?.hint).toBe('incomplete');
+    expect(noDocuments.error?.details).toContain('doc_driving_licence');
+
+    const required = await driverA.client.rpc('driver_required_documents');
+    expect(required.data).toContain('health_certificate');
+    documentPaths = await addRequiredDocuments(driverA);
 
     const submitted = await driverA.client.rpc('driver_submit_for_review');
     expect(submitted.data).toBe('pending');

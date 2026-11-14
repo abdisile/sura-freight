@@ -278,11 +278,10 @@
       "vehicle": "Your vehicle",
       "vehicleHint": "Type, number plate, capacity",
       "documents": "Documents",
-      "documentsHint": "Driving licence and health certificate"
+      "documentsHint": "Licence, health certificate, vehicle registration"
     },
     "stepDone": "Done",
     "stepTodo": "To do",
-    "stepSoon": "Coming soon",
     "submit": "Submit for review",
     "submitted": "Submitted for review.",
     "incomplete": "Please complete: {{items}}",
@@ -292,7 +291,10 @@
       "driving_experience_years": "years of experience",
       "familiar_regions": "regions",
       "emergency_contact": "emergency contact",
-      "vehicle": "your vehicle"
+      "vehicle": "your vehicle",
+      "doc_driving_licence": "driving licence document",
+      "doc_health_certificate": "health certificate",
+      "doc_vehicle_registration": "vehicle registration document"
     },
     "details": {
       "title": "Your details",
@@ -329,6 +331,37 @@
       "odometer": "Current mileage",
       "unitKm": "km",
       "unitMi": "miles"
+    },
+    "documents": {
+      "title": "Documents",
+      "subtitle": "Clear photos or PDFs. Only you and verifying staff can see them.",
+      "required": "Required",
+      "optional": "Optional",
+      "expiry": "Expiry date",
+      "expiryOptional": "Expiry date (if it has one)",
+      "uploadedOn": "Uploaded {{date}}",
+      "expires": "expires {{date}}",
+      "types": {
+        "driving_licence": "Driving licence",
+        "health_certificate": "Health certificate",
+        "vehicle_registration": "Vehicle registration",
+        "other": "Other document"
+      },
+      "hints": {
+        "driving_licence": "Front side, all text readable",
+        "health_certificate": "From a health facility",
+        "vehicle_registration": "Registration booklet (libre) of your vehicle",
+        "other": "Anything else the team asks for"
+      },
+      "status": {
+        "none": "Not uploaded",
+        "pending_scan": "Being checked",
+        "pending_review": "Waiting for review",
+        "approved": "Approved",
+        "rejected": "Not accepted: upload a new one",
+        "expired": "Expired: upload a new one"
+      },
+      "replace": "Replace"
     }
   },
   "region": {

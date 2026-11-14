@@ -11,7 +11,7 @@ import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
-import { canEdit, detailsComplete, loadRegistration, submitForReview, type Registration } from '@/lib/driver-api';
+import { canEdit, detailsComplete, documentsComplete, loadRegistration, submitForReview, type Registration } from '@/lib/driver-api';
 
 /** Driver "Status" tab: approval status and the registration checklist. */
 export default function DriverStatusScreen() {
@@ -64,11 +64,12 @@ export default function DriverStatusScreen() {
   const editable = canEdit(status);
   const detailsDone = detailsComplete(profile);
   const vehicleDone = !!vehicle;
+  const documentsDone = documentsComplete(data.documents);
 
   const steps = [
     { key: 'details', icon: 'person' as const, done: detailsDone, onPress: () => router.push('/driver-details') },
     { key: 'vehicle', icon: 'car' as const, done: vehicleDone, onPress: () => router.push('/driver-vehicle') },
-    { key: 'documents', icon: 'document-text' as const, done: false, soon: true },
+    { key: 'documents', icon: 'document-text' as const, done: documentsDone, onPress: () => router.push('/driver-documents') },
   ];
 
   const statusTone = status === 'approved' ? Brand.coral : status === 'rejected' || status === 'suspended' ? theme.accentText : theme.text;
@@ -124,7 +125,7 @@ export default function DriverStatusScreen() {
 
           <View style={[styles.list, { backgroundColor: theme.backgroundElement }]}>
             {steps.map((step, index) => {
-              const disabled = step.soon || !step.onPress;
+              const disabled = !step.onPress;
               return (
                 <Pressable
                   key={step.key}
@@ -142,7 +143,7 @@ export default function DriverStatusScreen() {
                     <Text style={[styles.stepHint, { color: theme.textSecondary, fontFamily: type.body }]}>{t(`driver.steps.${step.key}Hint`)}</Text>
                   </View>
                   <Text style={[styles.badge, { color: step.done ? theme.accentText : theme.textSecondary, fontFamily: type.bodyMedium }]}>
-                    {step.soon ? t('driver.stepSoon') : step.done ? t('driver.stepDone') : t('driver.stepTodo')}
+                    {step.done ? t('driver.stepDone') : t('driver.stepTodo')}
                   </Text>
                   {!disabled && <Ionicons name="chevron-forward" size={18} color={theme.textSecondary} />}
                 </Pressable>
@@ -151,7 +152,7 @@ export default function DriverStatusScreen() {
           </View>
 
           {editable && (
-            <Button label={t('driver.submit')} icon="send" loading={busy} disabled={!detailsDone || !vehicleDone} onPress={submit} />
+            <Button label={t('driver.submit')} icon="send" loading={busy} disabled={!detailsDone || !vehicleDone || !documentsDone} onPress={submit} />
           )}
         </ScrollView>
       </SafeAreaView>

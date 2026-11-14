@@ -208,6 +208,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Question:** What does staff check before approving a driver (licence valid, health certificate, plate, phone call, vehicle inspection)?
 - **Suggested default:** An admin checklist (each item ticked and stored with the approval), with the items kept in config.
 - **Meanwhile:** `config: driver_approval.checklist = ["licence_valid","licence_matches_name","vehicle_details_plausible","phone_verified_by_call"]`.
+- **Meanwhile (M3.8):** required driver documents are the driving licence (always), the health certificate (`driver_docs.health_certificate_required`, D-10) and the vehicle registration (`config: driver_docs.vehicle_registration_required = true`, PLACEHOLDER(D-15)). Submitting for review needs each one uploaded, not rejected and not expired.
 
 ### D-16 Units for weight, dimensions, mileage
 - **Source:** Page 3 ("support kg/tonnes and defined dimension units").

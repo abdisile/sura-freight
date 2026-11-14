@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.8 — driver documents screen (licence, health certificate, vehicle registration, expiry dates)
+- **Current task:** 3.9 — document-url Edge Function (audited, short-lived links for staff)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,14 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.8 (mobile)
+- New Documents screen (from the driver checklist): driving licence, health certificate, vehicle registration (required) and other (optional). Each card shows its state (not uploaded, being checked, waiting for review, approved, not accepted with the team's note, expired), upload and expiry dates, and Take photo / Choose a photo / Choose a PDF with a progress bar, "waiting for connection" and Cancel. Uploaded documents fold behind "Replace". Unfinished uploads continue when the screen opens again.
+- The licence needs an expiry date (checked on the phone and on the server). Everything is locked while under review.
+- Submitting for review now also needs every required document (newest upload not rejected or expired). Required list comes from settings: licence always, health certificate (D-10), vehicle registration (new setting, PLACEHOLDER(D-15)). Migration `20261114092000_required_driver_documents.sql`.
+- The checklist's Documents step is live (was "coming soon"); Submit stays disabled until all three steps are done.
+- The app's web preview gets a typed date field (YYYY-MM-DD), since browsers have no phone date picker.
+- Checked end to end in a browser with a fake driver: expiry required, photo and PDF uploads, a web page renamed .png refused by the server, all steps done, submitted, documents locked. Tests: 80 unit/API, 63 database checks.
 
 ### 2026-11-14 — M3 task 3.7
 - Files are now checked three times: on the phone (type, size), by the storage bucket (limits), and by the new `upload-finalise` Edge Function, which reads the file's first bytes and refuses (and deletes) a file whose content is not what it claims, e.g. a web page renamed to .png.
