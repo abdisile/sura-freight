@@ -5,3 +5,4 @@ export * from './config';
 export * from './drivers';
 export * from './i18n';
 export * from './uploads';
+export * from './shipments';

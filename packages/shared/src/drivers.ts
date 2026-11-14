@@ -18,7 +18,7 @@ export const DRIVER_MISSING_ITEMS = [
   'vehicle',
 ] as const;
 
-const optionalText = (max: number) =>
+export const optionalText = (max: number) =>
   z
     .string()
     .trim()
@@ -32,7 +32,7 @@ export function parseDecimal(value: string): number | null {
   return /^\d+(\.\d+)?$/.test(cleaned) ? Number(cleaned) : Number.NaN;
 }
 
-const requiredNumber = (max: number, { integer = false, positive = true } = {}) =>
+export const requiredNumber = (max: number, { integer = false, positive = true } = {}) =>
   z.string().transform((value, ctx) => {
     const n = parseDecimal(value);
     if (n === null) {
@@ -54,7 +54,7 @@ const requiredNumber = (max: number, { integer = false, positive = true } = {}) 
     return n;
   });
 
-const optionalCentimetres = (max: number) =>
+export const optionalCentimetres = (max: number) =>
   z.string().transform((value, ctx) => {
     const n = parseDecimal(value);
     if (n === null) return null;

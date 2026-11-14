@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.11 — shipments tables, reference numbers and the customer submit function
+- **Current task:** 3.12–3.14 — customer request form (goods, places, schedule, files) and booking list
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,15 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.11
+- Migrations `20261114110000_shipments.sql`, `20261114111000_purge_test_shipments.sql`: `shipments`, `cargo_categories` (placeholder list, 2 restricted, PLACEHOLDER(D-19)), `shipment_files`, `shipment_status_history` (append-only), the booking state machine (`booking_status` + the 16 allowed transitions), reference numbers `FE-YYMM-NNNNN-K` with a check letter that catches a mistyped digit or two swapped digits (D-28).
+- `customer_submit_shipment()`: customers only; checks cargo allowed, weight/sizes, maps links (web addresses only), collection date at least 24 h ahead in Ethiopian time (D-18), entitlement confirmed; takes coordinates from a maps link only when the link plainly contains them, otherwise flags "coordinates missing" (D-17); records history and audit.
+- Access: customers see only their own requests and files; staff see all; **drivers get zero rows** (no policy for them). Nobody can write shipments or change a status directly.
+- Goods photos and receipts: separate private buckets, uploaded by the owner while the request is still "submitted", checked by `upload-finalise` (real file type, at most 8 photos / 3 receipts).
+- New open decision **D-59**: is a goods receipt required? Built as a setting, off by default.
+- Test cleanup: fake test bookings can be purged only for `@example.test` accounts; real bookings and their history can never be deleted.
+- Tests: 107 unit/API, 79 database checks.
 
 ### 2026-11-14 — M3 tasks 3.9 and 3.10, and an upload fix
 - Fix (your report): upload progress could show more than 100% on phones (React Native counts extra bytes). Progress is now capped at 99% until the server confirms, and never goes backwards.

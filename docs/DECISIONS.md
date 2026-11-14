@@ -76,6 +76,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 | D-56 | Automatic payment integration (later) | Owner | Post-launch | OPEN |
 | D-57 | Production hosting for the Next.js website | Owner + You | M8 | OPEN |
 | D-58 | Order of building: apps before customer/driver website screens | You | M3–M7 | APPROVED 2026-11-12 |
+| D-59 | Is a goods receipt required for every shipment request? | Owner | M3 (config), M4 (enforced) | OPEN |
 
 ---
 
@@ -422,3 +423,9 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 ### D-53 App release order, store accounts, app identifiers
 - **Source:** Page 8 "Apps".
 - **Suggested default:** Android first (larger share in Ethiopia), then iPhone. Store accounts are registered to the business, not the developer. Identifiers such as `et.<brand>.app` are fixed once D-02 is decided, because they **cannot be changed** after publishing.
+
+### D-59 Goods receipt required? (found while building M3.11)
+- **Source:** Page 3 lists a goods receipt upload but does not say whether every request must have one.
+- **Why it matters:** If required, staff cannot publish a job without it, and customers without a receipt cannot book.
+- **Suggested default:** Optional for the customer; staff ask for it during review when the cargo needs it.
+- **Meanwhile:** `config: shipments.goods_receipt_required = false`. Files are uploaded right after the request is created (they need its id), so the rule is enforced when staff publish the job (M4), not at submission.
