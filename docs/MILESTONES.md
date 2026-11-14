@@ -106,9 +106,9 @@ D-00 (plan only, not the build), D-03, D-52.
 - [x] 3.9 `[CODE]` `document-url` Edge Function: permission check (owner, or `verify_documents` for identity/health documents), short-lived signed URL, access log row. Tests.
 - [x] 3.10 `[CODE]` Admin web: driver list + review screen (details, document viewer, checklist, approve / request changes / reject / suspend via RPC + audit).
 - [x] 3.11 `[CODE]` Migration: `shipments`, `cargo_categories` (placeholder seeds, D-19), `shipment_files`, reference generator (placeholder format, D-28), `customer_submit_shipment` RPC + RLS + tests.
-- [ ] 3.12 `[CODE]` Customer request form part 1: goods (description, category, weight + unit, dimensions, quantity, photos).
-- [ ] 3.13 `[CODE]` Customer request form part 2: pickup and delivery (maps link, use my location, lat/lng; pin picker placeholder per D-17), directions/landmarks, coords-missing flag, preferred date/window (D-18), handling notes, goods receipt, entitlement confirmation, review and submit.
-- [ ] 3.14 `[CODE]` Customer booking list + booking detail (status and timeline only) + support screen placeholder (D-46).
+- [x] 3.12 `[CODE]` Customer request form part 1: goods (description, category, weight + unit, dimensions, quantity, photos).
+- [x] 3.13 `[CODE]` Customer request form part 2: pickup and delivery (maps link, use my location, lat/lng; pin picker placeholder per D-17), directions/landmarks, coords-missing flag, preferred date/window (D-18), handling notes, goods receipt, entitlement confirmation, review and submit.
+- [x] 3.14 `[CODE]` Customer booking list + booking detail (status and timeline only) + support screen placeholder (D-46).
 - [ ] 3.15 `[CODE]` API security tests for M3 (see Done when). Run the portability check on self-hosted Docker.
 - [ ] 3.16 `[YOU]` Hands-on test on web and one phone using the steps in the milestone summary.
 

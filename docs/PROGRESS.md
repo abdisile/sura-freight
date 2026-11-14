@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.12–3.14 — customer request form (goods, places, schedule, files) and booking list
+- **Current task:** 3.15 — M3 security tests and portability check; then 3.16 (your hands-on test)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,14 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 tasks 3.12, 3.13, 3.14 (mobile)
+- **New request** tab, 5 steps with a progress bar: (1) goods: description, type (restricted types are not offered), weight in kg or tonnes, number of items, optional size, up to 8 photos; (2) pickup and (3) delivery: region, town, directions and landmarks, optional maps link, "Use my location" (asks permission only when tapped; foreground only) or typed coordinates; (4) preferred date (at least 24 h ahead) and morning / afternoon / any time, handling notes, "this is a preference" note; (5) optional goods receipt (photo or PDF), a summary with Edit links, the entitlement confirmation, Send.
+- After sending: the reference (e.g. FE-2611-00011-R), then the photos and receipt upload with progress (resumable; unfinished ones continue next time the Bookings tab opens).
+- **Bookings** tab: own requests, newest first, with status, route and collection date; empty state. **Booking detail**: status with a plain-language explanation, a status-only timeline (`customer_booking_timeline`, no staff names or internal reasons), goods, route (with "no exact location yet" when coordinates are missing), schedule. No prices or driver yet (later milestones).
+- Fixes found while testing: the web preview's typed date field now passes early dates on so the form says "Choose a later date" (it said "required"); the Android/iOS date picker uses the new `onValueChange` (the old callback is deprecated in this version).
+- PLACEHOLDER(D-17): no map pin picker until a map provider is approved. Support tab stays a placeholder (D-46).
+- Checked end to end in a browser with a fake customer: errors, 2.5 t converted to 2,500 kg, link with coordinates vs short link, date too soon, confirmation required, sent, photo + receipt uploaded, list, detail. Tests: 108 unit/API, 79 database checks.
 
 ### 2026-11-14 — M3 task 3.11
 - Migrations `20261114110000_shipments.sql`, `20261114111000_purge_test_shipments.sql`: `shipments`, `cargo_categories` (placeholder list, 2 restricted, PLACEHOLDER(D-19)), `shipment_files`, `shipment_status_history` (append-only), the booking state machine (`booking_status` + the 16 allowed transitions), reference numbers `FE-YYMM-NNNNN-K` with a check letter that catches a mistyped digit or two swapped digits (D-28).

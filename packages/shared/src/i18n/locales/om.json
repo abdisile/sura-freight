@@ -304,7 +304,11 @@
     "tooLong": "Kun baay'ee dheeraadha.",
     "chooseOne": "Yoo xiqqaate tokko filadhu.",
     "phoneAnyInvalid": "Lakkoofsa bilbilaa koodii biyyaa waliin galchi, fkn. +251 91 123 4567.",
-    "tooLarge": "Lakkoofsi kun baay'ee guddaadha."
+    "tooLarge": "Lakkoofsi kun baay'ee guddaadha.",
+    "descriptionTooShort": "Meeshaa jechoota muraasaan ibsi.",
+    "urlInvalid": "Liinkii https:// jalqabu maxxansi",
+    "coordsInvalid": "Latitude fi longitude lakkoofsaan galchi, fkn 9.0301 fi 38.7406.",
+    "dateTooSoon": "Guyyaa booda jiru filadhu."
   },
   "onboarding": {
     "s1Title": "Meeshaa Itoophiyaa keessatti bakka barbaadde ergi",
@@ -475,6 +479,137 @@
       "notAllowed": "Amma kana olkaa’uu hin dandeessu.",
       "network": "Quunnamtiin hin jiru. Yommuu deebitu olkaa’uun itti fufa.",
       "failed": "Olkaa’uun hin xumuramne. Irra deebi’ii yaali."
+    }
+  },
+  "cargo": {
+    "general_goods": "Meeshaalee waliigalaa",
+    "agricultural_produce": "Oomisha qonnaa",
+    "construction_materials": "Meeshaalee ijaarsaa",
+    "household_furniture": "Meeshaa manaa fi teessoo",
+    "packaged_food_drinks": "Nyaataa fi dhugaatii kuufame",
+    "electronics": "Elektirooniksii",
+    "machinery_parts": "Maashinii fi kutaalee",
+    "hazardous_materials": "Meeshaalee balaafamoo",
+    "live_animals": "Bineensota lubbuu qaban"
+  },
+  "request": {
+    "fixErrors": "Iddoowwan mallattoo qaban ilaali.",
+    "back": "Duubatti",
+    "stepOf": "Tarkaanfii {{step}} kan {{total}}",
+    "next": "Itti aanu",
+    "submit": "Gaaffii ergi",
+    "edit": "Sirreessi",
+    "remove": "Haqi",
+    "removePhoto": "Suuraa haqi",
+    "photo": "Suuraa",
+    "receipt": "Nagahee meeshaa",
+    "receiptHint": "Filannoo: nagahee ykn invoice meeshaa (suuraa ykn PDF). Ati, gareen keenya fi, kaffaltiin erga mirkanaa’ee booda, konkolaachisaan kee qofatu arga.",
+    "entitlement": "Meeshaalee kana erguuf mirga akkan qabuu fi dhugaan akka ibsaman nan mirkaneessa.",
+    "steps": {
+      "goods": "Meeshaa kee",
+      "pickup": "Fudhannaa",
+      "delivery": "Geessuu",
+      "schedule": "Yoom",
+      "review": "Ilaalii ergi"
+    },
+    "goods": {
+      "description": "Maal ergaa jirta?",
+      "descriptionHint": "Fkn kiisha xaafii 40, sofaa 2",
+      "category": "Gosa meeshaa",
+      "weight": "Ulfaatina waliigalaa",
+      "quantity": "Lakkoofsa meeshaa",
+      "quantityHint": "Kiisha, saanduqa, kutaa…",
+      "size": "Hamma meeshaa guddaa (filannoo, cm)",
+      "photos": "Suuraalee ({{count}}/{{max}})",
+      "quantityShort": "Meeshaa: {{count}}",
+      "photosShort": "Suuraalee: {{count}}"
+    },
+    "place": {
+      "pickupIntro": "Konkolaachisaan meeshaa eessaa fudhachuu qaba?",
+      "deliveryIntro": "Meeshaan eessatti geeffamuu qaba?",
+      "region": "Naannoo",
+      "city": "Magaalaa",
+      "directions": "Kallattii fi mallattoolee",
+      "directionsHint": "Fkn buufata awutobisii guddaa duuba, karra cuquliisaa",
+      "mapsUrl": "Liinkii kaartaa (filannoo)",
+      "mapsUrlHint": "Liinkii appii kaartaa keetii maxxansi",
+      "useMyLocation": "Bakka koo fayyadami",
+      "locationDenied": "Hayyamni bakkaa cufaa dha. Bakka barreessuu ykn liinkii kaartaa maxxansuu dandeessa.",
+      "locationFailed": "Bakka kee argachuu hin dandeenye. Alatti irra deebi’ii yaali ykn liinkii kaartaa maxxansi.",
+      "located": "Bakki qabameera (gara m {{metres}} keessatti).",
+      "coords": "Koordineetii: {{lat}}, {{lng}}",
+      "enterCoords": "Koordineetii galchi",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "noCoords": "bakki sirrii hin jiru"
+    },
+    "schedule": {
+      "date": "Guyyaa fudhannaa filatamu",
+      "dateHint": "Yoo xiqqaate sa’aatii {{hours}} booda.",
+      "window": "Yeroo filatamu",
+      "handling": "Yaada qabannaa (filannoo)",
+      "handlingHint": "Fkn caccabaa, gogaa eegi, fe’uuf nama lama barbaachisa",
+      "noGuarantee": "Kun filannoo kee ti; yeroo fudhannaa siif mirkaneessina."
+    },
+    "windows": {
+      "morning": "Ganama",
+      "afternoon": "Waaree booda",
+      "full_day": "Yeroo kamiyyuu"
+    },
+    "errors": {
+      "cargoNotAllowed": "Gosa meeshaa kana fe’uu hin dandeenyu.",
+      "entitlement": "Maaloo ibsa armaan olii mirkaneessi."
+    },
+    "done": {
+      "title": "Gaaffiin ergameera",
+      "body": "Gareen keenya ni ilaala, deebii siif kenna.",
+      "reference": "Lakkoofsa kee",
+      "viewBookings": "Ajajawwan koo ilaali",
+      "another": "Gaaffii biraa godhi"
+    }
+  },
+  "bookings": {
+    "emptyTitle": "Ammaaf ajajni hin jiru",
+    "emptyBody": "Gaaffiiwwan geejjibaa kee asitti mul’atu.",
+    "collection": "Fudhannaa: {{date}}, {{window}}"
+  },
+  "booking": {
+    "title": "Ajaja",
+    "statusTitle": "Haala",
+    "route": "Karaa",
+    "receipts": "Nagahee: {{count}}",
+    "coordsMissing": "Ammaaf bakki sirrii hin jiru: gareen keenya mirkaneessuuf bilbiluu danda’a.",
+    "status": {
+      "submitted": "Fudhatameera",
+      "under_review": "Ilaalamaa jira",
+      "bidding_open": "Konkolaachisaa barbaadaa jirra",
+      "driver_selected": "Konkolaachisaan filatameera",
+      "quoted": "Gatiin qophaa’eera",
+      "awaiting_payment": "Kaffaltii eeggachaa",
+      "payment_review": "Kaffaltii mirkaneessaa",
+      "paid": "Kaffaltiin mirkanaa’eera",
+      "advance_paid": "Fudhannaaf qophaa’aa",
+      "collected": "Fudhatameera",
+      "in_transit": "Karaa irra jira",
+      "delivery_review": "Geessuu mirkaneessaa",
+      "delivered": "Geeffameera",
+      "settled": "Xumurameera"
+    },
+    "statusBody": {
+      "submitted": "Gaaffii kee qabna, dhiyootti ni ilaalla.",
+      "under_review": "Gareen keenya odeeffannoo mirkaneessaa jira.",
+      "bidding_open": "Konkolaachisaa mijataa barbaadaa jirra.",
+      "driver_selected": "Konkolaachisaan filatameera. Gatiin kee ni dhufa.",
+      "quoted": "Gatiin kee qophaa’eera. Maaloo ilaali.",
+      "awaiting_payment": "Maaloo lakkoofsa kanaan kaffali.",
+      "payment_review": "Kaffaltii kee mirkaneessaa jirra.",
+      "paid": "Galatoomi, kaffaltiin kee mirkanaa’eera.",
+      "advance_paid": "Konkolaachisaan fudhachuuf qophaa’aa jira.",
+      "collected": "Meeshaan fudhatameera.",
+      "in_transit": "Meeshaan kee karaa irra jira.",
+      "delivery_review": "Geessuu mirkaneessaa jirra.",
+      "delivered": "Meeshaan kee geeffameera.",
+      "settled": "Ajajni kun xumurameera."
     }
   }
 }

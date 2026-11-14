@@ -90,7 +90,7 @@ export default function DriverDocumentsScreen() {
   // Continue uploads left unfinished earlier (e.g. the app was closed while offline).
   useEffect(() => {
     let active = true;
-    resumePendingUploads((job, state) => {
+    resumePendingUploads('driver-document', (job, state) => {
       if (active) track(job.docType, state);
     }).catch(() => {});
     return () => {

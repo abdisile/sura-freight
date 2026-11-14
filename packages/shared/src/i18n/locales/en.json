@@ -304,7 +304,11 @@
     "tooLong": "This is too long.",
     "chooseOne": "Choose at least one.",
     "phoneAnyInvalid": "Enter a phone number with country code, e.g. +251 91 123 4567.",
-    "tooLarge": "This number is too large."
+    "tooLarge": "This number is too large.",
+    "descriptionTooShort": "Describe the goods in a few words.",
+    "urlInvalid": "Paste a web link starting with https://",
+    "coordsInvalid": "Enter latitude and longitude as numbers, e.g. 9.0301 and 38.7406.",
+    "dateTooSoon": "Choose a later date."
   },
   "onboarding": {
     "s1Title": "Send goods anywhere in Ethiopia",
@@ -475,6 +479,137 @@
       "notAllowed": "You can't upload this right now.",
       "network": "No connection. The upload will continue when you are back online.",
       "failed": "The upload didn't finish. Try again."
+    }
+  },
+  "cargo": {
+    "general_goods": "General goods",
+    "agricultural_produce": "Agricultural produce",
+    "construction_materials": "Construction materials",
+    "household_furniture": "Household and furniture",
+    "packaged_food_drinks": "Packaged food and drinks",
+    "electronics": "Electronics",
+    "machinery_parts": "Machinery and parts",
+    "hazardous_materials": "Hazardous materials",
+    "live_animals": "Live animals"
+  },
+  "request": {
+    "fixErrors": "Check the highlighted fields.",
+    "back": "Back",
+    "stepOf": "Step {{step}} of {{total}}",
+    "next": "Next",
+    "submit": "Send request",
+    "edit": "Edit",
+    "remove": "Remove",
+    "removePhoto": "Remove photo",
+    "photo": "Photo",
+    "receipt": "Goods receipt",
+    "receiptHint": "Optional: a receipt or invoice for the goods (photo or PDF). Only you, our team and, once payment is confirmed, your driver can see it.",
+    "entitlement": "I confirm I am entitled to send these goods and that they are described truthfully.",
+    "steps": {
+      "goods": "Your goods",
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "schedule": "When",
+      "review": "Check and send"
+    },
+    "goods": {
+      "description": "What are you sending?",
+      "descriptionHint": "E.g. 40 sacks of teff, 2 sofas",
+      "category": "Type of goods",
+      "weight": "Total weight",
+      "quantity": "Number of items",
+      "quantityHint": "Sacks, boxes, pieces…",
+      "size": "Size of the largest item (optional, cm)",
+      "photos": "Photos ({{count}}/{{max}})",
+      "quantityShort": "Items: {{count}}",
+      "photosShort": "Photos: {{count}}"
+    },
+    "place": {
+      "pickupIntro": "Where should the driver collect the goods?",
+      "deliveryIntro": "Where should the goods be delivered?",
+      "region": "Region",
+      "city": "Town or city",
+      "directions": "Directions and landmarks",
+      "directionsHint": "E.g. behind the main bus station, blue gate",
+      "mapsUrl": "Maps link (optional)",
+      "mapsUrlHint": "Paste a link from your maps app",
+      "useMyLocation": "Use my location",
+      "locationDenied": "Location access is off. You can still type the place or paste a maps link.",
+      "locationFailed": "Could not get your location. Try again outside or paste a maps link.",
+      "located": "Location captured (within about {{metres}} m).",
+      "coords": "Coordinates: {{lat}}, {{lng}}",
+      "enterCoords": "Enter coordinates instead",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "noCoords": "no exact location"
+    },
+    "schedule": {
+      "date": "Preferred collection date",
+      "dateHint": "At least {{hours}} hours from now.",
+      "window": "Preferred time",
+      "handling": "Handling notes (optional)",
+      "handlingHint": "E.g. fragile, keep dry, needs two people to load",
+      "noGuarantee": "This is your preference; we confirm the collection time with you."
+    },
+    "windows": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "full_day": "Any time"
+    },
+    "errors": {
+      "cargoNotAllowed": "We cannot carry this type of goods.",
+      "entitlement": "Please confirm the statement above."
+    },
+    "done": {
+      "title": "Request sent",
+      "body": "Our team will review it and get back to you.",
+      "reference": "Your reference",
+      "viewBookings": "See my bookings",
+      "another": "Make another request"
+    }
+  },
+  "bookings": {
+    "emptyTitle": "No bookings yet",
+    "emptyBody": "Your shipment requests will appear here.",
+    "collection": "Collection: {{date}}, {{window}}"
+  },
+  "booking": {
+    "title": "Booking",
+    "statusTitle": "Status",
+    "route": "Route",
+    "receipts": "Receipts: {{count}}",
+    "coordsMissing": "No exact location yet: our team may call to confirm.",
+    "status": {
+      "submitted": "Received",
+      "under_review": "Being reviewed",
+      "bidding_open": "Finding a driver",
+      "driver_selected": "Driver chosen",
+      "quoted": "Quote ready",
+      "awaiting_payment": "Waiting for payment",
+      "payment_review": "Checking payment",
+      "paid": "Payment confirmed",
+      "advance_paid": "Preparing collection",
+      "collected": "Collected",
+      "in_transit": "On the way",
+      "delivery_review": "Confirming delivery",
+      "delivered": "Delivered",
+      "settled": "Completed"
+    },
+    "statusBody": {
+      "submitted": "We have your request and will review it soon.",
+      "under_review": "Our team is checking the details.",
+      "bidding_open": "We are finding a suitable driver.",
+      "driver_selected": "A driver has been chosen. Your price follows.",
+      "quoted": "Your price is ready. Please review it.",
+      "awaiting_payment": "Please pay using the reference.",
+      "payment_review": "We are checking your payment.",
+      "paid": "Thank you, your payment is confirmed.",
+      "advance_paid": "The driver is getting ready to collect.",
+      "collected": "The goods have been collected.",
+      "in_transit": "Your goods are on the way.",
+      "delivery_review": "We are confirming the delivery.",
+      "delivered": "Your goods have been delivered.",
+      "settled": "This booking is complete."
     }
   }
 }

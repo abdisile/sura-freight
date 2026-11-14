@@ -111,6 +111,15 @@ describe('shipment requests', () => {
     expect((await anonClient().rpc('customer_submit_shipment', { p: request() })).error).not.toBeNull();
   });
 
+  it('the customer sees a status-only timeline of their own booking; nobody else does', async () => {
+    const own = await customer.client.rpc('customer_booking_timeline', { p_shipment_id: shipmentId });
+    expect(own.data?.map((e: { status: string }) => e.status)).toEqual(['submitted']);
+    expect(Object.keys(own.data?.[0] ?? {}).sort()).toEqual(['at', 'status']);
+    expect((await otherCustomer.client.rpc('customer_booking_timeline', { p_shipment_id: shipmentId })).data).toEqual([]);
+    expect((await driver.client.rpc('customer_booking_timeline', { p_shipment_id: shipmentId })).data).toEqual([]);
+    expect((await customer.client.from('shipment_status_history').select('*')).data).toEqual([]);
+  });
+
   it('staff see all requests', async () => {
     expect((await admin.client.from('shipments').select('reference').eq('id', shipmentId)).data).toEqual([{ reference }]);
   });

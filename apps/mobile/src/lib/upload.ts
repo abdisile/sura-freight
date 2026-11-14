@@ -10,6 +10,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   checkUploadFile,
+  extensionForMime,
   normaliseMimeType,
   uploadErrorKey,
   uploadPath,
@@ -106,28 +107,30 @@ const urlStorage: UrlStorage = {
   },
 };
 
-type DriverDocumentJob = {
-  kind: 'driver-document';
+type BaseJob = {
   bucket: UploadBucket;
   path: string;
+  /** The account that started the upload; other accounts on the same phone never send it. */
+  ownerId: string;
   file: PickedFile & { mimeType: string };
-  docType: DriverDocumentType;
-  expiryDate: string | null;
   uploaded: boolean;
 };
+export type DriverDocumentJob = BaseJob & { kind: 'driver-document'; docType: DriverDocumentType; expiryDate: string | null };
+export type ShipmentFileJob = BaseJob & { kind: 'shipment-file'; shipmentId: string };
+export type UploadJob = DriverDocumentJob | ShipmentFileJob;
 
-async function saveJob(job: DriverDocumentJob) {
-  const jobs = await readJson<DriverDocumentJob[]>(JOBS_KEY, []);
+async function saveJob(job: UploadJob) {
+  const jobs = await readJson<UploadJob[]>(JOBS_KEY, []);
   await AsyncStorage.setItem(JOBS_KEY, JSON.stringify([...jobs.filter((j) => j.path !== job.path), job]));
 }
 async function removeJob(path: string) {
-  const jobs = await readJson<DriverDocumentJob[]>(JOBS_KEY, []);
+  const jobs = await readJson<UploadJob[]>(JOBS_KEY, []);
   await AsyncStorage.setItem(JOBS_KEY, JSON.stringify(jobs.filter((j) => j.path !== path)));
 }
 
 /** Unfinished uploads from earlier (e.g. the app was closed while offline). */
-export async function pendingUploads(): Promise<DriverDocumentJob[]> {
-  return readJson<DriverDocumentJob[]>(JOBS_KEY, []);
+export async function pendingUploads(): Promise<UploadJob[]> {
+  return readJson<UploadJob[]>(JOBS_KEY, []);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -159,7 +162,7 @@ async function tusSource(file: PickedFile): Promise<Blob | { uri: string; name: 
 
 export type UploadHandle = { promise: Promise<UploadState>; cancel: () => void };
 
-function runUpload(job: DriverDocumentJob, onState: (state: UploadState) => void): UploadHandle {
+function runUpload(job: UploadJob, onState: (state: UploadState) => void): UploadHandle {
   let cancelled = false;
   let current: Upload | null = null;
   let shown = 0;
@@ -223,7 +226,10 @@ function runUpload(job: DriverDocumentJob, onState: (state: UploadState) => void
     for (let attempt = 0; attempt < MAX_ROUNDS; attempt++) {
       if (cancelled) throw new UploadError('cancelled');
       const { data, error } = await getSupabase().functions.invoke<{ id: string; status: string }>('upload-finalise', {
-        body: { bucket: job.bucket, path: job.path, docType: job.docType, expiryDate: job.expiryDate },
+        body:
+          job.kind === 'driver-document'
+            ? { bucket: job.bucket, path: job.path, docType: job.docType, expiryDate: job.expiryDate }
+            : { bucket: job.bucket, path: job.path },
       });
       if (!error && data?.id) return data.id;
       if (error instanceof FunctionsHttpError) {
@@ -292,6 +298,7 @@ export async function uploadDriverDocument(params: {
   const job: DriverDocumentJob = {
     kind: 'driver-document',
     bucket,
+    ownerId: userId,
     path: uploadPath(userId, params.docType, params.file.mimeType!, Crypto.randomUUID()),
     file: { ...params.file, mimeType: params.file.mimeType! },
     docType: params.docType,
@@ -302,13 +309,51 @@ export async function uploadDriverDocument(params: {
   return runUpload(job, params.onState);
 }
 
-/** Continues uploads left unfinished earlier, e.g. after the app was closed while offline. */
-export async function resumePendingUploads(onState: (job: DriverDocumentJob, state: UploadState) => void): Promise<UploadHandle[]> {
+/**
+ * Uploads a goods photo or goods receipt for the customer's own request (path <shipment id>/<random>).
+ * Throws UploadError at once for a wrong type or size; later problems arrive as a 'failed' state.
+ */
+export async function uploadShipmentFile(params: {
+  file: PickedFile;
+  shipmentId: string;
+  kind: 'goods_photo' | 'goods_receipt';
+  onState: (state: UploadState) => void;
+}): Promise<UploadHandle> {
+  const bucket: UploadBucket = params.kind === 'goods_photo' ? 'shipment-photos' : 'goods-receipts';
+  const problem = checkUploadFile(bucket, params.file);
+  if (problem) throw new UploadError(problem);
+  const { data } = await getSupabase().auth.getSession();
+  const userId = data.session?.user.id;
+  if (!userId) throw new UploadError('upload.errors.notAllowed');
+
+  const mimeType = params.file.mimeType!;
+  const job: ShipmentFileJob = {
+    kind: 'shipment-file',
+    bucket,
+    ownerId: userId,
+    shipmentId: params.shipmentId,
+    path: `${params.shipmentId}/${Crypto.randomUUID()}.${extensionForMime(mimeType)}`,
+    file: { ...params.file, mimeType },
+    uploaded: false,
+  };
+  await saveJob(job);
+  return runUpload(job, params.onState);
+}
+
+/** Continues uploads of one kind left unfinished earlier, e.g. after the app was closed while offline. */
+export async function resumePendingUploads<K extends UploadJob['kind']>(
+  kind: K,
+  onState: (job: Extract<UploadJob, { kind: K }>, state: UploadState) => void,
+): Promise<UploadHandle[]> {
   const { data } = await getSupabase().auth.getSession();
   const userId = data.session?.user.id;
   const jobs = await pendingUploads();
+  // Jobs saved before owners were recorded belong to whoever's folder the path starts with.
+  const owner = (j: UploadJob) => j.ownerId ?? j.path.split('/')[0];
   // Uploads belonging to another account on this phone are dropped, never sent.
-  for (const job of jobs.filter((j) => !userId || !j.path.startsWith(`${userId}/`))) await removeJob(job.path);
+  for (const job of jobs.filter((j) => !userId || owner(j) !== userId)) await removeJob(job.path);
   if (!userId) return [];
-  return jobs.filter((j) => j.path.startsWith(`${userId}/`)).map((job) => runUpload(job, (state) => onState(job, state)));
+  return jobs
+    .filter((j): j is Extract<UploadJob, { kind: K }> => owner(j) === userId && (j.kind ?? 'driver-document') === kind)
+    .map((job) => runUpload(job, (state) => onState(job, state)));
 }

@@ -99,6 +99,7 @@ function RootNavigator({ background }: { background: string }) {
           </Stack.Protected>
           <Stack.Protected guard={signedIn && role === 'customer'}>
             <Stack.Screen name="customer" options={{ animation: 'fade' }} />
+            <Stack.Screen name="booking/[id]" />
           </Stack.Protected>
           <Stack.Protected guard={signedIn && role === 'driver'}>
             <Stack.Screen name="driver" options={{ animation: 'fade' }} />

@@ -304,7 +304,11 @@
     "tooLong": "ይህ በጣም ረጅም ነው።",
     "chooseOne": "ቢያንስ አንዱን ይምረጡ።",
     "phoneAnyInvalid": "ስልክ ቁጥር ከአገር ኮድ ጋር ያስገቡ፤ ለምሳሌ +251 91 123 4567።",
-    "tooLarge": "ይህ ቁጥር በጣም ትልቅ ነው።"
+    "tooLarge": "ይህ ቁጥር በጣም ትልቅ ነው።",
+    "descriptionTooShort": "ዕቃውን በጥቂት ቃላት ይግለጹ።",
+    "urlInvalid": "በhttps:// የሚጀምር ሊንክ ይለጥፉ",
+    "coordsInvalid": "ላቲትዩድ እና ሎንጊትዩድ በቁጥር ያስገቡ፣ ለምሳሌ 9.0301 እና 38.7406።",
+    "dateTooSoon": "ቆየት ያለ ቀን ይምረጡ።"
   },
   "onboarding": {
     "s1Title": "ዕቃዎን በመላው ኢትዮጵያ ይላኩ",
@@ -475,6 +479,137 @@
       "notAllowed": "አሁን ይህን መጫን አይችሉም።",
       "network": "ግንኙነት የለም። ሲመለሱ መጫኑ ይቀጥላል።",
       "failed": "መጫኑ አልተጠናቀቀም። እንደገና ይሞክሩ።"
+    }
+  },
+  "cargo": {
+    "general_goods": "አጠቃላይ ዕቃዎች",
+    "agricultural_produce": "የግብርና ምርቶች",
+    "construction_materials": "የግንባታ ዕቃዎች",
+    "household_furniture": "የቤት ዕቃዎች",
+    "packaged_food_drinks": "የታሸጉ ምግቦችና መጠጦች",
+    "electronics": "ኤሌክትሮኒክስ",
+    "machinery_parts": "ማሽኖችና መለዋወጫዎች",
+    "hazardous_materials": "አደገኛ ዕቃዎች",
+    "live_animals": "ሕያው እንስሳት"
+  },
+  "request": {
+    "fixErrors": "ምልክት የተደረገባቸውን ቦታዎች ይመልከቱ።",
+    "back": "ተመለስ",
+    "stepOf": "ደረጃ {{step}} ከ{{total}}",
+    "next": "ቀጣይ",
+    "submit": "ጥያቄ ላክ",
+    "edit": "አስተካክል",
+    "remove": "አስወግድ",
+    "removePhoto": "ፎቶ አስወግድ",
+    "photo": "ፎቶ",
+    "receipt": "የዕቃ ደረሰኝ",
+    "receiptHint": "አማራጭ፦ የዕቃው ደረሰኝ ወይም ኢንቮይስ (ፎቶ ወይም PDF)። እርስዎ፣ ቡድናችን እና ክፍያ ከተረጋገጠ በኋላ ሾፌርዎ ብቻ ያዩታል።",
+    "entitlement": "እነዚህን ዕቃዎች ለመላክ መብት እንዳለኝ እና በእውነት እንደተገለጹ አረጋግጣለሁ።",
+    "steps": {
+      "goods": "ዕቃዎ",
+      "pickup": "መጫኛ",
+      "delivery": "ማድረሻ",
+      "schedule": "መቼ",
+      "review": "ይፈትሹና ይላኩ"
+    },
+    "goods": {
+      "description": "ምን እየላኩ ነው?",
+      "descriptionHint": "ለምሳሌ 40 ኩንታል ጤፍ፣ 2 ሶፋ",
+      "category": "የዕቃ ዓይነት",
+      "weight": "ጠቅላላ ክብደት",
+      "quantity": "የዕቃዎች ብዛት",
+      "quantityHint": "ኩንታል፣ ካርቶን፣ ቁራጭ…",
+      "size": "የትልቁ ዕቃ መጠን (አማራጭ፣ ሴ.ሜ)",
+      "photos": "ፎቶዎች ({{count}}/{{max}})",
+      "quantityShort": "ብዛት፦ {{count}}",
+      "photosShort": "ፎቶዎች፦ {{count}}"
+    },
+    "place": {
+      "pickupIntro": "ሾፌሩ ዕቃውን ከየት ይውሰድ?",
+      "deliveryIntro": "ዕቃው የት ይድረስ?",
+      "region": "ክልል",
+      "city": "ከተማ",
+      "directions": "አቅጣጫ እና ምልክቶች",
+      "directionsHint": "ለምሳሌ ከዋናው አውቶቡስ ተራ ጀርባ፣ ሰማያዊ በር",
+      "mapsUrl": "የካርታ ሊንክ (አማራጭ)",
+      "mapsUrlHint": "ከካርታ መተግበሪያዎ ሊንክ ይለጥፉ",
+      "useMyLocation": "አሁን ያለሁበትን ቦታ ተጠቀም",
+      "locationDenied": "የቦታ ፈቃድ ጠፍቷል። ቦታውን መጻፍ ወይም የካርታ ሊንክ መለጠፍ ይችላሉ።",
+      "locationFailed": "ቦታዎን ማግኘት አልተቻለም። ከቤት ውጭ እንደገና ይሞክሩ ወይም የካርታ ሊንክ ይለጥፉ።",
+      "located": "ቦታ ተመዝግቧል (በግምት {{metres}} ሜ ውስጥ)።",
+      "coords": "መጋጠሚያዎች፦ {{lat}}, {{lng}}",
+      "enterCoords": "መጋጠሚያዎችን ያስገቡ",
+      "lat": "ላቲትዩድ",
+      "lng": "ሎንጊትዩድ",
+      "noCoords": "ትክክለኛ ቦታ የለም"
+    },
+    "schedule": {
+      "date": "የሚፈልጉት የመጫኛ ቀን",
+      "dateHint": "ቢያንስ ከአሁን {{hours}} ሰዓት በኋላ።",
+      "window": "የሚፈልጉት ሰዓት",
+      "handling": "የአያያዝ ማስታወሻ (አማራጭ)",
+      "handlingHint": "ለምሳሌ ተሰባሪ፣ ደረቅ ያድርጉ፣ ለመጫን ሁለት ሰው ያስፈልጋል",
+      "noGuarantee": "ይህ ምርጫዎ ነው፤ የመጫኛ ሰዓቱን ከእርስዎ ጋር እናረጋግጣለን።"
+    },
+    "windows": {
+      "morning": "ጠዋት",
+      "afternoon": "ከሰዓት",
+      "full_day": "በማንኛውም ሰዓት"
+    },
+    "errors": {
+      "cargoNotAllowed": "ይህን ዓይነት ዕቃ ማጓጓዝ አንችልም።",
+      "entitlement": "እባክዎ ከላይ ያለውን ያረጋግጡ።"
+    },
+    "done": {
+      "title": "ጥያቄው ተልኳል",
+      "body": "ቡድናችን ገምግሞ ያገኝዎታል።",
+      "reference": "የእርስዎ ማጣቀሻ ቁጥር",
+      "viewBookings": "ትዕዛዞቼን ይመልከቱ",
+      "another": "ሌላ ጥያቄ ያቅርቡ"
+    }
+  },
+  "bookings": {
+    "emptyTitle": "እስካሁን ትዕዛዝ የለም",
+    "emptyBody": "የጭነት ጥያቄዎችዎ እዚህ ይታያሉ።",
+    "collection": "መጫኛ፦ {{date}}፣ {{window}}"
+  },
+  "booking": {
+    "title": "ትዕዛዝ",
+    "statusTitle": "ሁኔታ",
+    "route": "መስመር",
+    "receipts": "ደረሰኞች፦ {{count}}",
+    "coordsMissing": "እስካሁን ትክክለኛ ቦታ የለም፤ ቡድናችን ለማረጋገጥ ሊደውል ይችላል።",
+    "status": {
+      "submitted": "ደርሷል",
+      "under_review": "በግምገማ ላይ",
+      "bidding_open": "ሾፌር በመፈለግ ላይ",
+      "driver_selected": "ሾፌር ተመርጧል",
+      "quoted": "ዋጋ ዝግጁ ነው",
+      "awaiting_payment": "ክፍያ በመጠበቅ ላይ",
+      "payment_review": "ክፍያ በማረጋገጥ ላይ",
+      "paid": "ክፍያ ተረጋግጧል",
+      "advance_paid": "ለመጫን በዝግጅት ላይ",
+      "collected": "ተጭኗል",
+      "in_transit": "በጉዞ ላይ",
+      "delivery_review": "ማድረስ በማረጋገጥ ላይ",
+      "delivered": "ደርሷል",
+      "settled": "ተጠናቋል"
+    },
+    "statusBody": {
+      "submitted": "ጥያቄዎ ደርሶናል፤ በቅርቡ እንገመግማለን።",
+      "under_review": "ቡድናችን ዝርዝሩን እያጣራ ነው።",
+      "bidding_open": "ተስማሚ ሾፌር እየፈለግን ነው።",
+      "driver_selected": "ሾፌር ተመርጧል። ዋጋዎ ይከተላል።",
+      "quoted": "ዋጋዎ ዝግጁ ነው። እባክዎ ይመልከቱ።",
+      "awaiting_payment": "እባክዎ በማጣቀሻ ቁጥሩ ይክፈሉ።",
+      "payment_review": "ክፍያዎን እያረጋገጥን ነው።",
+      "paid": "እናመሰግናለን፣ ክፍያዎ ተረጋግጧል።",
+      "advance_paid": "ሾፌሩ ለመጫን እየተዘጋጀ ነው።",
+      "collected": "ዕቃዎቹ ተጭነዋል።",
+      "in_transit": "ዕቃዎ በጉዞ ላይ ነው።",
+      "delivery_review": "ማድረሱን እያረጋገጥን ነው።",
+      "delivered": "ዕቃዎ ደርሷል።",
+      "settled": "ይህ ትዕዛዝ ተጠናቋል።"
     }
   }
 }

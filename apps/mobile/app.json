@@ -39,6 +39,15 @@
           "cameraPermission": "Freight Ethiopia uses the camera only when you take a photo of a document or your goods.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Freight Ethiopia uses your location only when you tap \"Use my location\" to fill in a pickup or delivery place.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "isIosBackgroundLocationEnabled": false,
+          "isAndroidBackgroundLocationEnabled": false
+        }
       ]
     ],
     "experiments": {
