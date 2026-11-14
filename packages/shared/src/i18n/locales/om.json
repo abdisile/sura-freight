@@ -352,5 +352,29 @@
     "medium_truck": "Konkolaataa fe'umsaa giddu-galeessaa",
     "lorry": "Loorii",
     "other": "Kan biraa"
+  },
+  "upload": {
+    "uploading": "Olkaa’aa jira… {{percent}}%",
+    "waiting": "Quunnamtii eeggachaa jira…",
+    "checking": "Faayilli mirkanaa’aa jira…",
+    "done": "Olkaa’ameera",
+    "retry": "Irra deebi’ii yaali",
+    "cancel": "Haqi",
+    "takePhoto": "Suuraa kaasi",
+    "choosePhoto": "Suuraa filadhu",
+    "choosePdf": "PDF filadhu",
+    "permissionCamera": "Suuraa kaasuuf Settings keessatti kaameraa hayyami.",
+    "permissionPhotos": "Suuraa filachuuf Settings keessatti suuraalee hayyami.",
+    "errors": {
+      "type": "Suuraa JPEG, PNG ykn WebP, ykn PDF fayyadami.",
+      "tooLarge": "Faayilli kun MB 10 ol.",
+      "empty": "Faayilli kun duwwaa dha.",
+      "mismatch": "Faayilli kun waan maqaan isaa jedhu miti. Faayila biraa filadhu.",
+      "expired": "Sanadni kun yeroon isaa darbeera.",
+      "expiryRequired": "Guyyaa itti xumuramu galchi.",
+      "notAllowed": "Amma kana olkaa’uu hin dandeessu.",
+      "network": "Quunnamtiin hin jiru. Yommuu deebitu olkaa’uun itti fufa.",
+      "failed": "Olkaa’uun hin xumuramne. Irra deebi’ii yaali."
+    }
   }
 }

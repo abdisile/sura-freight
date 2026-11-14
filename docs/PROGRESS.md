@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.7 — upload module (retries, resumable uploads) and the driver documents screen (3.8)
+- **Current task:** 3.8 — driver documents screen (licence, health certificate, vehicle registration, expiry dates)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -17,6 +17,13 @@
 ---
 
 ## Log
+
+### 2026-11-14 — M3 task 3.7
+- Files are now checked three times: on the phone (type, size), by the storage bucket (limits), and by the new `upload-finalise` Edge Function, which reads the file's first bytes and refuses (and deletes) a file whose content is not what it claims, e.g. a web page renamed to .png.
+- Documents are recorded only through `upload-finalise` (new service-only `finalise_driver_document()`; the app can no longer record one itself). Calling it twice is safe. With `uploads.scan_required` on, files wait as "pending scan"; the self-hosted ClamAV scanner is still a placeholder (D-12, before launch).
+- Phone upload module (`apps/mobile/src/lib/upload.ts`): camera, photo library or PDF; photos are re-encoded as JPEG with no EXIF, so no GPS position leaves the phone; resumable (TUS) uploads that continue where they stopped after a network drop, keep retrying for about 10 minutes, and are remembered if the app is closed; progress; translated errors (en/om/am).
+- Tests: 80 unit/API tests (new: magic bytes, client checks, disguised file refused, licence expiry, TUS upload, no direct recording), 62 database checks.
+- Still to prove on a real phone (3.16): pulling the network mid-upload and seeing it resume.
 
 ### 2026-11-14 — M3 task 3.6
 - Migration `20261114083355_storage_and_driver_documents.sql`: five private buckets (driver-documents, shipment-photos, goods-receipts, payment-proofs, delivery-evidence), each limited to 10 MB and to JPEG/PNG/WebP (plus PDF for documents, receipts and payment proofs). No public links.

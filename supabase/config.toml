@@ -429,3 +429,7 @@ enabled = true
 # a user JWT; the function itself enforces rate limits and never reveals who is registered.
 [functions.phone-sign-in]
 verify_jwt = false
+
+# Identifies the caller from their own token inside the function (works with publishable keys).
+[functions.upload-finalise]
+verify_jwt = false

@@ -352,5 +352,29 @@
     "medium_truck": "መካከለኛ የጭነት መኪና",
     "lorry": "ከባድ የጭነት መኪና",
     "other": "ሌላ"
+  },
+  "upload": {
+    "uploading": "በመጫን ላይ… {{percent}}%",
+    "waiting": "ግንኙነትን በመጠበቅ ላይ…",
+    "checking": "ፋይሉ እየተረጋገጠ ነው…",
+    "done": "ተጭኗል",
+    "retry": "እንደገና ይሞክሩ",
+    "cancel": "ይቅር",
+    "takePhoto": "ፎቶ ያንሱ",
+    "choosePhoto": "ፎቶ ይምረጡ",
+    "choosePdf": "PDF ይምረጡ",
+    "permissionCamera": "ፎቶ ለማንሳት በSettings ውስጥ ካሜራን ይፍቀዱ።",
+    "permissionPhotos": "ፎቶ ለመምረጥ በSettings ውስጥ ፎቶዎችን ይፍቀዱ።",
+    "errors": {
+      "type": "JPEG፣ PNG ወይም WebP ፎቶ ወይም PDF ይጠቀሙ።",
+      "tooLarge": "ይህ ፋይል ከ10 MB በላይ ነው።",
+      "empty": "ይህ ፋይል ባዶ ነው።",
+      "mismatch": "ይህ ፋይል ስሙ የሚለውን አይደለም። ሌላ ፋይል ይምረጡ።",
+      "expired": "ይህ ሰነድ ጊዜው አልፏል።",
+      "expiryRequired": "የሚያበቃበትን ቀን ያስገቡ።",
+      "notAllowed": "አሁን ይህን መጫን አይችሉም።",
+      "network": "ግንኙነት የለም። ሲመለሱ መጫኑ ይቀጥላል።",
+      "failed": "መጫኑ አልተጠናቀቀም። እንደገና ይሞክሩ።"
+    }
   }
 }

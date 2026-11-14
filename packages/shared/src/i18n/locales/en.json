@@ -352,5 +352,29 @@
     "medium_truck": "Medium truck",
     "lorry": "Lorry",
     "other": "Other"
+  },
+  "upload": {
+    "uploading": "Uploading… {{percent}}%",
+    "waiting": "Waiting for connection…",
+    "checking": "Checking the file…",
+    "done": "Uploaded",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "takePhoto": "Take a photo",
+    "choosePhoto": "Choose a photo",
+    "choosePdf": "Choose a PDF",
+    "permissionCamera": "Allow camera access in Settings to take a photo.",
+    "permissionPhotos": "Allow photo access in Settings to choose a photo.",
+    "errors": {
+      "type": "Use a JPEG, PNG or WebP photo, or a PDF.",
+      "tooLarge": "This file is larger than 10 MB.",
+      "empty": "This file is empty.",
+      "mismatch": "This file isn't what its name says. Choose another file.",
+      "expired": "This document has already expired.",
+      "expiryRequired": "Add the expiry date.",
+      "notAllowed": "You can't upload this right now.",
+      "network": "No connection. The upload will continue when you are back online.",
+      "failed": "The upload didn't finish. Try again."
+    }
   }
 }

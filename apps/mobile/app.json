@@ -31,7 +31,15 @@
       ],
       "expo-localization",
       "expo-secure-store",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Freight Ethiopia uses your photos only when you choose a document or goods photo to upload.",
+          "cameraPermission": "Freight Ethiopia uses the camera only when you take a photo of a document or your goods.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
