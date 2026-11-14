@@ -21,6 +21,10 @@ Operator-managed freight booking for Ethiopia: customers, drivers and administra
 4. Mobile: `npm run dev:mobile`, then scan the QR code with Expo Go (background tracking later needs a development build).
 5. Local database (needs Docker Desktop): `npm run db:start`, then `npm run db:reset` applies all migrations.
 
+## Email links (confirm email, reset password)
+
+Set `PUBLIC_SITE_URL` in the root `.env` to an address phones can open: during development this computer's Wi-Fi address (e.g. `http://192.168.100.51:3000`), in production the website's domain. In Supabase (Authentication → URL Configuration) the Site URL must be that address and the Redirect URLs must include `<PUBLIC_SITE_URL>/**`, `exp://**` (Expo Go) and `freightet://**` (installed app). The confirmation link opens `/<lang>/auth/confirmed` on the website, which tells people to sign in in the app.
+
 ## Staff (admin) accounts
 
 Admins are never created by sign-up. Create one with the service role key from the root `.env`:

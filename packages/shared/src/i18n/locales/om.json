@@ -43,7 +43,11 @@
     "resetLinkInvalid": "Geessituun kun sirrii miti ykn yeroon isaa darbeera. Haaraa gaafadhu.",
     "backToSignIn": "Gara seensaatti deebi'i",
     "showPassword": "Jecha icciitii agarsiisi",
-    "hidePassword": "Jecha icciitii dhoksi"
+    "hidePassword": "Jecha icciitii dhoksi",
+    "confirmedTitle": "Imeeliin mirkanaa'eera",
+    "confirmedBody": "Teessoon imeelii keetii mirkanaa'eera. Gara appii Freight Ethiopia deebi'ii seeni.",
+    "confirmFailedTitle": "Geessituun kun hin hojjenne",
+    "confirmFailedBody": "Geessituun yeroon isaa darbee ykn duraan fayyadamee ta'uu danda'a. Appii keessa seenuuf yaali. Imeeliin kee ammallee yoo hin mirkanoofne, geessituu haaraa argachuuf irra deebi'ii galmaa'i."
   },
   "role": {
     "customer": "Maamila",

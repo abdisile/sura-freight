@@ -43,7 +43,11 @@
     "resetLinkInvalid": "ይህ አገናኝ ልክ አይደለም ወይም ጊዜው አልፏል። አዲስ ይጠይቁ።",
     "backToSignIn": "ወደ መግቢያ ተመለስ",
     "showPassword": "የይለፍ ቃል አሳይ",
-    "hidePassword": "የይለፍ ቃል ደብቅ"
+    "hidePassword": "የይለፍ ቃል ደብቅ",
+    "confirmedTitle": "ኢሜይል ተረጋግጧል",
+    "confirmedBody": "የኢሜይል አድራሻዎ ተረጋግጧል። ወደ Freight Ethiopia መተግበሪያ ተመልሰው ይግቡ።",
+    "confirmFailedTitle": "ይህ አገናኝ አልሰራም",
+    "confirmFailedBody": "አገናኙ ጊዜው አልፎበት ወይም ቀደም ሲል ጥቅም ላይ ውሎ ሊሆን ይችላል። ወደ መተግበሪያው ለመግባት ይሞክሩ። ኢሜይልዎ ገና ካልተረጋገጠ አዲስ አገናኝ ለማግኘት እንደገና ይመዝገቡ።"
   },
   "role": {
     "customer": "ደንበኛ",

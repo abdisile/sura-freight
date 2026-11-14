@@ -18,6 +18,10 @@
 
 ## Log
 
+### 2026-11-14 — Fix: email confirmation link (your report)
+- The confirmation itself worked; the link then opened the project's default Site URL (`http://localhost:3000`), which a phone cannot load. Now the link opens `/<lang>/auth/confirmed` on the website at `PUBLIC_SITE_URL` (dev: this computer's Wi-Fi address), which says "confirmed, sign in in the app" or explains an expired link.
+- Dev project Auth settings updated through the Management API (same as the dashboard's URL Configuration): Site URL = PUBLIC_SITE_URL; Redirect URLs = PUBLIC_SITE_URL/**, localhost:3000/**, exp://**, freightet://**. Mirrored in supabase/config.toml and documented in README.
+
 ### 2026-11-14 — M3 tasks 3.4 and 3.5 (mobile)
 - Driver Status tab is now the registration checklist: status card (draft, under review, changes requested with the team's note, approved, paused, not approved), steps (details, vehicle, documents "coming soon"), Submit for review.
 - Details form: licence number, expiry (phone's own date picker), years of experience, freight experience, regions (chips, 14 regions), routes, emergency contact. Vehicle form: type, brand, model, plate, capacity in kg or tonnes (stored as kg), cargo space in cm, mileage in km or miles.

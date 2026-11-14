@@ -17,6 +17,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 import { getSupabase } from '@/lib/supabase';
 
+const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? '').replace(/\/+$/, '');
+
 export default function SignUpScreen() {
   const { t, i18n } = useTranslation();
   const { configured } = useAuth();
@@ -65,7 +67,9 @@ export default function SignUpScreen() {
       options: {
         // Read by the database sign-up trigger, which only accepts customer or driver.
         data: { role: data.role, full_name: data.fullName, phone: data.phone, preferred_language: data.language },
-        emailRedirectTo: Linking.createURL('/'),
+        // The confirmation link opens a page on the website saying "confirmed, sign in in the app".
+        // (A phone link back into the app would need the app installed on the device reading email.)
+        emailRedirectTo: SITE_URL ? `${SITE_URL}/${data.language}/auth/confirmed` : Linking.createURL('/'),
       },
     });
     setBusy(false);

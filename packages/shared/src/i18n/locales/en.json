@@ -43,7 +43,11 @@
     "resetLinkInvalid": "This reset link is invalid or has expired. Request a new one.",
     "backToSignIn": "Back to sign in",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "confirmedTitle": "Email confirmed",
+    "confirmedBody": "Your email address is confirmed. Go back to the Freight Ethiopia app and sign in.",
+    "confirmFailedTitle": "This link didn't work",
+    "confirmFailedBody": "The link may have expired or already been used. Try signing in to the app. If your email isn't confirmed yet, sign up again to get a new link."
   },
   "role": {
     "customer": "Customer",
