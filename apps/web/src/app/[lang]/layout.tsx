@@ -1,29 +1,29 @@
-import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Fraunces, Noto_Sans_Ethiopic, Noto_Serif_Ethiopic, Plus_Jakarta_Sans } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Noto_Sans_Ethiopic, Plus_Jakarta_Sans, Poppins } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { BRAND_NAME, isLanguage, LANGUAGES } from '@freight/shared';
 import { OfflineBanner } from '@/components/OfflineBanner';
 import '../globals.css';
 
 // next/font downloads these at build time and serves them from our own domain,
-// so visitors' browsers never contact Google Fonts (ARCHITECTURE.md §9).
-// Display: Bricolage Grotesque. Accent: Fraunces italic. Body: Plus Jakarta Sans.
-// None of them has Ethiopic letters, so Amharic falls through to Noto Ethiopic.
-const display = Bricolage_Grotesque({ variable: '--font-display-latin', subsets: ['latin', 'latin-ext'] });
-const accent = Fraunces({
-  variable: '--font-accent-latin',
-  subsets: ['latin', 'latin-ext'],
-  style: ['normal', 'italic'],
-  axes: ['SOFT', 'WONK', 'opsz'],
-});
+// so visitors' browsers never contact Google Fonts (ARCHITECTURE.md §9, the CSP allows 'self' only).
+// Headings and numbers: Poppins. Body: Plus Jakarta Sans (docs/DESIGN.md).
+// Neither has Ethiopic letters, so Amharic falls through to Noto Sans Ethiopic.
+const display = Poppins({ variable: '--font-display-latin', subsets: ['latin', 'latin-ext'], weight: ['500', '600', '700', '800'] });
 const body = Plus_Jakarta_Sans({ variable: '--font-body-latin', subsets: ['latin', 'latin-ext'] });
 const notoSansEthiopic = Noto_Sans_Ethiopic({ variable: '--font-noto-sans-ethiopic', subsets: ['ethiopic'] });
-const notoSerifEthiopic = Noto_Serif_Ethiopic({ variable: '--font-noto-serif-ethiopic', subsets: ['ethiopic'] });
 
 export const metadata: Metadata = {
   title: BRAND_NAME,
   description: 'Operator-managed freight booking across Ethiopia.',
   robots: { index: false, follow: false }, // development/demo: keep out of search engines
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#0a6b33' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a120d' },
+  ],
 };
 
 export function generateStaticParams() {
@@ -34,7 +34,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
 
-  const fonts = [display, accent, body, notoSansEthiopic, notoSerifEthiopic].map((f) => f.variable).join(' ');
+  const fonts = [display, body, notoSansEthiopic].map((f) => f.variable).join(' ');
   return (
     <html lang={lang} className={`${fonts} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
