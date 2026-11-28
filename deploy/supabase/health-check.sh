@@ -56,7 +56,10 @@ fi
 anon=$(key ANON_KEY)
 code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "apikey: $anon" "$API/auth/v1/health")
 if [ "$code" = "200" ]; then ok "sign-in service answers"; else bad "sign-in service: HTTP $code"; fi
-code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "apikey: $anon" -H "Authorization: Bearer $anon" "$API/rest/v1/regions?select=code&limit=1")
+# Visitors (the publishable key) may read no table at all, so this read uses the server's own secret
+# key from .env; the key never leaves this machine.
+service=$(key SERVICE_ROLE_KEY)
+code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H "apikey: $service" -H "Authorization: Bearer $service" "$API/rest/v1/regions?select=code&limit=1")
 if [ "$code" = "200" ]; then ok "database API answers"; else bad "database API: HTTP $code"; fi
 
 # 3. The website.

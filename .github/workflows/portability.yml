@@ -74,7 +74,8 @@ jobs:
 
       # M8.6: the operator's health check sees a healthy install as healthy.
       - name: Health check
-        run: sh deploy/supabase/health-check.sh "$PROJECT_DIR"
+        # GitHub's runners are nearly full of Docker images; the disk limit is the server's concern.
+        run: DISK_WARN_PERCENT=99 sh deploy/supabase/health-check.sh "$PROJECT_DIR"
 
       # M8.1: the per-address limit on phone sign-in must not trust a faked X-Forwarded-For header.
       # The runner reaches the gateway directly from a private network, hence --allow-private.

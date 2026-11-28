@@ -95,7 +95,8 @@ jobs:
             node deploy/supabase/drill.mjs verify "$RUNNER_TEMP/drill-state.json"
 
       - name: Health check on the restored copy (with the backup folder)
-        run: sh deploy/supabase/health-check.sh "$B" --backups "$RUNNER_TEMP/backups"
+        # GitHub's runners are nearly full of Docker images; the disk limit is the server's concern.
+        run: DISK_WARN_PERCENT=99 sh deploy/supabase/health-check.sh "$B" --backups "$RUNNER_TEMP/backups"
 
       - name: Database tests on the restored copy
         run: SUPABASE_DB_URL="$(node deploy/supabase/db-url.mjs "$B")" node scripts/run-sql-tests.mjs
