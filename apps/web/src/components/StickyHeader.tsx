@@ -7,7 +7,7 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener('scroll', onChange);
 }
 
-/** Header that floats over the hero and gains a blurred navy backdrop once the page scrolls. */
+/** Header that floats over the green hero (white text) and turns into a light bar once the page scrolls. */
 export function StickyHeader({ children }: { children: ReactNode }) {
   const scrolled = useSyncExternalStore(
     subscribe,
@@ -18,7 +18,7 @@ export function StickyHeader({ children }: { children: ReactNode }) {
   return (
     <header
       data-scrolled={scrolled}
-      className="fixed inset-x-0 top-0 z-50 text-white transition-[background-color,box-shadow,backdrop-filter] duration-500 data-[scrolled=true]:bg-navy/80 data-[scrolled=true]:shadow-[0_10px_40px_-20px_rgb(0_0_0/0.6)] data-[scrolled=true]:backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 text-white transition-[background-color,box-shadow,color,backdrop-filter] duration-500 data-[scrolled=true]:bg-surface/90 data-[scrolled=true]:text-ink data-[scrolled=true]:shadow-[0_10px_30px_-18px_rgb(10_107_51/0.45)] data-[scrolled=true]:backdrop-blur-xl"
     >
       {children}
     </header>

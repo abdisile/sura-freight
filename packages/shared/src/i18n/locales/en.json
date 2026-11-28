@@ -109,7 +109,8 @@
       "s4": {
         "title": "Track it to the door",
         "body": "Follow your goods on the map once the journey starts, until delivery is confirmed."
-      }
+      },
+      "subtitle": "Four steps from your request to the delivery at the door."
     },
     "customers": {
       "title": "For customers",
@@ -164,7 +165,15 @@
       "collected": "Collected",
       "delivered": "Delivered",
       "total": "Total price",
-      "amount": "11,500 birr"
+      "amount": "11,500 birr",
+      "hello": "Welcome back",
+      "sendTitle": "Send goods across Ethiopia",
+      "search": "What are you sending?",
+      "tracking": "Live tracking"
+    },
+    "categories": {
+      "title": "What we move",
+      "body": "Pick the type of goods when you request transport. Hazardous materials and live animals are not carried."
     }
   },
   "account": {
@@ -200,7 +209,8 @@
       "payments": "Payments",
       "payouts": "Payouts",
       "activity": "Activity",
-      "settings": "Settings"
+      "settings": "Settings",
+      "staff": "Staff"
     },
     "cards": {
       "drivers": "Drivers waiting for review",
@@ -521,6 +531,19 @@
         "bids": "Bids"
       },
       "actionHint": "e.g. payment"
+    },
+    "navGroups": {
+      "overview": "Overview",
+      "operations": "Operations",
+      "money": "Money",
+      "administration": "Administration"
+    },
+    "authPanel": {
+      "title": "Operations console",
+      "body": "Review drivers, publish jobs, check payments and confirm deliveries, all in one place.",
+      "mfa": "Two-step sign-in with an authenticator app",
+      "audit": "Every action is recorded with your name",
+      "documents": "Every document you open is logged"
     }
   },
   "errors": {

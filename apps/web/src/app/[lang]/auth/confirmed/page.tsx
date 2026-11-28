@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 
-import { AdminAuthShell } from '@/components/admin/AdminAuthShell';
+import { AuthFrame } from '@/components/app/AuthFrame';
 import { useT } from '@/lib/i18n-client';
 
 const noSubscribe = () => () => {};
@@ -36,19 +36,19 @@ export default function EmailConfirmedPage() {
     if (window.location.hash) window.history.replaceState(null, '', window.location.pathname);
   }, []);
 
-  if (failed === null) return <main className="theme-night min-h-screen flex-1" aria-busy="true" />;
+  if (failed === null) return <main className="min-h-screen flex-1 bg-wash" aria-busy="true" />;
 
   return (
-    <AdminAuthShell
+    <AuthFrame
       title={t(failed ? 'auth.confirmFailedTitle' : 'auth.confirmedTitle')}
       subtitle={t(failed ? 'auth.confirmFailedBody' : 'auth.confirmedBody')}
       path="/auth/confirmed"
     >
-      <div aria-hidden className={`mx-auto grid h-20 w-20 place-items-center rounded-3xl ${failed ? 'bg-white/10' : 'bg-coral'} text-navy`}>
+      <div aria-hidden className={`mx-auto grid h-20 w-20 place-items-center rounded-3xl ${failed ? 'bg-danger-100 text-danger' : 'bg-brand-600 text-white'}`}>
         <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          {failed ? <path d="M12 8v5M12 16.5v.5M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z" stroke="#f4ede0" /> : <path d="M5 12.5l4.5 4.5L19 7.5" />}
+          {failed ? <path d="M12 8v5M12 16.5v.5M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z" /> : <path d="M5 12.5l4.5 4.5L19 7.5" />}
         </svg>
       </div>
-    </AdminAuthShell>
+    </AuthFrame>
   );
 }

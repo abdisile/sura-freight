@@ -69,13 +69,13 @@ export function SignInForm() {
       footer={
         <>
           {t('auth.noAccount')}{' '}
-          <Link href={`/${lang}/sign-up`} className="font-semibold text-coral underline-offset-2 hover:underline">
+          <Link href={`/${lang}/sign-up`} className="font-semibold text-brand-600 underline-offset-2 hover:underline">
             {t('auth.createAccount')}
           </Link>
         </>
       }
     >
-      <div role="tablist" className="grid grid-cols-2 rounded-full bg-foreground/[0.06] p-1">
+      <div role="tablist" className="grid grid-cols-2 rounded-full bg-canvas p-1 ring-1 ring-line">
         {(['email', 'phone'] as const).map((m) => (
           <button
             key={m}
@@ -87,7 +87,7 @@ export function SignInForm() {
               setErrors({});
               setMessage(null);
             }}
-            className={`rounded-full py-2 text-sm font-semibold ${mode === m ? 'bg-background shadow' : 'text-muted'}`}
+            className={`rounded-full py-2 text-sm font-semibold ${mode === m ? 'bg-surface text-brand-700 shadow-soft' : 'text-muted hover:text-ink'}`}
           >
             {t(m === 'email' ? 'auth.withEmail' : 'auth.withPhone')}
           </button>

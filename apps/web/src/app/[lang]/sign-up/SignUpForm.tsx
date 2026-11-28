@@ -6,7 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 
 import { AuthFrame } from '@/components/app/AuthFrame';
-import { Button, Chips, Field, Notice } from '@/components/app/ui';
+import { Button, Field, Notice } from '@/components/app/ui';
+import { Icon } from '@/components/icons';
 import { useT } from '@/lib/i18n-client';
 import { createClient } from '@/lib/supabase/client';
 import { SITE_URL } from '@/lib/supabase/env';
@@ -76,7 +77,7 @@ export function SignUpForm() {
   if (sentTo) {
     return (
       <AuthFrame title={t('auth.checkEmailTitle')} subtitle={t('auth.checkEmailBodyWeb', { email: sentTo })} path="/sign-up">
-        <Link href={`/${lang}/sign-in`} className="text-center text-sm font-semibold text-coral">
+        <Link href={`/${lang}/sign-in`} className="text-center text-sm font-semibold text-brand-600">
           {t('auth.backToSignIn')}
         </Link>
       </AuthFrame>
@@ -92,7 +93,7 @@ export function SignUpForm() {
       footer={
         <>
           {t('auth.haveAccount')}{' '}
-          <Link href={`/${lang}/sign-in`} className="font-semibold text-coral underline-offset-2 hover:underline">
+          <Link href={`/${lang}/sign-in`} className="font-semibold text-brand-600 underline-offset-2 hover:underline">
             {t('auth.signIn')}
           </Link>
         </>
@@ -100,16 +101,37 @@ export function SignUpForm() {
     >
       <form method="post" onSubmit={submit} className="grid gap-5">
         {message && <Notice tone="error">{t(message)}</Notice>}
-        <Chips
-          label={t('auth.iAm')}
-          options={[
-            { value: 'customer', label: `${t('role.customer')} · ${t('auth.roleCustomerHint')}` },
-            { value: 'driver', label: `${t('role.driver')} · ${t('auth.roleDriverHint')}` },
-          ]}
-          value={form.role ? [form.role] : []}
-          onChange={(v) => set('role')(v[0] ?? '')}
-          error={err('role')}
-        />
+        <fieldset className="grid gap-2">
+          <legend className="mb-1 text-sm font-semibold text-ink-2">{t('auth.iAm')}</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {(
+              [
+                ['customer', 'package', 'auth.roleCustomerHint'],
+                ['driver', 'truck', 'auth.roleDriverHint'],
+              ] as const
+            ).map(([role, icon, hint]) => {
+              const selected = form.role === role;
+              return (
+                <button
+                  key={role}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => set('role')(selected ? '' : role)}
+                  className={`flex flex-col items-start gap-2 rounded-2xl border-2 p-4 text-left transition active:scale-[0.98] ${
+                    selected ? 'border-brand-600 bg-brand-50 shadow-soft' : 'border-line bg-surface hover:border-brand-500/60'
+                  }`}
+                >
+                  <span className={`grid h-10 w-10 place-items-center rounded-xl ${selected ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-600'}`}>
+                    <Icon name={icon} size={20} />
+                  </span>
+                  <span className="font-display font-semibold text-ink">{t(`role.${role}`)}</span>
+                  <span className="text-xs text-muted">{t(hint)}</span>
+                </button>
+              );
+            })}
+          </div>
+          {err('role') && <span className="text-sm font-medium text-danger">{err('role')}</span>}
+        </fieldset>
         <Field label={t('auth.fullName')} autoComplete="name" value={form.fullName} onChange={(e) => set('fullName')(e.target.value)} error={err('fullName')} />
         <Field label={t('auth.email')} type="email" autoComplete="email" value={form.email} onChange={(e) => set('email')(e.target.value)} error={err('email')} />
         <Field label={t('auth.phone')} hint={t('auth.phoneHint')} type="tel" autoComplete="tel" value={form.phone} onChange={(e) => set('phone')(e.target.value)} error={err('phone')} />

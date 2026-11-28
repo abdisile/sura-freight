@@ -109,7 +109,8 @@
       "s4": {
         "title": "Hanga balbalaatti hordofi",
         "body": "Erga imalli jalqabee booda, hanga dhaqqabuun mirkanaa'utti meeshaa kee kaartaa irratti hordofi."
-      }
+      },
+      "subtitle": "Gaaffii kee irraa hanga balbalatti geessuutti tarkaanfii afur."
     },
     "customers": {
       "title": "Maamiltootaaf",
@@ -164,7 +165,15 @@
       "collected": "Fe'ame",
       "delivered": "Dhaqqabe",
       "total": "Gatii waliigalaa",
-      "amount": "Birrii 11,500"
+      "amount": "Birrii 11,500",
+      "hello": "Baga deebite",
+      "sendTitle": "Itoophiyaa keessa meeshaa ergi",
+      "search": "Maal ergaa jirta?",
+      "tracking": "Hordoffii yeroo qabatamaa"
+    },
+    "categories": {
+      "title": "Waan nuti geejjibnu",
+      "body": "Yeroo geejjiba gaafattu gosa meeshaa filadhu. Meeshaaleen balaafamoo fi beeyladni lubbuun jiran hin geejjibaman."
     }
   },
   "account": {
@@ -200,7 +209,8 @@
       "payments": "Kaffaltiiwwan",
       "payouts": "Kaffaltii konkolaachiftootaa",
       "activity": "Sochii",
-      "settings": "Qindaa'ina"
+      "settings": "Qindaa'ina",
+      "staff": "Hojjettoota"
     },
     "cards": {
       "drivers": "Konkolaachiftoota madaallii eegan",
@@ -521,6 +531,19 @@
         "bids": "Dorgommii"
       },
       "actionHint": "fkn kaffaltii"
+    },
+    "navGroups": {
+      "overview": "Waliigala",
+      "operations": "Hojiiwwan",
+      "money": "Maallaqa",
+      "administration": "Bulchiinsa"
+    },
+    "authPanel": {
+      "title": "Gabatee hojii",
+      "body": "Konkolaachistota ilaali, hojiiwwan maxxansi, kaffaltii mirkaneessi fi geejjiba mirkaneessi, bakka tokkotti.",
+      "mfa": "Seensa tarkaanfii lamaa appii mirkaneessaa waliin",
+      "audit": "Gochi hundi maqaa kee waliin galmaa'a",
+      "documents": "Sanadni ati bante hundi ni galmaa'a"
     }
   },
   "errors": {
