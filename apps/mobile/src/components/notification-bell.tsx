@@ -11,7 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { unreadCount } from '@/lib/notifications-api';
 import { useLiveRefresh } from '@/lib/realtime';
 
-/** Bell with the number of unread notifications. Updates live. `onDark` for the green headers. */
+/** Bell with the number of unread notifications. Updates live. `onDark` for the blue headers. */
 export function NotificationBell({ onDark = false }: { onDark?: boolean }) {
   const { t } = useTranslation();
   const theme = useTheme();

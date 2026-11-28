@@ -1,39 +1,44 @@
 # Design system (website and app)
 
-**Revised 2026-11-28 at your request:** a modern green look inspired by the reference you sent (green curved headers, white rounded cards, icon tiles, stat cards with trends, a clean bottom tab bar). It replaces the navy/cream/coral palette of 2026-11-12. The name, logo and domain are still placeholders (D-02).
+**Revised again 2026-11-28 at your request:** a modern blue logistics look from the second reference you sent (a blue header block with large rounded bottom corners, the first white card overlapping its edge, icon tiles, a milestone tracker, a clean bottom tab bar). It replaces the green version from earlier the same day, which replaced the navy/cream/coral palette of 2026-11-12. The animations stay as they were. The name, logo and domain are still placeholders (D-02).
 
 ## Brand colours
 
-Green from the Ethiopian flag as the brand, its sun yellow as the accent, its red only for problems.
+Blue as the brand, a warm amber as the accent, green only for "done", red only for problems.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `brand-900` | `#06371B` | | deepest header gradient stop |
-| `brand-800` | `#075227` | | |
-| `brand-700` | `#0A6B33` | | headers, hero gradient start |
-| `brand-600` | `#0E8A41` | `#2FBF66` | **primary**: buttons, active tab, links |
-| `brand-500` | `#16A34A` | | gradient end, success |
-| `brand-200` | `#BDECCD` | | |
-| `brand-100` | `#DDF6E6` | `#173A26` | chips, icon tile background |
-| `brand-50` | `#EFFBF3` | `#102A1B` | soft fills |
-| `sun` | `#F5B70A` | `#F5C542` | accent: "needs action", highlights, badges |
-| `sun-100` | `#FFF4CC` | `#3A3010` | sun chip background |
-| `danger` | `#D83B3B` | `#F06A6A` | errors, rejected |
-| `danger-100` | `#FDE3E3` | `#3A1717` | |
-| `ink` | `#0F1A14` | `#E9F2EC` | text |
-| `ink-2` | `#36443C` | `#C3D2C9` | secondary text |
-| `muted` | `#66756C` | `#9DB0A5` | hints, labels |
-| `line` | `#E2EAE5` | `#22352B` | borders, dividers |
-| `surface` | `#FFFFFF` | `#111C16` | cards |
-| `canvas` | `#F3F7F4` | `#0A120D` | page background |
+| `brand-900` | `#0A1B4D` | | deepest gradient stop (splash, sign-in) |
+| `brand-800` | `#0F2A75` | | native splash background |
+| `brand-700` | `#1640B8` | | header gradient start |
+| `brand-600` | `#1F5BF0` | `#5B8CFF` | **primary**: buttons, active tab, links, app icon |
+| `brand-500` | `#3B7BFF` | | header gradient end |
+| `brand-400` | `#6E9DFF` | | |
+| `brand-200` | `#C7D8FF` | | |
+| `brand-100` | `#E2EBFF` | `#1A2A52` | chips, active tab pill |
+| `brand-50` | `#F1F5FF` | `#141F3D` | icon tile and pill backgrounds |
+| `sun` | `#F59E0B` | | accent: "needs action", badges, the truck |
+| `sun-100` | `#FEF3C7` | | waiting chip background |
+| `success` | `#16A34A` | `#4ADE80` | done, delivered, "Live" |
+| `success-100` | `#DCFCE7` | | done chip background |
+| `danger` | `#E5484D` | | errors, rejected |
+| `danger-100` | `#FDE7E8` | | |
+| `ink` | `#0F172A` | | text |
+| `ink-2` | `#334155` | | secondary text |
+| `muted` | `#64748B` | | hints, labels |
+| `line` | `#E2E8F0` | `#23304A` | borders, dividers |
+| `surface` | `#FFFFFF` | `#121A2C` | cards |
+| `canvas` | `#F4F7FC` | `#0A0F1C` | page background |
+
+The app's exact values live in `apps/mobile/src/constants/theme.ts`; the website's in its CSS tokens.
 
 **Gradients:**
-- **Hero/header:** `linear-gradient(135deg, #0A6B33 0%, #0E8A41 55%, #16A34A 100%)`.
-- **Page wash** (behind dashboards, like the reference): `linear-gradient(180deg, #E6F7EC 0%, #F3F7F4 40%)`.
+- **Header:** `#1640B8 → #1F5BF0 → #3B7BFF`, top-left to bottom-right.
+- **Deep** (splash, welcome and sign-in): `#0A1B4D → #0F2A75 → #1640B8`.
 
 **Rules:**
-- Buttons on green use white text.
-- Sun-yellow surfaces use `ink` text, never white.
+- Text on blue is white.
+- Amber surfaces use dark text (`#92400E` on `sun-100` for chips), never white.
 - Contrast is at least 4.5:1 for body text.
 
 ## Type
@@ -49,8 +54,9 @@ Use tabular numbers for money and counts. Poppins and Plus Jakarta Sans have no 
 ## Shapes and depth
 
 - **Radius:** 12 for inputs, 16 for cards and tiles, 24 for hero cards and sheets, 999 for pills, chips and the primary button.
-- **Curved header:** a green gradient block at the top of role home screens and the website's role dashboards, with a large bottom curve (SVG on the app, `rounded-b-[2.5rem]` or an SVG wave on the web), plus two faint decorative circles.
-- **Cards:** white surface, 1px `line` border, shadow `0 10px 30px rgb(10 107 51 / 0.08)`. Lift slightly on hover (web).
+- **Header block:** a blue gradient block at the top of every app screen and the website's role dashboards, with large rounded bottom corners (32px in the app, 40px on the welcome screen) and two faint decorative circles. The first card overlaps its bottom edge by about 26px.
+- **Cards:** white surface, 1px `line` border, soft blue-tinted shadow. Lift slightly on hover (web).
+- **Milestone tracker** (booking detail): Booked → Paid → On the way → Delivered as four connected circles; the current one pulses. The full step-by-step history is behind "Show all steps".
 - **Icon tiles** (quick actions, like the reference's Logistics/Courier tiles): 56px square, radius 16, `brand-50` background, `brand-600` icon, label under it.
 - **Stat cards:** icon chip, a big number (Poppins 700), a label, and optionally a trend pill (`+12% this week`, green up or red down). Trends are computed from real data only.
 
@@ -59,8 +65,8 @@ Use tabular numbers for money and counts. Poppins and Plus Jakarta Sans have no 
 | Group | Colour | Statuses |
 | --- | --- | --- |
 | Waiting for someone | `sun` | submitted, under_review, quoted, awaiting_payment, payment_review, delivery_review, pending review |
-| Moving | `brand-600` | bidding_open, driver_selected, paid, advance_paid, collected, in_transit |
-| Done | `brand-800` on `brand-100` | delivered, settled, approved, verified |
+| Moving | `brand-600` on `brand-100` | bidding_open, driver_selected, paid, advance_paid, collected, in_transit |
+| Done | `success` on `success-100` | delivered, settled, approved, verified |
 | Problem | `danger` | rejected, suspended, changes_requested, payment rejected |
 | Not started | `muted` | draft |
 

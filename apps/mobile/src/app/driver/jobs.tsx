@@ -9,13 +9,15 @@ import { JobCard, useMinuteClock } from '@/components/job-card';
 import { NotificationBell } from '@/components/notification-bell';
 import { EmptyState, Enter, SkeletonList } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
+import { greetingKey } from '@/lib/greeting';
 import { loadDriverStanding, loadJobBoard, type Job } from '@/lib/jobs-api';
 import { useLiveRefresh } from '@/lib/realtime';
 
 /** Driver "Jobs": open jobs this driver qualifies for. New jobs appear live. */
 export default function DriverJobsScreen() {
   const { t } = useTranslation();
-  const { session } = useAuth();
+  const { session, profile } = useAuth();
+  const firstName = profile?.full_name?.trim().split(/\s+/)[0];
   const userId = session?.user.id;
   const now = useMinuteClock();
   const [state, setState] = useState<{ jobs: Job[]; bidJobIds: Set<string>; approved: boolean } | null>(null);
@@ -49,6 +51,7 @@ export default function DriverJobsScreen() {
 
   return (
     <Screen
+      eyebrow={firstName ? t(greetingKey(), { name: firstName }) : t(`${greetingKey()}Plain`)}
       title={t('nav.driver.jobs')}
       subtitle={state?.approved && jobs.length > 0 ? t('jobs.boardHint') : undefined}
       right={<NotificationBell onDark />}
@@ -66,7 +69,7 @@ export default function DriverJobsScreen() {
           icon={state.approved ? 'briefcase-outline' : 'shield-checkmark-outline'}
           title={t(state.approved ? 'jobs.emptyTitle' : 'jobs.notApprovedTitle')}
           body={t(state.approved ? 'jobs.emptyBody' : 'jobs.notApprovedBody')}
-          action={!state.approved ? <Button label={t('mobile.nav.home')} icon="arrow-forward" size="md" fullWidth={false} onPress={() => router.navigate('/driver')} /> : undefined}
+          action={!state.approved ? <Button label={t('nav.driver.status')} icon="arrow-forward" size="md" fullWidth={false} onPress={() => router.navigate('/driver')} /> : undefined}
         />
       )}
       {state?.approved &&

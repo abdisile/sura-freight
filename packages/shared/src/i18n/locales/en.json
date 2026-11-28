@@ -1101,7 +1101,15 @@
     "booking": {
       "nextStep": "Next step",
       "pickup": "Pickup",
-      "delivery": "Delivery"
+      "delivery": "Delivery",
+      "milestones": {
+        "booked": "Booked",
+        "paid": "Paid",
+        "onTheWay": "On the way",
+        "delivered": "Delivered"
+      },
+      "showSteps": "Show all steps",
+      "hideSteps": "Hide steps"
     },
     "account": {
       "details": "Your details",

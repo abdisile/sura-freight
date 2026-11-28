@@ -11,20 +11,20 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
   label: string;
-  /** primary = green call to action; secondary = soft green; outline = white with a border; ghost = text only. */
+  /** primary = blue call to action; secondary = soft blue; outline = white with a border; ghost = text only. */
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   size?: 'md' | 'lg';
   icon?: keyof typeof Ionicons.glyphMap;
   iconPosition?: 'left' | 'right';
   loading?: boolean;
-  /** Use on the green headers so outline/ghost/secondary read correctly. */
+  /** Use on the blue headers so outline/ghost/secondary read correctly. */
   onDark?: boolean;
   fullWidth?: boolean;
 };
 
 /**
  * The app's one button (docs/DESIGN.md). Springs down on press with a light haptic tap, shows a spinner
- * while loading, and keeps a 48pt+ touch target. Green buttons use white text.
+ * while loading, and keeps a 48pt+ touch target. Blue buttons use white text.
  */
 export function Button({
   label,

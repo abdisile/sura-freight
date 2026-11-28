@@ -16,7 +16,7 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, useColorScheme } from 'react-native';
 
@@ -83,11 +83,17 @@ function RootNavigator({ background }: { background: string }) {
   const ready = status !== 'loading' && (status !== 'signedIn' || !!profile || profileError);
   // Once signed in, the welcome and sign-in screens (still lower in the history) send people to
   // their own home, not to whichever screen the router would fall back to.
-  const home = role === 'driver' ? '/driver' : role === 'admin' ? '/admin-on-web' : '/customer';
+  // Drivers start on the job board (Status is a later tab); customers on their home.
+  const home = role === 'driver' ? '/driver/jobs' : role === 'admin' ? '/admin-on-web' : '/customer';
+  // Mount the navigator only once the first session check is done. Before that every signed-in screen
+  // counts as locked, so a link opened from outside (a booking link, a notification tap) would be
+  // redirected away and lost. After the first check it stays mounted (sign-in and sign-out included).
+  const [started, setStarted] = useState(false);
+  if (ready && !started) setStarted(true);
 
   return (
     <>
-      {status === 'signedIn' && !profile && profileError ? (
+      {!started && !ready ? null : status === 'signedIn' && !profile && profileError ? (
         <AccountProblem />
       ) : (
         <Stack

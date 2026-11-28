@@ -1101,7 +1101,15 @@
     "booking": {
       "nextStep": "ቀጣይ ደረጃ",
       "pickup": "መጫኛ",
-      "delivery": "ማድረሻ"
+      "delivery": "ማድረሻ",
+      "milestones": {
+        "booked": "ተይዟል",
+        "paid": "ተከፍሏል",
+        "onTheWay": "በመንገድ ላይ",
+        "delivered": "ደርሷል"
+      },
+      "showSteps": "ሁሉንም ደረጃዎች አሳይ",
+      "hideSteps": "ደረጃዎችን ደብቅ"
     },
     "account": {
       "details": "የእርስዎ መረጃ",

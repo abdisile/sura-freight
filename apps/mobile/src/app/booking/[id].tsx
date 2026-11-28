@@ -3,16 +3,16 @@ import { BOOKING_STATUSES } from '@freight/shared';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { BookingMoney } from '@/components/booking-money';
-import { bookingProgress, BookingStatusChip, formatDay, formatMoment } from '@/components/booking-status';
+import { BookingStatusChip, formatDay, formatMoment } from '@/components/booking-status';
 import { BookingTracking } from '@/components/booking-tracking';
 import { Button } from '@/components/button';
 import { Screen } from '@/components/curved-header';
 import { FormMessage } from '@/components/form-message';
-import { Card, CardTitle, Enter, ProgressBar, Skeleton } from '@/components/ui';
+import { Card, CardTitle, Enter, Skeleton } from '@/components/ui';
 import { Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
@@ -27,6 +27,7 @@ export default function BookingDetailScreen() {
   const type = useTypeface();
   const [booking, setBooking] = useState<BookingDetail | null>(null);
   const [failed, setFailed] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -90,8 +91,13 @@ export default function BookingDetailScreen() {
           <Enter index={0}>
             <Card>
               <CardTitle icon="git-commit-outline" title={t('booking.statusTitle')} />
-              <ProgressBar value={bookingProgress(booking.status)} />
-              <View style={styles.timeline}>
+              <Milestones status={booking.status} />
+              <Pressable accessibilityRole="button" accessibilityState={{ expanded: showAll }} onPress={() => setShowAll((v) => !v)} style={styles.toggle}>
+                <Text style={[styles.toggleText, { color: theme.primaryText, fontFamily: type.bodyBold }]}>{t(showAll ? 'mobile.booking.hideSteps' : 'mobile.booking.showSteps')}</Text>
+                <Ionicons name={showAll ? 'chevron-up' : 'chevron-down'} size={16} color={theme.primaryText} />
+              </Pressable>
+              {showAll && (
+              <Animated.View entering={FadeIn.duration(220).reduceMotion(ReduceMotion.System)} style={styles.timeline}>
                 {booking.timeline.map((entry, i) => {
                   const current = i === booking.timeline.length - 1;
                   return (
@@ -118,7 +124,8 @@ export default function BookingDetailScreen() {
                     </View>
                   </View>
                 )}
-              </View>
+              </Animated.View>
+              )}
             </Card>
           </Enter>
 
@@ -187,6 +194,45 @@ export default function BookingDetailScreen() {
   );
 }
 
+const MILESTONES = [
+  { key: 'booked', icon: 'clipboard-check-outline', from: 'submitted' },
+  { key: 'paid', icon: 'credit-card-check-outline', from: 'paid' },
+  { key: 'onTheWay', icon: 'truck-fast-outline', from: 'collected' },
+  { key: 'delivered', icon: 'package-variant-closed-check', from: 'delivered' },
+] as const;
+
+/** Four milestones at a glance (like the reference's tracker): booked, paid, on the way, delivered. */
+function Milestones({ status }: { status: (typeof BOOKING_STATUSES)[number] }) {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const type = useTypeface();
+  const at = BOOKING_STATUSES.indexOf(status);
+  const reached = MILESTONES.map((m) => at >= BOOKING_STATUSES.indexOf(m.from));
+  const current = reached.lastIndexOf(true);
+  return (
+    <View style={styles.milestones} accessibilityRole="progressbar" accessibilityValue={{ min: 1, max: MILESTONES.length, now: current + 1 }}>
+      {MILESTONES.map((m, i) => {
+        const done = reached[i];
+        const isCurrent = i === current && status !== 'settled' && status !== 'delivered';
+        return (
+          <View key={m.key} style={styles.milestone}>
+            <View style={styles.milestoneRow}>
+              <View style={[styles.milestoneLine, { backgroundColor: i === 0 ? 'transparent' : done ? theme.primary : theme.line }]} />
+              <View style={[styles.milestoneDot, { backgroundColor: done ? theme.primary : theme.surface, borderColor: done ? theme.primary : theme.line }]}>
+                {isCurrent ? <PulseDot color="#FFFFFF" /> : <MaterialCommunityIcons name={m.icon} size={16} color={done ? '#FFFFFF' : theme.textSecondary} />}
+              </View>
+              <View style={[styles.milestoneLine, { backgroundColor: i === MILESTONES.length - 1 ? 'transparent' : reached[i + 1] ? theme.primary : theme.line }]} />
+            </View>
+            <Text numberOfLines={2} style={[styles.milestoneText, { color: done ? theme.text : theme.textSecondary, fontFamily: done ? type.bodyBold : type.body }]}>
+              {t(`mobile.booking.milestones.${m.key}`)}
+            </Text>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
 /** Soft pulsing dot for the current step. */
 function PulseDot({ color }: { color: string }) {
   const reduced = useReducedMotion();
@@ -232,6 +278,14 @@ const styles = StyleSheet.create({
   small: { fontSize: 13, lineHeight: 18 },
   body: { fontSize: 15, lineHeight: 21 },
   timeline: { marginTop: 4 },
+  milestones: { flexDirection: 'row', marginTop: 2 },
+  milestone: { flex: 1, alignItems: 'center', gap: 6 },
+  milestoneRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch' },
+  milestoneLine: { flex: 1, height: 3 },
+  milestoneDot: { width: 34, height: 34, borderRadius: 17, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  milestoneText: { fontSize: 12, textAlign: 'center', lineHeight: 16 },
+  toggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 4 },
+  toggleText: { fontSize: 13.5 },
   step: { flexDirection: 'row', gap: 12, minHeight: 50 },
   rail: { width: 22, alignItems: 'center' },
   railLine: { width: 2, flex: 1, marginVertical: 2, borderRadius: 1 },

@@ -28,7 +28,7 @@ import { useTypeface } from '@/constants/typography';
 const MIN_SHOW_MS = 1600;
 
 /**
- * Brand splash shown while the app checks who is signed in (docs/DESIGN.md). Starts on the same green
+ * Brand splash shown while the app checks who is signed in (docs/DESIGN.md). Starts on the same blue
  * as the native splash, so the hand-over is invisible: the logo tile springs in inside soft pulsing
  * rings, a truck drives along a dashed road, the name rises, a lighter wave fills the bottom, and once
  * the app is ready the whole curtain lifts away. Reduced motion: no movement, a simple fade.

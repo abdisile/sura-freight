@@ -19,7 +19,6 @@ import Animated, {
   ZoomIn,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
 
 import { BrandMark } from '@/components/brand-mark';
 import { Button } from '@/components/button';
@@ -35,7 +34,7 @@ const SLIDES: { key: 's1' | 's2' | 's3'; main: Glyph; around: [Glyph, Glyph, Gly
   { key: 's3', main: 'map-marker-radius', around: ['truck-fast', 'clock-outline', 'bell-ring', 'check-decagram'] },
 ];
 
-/** Onboarding for signed-out people (docs/DESIGN.md): curved green hero with a floating illustration
+/** Onboarding for signed-out people (docs/DESIGN.md): rounded blue hero with a floating illustration
  *  per slide, the message below, then sign up or sign in. */
 export default function WelcomeScreen() {
   const { t } = useTranslation();
@@ -60,9 +59,6 @@ export default function WelcomeScreen() {
         <LinearGradient colors={HeroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
         <View style={[styles.circle, { width: 260, height: 260, top: -90, right: -80 }]} />
         <View style={[styles.circle, { width: 160, height: 160, top: heroHeight * 0.45, left: -70 }]} />
-        <Svg width={width} height={44} viewBox={`0 0 ${width} 44`} style={styles.wave} pointerEvents="none">
-          <Path d={`M0 44 L0 20 C ${width * 0.3} 52, ${width * 0.62} -6, ${width} 22 L ${width} 44 Z`} fill={theme.background} />
-        </Svg>
       </View>
 
       <View style={[styles.topRow, { paddingTop: insets.top + 8 }]}>
@@ -170,9 +166,8 @@ function Floating({ children, delay }: { children: ReactNode; delay: number }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  hero: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
+  hero: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden', borderBottomLeftRadius: 40, borderBottomRightRadius: 40 },
   circle: { position: 'absolute', borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.08)' },
-  wave: { position: 'absolute', left: 0, bottom: -1 },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, minHeight: 44 },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   brand: { color: '#FFFFFF', fontSize: 18, letterSpacing: -0.3 },

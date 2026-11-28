@@ -439,7 +439,7 @@ export default function NewRequestScreen() {
 
 // ---------------------------------------------------------------------------------------------
 
-/** Curved green header (step title and progress) with the step's content flowing out of it. */
+/** Rounded blue header (step title and progress) with the step's content flowing out of it. */
 function Screen({ children, scrollRef, header }: { children: ReactNode; scrollRef?: Ref<ScrollViewInstance>; header: ReactNode }) {
   const theme = useTheme();
   return (
@@ -457,7 +457,7 @@ function Screen({ children, scrollRef, header }: { children: ReactNode; scrollRe
 
 const STEP_ICONS: (keyof typeof Ionicons.glyphMap)[] = ['cube-outline', 'radio-button-on-outline', 'location-outline', 'calendar-outline', 'checkmark-done-outline'];
 
-/** "Step 2 of 5", the step title, a progress bar and the five step icons, on the green header. */
+/** "Step 2 of 5", the step title, a progress bar and the five step icons, on the blue header. */
 function StepHeader({ step, title, onBack }: { step: number; title: string; onBack?: () => void }) {
   const { t } = useTranslation();
   const type = useTypeface();
@@ -672,7 +672,7 @@ const styles = StyleSheet.create({
   unit: { paddingTop: 28 },
   photos: { gap: 10 },
   thumb: { width: 84, height: 84, borderRadius: 16 },
-  remove: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(6,55,27,0.8)', alignItems: 'center', justifyContent: 'center' },
+  remove: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(10,27,77,0.8)', alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
   cardTitle: { fontSize: 16 },
   summaryBlock: { gap: 4, paddingTop: 10 },

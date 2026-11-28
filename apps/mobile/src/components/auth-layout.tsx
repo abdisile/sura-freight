@@ -12,7 +12,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { LanguageSwitcher } from './language-switcher';
 
 /**
- * Shared frame for sign-in, sign-up and password screens (docs/DESIGN.md): a curved green header with
+ * Shared frame for sign-in, sign-up and password screens (docs/DESIGN.md): a rounded blue header with
  * the brand mark, title and language picker, and the form in a white card that overlaps the curve and
  * stays above the keyboard.
  */

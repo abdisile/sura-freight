@@ -9,24 +9,22 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  useWindowDimensions,
   View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Path } from 'react-native-svg';
 
 import { DeepGradient, HeroGradient } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
-const WAVE = 34;
+const CORNER = 32;
 
 /**
- * The green curved header (docs/DESIGN.md): gradient, two faint circles, and a soft wave as the
- * bottom edge, drawn in the page colour so the content below seems to flow out of it.
+ * The coloured header (docs/DESIGN.md, like the blue reference): gradient, two faint circles, and
+ * large rounded bottom corners; the first card below overlaps its edge.
  */
 export function CurvedHeader({
   children,
@@ -38,27 +36,19 @@ export function CurvedHeader({
   deep?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
-  const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
 
   return (
-    <View style={[{ paddingTop: insets.top + 10 }, style]}>
+    <View style={[styles.shape, { paddingTop: insets.top + 10 }, style]}>
       <LinearGradient colors={deep ? DeepGradient : HeroGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <View pointerEvents="none" style={[styles.circle, styles.circleA]} />
       <View pointerEvents="none" style={[styles.circle, styles.circleB]} />
       <View style={styles.inner}>{children}</View>
-      <Svg pointerEvents="none" width={width} height={WAVE} viewBox={`0 0 ${width} ${WAVE}`} style={styles.wave}>
-        <Path
-          d={`M0 ${WAVE} L0 ${WAVE * 0.55} C ${width * 0.22} ${WAVE * 0.05}, ${width * 0.5} ${WAVE * 0.95}, ${width * 0.74} ${WAVE * 0.35} S ${width * 0.95} ${WAVE * 0.15}, ${width} ${WAVE * 0.3} L ${width} ${WAVE} Z`}
-          fill={theme.background}
-        />
-      </Svg>
     </View>
   );
 }
 
-/** Back button for green headers: a translucent white circle. */
+/** Back button for blue headers: a translucent white circle. */
 export function HeaderBack({ fallback = '/' }: { fallback?: string }) {
   const { t } = useTranslation();
   return (
@@ -74,7 +64,7 @@ export function HeaderBack({ fallback = '/' }: { fallback?: string }) {
   );
 }
 
-/** Title block for green headers. */
+/** Title block for blue headers. */
 export function HeaderTitle({ title, subtitle, eyebrow }: { title: string; subtitle?: string; eyebrow?: string }) {
   const type = useTypeface();
   return (
@@ -113,7 +103,7 @@ export function Screen({
   back?: boolean;
   fallback?: string;
   right?: ReactNode;
-  /** Anything under the title inside the green area (search field, summary). */
+  /** Anything under the title inside the blue area (search field, summary). */
   headerExtra?: ReactNode;
   children: ReactNode;
   overlap?: number;
@@ -151,8 +141,8 @@ export function Screen({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  inner: { paddingHorizontal: 20, paddingBottom: WAVE + 6, gap: 14 },
-  wave: { position: 'absolute', left: 0, bottom: -1 },
+  shape: { borderBottomLeftRadius: CORNER, borderBottomRightRadius: CORNER, overflow: 'hidden' },
+  inner: { paddingHorizontal: 20, paddingBottom: 22, gap: 14 },
   circle: { position: 'absolute', borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.08)' },
   circleA: { width: 220, height: 220, top: -70, right: -60 },
   circleB: { width: 140, height: 140, top: 90, left: -60, backgroundColor: 'rgba(255,255,255,0.06)' },

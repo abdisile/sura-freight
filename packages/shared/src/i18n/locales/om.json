@@ -1101,7 +1101,15 @@
     "booking": {
       "nextStep": "Tarkaanfii itti aanu",
       "pickup": "Fudhannaa",
-      "delivery": "Geejjiba"
+      "delivery": "Geejjiba",
+      "milestones": {
+        "booked": "Galmeeffame",
+        "paid": "Kaffalame",
+        "onTheWay": "Karaa irra",
+        "delivered": "Ga'eera"
+      },
+      "showSteps": "Tarkaanfiiwwan hunda agarsiisi",
+      "hideSteps": "Tarkaanfiiwwan dhoksi"
     },
     "account": {
       "details": "Odeeffannoo kee",

@@ -6,7 +6,7 @@ import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 import { formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { useMinuteClock } from '@/components/job-card';
-import { cardShadow } from '@/constants/theme';
+import { Card, CardTitle, FactPill } from '@/components/ui';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { getSupabase } from '@/lib/supabase';
@@ -48,40 +48,51 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
   };
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
-      <View style={styles.row}>
-        <Ionicons name="navigate" size={18} color={theme.primary} />
-        <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t('tracking.customerTitle')}</Text>
-        {position && (
-          <View style={[styles.chip, { backgroundColor: stale ? theme.backgroundSelected : theme.primary }]}>
-            <Text style={[styles.chipText, { color: stale ? theme.text : theme.onPrimary, fontFamily: type.bodyMedium }]}>{t(stale ? 'tracking.stale' : 'tracking.live')}</Text>
-          </View>
-        )}
-      </View>
+    <Card>
+      <CardTitle
+        icon="navigate-outline"
+        title={t('tracking.customerTitle')}
+        right={
+          position ? (
+            <View style={[styles.chip, { backgroundColor: stale ? theme.backgroundSelected : theme.successSoft }]}>
+              <View style={[styles.chipDot, { backgroundColor: stale ? theme.textSecondary : theme.success }]} />
+              <Text style={[styles.chipText, { color: stale ? theme.text : theme.success, fontFamily: type.bodyBold }]}>{t(stale ? 'tracking.stale' : 'tracking.live')}</Text>
+            </View>
+          ) : null
+        }
+      />
       {position ? (
         <>
-          <Text style={[styles.small, { color: theme.text, fontFamily: type.bodyMedium }]}>
-            {minutes === 0 ? t('tracking.justNow') : t('tracking.minutesAgo', { count: minutes })} · {formatMoment(position.recorded_at, i18n.language)}
-          </Text>
-          <Text selectable style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>
-            {`${position.lat}, ${position.lng}`}
-            {position.accuracy_m ? ` · ±${Math.round(position.accuracy_m)} m` : ''}
-          </Text>
+          <View style={[styles.when, { backgroundColor: theme.primaryFaint }]}>
+            <Ionicons name="time-outline" size={20} color={theme.primary} />
+            <View style={styles.flex}>
+              <Text style={[styles.ago, { color: theme.text, fontFamily: type.heading }]}>
+                {minutes === 0 ? t('tracking.justNow') : t('tracking.minutesAgo', { count: minutes })}
+              </Text>
+              <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{formatMoment(position.recorded_at, i18n.language)}</Text>
+            </View>
+          </View>
+          <View style={styles.facts}>
+            <FactPill icon="location-outline" text={`${position.lat}, ${position.lng}`} />
+            {position.accuracy_m ? <FactPill icon="locate-outline" text={`±${Math.round(position.accuracy_m)} m`} /> : null}
+          </View>
           {stale && <Text style={[styles.small, { color: theme.danger, fontFamily: type.body }]}>{t('tracking.staleBody')}</Text>}
           <Button label={t('assignment.openMaps')} icon="map-outline" iconPosition="left" variant="secondary" size="md" onPress={open} />
         </>
       ) : (
         <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('tracking.noPositionYet')}</Text>
       )}
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 8 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { fontSize: 17, flex: 1 },
+  flex: { flex: 1 },
   small: { fontSize: 13, lineHeight: 18 },
-  chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  chipDot: { width: 7, height: 7, borderRadius: 4 },
   chipText: { fontSize: 12 },
+  when: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, padding: 14 },
+  ago: { fontSize: 17, lineHeight: 22 },
+  facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

@@ -11,7 +11,7 @@ import { useTheme } from '@/hooks/use-theme';
 
 /**
  * Compact language picker: one small button with the current language that opens a short
- * list (bottom sheet). `onDark` is for the green headers.
+ * list (bottom sheet). `onDark` is for the blue headers.
  */
 export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
   const { i18n, t } = useTranslation();

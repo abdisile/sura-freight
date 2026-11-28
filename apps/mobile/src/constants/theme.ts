@@ -1,47 +1,48 @@
 /**
- * Colours (docs/DESIGN.md, revised 2026-11-28): Ethiopian green as the brand, sun yellow as the
- * accent, red only for problems. Same tokens as the website.
+ * Colours (docs/DESIGN.md, revised 2026-11-28 to the blue reference you sent): royal blue as the
+ * brand, amber for "needs action", green for done, red only for problems. Same tokens as the website.
  */
 import { Platform } from 'react-native';
 
 export const Palette = {
-  brand900: '#06371B',
-  brand800: '#075227',
-  brand700: '#0A6B33',
-  brand600: '#0E8A41',
-  brand500: '#16A34A',
-  brand400: '#2FBF66',
-  brand200: '#BDECCD',
-  brand100: '#DDF6E6',
-  brand50: '#EFFBF3',
-  sun: '#F5B70A',
-  sun100: '#FFF4CC',
-  danger: '#D83B3B',
-  danger100: '#FDE3E3',
-  ink: '#0F1A14',
-  ink2: '#36443C',
-  muted: '#66756C',
-  line: '#E2EAE5',
+  brand900: '#0A1B4D',
+  brand800: '#0F2A75',
+  brand700: '#1640B8',
+  brand600: '#1F5BF0',
+  brand500: '#3B7BFF',
+  brand400: '#6E9DFF',
+  brand200: '#C7D8FF',
+  brand100: '#E2EBFF',
+  brand50: '#F1F5FF',
+  sun: '#F59E0B',
+  sun100: '#FEF3C7',
+  success: '#16A34A',
+  success100: '#DCFCE7',
+  danger: '#E5484D',
+  danger100: '#FDE7E8',
+  ink: '#0F172A',
+  ink2: '#334155',
+  muted: '#64748B',
+  line: '#E2E8F0',
   surface: '#FFFFFF',
-  canvas: '#F3F7F4',
+  canvas: '#F4F7FC',
   white: '#FFFFFF',
 } as const;
 
-/** The green used for the curved headers and the splash (top-left to bottom-right). */
+/** The blue used for the headers and the splash (top-left to bottom-right). */
 export const HeroGradient = [Palette.brand700, Palette.brand600, Palette.brand500] as const;
 export const DeepGradient = [Palette.brand900, Palette.brand800, Palette.brand700] as const;
 
 /**
  * Older screens were written for the navy/coral palette. These names keep them readable after the
- * change: "navy" is now the deep green (dark surfaces, text on the accent), "coral" the sun accent
- * (with deep-green text on it, as before) and "cream" white (text on dark surfaces).
+ * change: "navy" is now the deep blue (dark surfaces, text on the accent), "coral" the amber accent
+ * and "cream" white (text on dark surfaces).
  */
 export const Brand = {
   navy: Palette.brand900,
   navySoft: Palette.brand800,
   coral: Palette.sun,
   cream: Palette.white,
-  green: Palette.brand600,
   sun: Palette.sun,
 } as const;
 
@@ -68,31 +69,35 @@ export const Colors = {
     onSun: Palette.ink,
     danger: Palette.danger,
     dangerSoft: Palette.danger100,
-    shadow: 'rgba(10,107,51,0.10)',
-    overlay: 'rgba(6,55,27,0.55)',
+    success: Palette.success,
+    successSoft: Palette.success100,
+    shadow: 'rgba(22,64,184,0.10)',
+    overlay: 'rgba(10,27,77,0.55)',
   },
   dark: {
-    text: '#E9F2EC',
-    textSecondary: '#9DB0A5',
-    ink2: '#C3D2C9',
-    background: '#0A120D',
-    surface: '#111C16',
-    backgroundElement: '#111C16',
-    backgroundSelected: '#22352B',
-    line: '#22352B',
-    primary: Palette.brand400,
-    onPrimary: '#04210F',
-    primarySoft: '#173A26',
-    primaryFaint: '#102A1B',
-    primaryText: '#5FD48A',
-    accentText: '#5FD48A',
-    accent: Palette.brand400,
-    onAccent: '#04210F',
-    sun: '#F5C542',
-    sunSoft: '#3A3010',
+    text: '#E8EEFA',
+    textSecondary: '#94A3B8',
+    ink2: '#CBD5E1',
+    background: '#0A0F1C',
+    surface: '#121A2C',
+    backgroundElement: '#121A2C',
+    backgroundSelected: '#23304A',
+    line: '#23304A',
+    primary: '#5B8CFF',
+    onPrimary: '#FFFFFF',
+    primarySoft: '#1A2A52',
+    primaryFaint: '#141F3D',
+    primaryText: '#8AB0FF',
+    accentText: '#8AB0FF',
+    accent: '#5B8CFF',
+    onAccent: '#FFFFFF',
+    sun: '#FBBF24',
+    sunSoft: '#3A2A0A',
     onSun: Palette.ink,
-    danger: '#F06A6A',
-    dangerSoft: '#3A1717',
+    danger: '#F87171',
+    dangerSoft: '#3A1719',
+    success: '#4ADE80',
+    successSoft: '#123222',
     shadow: 'rgba(0,0,0,0.45)',
     overlay: 'rgba(0,0,0,0.6)',
   },
@@ -140,11 +145,11 @@ export const toneOf = (status: string): Tone => TONE_OF[status] ?? 'idle';
 export function toneColors(tone: Tone, theme: Theme): { fg: string; bg: string } {
   switch (tone) {
     case 'waiting':
-      return { fg: theme === Colors.dark ? theme.sun : '#7A5800', bg: theme.sunSoft };
+      return { fg: theme === Colors.dark ? theme.sun : '#92400E', bg: theme.sunSoft };
     case 'moving':
       return { fg: theme.primaryText, bg: theme.primarySoft };
     case 'done':
-      return { fg: theme === Colors.dark ? '#E9F2EC' : Palette.brand800, bg: theme === Colors.dark ? '#1F4A31' : Palette.brand200 };
+      return { fg: theme === Colors.dark ? theme.success : '#15803D', bg: theme.successSoft };
     case 'problem':
       return { fg: theme.danger, bg: theme.dangerSoft };
     default:
@@ -154,7 +159,7 @@ export function toneColors(tone: Tone, theme: Theme): { fg: string; bg: string }
 
 export const Radius = { input: 12, card: 16, hero: 24, pill: 999 } as const;
 
-/** Soft green-tinted card shadow (docs/DESIGN.md). */
+/** Soft blue-tinted card shadow (docs/DESIGN.md). */
 export const cardShadow = (theme: Theme) => ({
   shadowColor: theme === Colors.dark ? '#000' : Palette.brand700,
   shadowOpacity: theme === Colors.dark ? 0.35 : 0.08,

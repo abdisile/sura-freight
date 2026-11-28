@@ -68,7 +68,7 @@ export function PressableScale({
   );
 }
 
-/** White rounded card with the soft green-tinted shadow. */
+/** White rounded card with the soft blue-tinted shadow. */
 export function Card({ children, style, padded = true }: { children: ReactNode; style?: StyleProp<ViewStyle>; padded?: boolean }) {
   const theme = useTheme();
   return (
@@ -97,7 +97,7 @@ export function CardTitle({ icon, title, right }: { icon?: IconName; title: stri
   );
 }
 
-/** Quick-action tile: icon in a soft green square, label below (the reference's category tiles). */
+/** Quick-action tile: icon in a soft blue square, label below (the reference's category tiles). */
 export function IconTile({ icon, label, onPress, badge }: { icon: IconName; label: string; onPress: () => void; badge?: number }) {
   const theme = useTheme();
   const type = useTypeface();

@@ -14,7 +14,7 @@ export type TabIcon = { idle: keyof typeof Ionicons.glyphMap; active: keyof type
 
 /**
  * Bottom navigation (docs/DESIGN.md, like the reference): a white bar with rounded top corners and a
- * soft shadow; the active tab gets a green pill behind a filled icon that springs in, and a bold green
+ * soft shadow; the active tab gets a blue pill behind a filled icon that springs in, and a bold blue
  * label. 3–5 destinations, always-visible labels, 52pt+ touch targets, safe-area padding.
  */
 export function TabBar({ state, descriptors, emitter, navigateToTab, icons }: BottomTabBarProps & { icons: Record<string, TabIcon> }) {
