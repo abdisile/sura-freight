@@ -51,7 +51,7 @@ export const Colors = {
     text: Palette.ink,
     textSecondary: Palette.muted,
     ink2: Palette.ink2,
-    background: Palette.canvas,
+    background: Palette.white,
     surface: Palette.surface,
     backgroundElement: Palette.surface,
     backgroundSelected: Palette.line,

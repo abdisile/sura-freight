@@ -6,6 +6,8 @@
 
 Blue as the brand, a warm amber as the accent, green only for "done", red only for problems.
 
+**Light only (your request, 2026-11-28):** white pages and white cards like the reference, whatever the phone or browser setting. The dark column below is kept for reference only and is not used.
+
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `brand-900` | `#0A1B4D` | | deepest gradient stop (splash, sign-in) |
@@ -28,7 +30,7 @@ Blue as the brand, a warm amber as the accent, green only for "done", red only f
 | `muted` | `#64748B` | | hints, labels |
 | `line` | `#E2E8F0` | `#23304A` | borders, dividers |
 | `surface` | `#FFFFFF` | `#121A2C` | cards |
-| `canvas` | `#F4F7FC` | `#0A0F1C` | page background |
+| `canvas` | `#FFFFFF` | | page background (white) |
 
 The app's exact values live in `apps/mobile/src/constants/theme.ts`; the website's in its CSS tokens.
 

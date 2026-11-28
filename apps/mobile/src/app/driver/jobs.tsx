@@ -69,7 +69,7 @@ export default function DriverJobsScreen() {
           icon={state.approved ? 'briefcase-outline' : 'shield-checkmark-outline'}
           title={t(state.approved ? 'jobs.emptyTitle' : 'jobs.notApprovedTitle')}
           body={t(state.approved ? 'jobs.emptyBody' : 'jobs.notApprovedBody')}
-          action={!state.approved ? <Button label={t('nav.driver.status')} icon="arrow-forward" size="md" fullWidth={false} onPress={() => router.navigate('/driver')} /> : undefined}
+          action={!state.approved ? <Button label={t('mobile.nav.home')} icon="arrow-forward" size="md" fullWidth={false} onPress={() => router.navigate('/driver')} /> : undefined}
         />
       )}
       {state?.approved &&

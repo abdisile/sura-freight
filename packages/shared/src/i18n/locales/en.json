@@ -1204,7 +1204,15 @@
       "stepsTitle": "Your registration",
       "bidsSubtitle": "Every price you offered and what happened.",
       "deliveriesSubtitle": "Jobs you were chosen for, with your price and payments.",
-      "yourPrice": "Your price"
+      "yourPrice": "Your price",
+      "approvedBadge": "Approved driver",
+      "newJobs_one": "{{count}} new job for you",
+      "newJobs_other": "{{count}} new jobs for you",
+      "noNewJobs": "No new jobs right now",
+      "newJobsBody": "Jobs that fit your vehicle. Send your price before they close.",
+      "seeJobs": "See jobs",
+      "latestJobs": "Latest jobs",
+      "seeAll": "See all"
     },
     "notifications": {
       "subtitle": "Updates about your bookings, jobs and payments."

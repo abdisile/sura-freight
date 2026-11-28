@@ -1204,7 +1204,15 @@
       "stepsTitle": "Galmee kee",
       "bidsSubtitle": "Gatii dhiyeessite hundaa fi maal akka ta'e.",
       "deliveriesSubtitle": "Hojiiwwan siif filataman, gatii kee fi kaffaltii waliin.",
-      "yourPrice": "Gatii kee"
+      "yourPrice": "Gatii kee",
+      "approvedBadge": "Konkolaachisaa mirkanaa'e",
+      "newJobs_one": "Hojii haaraa {{count}} siif",
+      "newJobs_other": "Hojiiwwan haaraa {{count}} siif",
+      "noNewJobs": "Amma hojiin haaraan hin jiru",
+      "newJobsBody": "Hojiiwwan konkolaataa keetiif ta'an. Osoo hin cufamin gatii kee ergi.",
+      "seeJobs": "Hojiiwwan ilaali",
+      "latestJobs": "Hojiiwwan haaraa",
+      "seeAll": "Hunda ilaali"
     },
     "notifications": {
       "subtitle": "Odeeffannoo haaraa waa'ee ajajoota, hojiiwwan fi kaffaltii keetii."

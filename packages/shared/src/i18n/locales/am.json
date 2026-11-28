@@ -1204,7 +1204,15 @@
       "stepsTitle": "ምዝገባዎ",
       "bidsSubtitle": "ያቀረቧቸው ዋጋዎች በሙሉ እና ምን እንደሆኑ።",
       "deliveriesSubtitle": "የተመረጡባቸው ስራዎች ከዋጋዎ እና ከክፍያዎች ጋር።",
-      "yourPrice": "የእርስዎ ዋጋ"
+      "yourPrice": "የእርስዎ ዋጋ",
+      "approvedBadge": "የጸደቀ ሹፌር",
+      "newJobs_one": "{{count}} አዲስ ሥራ ለእርስዎ",
+      "newJobs_other": "{{count}} አዲስ ሥራዎች ለእርስዎ",
+      "noNewJobs": "አሁን አዲስ ሥራ የለም",
+      "newJobsBody": "ለተሽከርካሪዎ የሚስማሙ ሥራዎች። ከመዘጋታቸው በፊት ዋጋዎን ይላኩ።",
+      "seeJobs": "ሥራዎችን ይመልከቱ",
+      "latestJobs": "የቅርብ ጊዜ ሥራዎች",
+      "seeAll": "ሁሉንም ይመልከቱ"
     },
     "notifications": {
       "subtitle": "ስለ ትዕዛዞችዎ፣ ስራዎችዎ እና ክፍያዎችዎ የሚመጡ ዝማኔዎች።"

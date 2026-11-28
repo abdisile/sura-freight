@@ -19,6 +19,13 @@
 
 ## Log
 
+### 2026-11-28 — M9 task 9.3 follow-up (white, driver Home)
+- The app is light only now: white pages whatever the phone setting. Your phone's dark mode was making it black and grey.
+- Driver tabs: Home, Jobs, My bids, Deliveries, Account. Home replaces Status.
+  - Before approval, Home shows the registration steps.
+  - Once approved, the status is a small "Approved driver" badge in the header. Home shows the current job (or the number of new jobs), quick tiles, stats and the two latest jobs.
+- Website requests (white everywhere, styling like the app, a livelier landing page, sign-in pages, a compact language menu) were passed to the website work on branch `redesign-web`.
+
 ### 2026-11-28 — M9 tasks 9.1–9.3 (app redesign, then the blue theme)
 - **Look:** blue brand (`#1F5BF0`), amber accent, green only for "done". Blue header blocks with large rounded bottom corners, with the first card overlapping the edge, as in your reference. Poppins headings, Plus Jakarta Sans body, Noto Sans Ethiopic for Amharic. App icon and splash are blue.
 - **Animations kept:** splash (rings, driving truck, curtain lift), welcome slides, home entrance and count-ups. All respect reduced motion.

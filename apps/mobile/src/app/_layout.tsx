@@ -18,7 +18,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, useColorScheme } from 'react-native';
+import { Platform } from 'react-native';
 
 import { AnimatedSplash } from '@/components/animated-splash';
 import { AuthLayout } from '@/components/auth-layout';
@@ -32,7 +32,8 @@ import { onReconnect } from '@/lib/online';
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  // Light only (your request, 2026-11-28): white like the reference, whatever the phone's setting.
+  const scheme = 'light' as 'light' | 'dark';
   const [fontsLoaded, fontError] = useFonts({
     Poppins_600SemiBold,
     Poppins_700Bold,
@@ -61,7 +62,7 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={theme}>
       <AuthProvider>
-        <StatusBar style="auto" />
+        <StatusBar style="light" />
         <RootNavigator background={colors.background} />
       </AuthProvider>
     </ThemeProvider>
@@ -83,8 +84,8 @@ function RootNavigator({ background }: { background: string }) {
   const ready = status !== 'loading' && (status !== 'signedIn' || !!profile || profileError);
   // Once signed in, the welcome and sign-in screens (still lower in the history) send people to
   // their own home, not to whichever screen the router would fall back to.
-  // Drivers start on the job board (Status is a later tab); customers on their home.
-  const home = role === 'driver' ? '/driver/jobs' : role === 'admin' ? '/admin-on-web' : '/customer';
+  // Everyone starts on their own Home tab.
+  const home = role === 'driver' ? '/driver' : role === 'admin' ? '/admin-on-web' : '/customer';
   // Mount the navigator only once the first session check is done. Before that every signed-in screen
   // counts as locked, so a link opened from outside (a booking link, a notification tap) would be
   // redirected away and lost. After the first check it stays mounted (sign-in and sign-out included).
