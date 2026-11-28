@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M8 — Test and launch (you asked to continue building on 2026-11-28)
-- **Current task:** M8 code tasks done (8.1, 8.3, 8.5, 8.6, 8.9). Waiting on you: hosting and legal (8.2), deployment on the Ethiopian server (8.4), device and user tests (8.7, 8.8), pilot (8.10), and decisions D-60–D-63 plus the launch gates
+- **Current milestone:** M9 — Redesign (your request). M8 code tasks are done; M8 waits on you (8.2, 8.4, 8.7, 8.8, 8.10, decisions D-60–D-63 and the launch gates)
+- **Current task:** 9.4 website redesign (branch `redesign-web`, to merge after review), then your approval (9.5)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,20 @@
 ---
 
 ## Log
+
+### 2026-11-28 — M9 tasks 9.1–9.3 (app redesign, then the blue theme)
+- **Look:** blue brand (`#1F5BF0`), amber accent, green only for "done". Blue header blocks with large rounded bottom corners, with the first card overlapping the edge, as in your reference. Poppins headings, Plus Jakarta Sans body, Noto Sans Ethiopic for Amharic. App icon and splash are blue.
+- **Animations kept:** splash (rings, driving truck, curtain lift), welcome slides, home entrance and count-ups. All respect reduced motion.
+- **Driver tabs:** Jobs, My bids, Deliveries, Status, Account. Drivers land on Jobs.
+- **Booking detail:** a Booked → Paid → On the way → Delivered tracker, with the full history behind "Show all steps". The tracking card shows a Live/Not recent chip, the time and the accuracy.
+- **Fix:** a link opened from outside the app (and later a notification tap) was sent to the home screen while the saved session was still loading. The navigator now waits for that first check.
+- **Jobs check:** an approved driver sees open jobs on their first screen (checked with fake accounts).
+  - Your real driver account is eligible.
+  - It showed no jobs because your one real request, `FE-2611-00045-G`, is still "submitted". Staff need to review and publish it on the admin website first.
+- **Marketing screenshots:** made from a fake-data world for the website's app section.
+  - The world: invented names, one booking in transit with one made-up position, two open jobs.
+  - Saved in `apps/web/public/marketing/` on the web branch.
+- **Checks:** typecheck, lint and translation check (957 keys in en/om/am) pass. Checked in the browser preview at phone size.
 
 ### 2026-11-28 — M8 tasks 8.5, 8.6, 8.9 (backups and restore drill, monitoring and runbook, handover)
 - **8.5 Backups:**

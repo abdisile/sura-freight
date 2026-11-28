@@ -271,3 +271,17 @@ D-00, D-01, D-50, D-51, D-52, D-55.
 
 ### Needed from you
 Production server access, domain and DNS, SMTP/SMS credentials (if chosen), production keys (stored on the server only).
+
+## M9 — Redesign (your request, 2026-11-28)
+**Goal:** a modern look for every role on the website and the app, based on your references (first green, then blue), with a proper splash screen, animations and app screenshots on the website. No behaviour or security changes.
+
+### Tasks
+- [x] 9.1 `[CODE]` App design foundation: palette, fonts (Poppins, Plus Jakarta Sans, Noto Sans Ethiopic), cards, icon tiles, stat cards, tab bar, animated splash.
+- [x] 9.2 `[CODE]` App screens for every role in the new design (welcome, sign-in/up, customer home, request form, booking detail, support, account, driver status, jobs, bids, deliveries, documents).
+- [x] 9.3 `[CODE]` Switch to the blue theme from your second reference: rounded header blocks, blue icons, Jobs as the drivers' first tab, milestone tracker on bookings.
+- [ ] 9.4 `[CODE]` Website redesign for every role (landing with app screenshots, customer, driver and staff dashboards, staff analytics, settings and staff pages). Built on branch `redesign-web`; to merge after review.
+- [ ] 9.5 `[YOU]` Look at the app on your phone and the website, and approve the redesign.
+
+### Done when
+- Every screen for every role uses the new design in light and dark mode, in en/om/am.
+- Typecheck, lint, translation checks and all tests pass; CI and the portability check are green after the merge.
