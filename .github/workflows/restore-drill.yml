@@ -1,0 +1,108 @@
+name: Restore drill (backup and restore)
+
+# AT8 (MILESTONES M8.5): a backup taken from one self-hosted install is restored onto a brand-new
+# install with different keys, and everything must still work there: people sign in with their old
+# passwords, staff with their old authenticator app, private files open (only for those allowed,
+# never without a signed link), and every database and API test passes on the restored copy.
+# Same scripts the operator runs: deploy/supabase/backup.sh, restore.sh (docs/RUNBOOK.md).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'   # every Monday
+  push:
+    branches: [main]
+    paths:
+      - 'deploy/supabase/**'
+      - 'supabase/migrations/**'
+      - '.github/workflows/restore-drill.yml'
+
+concurrency:
+  group: restore-drill-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  drill:
+    name: Back up, restore on a fresh install, test the copy
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get install -y age >/dev/null
+
+      - name: Original install (A)
+        run: |
+          sh deploy/supabase/install.sh --yes --skip-deps --parent-dir "$RUNNER_TEMP/a" > "$RUNNER_TEMP/install-a.log" 2>&1 || { grep -vE '^[A-Z0-9_]+=' "$RUNNER_TEMP/install-a.log"; exit 1; }
+          A="$RUNNER_TEMP/a/supabase-project"
+          echo "A=$A" >> "$GITHUB_ENV"
+          echo "CLIENT_IP_PROXY_HOPS=0" >> "$A/.env"
+          (cd "$A" && sh run.sh start)
+          sh deploy/supabase/migrate.sh "$A"
+          sh deploy/supabase/functions.sh "$A"
+
+      - name: Fake data on A
+        run: |
+          key() { grep "^$1=" "$A/.env" | head -n1 | cut -d= -f2-; }
+          SUPABASE_URL=http://localhost:8000 SUPABASE_ANON_KEY="$(key ANON_KEY)" SUPABASE_SERVICE_ROLE_KEY="$(key SERVICE_ROLE_KEY)" \
+            node deploy/supabase/drill.mjs seed "$RUNNER_TEMP/drill-state.json"
+
+      - name: Encrypted backup of A
+        run: |
+          age-keygen -o "$RUNNER_TEMP/backup-key.txt" 2>/dev/null
+          export BACKUP_AGE_RECIPIENT="$(grep -o 'age1[0-9a-z]*' "$RUNNER_TEMP/backup-key.txt" | head -n1)"
+          sh deploy/supabase/backup.sh "$A" "$RUNNER_TEMP/backups"
+          ls -l "$RUNNER_TEMP"/backups/*/
+          ! ls "$RUNNER_TEMP"/backups/*/data.dump 2>/dev/null   # only the encrypted copy is kept
+
+      - name: A is gone (disaster)
+        run: (cd "$A" && docker compose down -v --remove-orphans)
+
+      - name: Brand-new install (B) with new keys
+        run: |
+          sh deploy/supabase/install.sh --yes --skip-deps --parent-dir "$RUNNER_TEMP/b" > "$RUNNER_TEMP/install-b.log" 2>&1 || { grep -vE '^[A-Z0-9_]+=' "$RUNNER_TEMP/install-b.log"; exit 1; }
+          B="$RUNNER_TEMP/b/supabase-project"
+          echo "B=$B" >> "$GITHUB_ENV"
+          echo "CLIENT_IP_PROXY_HOPS=0" >> "$B/.env"
+          (cd "$B" && sh run.sh start)
+          sh deploy/supabase/migrate.sh "$B"
+          sh deploy/supabase/functions.sh "$B"
+
+      - name: Restore A's backup onto B
+        run: BACKUP_AGE_IDENTITY="$RUNNER_TEMP/backup-key.txt" sh deploy/supabase/restore.sh "$B" "$(ls -1d "$RUNNER_TEMP"/backups/*/ | tail -n1)" --yes
+
+      - name: The restored copy behaves like the original
+        run: |
+          key() { grep "^$1=" "$B/.env" | head -n1 | cut -d= -f2-; }
+          SUPABASE_URL=http://localhost:8000 SUPABASE_ANON_KEY="$(key ANON_KEY)" SUPABASE_SERVICE_ROLE_KEY="$(key SERVICE_ROLE_KEY)" \
+            node deploy/supabase/drill.mjs verify "$RUNNER_TEMP/drill-state.json"
+
+      - name: Database tests on the restored copy
+        run: SUPABASE_DB_URL="$(node deploy/supabase/db-url.mjs "$B")" node scripts/run-sql-tests.mjs
+
+      - name: API tests on the restored copy
+        run: |
+          key() { grep "^$1=" "$B/.env" | head -n1 | cut -d= -f2-; }
+          SUPABASE_URL=http://localhost:8000 SUPABASE_ANON_KEY="$(key ANON_KEY)" SUPABASE_SERVICE_ROLE_KEY="$(key SERVICE_ROLE_KEY)" \
+            npm run test:api
+
+      - name: Service logs (only when something failed)
+        if: failure()
+        run: |
+          for d in "${B:-}" "${A:-}"; do
+            [ -n "$d" ] && [ -d "$d" ] && (cd "$d" && docker compose ps -a && docker compose logs --no-color --tail 80 auth rest storage db) || true
+          done
+
+      - name: Clean up
+        if: always()
+        run: |
+          for d in "${B:-}" "${A:-}"; do
+            [ -n "$d" ] && [ -d "$d" ] && (cd "$d" && docker compose down -v --remove-orphans) || true
+          done
