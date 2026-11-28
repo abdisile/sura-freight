@@ -1,0 +1,84 @@
+name: Android test app (APK)
+
+# Builds an installable Android app for testing on phones and attaches it to a GitHub Release.
+# Run it from the Actions tab ("Run workflow") or by pushing a tag like app-v0.1.0.
+# The app only receives the public Supabase URL and anon key (CLAUDE.md); it talks to the dev
+# project with fake data. Signed with React Native's standard debug key: for testing only, never
+# for a store upload (that needs D-53 and real signing keys).
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['app-v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: Build the preview APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_VARIANT: preview
+      EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Check the public app values are set
+        run: |
+          if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ] || [ -z "$EXPO_PUBLIC_SUPABASE_ANON_KEY" ]; then
+            echo "Set the repository secrets EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY." >&2
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Generate the Android project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Build the APK
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a -Dorg.gradle.jvmargs=-Xmx4g
+
+      - name: Name the file
+        id: apk
+        run: |
+          version=$(node -p "require('./apps/mobile/app.json').expo.version")
+          name="freight-ethiopia-preview-${version}-${GITHUB_RUN_NUMBER}.apk"
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tag=app-build-${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: ${{ steps.apk.outputs.name }}
+          retention-days: 30
+
+      - name: Publish a GitHub Release with the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          case "$tag" in app-v*) ;; *) tag="${{ steps.apk.outputs.tag }}" ;; esac
+          gh release create "$tag" "${{ steps.apk.outputs.name }}" \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "Test app build ${GITHUB_RUN_NUMBER} (Android)" \
+            --notes "Android test build from commit ${GITHUB_SHA::7}. Fake data only (dev project). Install: open this page on the phone, download the .apk, allow installs from your browser, and open it. If an older test build is installed and the update fails, uninstall it first. Live tracking in the background needs location permission set to 'Allow all the time'."
