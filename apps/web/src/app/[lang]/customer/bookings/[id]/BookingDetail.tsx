@@ -1,13 +1,14 @@
 'use client';
 
-import { fieldErrors, formatSantim, PAYMENT_METHODS, paymentSchema } from '@freight/shared';
+import { BOOKING_STATUSES, fieldErrors, formatSantim, PAYMENT_METHODS, paymentSchema } from '@freight/shared';
 import { acceptQuote, loadBooking, loadMoney, submitPayment, type BookingDetail as Booking, type CustomerPayment, type PaymentAccount, type Quote } from '@freight/shared/api';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Chips, Field, fileInputClass, Line, Loading, Notice, Pill } from '@/components/app/ui';
-import { UserShell } from '@/components/app/UserShell';
+import { Button, Card, Chips, Field, fileInputClass, Line, Loading, Notice, StatusChip, Stepper } from '@/components/app/ui';
+import { PageHero, UserShell } from '@/components/app/UserShell';
+import { Icon, type IconName } from '@/components/icons';
 import { formatDay, formatMoment } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
@@ -50,61 +51,98 @@ export function BookingDetail() {
     load,
   );
 
+  // The lifecycle as a stepper; times come from the booking's own history.
+  const reached = new Map((booking?.timeline ?? []).map((e) => [e.status, e.at]));
+  const steps = BOOKING_STATUSES.filter((s) => s !== 'settled');
+  const current = booking ? (booking.status === 'settled' ? steps.length : steps.indexOf(booking.status as (typeof steps)[number])) : -1;
+  const percent = booking ? Math.round(((Math.min(current, steps.length - 1) + 1) / steps.length) * 100) : 0;
+
   return (
-    <UserShell role="customer" active="/customer" path={`/customer/bookings/${id}`} title={booking?.reference}>
-      <Link href={`/${lang}/customer`} className="mb-4 inline-block text-sm text-muted hover:text-current">
-        ← {t('nav.customer.bookings')}
-      </Link>
+    <UserShell
+      role="customer"
+      active="/customer"
+      path={`/customer/bookings/${id}`}
+      back={{ href: '/customer', label: t('nav.customer.bookings') }}
+      hero={
+        booking ? (
+          <PageHero
+            eyebrow={<span className="num">{booking.reference}</span>}
+            title={
+              <>
+                {booking.pickup_city} <span className="text-sun">→</span> {booking.delivery_city}
+              </>
+            }
+            body={t(`booking.statusBody.${booking.status}`)}
+          >
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
+              </span>
+              {t(`booking.status.${booking.status}`)}
+            </span>
+            <span className="flex min-w-48 flex-1 items-center gap-3 text-sm font-semibold text-white/85">
+              <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/20">
+                <span className="block h-full rounded-full bg-sun transition-[width] duration-700" style={{ width: `${percent}%` }} />
+              </span>
+              <span className="num">{percent}%</span>
+            </span>
+          </PageHero>
+        ) : undefined
+      }
+    >
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
-      {!booking && !failed && <Loading />}
+      {!booking && !failed && <Loading rows={4} />}
       {booking && money && (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className="grid content-start gap-5">
-            <Card
-              title={
-                <span className="flex items-center justify-between gap-3">
-                  {t('booking.statusTitle')} <Pill strong={['quoted', 'awaiting_payment', 'delivered', 'settled'].includes(booking.status)}>{t(`booking.status.${booking.status}`)}</Pill>
-                </span>
-              }
-            >
-              <p className="text-muted">{t(`booking.statusBody.${booking.status}`)}</p>
-              <ol className="grid gap-2">
-                {booking.timeline.map((e, i) => (
-                  <li key={i} className="flex items-center justify-between gap-3 text-sm">
-                    <span className="flex items-center gap-2">
-                      <span className={`h-2 w-2 rounded-full ${i === booking.timeline.length - 1 ? 'bg-coral' : 'bg-muted'}`} />
-                      {t(`booking.status.${e.status}`)}
-                    </span>
-                    <span className="text-muted">{formatMoment(e.at, lang)}</span>
-                  </li>
-                ))}
-              </ol>
-            </Card>
             {TRACKED.includes(booking.status) && <Tracking shipmentId={id} lastLocationAt={booking.last_location_at} />}
             <MoneyCard booking={booking} money={money} onChanged={load} />
+            <Card title={<TitleWithIcon icon="activity">{t('booking.statusTitle')}</TitleWithIcon>} action={<StatusChip status={booking.status}>{t(`booking.status.${booking.status}`)}</StatusChip>}>
+              <Stepper
+                steps={steps.map((s, i) => ({
+                  label: t(`booking.status.${s}`),
+                  detail: reached.has(s) ? formatMoment(reached.get(s)!, lang) : undefined,
+                  state: i < current ? 'done' : i === current ? 'current' : 'todo',
+                }))}
+              />
+            </Card>
           </div>
           <div className="grid content-start gap-5">
-            <Card title={t('request.steps.goods')}>
-              <p>{booking.goods_description}</p>
+            <Card title={<TitleWithIcon icon="package">{t('request.steps.goods')}</TitleWithIcon>}>
+              <p className="font-medium text-ink">{booking.goods_description}</p>
               <Line label={t('request.goods.category')} value={t(`cargo.${booking.cargo_category}`)} />
               <Line label={t('request.goods.weight')} value={`${Number(booking.weight_kg).toLocaleString()} kg`} />
               <Line label={t('request.goods.quantity')} value={String(booking.quantity)} />
               {booking.length_cm && <Line label={t('admin.shipments.size')} value={`${booking.length_cm} × ${booking.width_cm} × ${booking.height_cm} cm`} />}
               <Line label={t('request.goods.photosShort', { count: booking.photos })} value={t('booking.receipts', { count: booking.receipts })} />
             </Card>
-            <Card title={t('booking.route')}>
-              <p className="font-semibold">
-                {booking.pickup_city}, {t(`region.${booking.pickup_region}`)}
-              </p>
-              {booking.pickup_directions && <p className="text-sm text-muted">{booking.pickup_directions}</p>}
-              <p className="font-semibold">
-                → {booking.delivery_city}, {t(`region.${booking.delivery_region}`)}
-              </p>
-              {booking.delivery_directions && <p className="text-sm text-muted">{booking.delivery_directions}</p>}
+            <Card title={<TitleWithIcon icon="route">{t('booking.route')}</TitleWithIcon>}>
+              <ol className="relative grid gap-4 pl-7">
+                <li className="relative">
+                  <span aria-hidden className="absolute -left-[19px] top-6 h-[calc(100%-0.5rem)] border-l-2 border-dashed border-brand-200" />
+                  <span aria-hidden className="absolute -left-7 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-brand-600 ring-4 ring-brand-50">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                  </span>
+                  <p className="font-semibold text-ink">
+                    {booking.pickup_city}, {t(`region.${booking.pickup_region}`)}
+                  </p>
+                  {booking.pickup_directions && <p className="text-sm text-muted">{booking.pickup_directions}</p>}
+                </li>
+                <li className="relative">
+                  <span aria-hidden className="absolute -left-7 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-sun text-[#0f1a14] ring-4 ring-sun-100">
+                    <Icon name="pin" size={11} strokeWidth={3} />
+                  </span>
+                  <p className="font-semibold text-ink">
+                    {booking.delivery_city}, {t(`region.${booking.delivery_region}`)}
+                  </p>
+                  {booking.delivery_directions && <p className="text-sm text-muted">{booking.delivery_directions}</p>}
+                </li>
+              </ol>
               {booking.coords_missing && <p className="text-sm text-muted">{t('booking.coordsMissing')}</p>}
             </Card>
-            <Card title={t('request.steps.schedule')}>
-              <p>
+            <Card title={<TitleWithIcon icon="clock">{t('request.steps.schedule')}</TitleWithIcon>}>
+              <p className="font-semibold text-ink">
                 {formatDay(booking.preferred_collection_date, lang)} · {t(`request.windows.${booking.preferred_window}`)}
               </p>
               {booking.handling_notes && <p className="text-sm text-muted">{booking.handling_notes}</p>}
@@ -114,6 +152,18 @@ export function BookingDetail() {
         </div>
       )}
     </UserShell>
+  );
+}
+
+/** A card title with a small icon chip. */
+export function TitleWithIcon({ icon, children }: { icon: IconName; children: React.ReactNode }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600">
+        <Icon name={icon} size={18} />
+      </span>
+      {children}
+    </span>
   );
 }
 
@@ -128,28 +178,41 @@ function Tracking({ shipmentId, lastLocationAt }: { shipmentId: string; lastLoca
   if (position === undefined) return null;
   return (
     <Card
-      title={
-        <span className="flex items-center justify-between gap-3">
-          {t('tracking.customerTitle')}
-          {position && <Pill strong={!position.is_stale}>{t(position.is_stale ? 'tracking.stale' : 'tracking.live')}</Pill>}
-        </span>
+      title={<TitleWithIcon icon="pin">{t('tracking.customerTitle')}</TitleWithIcon>}
+      action={
+        position ? (
+          <StatusChip status={position.is_stale ? 'pending' : 'in_transit'} live={!position.is_stale}>
+            {t(position.is_stale ? 'tracking.stale' : 'tracking.live')}
+          </StatusChip>
+        ) : undefined
       }
     >
       {position ? (
         <>
-          <p className="font-semibold">{formatMoment(position.recorded_at, lang)}</p>
-          <p className="text-sm tabular-nums text-muted">
+          <div className="relative h-28 overflow-hidden rounded-2xl bg-brand-50" aria-hidden>
+            <svg viewBox="0 0 300 110" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+              <path d="M0 78h300M0 34h300M90 0v110M210 0v110" stroke="currentColor" className="text-brand-100" strokeWidth="8" />
+              <path d="M20 92C80 88 100 30 160 38s90 22 120-18" fill="none" stroke="currentColor" className="animate-dash text-brand-500" strokeWidth="3" strokeDasharray="6 7" strokeLinecap="round" />
+            </svg>
+            <span className="absolute left-1/2 top-1/3 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-brand-600 text-white ring-4 ring-white">
+              {!position.is_stale && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-brand-500/40" />}
+              <Icon name="truck" size={17} />
+            </span>
+          </div>
+          <p className="font-semibold text-ink">{formatMoment(position.recorded_at, lang)}</p>
+          <p className="num text-sm text-muted">
             {position.lat}, {position.lng}
             {position.accuracy_m ? ` · ±${Math.round(position.accuracy_m)} m` : ''}
           </p>
-          {position.is_stale && <p className="text-sm text-coral">{t('tracking.staleBody')}</p>}
+          {position.is_stale && <Notice tone="info">{t('tracking.staleBody')}</Notice>}
           <a
             href={`https://www.openstreetmap.org/?mlat=${position.lat}&mlon=${position.lng}#map=13/${position.lat}/${position.lng}`}
             target="_blank"
             rel="noreferrer noopener"
-            className="text-sm font-semibold text-coral underline-offset-2 hover:underline"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-600 underline-offset-2 hover:underline"
           >
             {t('assignment.openMaps')}
+            <Icon name="arrowUp" size={14} />
           </a>
         </>
       ) : (
@@ -168,9 +231,11 @@ function MoneyCard({ booking, money, onChanged }: { booking: Booking; money: Mon
 
   if (booking.status === 'quoted' && quote) {
     return (
-      <Card title={t('money.yourPrice')}>
-        <p className="font-display text-4xl font-bold">{formatSantim(quote.total_santim)}</p>
-        <p className="text-sm text-muted">{t('money.includes')}</p>
+      <Card title={<TitleWithIcon icon="card">{t('money.yourPrice')}</TitleWithIcon>}>
+        <div className="bg-hero hero-circles relative overflow-hidden rounded-2xl p-5">
+          <p className="num text-4xl font-bold text-white">{formatSantim(quote.total_santim)}</p>
+          <p className="mt-1 text-sm text-white/85">{t('money.includes')}</p>
+        </div>
         {message && <Notice tone="error">{t(message)}</Notice>}
         <Button
           busy={busy}
@@ -193,7 +258,7 @@ function MoneyCard({ booking, money, onChanged }: { booking: Booking; money: Mon
   }
   if (booking.status === 'payment_review' && latest) {
     return (
-      <Card title={t('money.checking')}>
+      <Card title={<TitleWithIcon icon="clock">{t('money.checking')}</TitleWithIcon>}>
         <p className="text-sm">{t('money.submittedLine', { amount: formatSantim(latest.amount_claimed_santim), ref: latest.transaction_ref, date: latest.paid_on })}</p>
         <p className="text-sm text-muted">{t('money.checkingBody')}</p>
       </Card>
@@ -201,7 +266,7 @@ function MoneyCard({ booking, money, onChanged }: { booking: Booking; money: Mon
   }
   if (PAID.includes(booking.status) && quote) {
     return (
-      <Card title={t('money.paid')}>
+      <Card title={<TitleWithIcon icon="checkCircle">{t('money.paid')}</TitleWithIcon>}>
         <p className="text-sm text-muted">{t('money.paidBody', { amount: formatSantim(quote.total_santim) })}</p>
       </Card>
     );
@@ -259,22 +324,37 @@ function PaymentForm({ booking, quote, accounts, rejected, onDone }: { booking: 
   return (
     <>
       {rejected && <Notice tone="error">{t('money.rejected', { reason: rejected.rejection_reason ?? '' })}</Notice>}
-      <Card title={t('money.howToPay')}>
-        <Line label={t('money.amount')} value={formatSantim(quote.total_santim)} strong />
-        <Line label={t('money.reference')} value={<span className="select-all tabular-nums">{booking.reference}</span>} strong />
-        <p className="text-sm font-semibold text-coral">{t('money.useReference')}</p>
-        {accounts.map((a) => (
-          <div key={a.id} className="border-t border-line pt-3 text-sm">
-            <p className="text-muted">{t(`money.methods.${a.method}`)}</p>
-            <p className="font-semibold">{a.provider}</p>
-            <p className="select-all">
-              {a.account_name} · {a.account_number}
-            </p>
-            <p className="text-muted">{a.instructions[lang] ?? a.instructions.en}</p>
+      <Card title={<TitleWithIcon icon="wallet">{t('money.howToPay')}</TitleWithIcon>}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl bg-brand-50 p-4">
+            <p className="text-xs font-semibold text-muted">{t('money.amount')}</p>
+            <p className="num mt-1 text-2xl font-bold text-brand-700">{formatSantim(quote.total_santim)}</p>
           </div>
-        ))}
+          <div className="rounded-2xl bg-sun-100 p-4">
+            <p className="text-xs font-semibold text-muted">{t('money.reference')}</p>
+            <p className="num mt-1 select-all text-2xl font-bold text-ink">{booking.reference}</p>
+          </div>
+        </div>
+        <p className="text-sm font-semibold text-ink-2">{t('money.useReference')}</p>
+        <div className="grid gap-3">
+          {accounts.map((a) => (
+            <div key={a.id} className="flex gap-3 rounded-2xl border border-line p-4 text-sm">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                <Icon name={a.method === 'mobile_money' ? 'phone' : 'card'} size={18} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-muted">{t(`money.methods.${a.method}`)}</p>
+                <p className="font-semibold text-ink">{a.provider}</p>
+                <p className="num select-all text-ink-2">
+                  {a.account_name} · {a.account_number}
+                </p>
+                <p className="mt-1 text-muted">{a.instructions[lang] ?? a.instructions.en}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </Card>
-      <Card title={t('money.iPaid')}>
+      <Card title={<TitleWithIcon icon="card">{t('money.iPaid')}</TitleWithIcon>}>
         <Chips label={t('money.method')} options={PAYMENT_METHODS.map((m) => ({ value: m, label: t(`money.methods.${m}`) }))} value={form.method ? [form.method] : []} onChange={(v) => set('method', v[0] ?? '')} error={err('method')} />
         {form.method && (
           <Chips
@@ -290,7 +370,7 @@ function PaymentForm({ booking, quote, accounts, rejected, onDone }: { booking: 
           <Field label={t('money.paidOn')} type="date" max={todayIso()} value={form.paidOn} onChange={(e) => set('paidOn', e.target.value)} error={err('paidOn')} />
         </div>
         <label className="grid gap-1.5">
-          <span className="text-sm font-semibold">{t('money.proof')}</span>
+          <span className="text-sm font-semibold text-ink-2">{t('money.proof')}</span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -304,7 +384,7 @@ function PaymentForm({ booking, quote, accounts, rejected, onDone }: { booking: 
             }}
             className={fileInputClass}
           />
-          {err('proof') && <span className="text-sm text-coral">{err('proof')}</span>}
+          {err('proof') && <span className="text-sm font-medium text-danger">{err('proof')}</span>}
         </label>
         {message && <Notice tone="error">{t(message)}</Notice>}
         <Button busy={busy} onClick={submit}>

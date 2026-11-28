@@ -4,7 +4,8 @@ import { bookingIdByReference, loadNotifications, markAllRead, type AppNotificat
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Loading, Notice } from '@/components/app/ui';
+import { EmptyState, Loading, Notice } from '@/components/app/ui';
+import { Icon, type IconName } from '@/components/icons';
 import { UserShell, useSignedInRole } from '@/components/app/UserShell';
 import { formatMoment } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -46,24 +47,31 @@ export default function NotificationsPage() {
     }
   }
 
-  if (!role) return <main className="min-h-screen flex-1" aria-busy="true" />;
+  const iconFor = (n: AppNotification): IconName =>
+    n.type.startsWith('payout') ? 'wallet' : n.type.startsWith('delivery') ? 'checkCircle' : n.params.job_code ? 'route' : n.type.startsWith('payment') ? 'card' : 'package';
+
+  if (!role) return <main className="min-h-screen flex-1 bg-wash" aria-busy="true" />;
   return (
-    <UserShell role={role} active="" path="/notifications" title={t('notifications.title')}>
+    <UserShell active="/notifications" path="/notifications" title={t('notifications.title')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
       {!items && !failed && <Loading />}
-      {items && items.length === 0 && <p className="text-muted">{t('notifications.empty')}</p>}
+      {items && items.length === 0 && <EmptyState icon="bell" title={t('notifications.empty')} />}
       {items && items.length > 0 && (
-        <ul className="grid divide-y divide-line overflow-hidden rounded-3xl border border-line bg-foreground/[0.03]">
-          {items.map((n) => (
-            <li key={n.id}>
-              <button type="button" onClick={() => open(n)} className="flex w-full items-center gap-3 px-5 py-4 text-left hover:bg-foreground/[0.04]">
-                <span className={`h-2 w-2 shrink-0 rounded-full ${n.read_at ? 'bg-transparent' : 'bg-coral'}`} />
+        <ul className="card grid divide-y divide-line overflow-hidden">
+          {items.map((n, i) => (
+            <li key={n.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}>
+              <button type="button" onClick={() => open(n)} className="flex w-full items-center gap-4 px-5 py-4 text-left transition hover:bg-brand-50/60">
+                <span className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${n.read_at ? 'bg-canvas text-muted' : 'bg-brand-50 text-brand-600'}`}>
+                  <Icon name={iconFor(n)} size={20} />
+                  {!n.read_at && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-sun ring-2 ring-surface" />}
+                </span>
                 <span className="grid flex-1 gap-0.5">
-                  <span className={n.read_at ? '' : 'font-semibold'}>
+                  <span className={n.read_at ? 'text-ink-2' : 'font-semibold text-ink'}>
                     {t(n.i18n_key, { ...n.params, statusLabel: n.params.status ? t(`booking.status.${n.params.status}`) : '' })}
                   </span>
                   <span className="text-sm text-muted">{formatMoment(n.created_at, lang)}</span>
                 </span>
+                <Icon name="chevronRight" size={18} className="shrink-0 text-muted" />
               </button>
             </li>
           ))}
