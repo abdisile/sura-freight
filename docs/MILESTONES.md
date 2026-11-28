@@ -66,7 +66,7 @@ Approvals only. No env values.
 - [x] 2.9 `[CODE]` CI workflow: install, lint, typecheck, start Supabase, run migrations + all tests.
 - [ ] 2.9a `[YOU]` Connect the repo to Vercel for the website demo (root directory `apps/web`); add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in Vercel → Project → Settings → Environment Variables. Fake data only.
 - [x] 2.10 `[CODE]` Portability check: `deploy/supabase` installs the pinned official self-hosted release (v0.8.4) with our settings; the "Portability" GitHub workflow runs Supabase's smoke test, a settings check, all migrations (twice), all database tests and all API tests against it on every database change.
-- [ ] 2.11 `[CODE]` Write `docs/HOSTING_PLAN.md`: self-hosted topology, sizing assumptions, TLS, backups (pg_dump + WAL archiving to a second Ethiopian site), storage backup, restore runbook draft, monitoring, credential ownership (D-52).
+- [x] 2.11 `[CODE]` Write `docs/HOSTING_PLAN.md`: self-hosted topology, sizing assumptions, TLS, backups (pg_dump + WAL archiving to a second Ethiopian site), storage backup, restore runbook draft, monitoring, credential ownership (D-52). *(Done in M8 as `docs/DEPLOYMENT.md` and `docs/RUNBOOK.md`.)*
 - [ ] 2.12 `[YOU]`/`[OWNER]` Ask shortlisted Ethiopian providers for written evidence of where servers, replicas, backups and logs are located, and their staff-access terms (D-00). Record the replies in DECISIONS.md.
 - [ ] 2.13 `[OWNER]` Approve or adjust the hosting plan and the security baseline (D-49 staff MFA).
 
@@ -254,11 +254,11 @@ Store accounts, `EXPO_TOKEN`, Apple team ID, Android keystore choice (EAS-manage
 - [ ] 8.2 `[YOU]`/`[OWNER]` Confirm D-00 hosting contract and written location evidence. Confirm D-01 legal review is complete.
 - [x] 8.3 `[CODE]` Production deployment guide (`docs/DEPLOYMENT.md`): self-hosted Supabase compose, env vars (GoTrue, Storage, secrets), TLS, migrations, functions, web hosting.
 - [ ] 8.4 `[YOU]` + `[CODE]` Deploy to the Ethiopian host. Email confirmation must be ON there (it is off on the dev project for testing, D-05). Apply migrations. Create the first admin with MFA.
-- [ ] 8.5 `[CODE]` Backups: pg_dump + WAL archiving + storage backup. **Restore test** onto a fresh server and run the API tests against the restored copy (AT8).
-- [ ] 8.6 `[CODE]` Monitoring and alerting, runbook (`docs/RUNBOOK.md`), credential register.
+- [x] 8.5 `[CODE]` Backups: pg_dump + WAL archiving + storage backup. **Restore test** onto a fresh server and run the API tests against the restored copy (AT8).
+- [x] 8.6 `[CODE]` Monitoring and alerting, runbook (`docs/RUNBOOK.md`), credential register.
 - [ ] 8.7 `[YOU]` Device matrix test (low-end Android, recent Android, iPhone; 3G throttled).
 - [ ] 8.8 `[OWNER]` User acceptance test with staff, a few test customers and drivers (still fake data until legal sign-off).
-- [ ] 8.9 `[CODE]` Handover docs: API reference, role rules, admin guide, known limitations, translation files, test results.
+- [x] 8.9 `[CODE]` Handover docs: API reference, role rules, admin guide, known limitations, translation files, test results.
 - [ ] 8.10 `[OWNER]` Supervised pilot.
 
 ### Done when

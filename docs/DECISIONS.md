@@ -430,6 +430,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Source:** Pages 6, 7 and 8.
 - **Suggested default:** Nightly `pg_dump` plus continuous WAL archiving (e.g. WAL-G) to a second Ethiopian location. Storage files backed up the same way. A quarterly restore test. All credentials are held in a business-owned password manager.
 
+- **Built (M8.5, M8.6, 2026-11-28), awaiting approval:** nightly encrypted backups with a weekly automated restore drill (`deploy/supabase/backup.sh`, `restore.sh`), optional continuous WAL archiving (D-63), a health check every 5 minutes that emails through the install's own SMTP, and a runbook with a credential register (`docs/RUNBOOK.md`). Credential owners still need to be named.
 ### D-57 Production hosting for the Next.js website
 - **Source:** Follows from D-03 (Next.js) and D-00.
 - **Question:** Where does the website run in production? Vercel serves pages from outside Ethiopia, and server-rendered pages pass personal data through its servers.

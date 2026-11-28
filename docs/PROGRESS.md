@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M8 — Test and launch (you asked to continue building on 2026-11-28)
-- **Current task:** M8: security review done (8.1); next 8.3 deployment guide, 8.5 backups and restore drill, 8.6 monitoring/runbook, 8.9 handover docs. Waiting on you: hosting and legal (8.2), device and user tests (8.7, 8.8), D-60–D-62
+- **Current task:** M8 code tasks done (8.1, 8.3, 8.5, 8.6, 8.9). Waiting on you: hosting and legal (8.2), deployment on the Ethiopian server (8.4), device and user tests (8.7, 8.8), pilot (8.10), and decisions D-60–D-63 plus the launch gates
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -12,12 +12,37 @@
 ## Known limitations
 - The free Supabase dev project pauses after about a week without use. Restore it in the dashboard (Project → Restore), or I restore it through the management API (done on 2026-11-28).
 - Hermes bytecode compilation fails locally on this Windows machine (`spawn UNKNOWN` launching `hermesc.exe`). The JS bundle builds with `--no-bytecode`; EAS cloud builds are unaffected. Recheck when doing local native builds.
-- Mobile session storage is AsyncStorage for now; task 3.1 moves it to encrypted storage before real sign-in.
+- The app keeps the session in the phone's Keychain/Keystore (since M3.1); the web preview of the app uses browser storage (development only).
 - Afaan Oromo and Amharic strings are machine-drafted and all marked for fluent-speaker review (D-48).
 
 ---
 
 ## Log
+
+### 2026-11-28 — M8 tasks 8.5, 8.6, 8.9 (backups and restore drill, monitoring and runbook, handover)
+- **8.5 Backups:**
+  - `deploy/supabase/backup.sh` (nightly):
+    - our data, the accounts and the file index (data-only dump);
+    - the uploaded files;
+    - a manifest with counts and checksums;
+    - optionally encrypted with `age`;
+    - the newest 14 kept.
+  - `restore.sh`: onto a fresh install at the same migration, in one transaction, with the counts checked against the manifest.
+  - Continuous WAL archiving for point-in-time recovery is ready but off until decided (`enable-wal-archive.sh`; new **D-63**). With it on, `backup.sh` adds a physical base backup and the install's `.env`, encrypted only.
+  - **Restore drill** (GitHub workflow, weekly and on changes). It seeds an install, backs it up encrypted, destroys it, restores onto a brand-new install with new keys, then proves:
+    - customers sign in with old passwords, and staff with their old authenticator app;
+    - private files come back byte for byte, have no public address, and signed links work;
+    - staff notes are still hidden from customers;
+    - all 108 database checks and 178 API tests pass on the copy (**AT8**).
+- **8.6 Monitoring:**
+  - `deploy/supabase/health-check.sh` checks services, the API, the website and its certificate, disk space, backup age, payments waiting over 24 h, uploads stuck before scanning, and failed sign-in spikes. It emails on change through the install's own SMTP, so no outside monitoring service is used.
+  - `scripts/reset-staff-mfa.mjs` handles a lost staff authenticator (audited).
+  - `docs/RUNBOOK.md`: cron jobs, backup and restore, an alert playbook, incidents, staff leavers, a credential register (values kept outside Git), point-in-time recovery steps.
+- **8.9 Handover:**
+  - `docs/HANDOVER.md`: map, documents, test results, translations, known limitations, open decisions.
+  - `docs/API.md`, generated from the live database by `npm run docs:api`: who may call each function and its error codes are read from the code.
+  - `docs/ADMIN_GUIDE.md` for staff.
+- **2.11** (hosting plan) is covered by `docs/DEPLOYMENT.md` and `docs/RUNBOOK.md`.
 
 ### 2026-11-28 — M8 task 8.3 (production deployment guide)
 - `docs/DEPLOYMENT.md`, for the person installing the server in Ethiopia. It covers:
