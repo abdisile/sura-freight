@@ -47,7 +47,8 @@
     "confirmedTitle": "Imeeliin mirkanaa'eera",
     "confirmedBody": "Teessoon imeelii keetii mirkanaa'eera. Gara appii Freight Ethiopia deebi'ii seeni.",
     "confirmFailedTitle": "Geessituun kun hin hojjenne",
-    "confirmFailedBody": "Geessituun yeroon isaa darbee ykn duraan fayyadamee ta'uu danda'a. Appii keessa seenuuf yaali. Imeeliin kee ammallee yoo hin mirkanoofne, geessituu haaraa argachuuf irra deebi'ii galmaa'i."
+    "confirmFailedBody": "Geessituun yeroon isaa darbee ykn duraan fayyadamee ta'uu danda'a. Appii keessa seenuuf yaali. Imeeliin kee ammallee yoo hin mirkanoofne, geessituu haaraa argachuuf irra deebi'ii galmaa'i.",
+    "checkEmailBodyWeb": "Liinkii mirkaneessaa {{email}}tti ergineerra. Herrega kee uumuu xumuruuf bani."
   },
   "role": {
     "customer": "Maamila",
@@ -1045,5 +1046,11 @@
       "moved": "Geessuun kun tarkaanfateera. Fuulli tarkaanfii ammaa agarsiisa.",
       "notAllowed": "Kun geessuu kee miti."
     }
+  },
+  "web": {
+    "uploadingFile": "Faayila {{n}} kan {{total}} olkaa’aa jira…",
+    "journeyInApp": "Imala appii Freight Ethiopia bilbila kee irratti jalqabi: imala keessatti bakka konkolaataa maamilaaf qooda.",
+    "trackingInApp": "Akka bakki konkolaataa qoodamuuf imala keessatti appii Freight Ethiopia bilbila kee irratti banaa dhiisi.",
+    "upload": "Olkaa’i"
   }
 }

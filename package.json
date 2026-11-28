@@ -24,7 +24,9 @@
     "db:push": "supabase db push --remote",
     "db:test:remote": "node scripts/run-sql-tests.mjs",
     "test:api": "vitest run",
-    "test:all": "npm run test:i18n && npm run db:test:remote && npm run test:api"
+    "test:all": "npm run test:i18n && npm run db:test:remote && npm run test:api",
+    "i18n:export": "node scripts/translations.mjs export",
+    "i18n:import": "node scripts/translations.mjs import"
   },
   "devDependencies": {
     "otpauth": "^9.6.0",

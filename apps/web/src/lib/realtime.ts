@@ -42,10 +42,19 @@ export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => voi
       );
     }
     let joined = false;
-    channel.subscribe((status) => {
-      if (status !== 'SUBSCRIBED') return;
-      if (joined) fire();
-      joined = true;
+    let cancelled = false;
+    // Subscribe only once the session is known: Realtime checks Row Level Security with this
+    // token, so subscribing before the session loads would hear nothing (as an anonymous visitor).
+    const ready = supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void supabase.realtime.setAuth(data.session.access_token);
+    });
+    void ready.then(() => {
+      if (cancelled) return;
+      channel.subscribe((status) => {
+        if (status !== 'SUBSCRIBED') return;
+        if (joined) fire();
+        joined = true;
+      });
     });
     const onVisible = () => {
       if (document.visibilityState === 'visible') fire();
@@ -53,6 +62,7 @@ export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => voi
     document.addEventListener('visibilitychange', onVisible);
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
       void supabase.removeChannel(channel);

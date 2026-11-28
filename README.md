@@ -35,6 +35,26 @@ node scripts/create-admin.mjs --email you@example.com --name "Your Name"
 
 It prints a one-time password. Open http://localhost:3000/en/admin, sign in, and connect an authenticator app (Google or Microsoft Authenticator) when asked. Every later sign-in asks for the 6-digit code.
 
+## Website areas
+
+- `/en` landing page · `/en/sign-in`, `/en/sign-up` for customers and drivers · `/en/admin` for staff (two-step sign-in).
+- Customers: `/en/customer` (bookings), `/en/customer/new` (request), booking pages with price, payment and live position.
+- Drivers: `/en/driver` (registration and status), jobs, bids, deliveries. Starting a journey and sharing the
+  truck position happen in the phone app.
+- Replace `en` with `om` or `am` for Afaan Oromo or Amharic.
+
+## Translations for reviewers (D-48)
+
+- `npm run i18n:export` writes `docs/translations/review.csv` (key, English, Afaan Oromo, Amharic). It opens in Excel or
+  Google Sheets; Ethiopic script shows correctly.
+- A reviewer corrects one language column. Then: `npm run i18n:import -- docs/translations/review.csv am "Reviewer name"`
+  (or `om`). The texts are updated and the language is marked as reviewed by that person.
+
+## Hosting the website in Ethiopia (D-57)
+
+`apps/web/Dockerfile` builds a self-contained Node server (instructions at the top of the file). Only the public
+Supabase URL and anon key are passed in. CI builds and starts the image on every push.
+
 ## Live tracking on a real phone (development build)
 
 Expo Go can share the truck position only while the app is open. Background sharing (the driver's

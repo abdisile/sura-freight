@@ -64,3 +64,28 @@ jobs:
       - name: Stop Supabase
         if: always()
         run: npx supabase stop --no-backup
+
+  web-docker:
+    name: Website Docker image (Ethiopian hosting, D-57)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        # Placeholder public values: the image is only started to check that it serves pages.
+        run: |
+          docker build -f apps/web/Dockerfile \
+            --build-arg NEXT_PUBLIC_SUPABASE_URL=https://example.invalid \
+            --build-arg NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder-anon-key \
+            --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 \
+            -t freight-web .
+      - name: Start it and load pages
+        run: |
+          docker run -d --name web -p 3000:3000 freight-web
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/en > /dev/null && break; sleep 2; done
+          curl -sf http://localhost:3000/en | grep -q "Freight Ethiopia"
+          curl -sf -o /dev/null http://localhost:3000/en/sign-in
+          curl -sf -o /dev/null http://localhost:3000/en/admin/sign-in
+      - name: Logs on failure
+        if: failure()
+        run: docker logs web || true

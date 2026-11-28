@@ -1,6 +1,12 @@
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { Suspense } from 'react';
 
-// PLACEHOLDER: built in a later milestone (see docs/MILESTONES.md).
+import { SignUpForm } from './SignUpForm';
+
+// ?role=… comes from the landing page buttons and is only known per request.
 export default function SignUpPage() {
-  return <PlaceholderScreen titleKey="auth.signUp" path="/sign-up" />;
+  return (
+    <Suspense fallback={<main className="min-h-screen flex-1" aria-busy="true" />}>
+      <SignUpForm />
+    </Suspense>
+  );
 }

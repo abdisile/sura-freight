@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M6 — Delivery (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
-- **Current task:** M6 done in code; 6.11 (tracking on a real Android and iPhone with a development build) needs you. Next: M7 (website customer/driver screens, push notifications)
+- **Current milestone:** M7 — Languages and apps (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
+- **Current task:** M7: website customer/driver screens, translation export and Docker image done. Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,15 @@
 ---
 
 ## Log
+
+### 2026-11-28 — Milestone 7: website for customers and drivers, translations export, Docker image
+- **7.5a Website customer and driver areas** (brief page 2, D-58): sign-in (email or phone), sign-up (role from the landing page), forgot/reset password; customer bookings, booking page (status and timeline, price and Accept, payment instructions and form with proof, live position), new request; driver registration (status, details, vehicle, documents), job board, job page with bid form, My bids, Deliveries and job page (collection, delivery photos and recipient; the journey itself starts in the phone app, which shares the position). Notifications page and bell. Same responsive layout at phone and desktop widths; colours follow the device theme.
+- **Shared data layer:** the app's data functions moved to `packages/shared/src/api`; the website and the app run the same queries (each registers its own signed-in client).
+- **Fixes found while testing:** live updates could subscribe before the session was restored on a fresh page load (the database then correctly sent nothing): the hook now waits for the session (website and app). The job countdown read the clock during prerendering (Next.js warning): a browser-only clock hook now. Website forms re-check as you type after the first attempt, so fixed fields lose their error at once.
+- **7.2** `npm run i18n:export` / `i18n:import`: review spreadsheet (844 keys) and import with reviewer sign-off.
+- **7.11** `apps/web/Dockerfile` (standalone server, non-root, health check) + `.dockerignore`; the standalone server was started locally and served pages; CI now builds and starts the image.
+- Checked in browsers with fake accounts: sign-up errors, customer sign-in, new request from the website, driver bid from a phone-sized website, publish and selection by staff appearing live on both websites, notifications.
+- Tests: 159 unit/API, 95 database checks. Website production build passes.
 
 ### 2026-11-28 — Milestone 6 (delivery and live tracking)
 - Migrations `20261128140000_delivery.sql` (+ `141000` settlement check): release condition (D-39), `driver_assignment_details`, `issue_shipment_file_access` (logged links to goods receipts), `journey_events`, `location_updates` (inserts only while collected/in transit; RLS), `shipment_latest_location` with `is_stale`, nightly retention job (pg_cron; off until D-44 is decided), `delivery_evidence` (+ bucket rules), `driver_confirm_collection` (needs verified payment and recorded advance), `driver_start_journey`, `driver_submit_delivery` (photo + recipient), `confirm_delivery` (operator; send back with a reason), `admin_record_settlement` (once, idempotent, only after delivery is confirmed).

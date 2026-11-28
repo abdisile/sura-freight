@@ -3,6 +3,7 @@
 import { formatSantim } from '@freight/shared';
 import { useCallback, useEffect, useState } from 'react';
 
+import { useNow } from '@/lib/clock';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
@@ -68,11 +69,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
   const [message, setMessage] = useState<{ tone: 'error' | 'success'; text: string } | null>(null);
   const [settleKey, setSettleKey] = useState(() => crypto.randomUUID());
   // Current time, updated every minute, so "stale" switches on without a new position.
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useNow();
 
   const reload = useCallback(() => {
     fetchDelivery(shipmentId).then(setData, () => {});

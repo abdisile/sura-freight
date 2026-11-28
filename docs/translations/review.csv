@@ -1,0 +1,845 @@
+﻿key,en,om,am
+account.email,Email,Imeelii,ኢሜይል
+account.language,Language,Afaan,ቋንቋ
+account.name,Name,Maqaa,ስም
+account.phone,Phone,Bilbila,ስልክ
+account.role,Account type,Gosa herregaa,የመለያ አይነት
+account.title,Account,Herrega,መለያ
+admin.activity.action,Action,Gocha,ድርጊት
+admin.activity.area,Area,Kutaa,ክፍል
+admin.activity.empty,Nothing found.,Homtuu hin argamne.,ምንም አልተገኘም።
+admin.activity.entities.all,Everything,Hunda,ሁሉም
+admin.activity.entities.app_settings,Settings,Qindaa’ina,ቅንብሮች
+admin.activity.entities.bids,Bids,Dorgommii,ጨረታዎች
+admin.activity.entities.driver_documents,Documents,Sanadoota,ሰነዶች
+admin.activity.entities.driver_profiles,Drivers,Konkolaachiftoota,ሾፌሮች
+admin.activity.entities.job_posts,Jobs,Hojiiwwan,ስራዎች
+admin.activity.entities.payments,Payments,Kaffaltii,ክፍያዎች
+admin.activity.entities.payouts,Payouts,Kaffaltii konkolaachiftootaa,ለሾፌሮች ክፍያዎች
+admin.activity.entities.shipments,Bookings,Ajajawwan,ትዕዛዞች
+admin.activity.from,From,Irraa,ከ
+admin.activity.more,Show more,Dabalata agarsiisi,ተጨማሪ አሳይ
+admin.activity.subtitle,Who did what and when. Nothing here can be changed or deleted.,Eenyu yoom maal akka hojjete. Asitti homtuu jijjiiramuu ykn haqamuu hin danda’u.,ማን መቼ ምን እንዳደረገ። እዚህ ያለ ምንም ነገር ሊቀየር ወይም ሊሰረዝ አይችልም።
+admin.activity.title,Activity,Sochii,እንቅስቃሴ
+admin.activity.what,What,Maal,ምን
+admin.activity.when,When,Yoom,መቼ
+admin.activity.who,Who,Eenyu,ማን
+admin.cards.bidding,Jobs open for bids,Hojiiwwan dorgommiif banaa,ለጨረታ ክፍት ስራዎች
+admin.cards.comingIn,Arrives in milestone {{milestone}},Sadarkaa {{milestone}} irratti dhufa,በደረጃ {{milestone}} ይመጣል
+admin.cards.drivers,Drivers waiting for review,Konkolaachiftoota madaallii eegan,ግምገማ የሚጠብቁ አሽከርካሪዎች
+admin.cards.payments,Payments to verify,Kaffaltiiwwan mirkanaa'uu qaban,የሚረጋገጡ ክፍያዎች
+admin.cards.shipments,Requests waiting for review,Gaaffiiwwan madaallii eegan,ግምገማ የሚጠብቁ ጥያቄዎች
+admin.checklist.licence_matches_name,Licence matches the driver’s name,Hayyamni maqaa konkolaachisaa wajjin wal sima,መንጃ ፈቃዱ ከአሽከርካሪው ስም ጋር ይዛመዳል
+admin.checklist.licence_valid,Licence is valid,Hayyamni seera qabeessa,መንጃ ፈቃዱ የሚሰራ ነው
+admin.checklist.phone_verified_by_call,Phone number confirmed by a call,Lakkoofsi bilbilaa bilbilaan mirkanaa’eera,ስልክ ቁጥሩ በጥሪ ተረጋግጧል
+admin.checklist.vehicle_details_plausible,Vehicle details are plausible,Odeeffannoon konkolaataa amansiisaa dha,የተሽከርካሪው መረጃ አሳማኝ ነው
+admin.codeInvalid,That code didn't work. Check the code in your authenticator app and try again.,Koodiin kun hin hojjenne. Koodii appii mirkaneessaa kee keessa jiru ilaalii irra deebi'ii yaali.,ይህ ኮድ አልሰራም። በማረጋገጫ መተግበሪያዎ ያለውን ኮድ አረጋግጠው እንደገና ይሞክሩ።
+admin.codeLabel,6-digit code,Koodii lakkoofsa 6,ባለ 6 አሃዝ ኮድ
+admin.dashboard,Dashboard,Gabatee,ዳሽቦርድ
+admin.delivery.confirm,Confirm delivery,Geessuu mirkaneessi,ማድረሱን አረጋግጥ
+admin.delivery.done.confirmed,Delivery confirmed. The driver has been notified.,Geessuun mirkanaa’eera. Konkolaachisaaf beeksifameera.,ማድረሱ ተረጋግጧል። ሾፌሩ ተነግሮታል።
+admin.delivery.done.rejected,Sent back to the driver.,Konkolaachisaatti deebi’eera.,ወደ ሾፌሩ ተመልሷል።
+admin.delivery.done.settled,Balance recorded. The booking is settled.,Hambaan galmaa’eera. Ajajni xumurameera.,ቀሪ ተመዝግቧል። ትዕዛዙ ተጠናቋል።
+admin.delivery.errors.already_recorded,The balance was already paid.,Hambaan duraan kaffalameera.,ቀሪው አስቀድሞ ተከፍሏል።
+admin.delivery.errors.date_future,The payment time cannot be in the future.,Yeroon kaffaltii gara fuulduraa ta’uu hin danda’u.,የክፍያ ጊዜው ወደፊት ሊሆን አይችልም።
+admin.delivery.errors.invalid_method,Choose how the balance was paid.,Hambaan akkamitti akka kaffalame filadhu.,ቀሪው እንዴት እንደተከፈለ ይምረጡ።
+admin.delivery.errors.invalid_transition,This booking has moved on. The page shows its current step.,Ajajni kun tarkaanfateera. Fuulli tarkaanfii ammaa agarsiisa.,ይህ ትዕዛዝ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ደረጃ ያሳያል።
+admin.delivery.errors.reason_required,Write a reason first.,Dura sababa barreessi.,መጀመሪያ ምክንያት ይጻፉ።
+admin.delivery.events.collected,Collected,Fudhatame,ተጭኗል
+admin.delivery.events.delivery_confirmed,Delivery confirmed,Geessuun mirkanaa’e,ማድረስ ተረጋግጧል
+admin.delivery.events.delivery_rejected,Sent back,Deebi’e,ተመልሷል
+admin.delivery.events.delivery_submitted,Delivery submitted,Geessuun ergame,ማድረስ ቀርቧል
+admin.delivery.events.journey_started,Journey started,Imalli jalqabe,ጉዞ ተጀመረ
+admin.delivery.events.note,Note,Yaada,ማስታወሻ
+admin.delivery.evidence,Delivery proof,Ragaa geessuu,የማድረስ ማስረጃ
+admin.delivery.position,Truck position,Bakka konkolaataa,የተሽከርካሪው አካባቢ
+admin.delivery.positionAt,Sent {{at}} · {{count}} positions so far,{{at}} ergame · hanga ammaatti bakka {{count}},{{at}} ተልኳል · እስካሁን {{count}} አካባቢዎች
+admin.delivery.reason,Reason for sending back,Sababa deebisuu,የመመለሻ ምክንያት
+admin.delivery.reasonHint,"Reason (needed to send back), e.g. photo does not show the goods","Sababa (deebisuuf barbaachisa), fkn suuraan meeshaa hin agarsiisu",ምክንያት (ለመመለስ ያስፈልጋል)፣ ለምሳሌ ፎቶው ዕቃውን አያሳይም
+admin.delivery.recipient,Received by,Kan fudhate,የተቀበለው
+admin.delivery.reviewHint,"Check the photos and the recipient, then confirm. Sending it back reopens the journey and the driver is notified.","Suuraa fi nama fudhate ilaaliitii mirkaneessi. Deebisuun imala irra deebi’ee bana, konkolaachisaaf ni beeksifama.",ፎቶዎቹን እና ተቀባዩን ያረጋግጡ፣ ከዚያ ያጽድቁ። መመለስ ጉዞውን እንደገና ይከፍታል እና ሾፌሩ ይነገረዋል።
+admin.delivery.sendBack,Send back to driver,Konkolaachisaatti deebisi,ወደ ሾፌሩ መልስ
+admin.delivery.settle,Record balance payment,Kaffaltii hambaa galmeessi,የቀሪ ክፍያ መዝግብ
+admin.delivery.settleTitle,Pay the driver’s balance: {{amount}},Hambaa konkolaachisaa kaffali: {{amount}},የሾፌሩን ቀሪ ይክፈሉ፦ {{amount}}
+admin.delivery.settled,Balance {{amount}} paid by {{method}} on {{at}},Hambaan {{amount}} {{method}}n {{at}} kaffalame,ቀሪ {{amount}} በ{{method}} {{at}} ተከፍሏል
+admin.delivery.title,Delivery,Geessuu,ማድረስ
+admin.drivers.empty,No drivers here.,Konkolaachisaan asitti hin jiru.,እዚህ ምንም አሽከርካሪ የለም።
+admin.drivers.filter,Filter by status,Haalaan calleessi,በሁኔታ ያጣሩ
+admin.drivers.name,Name,Maqaa,ስም
+admin.drivers.open,Review,Ilaali,ይገምግሙ
+admin.drivers.phone,Phone,Bilbila,ስልክ
+admin.drivers.statuses.approved,Approved,Raggaasifame,ጸድቋል
+admin.drivers.statuses.changes_requested,Changes requested,Jijjiiramni gaafatame,ለውጥ ተጠይቋል
+admin.drivers.statuses.draft,Not submitted,Hin ergamne,ያልቀረበ
+admin.drivers.statuses.pending,Under review,Ilaalamaa jira,በግምገማ ላይ
+admin.drivers.statuses.rejected,Rejected,Didame,ውድቅ ተደርጓል
+admin.drivers.statuses.suspended,Suspended,Dhaabame,ታግዷል
+admin.drivers.submitted,Submitted,Kan ergame,የቀረበው
+admin.drivers.subtitle,Review registrations and documents.,Galmeewwanii fi sanadoota ilaali.,ምዝገባዎችን እና ሰነዶችን ይገምግሙ።
+admin.drivers.title,Drivers,Konkolaachiftoota,አሽከርካሪዎች
+admin.drivers.vehicle,Vehicle,Konkolaataa,ተሽከርካሪ
+admin.money.advance,Driver advance (ETB),Kaffaltii duraa konkolaachisaa (ETB),የሾፌር ቅድመ ክፍያ (ብር)
+admin.money.advanceHint,"Pay it with the business’s own banking or mobile money, then record it here. No driver bank details are stored (D-37).",Baankii ykn maallaqa moobaayilaa dhaabbataatiin kaffaliitii asitti galmeessi. Odeeffannoon baankii konkolaachisaa hin kuufamu (D-37).,በድርጅቱ የባንክ ወይም የሞባይል ገንዘብ ይክፈሉ፣ ከዚያ እዚህ ይመዝግቡ። የሾፌር የባንክ መረጃ አይቀመጥም (D-37)።
+admin.money.advanceRecorded,Advance {{amount}} paid by {{method}} on {{at}},Kaffaltiin duraa {{amount}} {{method}}n {{at}} kaffalame,ቅድመ ክፍያ {{amount}} በ{{method}} {{at}} ተከፍሏል
+admin.money.advanceTitle,Pay the driver’s advance: {{amount}},Kaffaltii duraa konkolaachisaa kaffali: {{amount}},የሾፌሩን ቅድመ ክፍያ ይክፈሉ፦ {{amount}}
+admin.money.amount,Amount,Hanga,መጠን
+admin.money.claimed,Customer says they paid,Maamilli kan kaffale jedhu,ደንበኛው ከፍያለሁ ያለው
+admin.money.customerTotal,Customer pays,Maamilli kan kaffalu,ደንበኛው የሚከፍለው
+admin.money.done.advance,Advance recorded. The driver has been notified.,Kaffaltiin duraa galmaa’eera. Konkolaachisaaf beeksifameera.,ቅድመ ክፍያ ተመዝግቧል። ሾፌሩ ተነግሮታል።
+admin.money.done.quoted,Quote sent. The customer has been notified.,Gatiin ergameera. Maamilaaf beeksifameera.,ዋጋ ተልኳል። ደንበኛው ተነግሮታል።
+admin.money.done.rejected,Payment rejected. The customer sees your reason.,Kaffaltiin didameera. Maamilli sababa kee arga.,ክፍያው ውድቅ ሆኗል። ደንበኛው ምክንያትዎን ያያል።
+admin.money.done.requoted,New quote sent.,Gatiin haaraan ergameera.,አዲስ ዋጋ ተልኳል።
+admin.money.done.underpaid,Recorded as less than the total. The booking stays in payment review.,Waliigalaa gadi ta’ee galmaa’e. Ajajni ilaalcha kaffaltii keessa tura.,ከጠቅላላው ያነሰ ተብሎ ተመዝግቧል። ትዕዛዙ በክፍያ ግምገማ ላይ ይቆያል።
+admin.money.done.verified,Payment verified. The booking is paid.,Kaffaltiin mirkanaa’eera. Ajajni kaffalameera.,ክፍያ ተረጋግጧል። ትዕዛዙ ተከፍሏል።
+admin.money.driverBalance,Driver balance after delivery,Hambaa konkolaachisaa erga geessee booda,ከማድረስ በኋላ የሾፌር ቀሪ
+admin.money.driverPrice,Driver price (agreed),Gatii konkolaachisaa (waliigalame),የሾፌር ዋጋ (የተስማሙበት)
+admin.money.errors.already_decided,This payment was already decided.,Kaffaltiin kun duraan murtaa’eera.,ይህ ክፍያ አስቀድሞ ተወስኗል።
+admin.money.errors.already_recorded,The advance was already recorded.,Kaffaltiin duraa duraan galmaa’eera.,ቅድመ ክፍያው አስቀድሞ ተመዝግቧል።
+admin.money.errors.amount_required,Enter the amount actually received.,Hanga dhugumaan argame galchi.,በትክክል የደረሰውን መጠን ያስገቡ።
+admin.money.errors.date_future,The payment time cannot be in the future.,Yeroon kaffaltii gara fuulduraa ta’uu hin danda’u.,የክፍያ ጊዜው ወደፊት ሊሆን አይችልም።
+admin.money.errors.invalid_advance,The advance must be between 0 and the driver price.,Kaffaltiin duraa 0 fi gatii konkolaachisaa gidduu ta’uu qaba.,ቅድመ ክፍያው በ0 እና በሾፌሩ ዋጋ መካከል መሆን አለበት።
+admin.money.errors.invalid_amounts,Enter a fee of 0 or more and an advance between 0 and the driver price.,"Kaffaltii 0 ykn isaa ol, fi kaffaltii duraa 0 fi gatii konkolaachisaa gidduu galchi.",ከ0 በላይ ወይም እኩል የሆነ ክፍያ እና በ0 እና በሾፌሩ ዋጋ መካከል ቅድመ ክፍያ ያስገቡ።
+admin.money.errors.invalid_fee,The fee must be 0 or more.,Kaffaltiin 0 ykn isaa ol ta’uu qaba.,ክፍያው 0 ወይም ከዚያ በላይ መሆን አለበት።
+admin.money.errors.invalid_method,Choose how the advance was paid.,Kaffaltiin duraa akkamitti akka kaffalame filadhu.,ቅድመ ክፍያው እንዴት እንደተከፈለ ይምረጡ።
+admin.money.errors.invalid_transition,This booking has moved on. The page shows its current status.,Ajajni kun tarkaanfateera. Fuulli haala ammaa agarsiisa.,ይህ ትዕዛዝ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ሁኔታ ያሳያል።
+admin.money.errors.key_required,Please try again.,Maaloo irra deebi’ii yaali.,እባክዎ እንደገና ይሞክሩ።
+admin.money.errors.no_assignment,No driver is assigned.,Konkolaachisaan hin ramadamne.,ሾፌር አልተመደበም።
+admin.money.errors.reason_required,Write a reason for the customer.,Maamilaaf sababa barreessi.,ለደንበኛው ምክንያት ይጻፉ።
+admin.money.errors.whole_birr_only,Use whole birr amounts.,Qarshii guutuu fayyadami.,ሙሉ ብር ይጠቀሙ።
+admin.money.externalRef,Transfer reference (optional),Lakkoofsa daddabarsaa (filannoo),የዝውውር ማጣቀሻ (አማራጭ)
+admin.money.fee,Business fee (ETB),Kaffaltii tajaajilaa (ETB),የአገልግሎት ክፍያ (ብር)
+admin.money.flags.duplicate_txn_ref,Reference used before,Lakkoofsi duraan fayyadame,ማጣቀሻው ከዚህ በፊት ጥቅም ላይ ውሏል
+admin.money.flags.overpaid,More than the total,Waliigalaa ol,ከጠቅላላው የበለጠ
+admin.money.flags.underpaid,Less than the total,Waliigalaa gadi,ከጠቅላላው ያነሰ
+admin.money.history,Earlier payments,Kaffaltiiwwan duraanii,የቀድሞ ክፍያዎች
+admin.money.internalNote,Internal note (optional),Yaada keessaa (filannoo),የውስጥ ማስታወሻ (አማራጭ)
+admin.money.kind,Kind,Gosa,ዓይነት
+admin.money.kinds.advance,Advance,Kaffaltii duraa,ቅድመ ክፍያ
+admin.money.kinds.balance,Balance,Hambaa,ቀሪ
+admin.money.method,Method,Mala,ዘዴ
+admin.money.methods.bank_transfer,Bank transfer,Daddabarsa baankii,የባንክ ዝውውር
+admin.money.methods.cash,Cash,Maallaqa harkaa,ጥሬ ገንዘብ
+admin.money.methods.mobile_money,Mobile money,Maallaqa moobaayilaa,የሞባይል ገንዘብ
+admin.money.methods.none,Nothing to pay (zero advance),Kaffaltiin hin jiru (kaffaltii duraa zeeroo),የሚከፈል የለም (ዜሮ ቅድመ ክፍያ)
+admin.money.noPayments,No payments here.,Kaffaltiin asitti hin jiru.,እዚህ ምንም ክፍያ የለም።
+admin.money.noPayouts,No payouts recorded yet.,Ammaaf kaffaltiin hin galmoofne.,እስካሁን የተመዘገበ ክፍያ የለም።
+admin.money.paidAt,Paid at,Kan kaffalame,የተከፈለበት
+admin.money.paidOn,Paid on,Kan kaffalame,የተከፈለበት
+admin.money.paymentStatuses.rejected,rejected,didame,ውድቅ ሆኗል
+admin.money.paymentStatuses.submitted,to check,mirkaneessuuf,የሚረጋገጥ
+admin.money.paymentStatuses.verified,verified,mirkanaa’e,ተረጋግጧል
+admin.money.paymentsSubtitle,Check customer payments against the bank or mobile money account.,Kaffaltii maamilaa herrega baankii ykn moobaayilaa wajjin mirkaneessi.,የደንበኛ ክፍያዎችን ከባንክ ወይም ከሞባይል ገንዘብ ሂሳብ ጋር ያረጋግጡ።
+admin.money.paymentsTitle,Payments,Kaffaltiiwwan,ክፍያዎች
+admin.money.payoutsSubtitle,Advances (and later balances) paid to drivers.,Kaffaltii duraa (fi booda hambaa) konkolaachiftootaaf kaffalame.,ለሾፌሮች የተከፈሉ ቅድመ ክፍያዎች (እና በኋላ ቀሪዎች)።
+admin.money.payoutsTitle,Payouts,Kaffaltii konkolaachiftootaa,ለሾፌሮች ክፍያዎች
+admin.money.payoutsTotal,"{{count}} payouts, {{total}} in total","Kaffaltii {{count}}, waliigala {{total}}",{{count}} ክፍያዎች፣ በጠቅላላ {{total}}
+admin.money.proof,Payment proof,Ragaa kaffaltii,የክፍያ ማስረጃ
+admin.money.quote,Quote for the customer,Gatii maamilaaf,ለደንበኛው ዋጋ
+admin.money.quoteHint,"The customer sees only the total. The driver sees only their price, advance and balance.","Maamilli waliigala qofa arga. Konkolaachisaan gatii, kaffaltii duraa fi hambaa isaa qofa arga.",ደንበኛው ጠቅላላውን ብቻ ያያል። ሾፌሩ ዋጋውን፣ ቅድመ ክፍያውን እና ቀሪውን ብቻ ያያል።
+admin.money.quoteLine,Quote {{total}} · {{status}} · sent {{at}},Gatii {{total}} · {{status}} · {{at}} ergame,ዋጋ {{total}} · {{status}} · {{at}} ተልኳል
+admin.money.quoteStatuses.accepted,accepted,fudhatame,ተቀባይነት አግኝቷል
+admin.money.quoteStatuses.declined,declined,didame,ውድቅ ሆኗል
+admin.money.quoteStatuses.expired,expired,yeroon darbe,ጊዜው አልፏል
+admin.money.quoteStatuses.sent,waiting for the customer,maamila eeggachaa,ደንበኛውን በመጠበቅ ላይ
+admin.money.quoteStatuses.superseded,replaced,bakka bu’e,ተተክቷል
+admin.money.quoted,Quoted total,Waliigala gatii,የተጠቀሰው ጠቅላላ
+admin.money.received,Amount actually received (ETB),Hanga dhugumaan argame (ETB),በትክክል የደረሰው መጠን (ብር)
+admin.money.recordAdvance,Record advance,Kaffaltii duraa galmeessi,ቅድመ ክፍያ መዝግብ
+admin.money.reject,Reject,Didi,ውድቅ አድርግ
+admin.money.rejectReason,Reason for the customer (needed to reject),Sababa maamilaaf (diduuf barbaachisa),ለደንበኛው ምክንያት (ውድቅ ለማድረግ ያስፈልጋል)
+admin.money.rejectReasonHint,E.g. no transfer with this reference arrived,Fkn daddabarsi lakkoofsa kanaan hin dhufne,ለምሳሌ በዚህ ማጣቀሻ ምንም ዝውውር አልደረሰም
+admin.money.requote,Change the quote,Gatii jijjiiri,ዋጋውን ቀይር
+admin.money.sendNewQuote,Send new quote,Gatii haaraa ergi,አዲስ ዋጋ ላክ
+admin.money.sendQuote,Send quote,Gatii ergi,ዋጋ ላክ
+admin.money.submitted,Submitted,Kan ergame,የቀረበው
+admin.money.title,Money,Maallaqa,ገንዘብ
+admin.money.toVerify,To verify,Mirkaneessuuf,የሚረጋገጡ
+admin.money.txnRef,Transaction reference,Lakkoofsa daddabarsaa,የግብይት ማጣቀሻ
+admin.money.verify,Payment received,Kaffaltiin argameera,ክፍያ ደርሷል
+admin.money.verifyTitle,Check the payment,Kaffaltii mirkaneessi,ክፍያውን ያረጋግጡ
+admin.money.waitingPayment,Waiting for the customer to pay with reference {{reference}}.,Maamilli lakkoofsa {{reference}}n akka kaffalu eeggachaa jira.,ደንበኛው በማጣቀሻ {{reference}} እስኪከፍል በመጠበቅ ላይ።
+admin.nav.activity,Activity,Sochii,እንቅስቃሴ
+admin.nav.dashboard,Dashboard,Gabatee,ዳሽቦርድ
+admin.nav.drivers,Drivers,Konkolaachiftoota,አሽከርካሪዎች
+admin.nav.jobs,Jobs and bids,Hojiiwwanii fi gatiiwwan,ሥራዎችና ዋጋ ቅናሾች
+admin.nav.payments,Payments,Kaffaltiiwwan,ክፍያዎች
+admin.nav.payouts,Payouts,Kaffaltii konkolaachiftootaa,የአሽከርካሪ ክፍያዎች
+admin.nav.settings,Settings,Qindaa'ina,ቅንብሮች
+admin.nav.shipments,Shipments,Fe'umsawwan,ጭነቶች
+admin.notAdmin,This account doesn't have staff access.,Herregni kun hayyama hojjetaa hin qabu.,ይህ መለያ የሰራተኛ ፈቃድ የለውም።
+admin.review.actions.approve,Approve,Raggaasisi,አጽድቅ
+admin.review.actions.reject,Reject,Didi,ውድቅ አድርግ
+admin.review.actions.request_changes,Request changes,Jijjiirama gaafadhu,ለውጥ ጠይቅ
+admin.review.actions.suspend,Suspend,Dhaabi,አግድ
+admin.review.approveDocument,Accept,Fudhadhu,ይቀበሉ
+admin.review.cargoSpace,Cargo space,Bakka fe’umsaa,የጭነት ቦታ
+admin.review.checklist,Checks before approval,Mirkaneessa osoo hin raggaasisin,ከማጽደቅ በፊት የሚደረጉ ማረጋገጫዎች
+admin.review.close,Close,Cufi,ዝጋ
+admin.review.decision,Decision,Murtoo,ውሳኔ
+admin.review.details,Details,Odeeffannoo,ዝርዝሮች
+admin.review.done.approve,Driver approved.,Konkolaachisaan raggaasifameera.,አሽከርካሪው ጸድቋል።
+admin.review.done.reject,Driver rejected.,Konkolaachisaan didameera.,አሽከርካሪው ውድቅ ተደርጓል።
+admin.review.done.request_changes,Changes requested. The driver can edit again.,Jijjiiramni gaafatameera. Konkolaachisaan irra deebi’ee sirreessuu danda’a.,ለውጥ ተጠይቋል። አሽከርካሪው እንደገና ማስተካከል ይችላል።
+admin.review.done.suspend,Driver suspended.,Konkolaachisaan dhaabameera.,አሽከርካሪው ታግዷል።
+admin.review.errors.invalidTransition,This driver’s status changed. Reload the page.,Haalli konkolaachisaa kanaa jijjiirameera. Fuula haaromsi.,የዚህ አሽከርካሪ ሁኔታ ተቀይሯል። ገጹን ያድሱ።
+admin.review.errors.notAllowed,Your account doesn’t have permission to review drivers.,Herregni kee konkolaachiftoota ilaaluuf hayyama hin qabu.,መለያዎ አሽከርካሪዎችን ለመገምገም ፈቃድ የለውም።
+admin.review.errors.notReady,Not ready to approve. Still needed: {{items}}.,Raggaasisuuf qophii miti. Ammallee barbaachisa: {{items}}.,ለማጽደቅ ዝግጁ አይደለም። አሁንም የሚያስፈልገው፦ {{items}}።
+admin.review.errors.noteRequired,Add a note for the driver first.,Dura yaada konkolaachisaaf barreessi.,መጀመሪያ ለአሽከርካሪው ማስታወሻ ያክሉ።
+admin.review.errors.pendingScan,This file is still being checked.,Faayilli kun ammallee mirkanaa’aa jira.,ይህ ፋይል አሁንም እየተፈተሸ ነው።
+admin.review.errors.viewFailed,The document could not be opened. Try again.,Sanadni banamuu hin dandeenye. Irra deebi’ii yaali.,ሰነዱ ሊከፈት አልቻለም። እንደገና ይሞክሩ።
+admin.review.joined,Joined,Kan galmaa’e,የተቀላቀለው
+admin.review.language,Language,Afaan,ቋንቋ
+admin.review.linkExpires,This link stops working after 2 minutes.,Liinkiin kun daqiiqaa 2 booda hojii dhaaba.,ይህ ሊንክ ከ2 ደቂቃ በኋላ መስራት ያቆማል።
+admin.review.noActions,No decision is possible in this status.,Haala kana keessatti murtoon hin danda’amu.,በዚህ ሁኔታ ውሳኔ መስጠት አይቻልም።
+admin.review.note,Note to the driver,Yaada konkolaachisaaf,ለአሽከርካሪው ማስታወሻ
+admin.review.notePlaceholder,"Required to request changes, reject or suspend. The driver sees it.","Jijjiirama gaafachuuf, didduuf ykn dhaabuuf barbaachisa. Konkolaachisaan ni arga.",ለውጥ ለመጠየቅ፣ ውድቅ ለማድረግ ወይም ለማገድ ያስፈልጋል። አሽከርካሪው ያየዋል።
+admin.review.older,older upload,kan duraa,የቀድሞ
+admin.review.person,Driver,Konkolaachisaa,አሽከርካሪ
+admin.review.photo,Photo,Suuraa,ፎቶ
+admin.review.rejectDocument,Not accepted,Hin fudhatamne,ተቀባይነት የለውም
+admin.review.rejectReason,Reason (shown to the driver),Sababa (konkolaachisaaf ni mul’ata),ምክንያት (ለአሽከርካሪው ይታያል)
+admin.review.vehicle,Vehicle,Konkolaataa,ተሽከርካሪ
+admin.review.view,View,Ilaali,ይመልከቱ
+admin.review.viewerNotice,Each time you open a document it is logged with your name.,Yeroo sanada banattu hundaa maqaa keetiin galmaa’a.,ሰነድ በከፈቱ ቁጥር በስምዎ ይመዘገባል።
+admin.secretLabel,Can't scan? Enter this key instead:,Sakatta'uu hin dandeenyee? Furtuu kana galchi:,መቃኘት አልቻሉም? ይህን ቁልፍ ያስገቡ፦
+admin.setupBody,"Scan this QR code with an authenticator app (for example Google or Microsoft Authenticator), then enter the 6-digit code it shows.","Koodii QR kana appii mirkaneessaatiin (fkn. Google ykn Microsoft Authenticator) sakatta'i, achiis koodii lakkoofsa 6 inni agarsiisu galchi.",ይህን QR ኮድ በማረጋገጫ መተግበሪያ ይቃኙ (ለምሳሌ Google ወይም Microsoft Authenticator)፣ ከዚያም የሚያሳየውን ባለ 6 አሃዝ ኮድ ያስገቡ።
+admin.setupTitle,Set up two-step sign-in,Seensa sadarkaa lamaa qopheessi,የሁለት ደረጃ መግቢያ ያዘጋጁ
+admin.shipments.all,All,Hunda,ሁሉም
+admin.shipments.anyVehicle,Any type,Gosa kamiyyuu,ማንኛውም
+admin.shipments.assigned,Assigned to {{name}} for {{price}}.,{{name}}f {{price}}n kenname.,ለ{{name}} በ{{price}} ተሰጥቷል።
+admin.shipments.available,Available from,Kan jiru irraa,ከ... ጀምሮ ዝግጁ
+admin.shipments.bidStatuses.not_selected,Not selected,Hin filatamne,አልተመረጠም
+admin.shipments.bidStatuses.selected,Selected,Filatame,ተመርጧል
+admin.shipments.bidStatuses.submitted,Submitted,Ergame,ቀርቧል
+admin.shipments.bidStatuses.withdrawn,Withdrawn,Haqame,ተሰርዟል
+admin.shipments.bids,Bids,Dorgommii,ጨረታዎች
+admin.shipments.bidsTitle,Bids ({{count}}),Dorgommii ({{count}}),ጨረታዎች ({{count}})
+admin.shipments.collection,Collection,Fudhannaa,መጫኛ
+admin.shipments.confirmSelect,Confirm selection,Filannoo mirkaneessi,ምርጫውን አረጋግጥ
+admin.shipments.coordinates,Coordinates,Koordineetii,መጋጠሚያዎች
+admin.shipments.customer,Customer,Maamila,ደንበኛ
+admin.shipments.deadline,Bids close at,Dorgommiin kan cufamu,ጨረታ የሚዘጋበት
+admin.shipments.deadlinePassed,Bidding has closed: you can still select a driver.,Dorgommiin cufameera: ammallee konkolaachisaa filachuu dandeessa.,ጨረታው ተዘግቷል፤ አሁንም ሾፌር መምረጥ ይችላሉ።
+admin.shipments.description,Description,Ibsa,መግለጫ
+admin.shipments.distance,Approx. distance (km),Fageenya tilmaamaa (km),ግምታዊ ርቀት (ኪ.ሜ)
+admin.shipments.done.noteSaved,Note saved.,Yaadni olkaa’ameera.,ማስታወሻ ተቀምጧል።
+admin.shipments.done.published,Job published. Matching drivers can now bid.,Hojiin maxxanfameera. Konkolaachiftoonni mijatan amma dorgomuu danda’u.,ስራው ወጥቷል። ተስማሚ ሾፌሮች አሁን መወዳደር ይችላሉ።
+admin.shipments.done.selected,Driver selected. Drivers and the customer have been notified.,Konkolaachisaan filatameera. Konkolaachiftootaa fi maamilaaf beeksifameera.,ሾፌር ተመርጧል። ሾፌሮች እና ደንበኛው ተነግሯቸዋል።
+admin.shipments.done.started,Review started.,Ilaalchi jalqabeera.,ግምገማ ተጀምሯል።
+admin.shipments.driver,Driver,Konkolaachisaa,ሾፌር
+admin.shipments.empty,Nothing here.,Homtuu hin jiru.,ምንም የለም።
+admin.shipments.errors.bid_not_available,This bid can no longer be selected.,Dorgommiin kun amma filatamuu hin danda’u.,ይህ ጨረታ ከአሁን በኋላ ሊመረጥ አይችልም።
+admin.shipments.errors.deadline_past,Choose a deadline at least 10 minutes from now.,Guyyaa xumuraa yoo xiqqaate daqiiqaa 10 booda jiru filadhu.,ቢያንስ ከአሁን 10 ደቂቃ በኋላ ያለ የመዝጊያ ጊዜ ይምረጡ።
+admin.shipments.errors.driver_not_eligible,"This driver is no longer approved (for example, a document expired).",Konkolaachisaan kun amma raggaasifamaa miti (fkn sanadni yeroon isaa darbe).,ይህ ሾፌር ከአሁን በኋላ የጸደቀ አይደለም (ለምሳሌ ሰነድ ጊዜው አልፏል)።
+admin.shipments.errors.invalid_transition,This request has moved on. The page shows its current status.,Gaaffiin kun tarkaanfateera. Fuulli haala ammaa agarsiisa.,ይህ ጥያቄ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ሁኔታ ያሳያል።
+admin.shipments.errors.job_not_open,This job is no longer open.,Hojiin kun amma banaa miti.,ይህ ስራ ከአሁን በኋላ ክፍት አይደለም።
+admin.shipments.errors.receipt_required,A goods receipt is required before publishing.,Osoo hin maxxansin dura nagaheen meeshaa barbaachisa.,ከማውጣት በፊት የዕቃ ደረሰኝ ያስፈልጋል።
+admin.shipments.errors.summary_required,Write a goods summary for drivers.,Konkolaachiftootaaf cuunfaa meeshaa barreessi.,ለሾፌሮች የዕቃ ማጠቃለያ ይጻፉ።
+admin.shipments.errors.vehicle_not_eligible,This vehicle no longer fits the job.,Konkolaataan kun amma hojii kanaaf hin mijatu.,ይህ ተሽከርካሪ ከአሁን በኋላ ለስራው ተስማሚ አይደለም።
+admin.shipments.goods,Goods,Meeshaa,ዕቃ
+admin.shipments.goodsSummary,Goods summary for drivers,Cuunfaa meeshaa konkolaachiftootaaf,ለሾፌሮች የዕቃ ማጠቃለያ
+admin.shipments.goodsSummaryHint,"No names, phone numbers or addresses.","Maqaa, lakkoofsa bilbilaa ykn teessoo hin barreessin.",ስም፣ ስልክ ቁጥር ወይም አድራሻ አይጻፉ።
+admin.shipments.jobStatuses.awarded,Driver selected,Konkolaachisaan filatame,ሾፌር ተመርጧል
+admin.shipments.jobStatuses.closed,Closed,Cufame,ተዘግቷል
+admin.shipments.jobStatuses.open,Open,Banaa,ክፍት
+admin.shipments.jobStatuses.withdrawn,Withdrawn,Haqame,ተሰርዟል
+admin.shipments.nextStep,Next step,Tarkaanfii itti aanu,ቀጣይ ደረጃ
+admin.shipments.noBids,No bids yet. New bids appear here automatically.,Ammaaf dorgommiin hin jiru. Dorgommiin haaraan ofumaan asitti mul’ata.,እስካሁን ጨረታ የለም። አዲስ ጨረታዎች በራሳቸው እዚህ ይታያሉ።
+admin.shipments.noCoords,no coordinates,koordineetii hin qabu,መጋጠሚያ የለም
+admin.shipments.noReceipt,No receipt,Nagaheen hin jiru,ደረሰኝ የለም
+admin.shipments.note,Internal note,Yaada keessaa,የውስጥ ማስታወሻ
+admin.shipments.noteHint,Only staff see this.,Hojjettoota qofatu arga.,ሠራተኞች ብቻ ያዩታል።
+admin.shipments.openReceipt,Open receipt {{n}},Nagahee {{n}} bani,ደረሰኝ {{n}} ክፈት
+admin.shipments.price,Price,Gatii,ዋጋ
+admin.shipments.publish,Publish job,Hojii maxxansi,ስራ አውጣ
+admin.shipments.publishHint,"Drivers see only what you write here plus the towns, weight, size and date. Never the customer, address, coordinates or photos.","Konkolaachiftoonni waan as barreessitu qofa, magaalota, ulfaatina, hamma fi guyyaa ni argu. Maamila, teessoo, koordineetii ykn suuraa gonkumaa hin argan.",ሾፌሮች እዚህ የሚጽፉትን እና ከተሞቹን፣ ክብደቱን፣ መጠኑን እና ቀኑን ብቻ ያያሉ። ደንበኛውን፣ አድራሻውን፣ መጋጠሚያዎቹን ወይም ፎቶዎቹን በፍጹም አያዩም።
+admin.shipments.reference,Reference,Lakkoofsa,ማጣቀሻ
+admin.shipments.route,Route,Karaa,መስመር
+admin.shipments.sanitisedNotice,Only approved drivers with a suitable vehicle will see this job.,Konkolaachiftoota raggaasifaman konkolaataa mijataa qaban qofatu hojii kana arga.,ተስማሚ ተሽከርካሪ ያላቸው የጸደቁ ሾፌሮች ብቻ ይህን ስራ ያያሉ።
+admin.shipments.saveNote,Save note,Yaada olkaa’i,ማስታወሻ አስቀምጥ
+admin.shipments.select,Select,Filadhu,ምረጥ
+admin.shipments.size,Size,Hamma,መጠን
+admin.shipments.startReview,Start review,Ilaalcha jalqabi,ግምገማ ጀምር
+admin.shipments.startReviewHint,"Check the details, photos and receipt, then publish a job for drivers.","Odeeffannoo, suuraa fi nagahee ilaali, achiis konkolaachiftootaaf hojii maxxansi.",ዝርዝሩን፣ ፎቶዎቹን እና ደረሰኙን ይፈትሹ፣ ከዚያ ለሾፌሮች ስራ ያውጡ።
+admin.shipments.status,Status,Haala,ሁኔታ
+admin.shipments.statuses.advance_paid,Advance paid,Duraan kaffaltiin kaffalame,ቅድመ ክፍያ ተከፍሏል
+admin.shipments.statuses.awaiting_payment,Awaiting payment,Kaffaltii eeggachaa,ክፍያ በመጠበቅ ላይ
+admin.shipments.statuses.bidding_open,Bidding open,Dorgommiin banaa,ጨረታ ክፍት
+admin.shipments.statuses.collected,Collected,Fudhatame,ተጭኗል
+admin.shipments.statuses.delivered,Delivered,Geeffame,ደርሷል
+admin.shipments.statuses.delivery_review,Delivery to confirm,Geessuu mirkaneessuu,የሚረጋገጥ ማድረስ
+admin.shipments.statuses.driver_selected,Driver selected,Konkolaachisaan filatame,ሾፌር ተመርጧል
+admin.shipments.statuses.in_transit,In transit,Karaa irra,በጉዞ ላይ
+admin.shipments.statuses.paid,Paid,Kaffalame,ተከፍሏል
+admin.shipments.statuses.payment_review,Payment to verify,Kaffaltii mirkaneessuu,የሚረጋገጥ ክፍያ
+admin.shipments.statuses.quoted,Quoted,Gatiin ergame,ዋጋ ተልኳል
+admin.shipments.statuses.settled,Settled,Xumurame,ተጠናቋል
+admin.shipments.statuses.submitted,New,Haaraa,አዲስ
+admin.shipments.statuses.under_review,Under review,Ilaalamaa jira,በግምገማ ላይ
+admin.shipments.subtitle,"Review requests, publish jobs and choose drivers.","Gaaffiiwwan ilaali, hojii maxxansi, konkolaachisaa filadhu.",ጥያቄዎችን ይገምግሙ፣ ስራ ያውጡ፣ ሾፌር ይምረጡ።
+admin.shipments.title,Shipments,Geejjiboota,ጭነቶች
+admin.shipments.vehicleType,Vehicle type needed,Gosa konkolaataa barbaachisu,የሚያስፈልገው ተሽከርካሪ
+admin.shipments.weight,Weight,Ulfaatina,ክብደት
+admin.shipments.yearsDriving,{{n}} years driving,Waggaa {{n}} konkolaachise,{{n}} ዓመት የመንዳት ልምድ
+admin.signInSubtitle,For Freight Ethiopia staff only.,Hojjettoota Freight Ethiopia qofaaf.,ለFreight Ethiopia ሰራተኞች ብቻ።
+admin.signInTitle,Staff sign-in,Seensa hojjettootaa,የሰራተኞች መግቢያ
+admin.signedInAs,Signed in as {{email}},Akka {{email}} seenteetta,የገቡት እንደ {{email}}
+admin.useWebsiteBody,"For security, staff tools are only available on the website with two-step sign-in.","Nageenyaaf, meeshaaleen hojjettootaa weebsaayitii irratti seensa sadarkaa lamaan qofa argamu.",ለደህንነት ሲባል የሰራተኞች መሳሪያዎች በሁለት ደረጃ መግቢያ በድረ-ገጹ ላይ ብቻ ይገኛሉ።
+admin.useWebsiteTitle,Administration is on the website,Bulchiinsi weebsaayitii irratti argama,አስተዳደር በድረ-ገጹ ላይ ነው
+admin.verify,Verify,Mirkaneessi,አረጋግጥ
+admin.verifyBody,Open your authenticator app and enter the 6-digit code for Freight Ethiopia.,Appii mirkaneessaa kee banii koodii lakkoofsa 6 Freight Ethiopia galchi.,የማረጋገጫ መተግበሪያዎን ይክፈቱ እና የFreight Ethiopia ባለ 6 አሃዝ ኮድ ያስገቡ።
+admin.verifyTitle,Enter your code,Koodii kee galchi,ኮድዎን ያስገቡ
+admin.welcome,"Welcome, {{name}}","Baga nagaan dhuftan, {{name}}",እንኳን ደህና መጡ፣ {{name}}
+app.name,Freight Ethiopia,Freight Ethiopia,Freight Ethiopia
+app.tagline,Book freight transport across Ethiopia,Geejjiba fe'umsaa Itoophiyaa keessatti qabsiisi,በኢትዮጵያ ውስጥ የጭነት ማጓጓዣ ያስይዙ
+assignment.chips.collected,Collected,Fudhatame,ተጭኗል
+assignment.chips.delivered,Delivered,Geeffame,ደርሷል
+assignment.chips.delivery_review,Being checked,Mirkanaa’aa jira,በማረጋገጥ ላይ
+assignment.chips.in_transit,On the way,Karaa irra,በጉዞ ላይ
+assignment.chips.paid,Paid,Kaffalame,ተከፍሏል
+assignment.chips.settled,Balance paid,Hambaan kaffalame,ቀሪ ተከፍሏል
+assignment.confirmCollection,Goods collected,Meeshaan fudhatameera,ዕቃው ተጭኗል
+assignment.contact,Questions? Contact us,Gaaffii qabdaa? Nu quunnami,ጥያቄ አለዎት? ያግኙን
+assignment.contactNote,"For your safety and the customer’s, all contact goes through our team.",Nageenya keetii fi maamilaaf quunnamtiin hundi garee keenya keessa darba.,ለእርስዎ እና ለደንበኛው ደህንነት ሁሉም ግንኙነት በቡድናችን በኩል ያልፋል።
+assignment.contactSoon,Our contact number will appear here soon.,Lakkoofsi quunnamtii keenyaa dhiyootti asitti mul’ata.,የመገናኛ ቁጥራችን በቅርቡ እዚህ ይታያል።
+assignment.deliveryNote,Note (optional),Yaada (filannoo),ማስታወሻ (አማራጭ)
+assignment.deliveryTitle,Delivery,Geessuu,ማድረስ
+assignment.errors.moved,This delivery has moved on. The screen shows the current step.,Geessuun kun tarkaanfateera. Fuulli tarkaanfii ammaa agarsiisa.,ይህ ማድረስ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ደረጃ ያሳያል።
+assignment.errors.notAllowed,This is not your delivery.,Kun geessuu kee miti.,ይህ የእርስዎ ማድረስ አይደለም።
+assignment.errors.notPaid,Wait until the payment is verified and your advance is recorded.,Hanga kaffaltiin mirkanaa’ee kaffaltiin duraa kee galmaa’utti eegi.,ክፍያው እስኪረጋገጥ እና ቅድመ ክፍያዎ እስኪመዘገብ ይጠብቁ።
+assignment.errors.photoRequired,Add at least one delivery photo.,Yoo xiqqaate suuraa geessuu tokko dabali.,ቢያንስ አንድ የማድረስ ፎቶ ያክሉ።
+assignment.errors.recipientRequired,Enter who received the goods.,Nama meeshaa fudhate galchi.,ዕቃውን የተቀበለውን ያስገቡ።
+assignment.exactLater,The exact address is shared once the customer has paid.,Teessoon sirrii erga maamilli kaffalee booda qoodama.,ትክክለኛው አድራሻ ደንበኛው ከከፈለ በኋላ ይጋራል።
+assignment.noCoords,No exact coordinates: use the directions or call us.,Koordineetiin sirrii hin jiru: kallattii fayyadami ykn nu bilbili.,ትክክለኛ መጋጠሚያ የለም፦ አቅጣጫውን ይጠቀሙ ወይም ይደውሉልን።
+assignment.openMaps,Open in maps,Kaartaa keessatti bani,በካርታ ክፈት
+assignment.photos,Delivery photos: {{count}},Suuraa geessuu: {{count}},የማድረስ ፎቶዎች፦ {{count}}
+assignment.recipient,Received by,Kan fudhate,የተቀበለው
+assignment.recipientHint,Name of the person who received the goods,Maqaa nama meeshaa fudhatee,ዕቃውን የተቀበለው ሰው ስም
+assignment.startJourney,Start journey,Imala jalqabi,ጉዞ ጀምር
+assignment.statusBody.advance_paid,Go to the pickup place and confirm when the goods are on your truck.,Bakka fudhannaa deemiitii yeroo meeshaan konkolaataa kee irra jiraatu mirkaneessi.,ወደ መጫኛ ቦታው ይሂዱ እና ዕቃዎቹ በተሽከርካሪዎ ላይ ሲሆኑ ያረጋግጡ።
+assignment.statusBody.collected,Start the journey when you leave. Your position is then shared with the customer.,Yeroo ka’ittu imala jalqabi. Achiis bakki kee maamilaaf qoodama.,ሲነሱ ጉዞውን ይጀምሩ። ከዚያ አካባቢዎ ለደንበኛው ይጋራል።
+assignment.statusBody.delivered,Delivery confirmed. Your balance will be paid.,Geessuun mirkanaa’eera. Hambaan kee ni kaffalama.,ማድረሱ ተረጋግጧል። ቀሪዎ ይከፈላል።
+assignment.statusBody.delivery_review,Waiting for our team to confirm the delivery. Location sharing has stopped.,Gareen keenya geessuu akka mirkaneessu eeggachaa. Qooddannaan bakkaa dhaabbateera.,ቡድናችን ማድረሱን እስኪያረጋግጥ በመጠበቅ ላይ። የአካባቢ ማጋራት ቆሟል።
+assignment.statusBody.in_transit,"On the way. At the delivery place, take photos and enter who received the goods.",Karaa irra. Bakka geessuutti suuraa kaasiitii nama meeshaa fudhate galchi.,በጉዞ ላይ። በማድረሻ ቦታው ፎቶ ያንሱ እና ዕቃውን የተቀበለውን ያስገቡ።
+assignment.statusBody.paid,The customer has paid. Your advance is on its way.,Maamilli kaffaleera. Kaffaltiin duraa kee karaa irra jira.,ደንበኛው ከፍሏል። ቅድመ ክፍያዎ በመንገድ ላይ ነው።
+assignment.statusBody.settled,Done. Your balance has been paid.,Xumurame. Hambaan kee kaffalameera.,ተጠናቋል። ቀሪዎ ተከፍሏል።
+assignment.statusBody.waiting,Waiting for the customer’s payment. Exact details appear here once it is verified.,Kaffaltii maamilaa eeggachaa. Odeeffannoon sirrii erga mirkanaa’ee booda asitti mul’ata.,የደንበኛውን ክፍያ በመጠበቅ ላይ። ትክክለኛ ዝርዝሮች ክፍያው ከተረጋገጠ በኋላ እዚህ ይታያሉ።
+assignment.steps.advance_paid,Paid and advance sent,Kaffalame fi kaffaltiin duraa ergame,ተከፍሏል፣ ቅድመ ክፍያ ተልኳል
+assignment.steps.collected,Collected,Fudhatame,ተጭኗል
+assignment.steps.delivered,Delivered,Geeffame,ደርሷል
+assignment.steps.in_transit,On the way,Karaa irra,በጉዞ ላይ
+assignment.steps.settled,Balance paid,Hambaan kaffalame,ቀሪ ተከፍሏል
+assignment.submitDelivery,Submit delivery,Geessuu ergi,ማድረስ አስገባ
+assignment.title,Delivery,Geessuu,ማድረስ
+assignment.viewReceipt,View goods receipt {{n}},Nagahee meeshaa {{n}} ilaali,የዕቃ ደረሰኝ {{n}} ይመልከቱ
+auth.backToSignIn,Back to sign in,Gara seensaatti deebi'i,ወደ መግቢያ ተመለስ
+auth.checkEmailBody,We sent a confirmation link to {{email}}. Open it on this phone to finish creating your account.,Geessituu mirkaneessaa gara {{email}} ergineerra. Herrega kee xumuruuf bilbila kana irratti bani.,የማረጋገጫ አገናኝ ወደ {{email}} ልከናል። መለያዎን ለመጨረስ በዚህ ስልክ ይክፈቱት።
+auth.checkEmailBodyWeb,We sent a confirmation link to {{email}}. Open it to finish creating your account.,Liinkii mirkaneessaa {{email}}tti ergineerra. Herrega kee uumuu xumuruuf bani.,ወደ {{email}} የማረጋገጫ ሊንክ ልከናል። መለያዎን መፍጠር ለመጨረስ ይክፈቱት።
+auth.checkEmailTitle,Check your email,Imeelii kee ilaali,ኢሜይልዎን ይመልከቱ
+auth.confirmFailedBody,"The link may have expired or already been used. Try signing in to the app. If your email isn't confirmed yet, sign up again to get a new link.","Geessituun yeroon isaa darbee ykn duraan fayyadamee ta'uu danda'a. Appii keessa seenuuf yaali. Imeeliin kee ammallee yoo hin mirkanoofne, geessituu haaraa argachuuf irra deebi'ii galmaa'i.",አገናኙ ጊዜው አልፎበት ወይም ቀደም ሲል ጥቅም ላይ ውሎ ሊሆን ይችላል። ወደ መተግበሪያው ለመግባት ይሞክሩ። ኢሜይልዎ ገና ካልተረጋገጠ አዲስ አገናኝ ለማግኘት እንደገና ይመዝገቡ።
+auth.confirmFailedTitle,This link didn't work,Geessituun kun hin hojjenne,ይህ አገናኝ አልሰራም
+auth.confirmPassword,Confirm password,Jecha icciitii mirkaneessi,የይለፍ ቃል ያረጋግጡ
+auth.confirmedBody,Your email address is confirmed. Go back to the Freight Ethiopia app and sign in.,Teessoon imeelii keetii mirkanaa'eera. Gara appii Freight Ethiopia deebi'ii seeni.,የኢሜይል አድራሻዎ ተረጋግጧል። ወደ Freight Ethiopia መተግበሪያ ተመልሰው ይግቡ።
+auth.confirmedTitle,Email confirmed,Imeeliin mirkanaa'eera,ኢሜይል ተረጋግጧል
+auth.createAccount,Create account,Herrega uumi,መለያ ፍጠር
+auth.email,Email,Imeelii,ኢሜይል
+auth.forgotPassword,Forgot password?,Jecha icciitii irraanfattee?,የይለፍ ቃል ረሱ?
+auth.fullName,Full name,Maqaa guutuu,ሙሉ ስም
+auth.haveAccount,Already have an account?,Herrega qabdaa?,መለያ አለዎት?
+auth.hidePassword,Hide password,Jecha icciitii dhoksi,የይለፍ ቃል ደብቅ
+auth.iAm,I am a,Ani,እኔ
+auth.newPasswordTitle,Choose a new password,Jecha icciitii haaraa filadhu,አዲስ የይለፍ ቃል ይምረጡ
+auth.noAccount,New here?,Haaraa dhaa?,አዲስ ነዎት?
+auth.password,Password,Jecha icciitii,የይለፍ ቃል
+auth.passwordHint,At least 8 characters,Yoo xiqqaate qubee 8,ቢያንስ 8 ቁምፊዎች
+auth.passwordUpdated,Your password has been changed.,Jechi icciitii kee jijjiirameera.,የይለፍ ቃልዎ ተቀይሯል።
+auth.phone,Phone number,Lakkoofsa bilbilaa,ስልክ ቁጥር
+auth.phoneHint,"Ethiopian mobile number, e.g. 0911 23 45 67","Lakkoofsa moobaayilaa Itoophiyaa, fkn. 0911 23 45 67",የኢትዮጵያ ሞባይል ቁጥር፣ ለምሳሌ 0911 23 45 67
+auth.resetLinkInvalid,This reset link is invalid or has expired. Request a new one.,Geessituun kun sirrii miti ykn yeroon isaa darbeera. Haaraa gaafadhu.,ይህ አገናኝ ልክ አይደለም ወይም ጊዜው አልፏል። አዲስ ይጠይቁ።
+auth.resetSent,"If an account exists for {{email}}, a reset link is on its way.","Herregni {{email}} yoo jiraate, geessituun jijjiirraa ni ergama.",ለ{{email}} መለያ ካለ፣ የመቀየሪያ አገናኝ ይላካል።
+auth.resetSubtitle,Enter your email and we'll send you a link to choose a new password.,Imeelii kee galchi; jecha icciitii haaraa filachuuf geessituu siif ergina.,ኢሜይልዎን ያስገቡ፤ አዲስ የይለፍ ቃል ለመምረጥ አገናኝ እንልክልዎታለን።
+auth.resetTitle,Reset your password,Jecha icciitii kee jijjiiri,የይለፍ ቃልዎን ይቀይሩ
+auth.roleCustomerHint,I want to send goods,Meeshaa erguu barbaada,ዕቃ መላክ እፈልጋለሁ
+auth.roleDriverHint,I drive a goods vehicle,Konkolaataa fe'umsaa nan oofa,የጭነት ተሽከርካሪ አሽከረክራለሁ
+auth.saveNewPassword,Save new password,Jecha icciitii haaraa olkaa'i,አዲሱን የይለፍ ቃል አስቀምጥ
+auth.sendResetLink,Send reset link,Geessituu ergi,አገናኝ ላክ
+auth.showPassword,Show password,Jecha icciitii agarsiisi,የይለፍ ቃል አሳይ
+auth.signIn,Sign in,Seeni,ግባ
+auth.signInSubtitle,Sign in to manage your bookings and deliveries.,Qabsiisota fi geejjiboota kee bulchuuf seeni.,ቦታ ማስያዣዎችዎን እና ማድረሻዎችዎን ለማስተዳደር ይግቡ።
+auth.signInTitle,Welcome back,Baga nagaan dhuftan,እንኳን ደህና መጡ
+auth.signOut,Sign out,Ba'i,ውጣ
+auth.signUp,Create account,Herrega uumi,መለያ ፍጠር
+auth.signUpSubtitle,It takes a minute. We never share your phone number with drivers or customers.,Daqiiqaa tokko qofa fudhata. Lakkoofsa bilbila keetii konkolaachiftootaaf ykn maamiltootaaf hin qoodnu.,አንድ ደቂቃ ብቻ ይወስዳል። ስልክ ቁጥርዎን ለአሽከርካሪዎች ወይም ለደንበኞች አናጋራም።
+auth.signUpTitle,Create your account,Herrega kee uumi,መለያዎን ይፍጠሩ
+auth.withEmail,Email,Imeelii,ኢሜይል
+auth.withPhone,Phone,Bilbila,ስልክ
+booking.coordsMissing,No exact location yet: our team may call to confirm.,Ammaaf bakki sirrii hin jiru: gareen keenya mirkaneessuuf bilbiluu danda’a.,እስካሁን ትክክለኛ ቦታ የለም፤ ቡድናችን ለማረጋገጥ ሊደውል ይችላል።
+booking.receipts,Receipts: {{count}},Nagahee: {{count}},ደረሰኞች፦ {{count}}
+booking.route,Route,Karaa,መስመር
+booking.status.advance_paid,Preparing collection,Fudhannaaf qophaa’aa,ለመጫን በዝግጅት ላይ
+booking.status.awaiting_payment,Waiting for payment,Kaffaltii eeggachaa,ክፍያ በመጠበቅ ላይ
+booking.status.bidding_open,Finding a driver,Konkolaachisaa barbaadaa jirra,ሾፌር በመፈለግ ላይ
+booking.status.collected,Collected,Fudhatameera,ተጭኗል
+booking.status.delivered,Delivered,Geeffameera,ደርሷል
+booking.status.delivery_review,Confirming delivery,Geessuu mirkaneessaa,ማድረስ በማረጋገጥ ላይ
+booking.status.driver_selected,Driver chosen,Konkolaachisaan filatameera,ሾፌር ተመርጧል
+booking.status.in_transit,On the way,Karaa irra jira,በጉዞ ላይ
+booking.status.paid,Payment confirmed,Kaffaltiin mirkanaa’eera,ክፍያ ተረጋግጧል
+booking.status.payment_review,Checking payment,Kaffaltii mirkaneessaa,ክፍያ በማረጋገጥ ላይ
+booking.status.quoted,Quote ready,Gatiin qophaa’eera,ዋጋ ዝግጁ ነው
+booking.status.settled,Completed,Xumurameera,ተጠናቋል
+booking.status.submitted,Received,Fudhatameera,ደርሷል
+booking.status.under_review,Being reviewed,Ilaalamaa jira,በግምገማ ላይ
+booking.statusBody.advance_paid,The driver is getting ready to collect.,Konkolaachisaan fudhachuuf qophaa’aa jira.,ሾፌሩ ለመጫን እየተዘጋጀ ነው።
+booking.statusBody.awaiting_payment,Please pay using the reference.,Maaloo lakkoofsa kanaan kaffali.,እባክዎ በማጣቀሻ ቁጥሩ ይክፈሉ።
+booking.statusBody.bidding_open,We are finding a suitable driver.,Konkolaachisaa mijataa barbaadaa jirra.,ተስማሚ ሾፌር እየፈለግን ነው።
+booking.statusBody.collected,The goods have been collected.,Meeshaan fudhatameera.,ዕቃዎቹ ተጭነዋል።
+booking.statusBody.delivered,Your goods have been delivered.,Meeshaan kee geeffameera.,ዕቃዎ ደርሷል።
+booking.statusBody.delivery_review,We are confirming the delivery.,Geessuu mirkaneessaa jirra.,ማድረሱን እያረጋገጥን ነው።
+booking.statusBody.driver_selected,A driver has been chosen. Your price follows.,Konkolaachisaan filatameera. Gatiin kee ni dhufa.,ሾፌር ተመርጧል። ዋጋዎ ይከተላል።
+booking.statusBody.in_transit,Your goods are on the way.,Meeshaan kee karaa irra jira.,ዕቃዎ በጉዞ ላይ ነው።
+booking.statusBody.paid,"Thank you, your payment is confirmed.","Galatoomi, kaffaltiin kee mirkanaa’eera.",እናመሰግናለን፣ ክፍያዎ ተረጋግጧል።
+booking.statusBody.payment_review,We are checking your payment.,Kaffaltii kee mirkaneessaa jirra.,ክፍያዎን እያረጋገጥን ነው።
+booking.statusBody.quoted,Your price is ready. Please review it.,Gatiin kee qophaa’eera. Maaloo ilaali.,ዋጋዎ ዝግጁ ነው። እባክዎ ይመልከቱ።
+booking.statusBody.settled,This booking is complete.,Ajajni kun xumurameera.,ይህ ትዕዛዝ ተጠናቋል።
+booking.statusBody.submitted,We have your request and will review it soon.,"Gaaffii kee qabna, dhiyootti ni ilaalla.",ጥያቄዎ ደርሶናል፤ በቅርቡ እንገመግማለን።
+booking.statusBody.under_review,Our team is checking the details.,Gareen keenya odeeffannoo mirkaneessaa jira.,ቡድናችን ዝርዝሩን እያጣራ ነው።
+booking.statusTitle,Status,Haala,ሁኔታ
+booking.title,Booking,Ajaja,ትዕዛዝ
+bookings.collection,"Collection: {{date}}, {{window}}","Fudhannaa: {{date}}, {{window}}",መጫኛ፦ {{date}}፣ {{window}}
+bookings.emptyBody,Your shipment requests will appear here.,Gaaffiiwwan geejjibaa kee asitti mul’atu.,የጭነት ጥያቄዎችዎ እዚህ ይታያሉ።
+bookings.emptyTitle,No bookings yet,Ammaaf ajajni hin jiru,እስካሁን ትዕዛዝ የለም
+cargo.agricultural_produce,Agricultural produce,Oomisha qonnaa,የግብርና ምርቶች
+cargo.construction_materials,Construction materials,Meeshaalee ijaarsaa,የግንባታ ዕቃዎች
+cargo.electronics,Electronics,Elektirooniksii,ኤሌክትሮኒክስ
+cargo.general_goods,General goods,Meeshaalee waliigalaa,አጠቃላይ ዕቃዎች
+cargo.hazardous_materials,Hazardous materials,Meeshaalee balaafamoo,አደገኛ ዕቃዎች
+cargo.household_furniture,Household and furniture,Meeshaa manaa fi teessoo,የቤት ዕቃዎች
+cargo.live_animals,Live animals,Bineensota lubbuu qaban,ሕያው እንስሳት
+cargo.machinery_parts,Machinery and parts,Maashinii fi kutaalee,ማሽኖችና መለዋወጫዎች
+cargo.packaged_food_drinks,Packaged food and drinks,Nyaataa fi dhugaatii kuufame,የታሸጉ ምግቦችና መጠጦች
+deliveries.advance,Advance,Kaffaltii duraa,ቅድመ ክፍያ
+deliveries.agreedPrice,Your agreed price,Gatii kee waliigalame,የተስማሙበት ዋጋ
+deliveries.balance,Balance,Hambaa,ቀሪ
+deliveries.balanceAfter,{{amount}} · after delivery,{{amount}} · erga geessee booda,{{amount}} · ከማድረስ በኋላ
+deliveries.empty,Jobs you are selected for appear here.,Hojiiwwan ati itti filatamte asitti mul’atu.,የተመረጡባቸው ስራዎች እዚህ ይታያሉ።
+deliveries.nextCollection,Exact pickup and delivery details will appear here before collection.,Odeeffannoon sirrii fudhannaa fi geessuu osoo hin fudhatin dura asitti mul’ata.,ትክክለኛ የመጫኛ እና የማድረሻ ዝርዝሮች ከመጫኑ በፊት እዚህ ይታያሉ።
+deliveries.nextPayment,We will confirm once the customer has paid and your advance is sent.,Erga maamilli kaffalee kaffaltiin duraa kee ergamee booda siif ni mirkaneessina.,ደንበኛው ከከፈለ እና ቅድመ ክፍያዎ ከተላከ በኋላ እናረጋግጥልዎታለን።
+deliveries.notPaidYet,{{amount}} · not paid yet,{{amount}} · ammaaf hin kaffalamne,{{amount}} · እስካሁን አልተከፈለም
+deliveries.notSetYet,Not set yet,Ammaaf hin murtoofne,እስካሁን አልተወሰነም
+deliveries.openForDetails,Open for details and directions.,Odeeffannoo fi kallattiif bani.,ለዝርዝሮች እና አቅጣጫዎች ይክፈቱ።
+deliveries.paidOn,{{amount}} · paid {{date}},{{amount}} · {{date}} kaffalame,{{amount}} · {{date}} ተከፍሏል
+deliveries.readySoon,Advance paid,Kaffaltiin duraa kaffalame,ቅድመ ክፍያ ተከፍሏል
+deliveries.waitingPayment,Waiting for payment,Kaffaltii eeggachaa,ክፍያ በመጠበቅ ላይ
+driver.details.emergencyName,Name,Maqaa,ስም
+driver.details.emergencyPhone,Phone number,Lakkoofsa bilbilaa,ስልክ ቁጥር
+driver.details.emergencyRelationship,Relationship,Hariiroo,ዝምድና
+driver.details.emergencyTitle,Emergency contact,Nama yeroo rakkoo,የአደጋ ጊዜ ተጠሪ
+driver.details.experienceYears,Years of driving experience,Waggoota muuxannoo konkolaachisuu,የማሽከርከር ልምድ (ዓመታት)
+driver.details.freightExperience,Previous freight experience,Muuxannoo fe'umsaa duraanii,ቀደም ሲል የጭነት ልምድ
+driver.details.freightExperienceHint,"For example: goods you carried, companies, routes","Fakkeenyaaf: meeshaalee baatte, dhaabbilee, karaalee",ለምሳሌ፦ የጫኗቸው ዕቃዎች፣ ድርጅቶች፣ መስመሮች
+driver.details.licenceExpiry,Licence expiry date,Guyyaa hayyamni itti dhumu,የመንጃ ፈቃድ ማብቂያ ቀን
+driver.details.licenceNumber,Driving licence number,Lakkoofsa hayyama konkolaachisuu,የመንጃ ፈቃድ ቁጥር
+driver.details.locked,Your details are being reviewed and cannot be changed right now.,Odeeffannoon kee madaalamaa jira; amma jijjiiramuu hin danda'u.,ዝርዝሮችዎ በግምገማ ላይ ስለሆኑ አሁን መቀየር አይቻልም።
+driver.details.regions,Regions you know well,Naannolee sirriitti beektu,በደንብ የሚያውቋቸው ክልሎች
+driver.details.routes,Routes you know (optional),Karaalee beektu (dirqama miti),የሚያውቋቸው መስመሮች (አማራጭ)
+driver.details.save,Save,Olkaa'i,አስቀምጥ
+driver.details.saved,Saved,Olkaa'ameera,ተቀምጧል
+driver.details.selectDate,Select a date,Guyyaa filadhu,ቀን ይምረጡ
+driver.details.title,Your details,Odeeffannoo kee,የእርስዎ ዝርዝሮች
+driver.documents.expires,expires {{date}},xumurama {{date}},የሚያበቃው {{date}}
+driver.documents.expiry,Expiry date,Guyyaa itti xumuramu,የሚያበቃበት ቀን
+driver.documents.expiryOptional,Expiry date (if it has one),Guyyaa itti xumuramu (yoo qabaate),የሚያበቃበት ቀን (ካለው)
+driver.documents.hints.driving_licence,"Front side, all text readable","Fuula duraa, barreeffamni hundi kan dubbifamu",የፊት ገጽ፣ ሁሉም ጽሑፍ የሚነበብ
+driver.documents.hints.health_certificate,From a health facility,Dhaabbata fayyaa irraa,ከጤና ተቋም
+driver.documents.hints.other,Anything else the team asks for,Waan garee irraa gaafatamu kamiyyuu,ቡድኑ የሚጠይቀው ሌላ ማንኛውም
+driver.documents.hints.vehicle_registration,Registration booklet (libre) of your vehicle,Kitaaba galmee (liibre) konkolaataa keetii,የተሽከርካሪዎ ሊብሬ
+driver.documents.optional,Optional,Filannoo,አማራጭ
+driver.documents.replace,Replace,Bakka buusi,ይተኩ
+driver.documents.required,Required,Dirqama,የግድ
+driver.documents.status.approved,Approved,Fudhatameera,ጸድቋል
+driver.documents.status.expired,Expired: upload a new one,Yeroon darbeera: haaraa olkaa’i,ጊዜው አልፏል፤ አዲስ ይጫኑ
+driver.documents.status.none,Not uploaded,Hin olkaa’amne,አልተጫነም
+driver.documents.status.pending_review,Waiting for review,Ilaalcha eeggachaa jira,ግምገማ በመጠበቅ ላይ
+driver.documents.status.pending_scan,Being checked,Mirkanaa’aa jira,በመፈተሽ ላይ
+driver.documents.status.rejected,Not accepted: upload a new one,Hin fudhatamne: haaraa olkaa’i,ተቀባይነት አላገኘም፤ አዲስ ይጫኑ
+driver.documents.subtitle,Clear photos or PDFs. Only you and verifying staff can see them.,Suuraa ifaa ykn PDF. Ati fi hojjettoonni mirkaneessan qofatu arguu danda’a.,ግልጽ ፎቶዎች ወይም PDF። እርስዎ እና የሚያረጋግጡ ሠራተኞች ብቻ ማየት ይችላሉ።
+driver.documents.title,Documents,Sanadoota,ሰነዶች
+driver.documents.types.driving_licence,Driving licence,Hayyama konkolaachisaa,መንጃ ፈቃድ
+driver.documents.types.health_certificate,Health certificate,Ragaa fayyaa,የጤና ሰርተፊኬት
+driver.documents.types.other,Other document,Sanada biraa,ሌላ ሰነድ
+driver.documents.types.vehicle_registration,Vehicle registration,Galmee konkolaataa,የተሽከርካሪ ምዝገባ
+driver.documents.uploadedOn,Uploaded {{date}},Olkaa’ame {{date}},የተጫነው {{date}}
+driver.incomplete,Please complete: {{items}},Maaloo xumuri: {{items}},እባክዎ ያጠናቅቁ፦ {{items}}
+driver.missing.doc_driving_licence,driving licence document,sanada hayyama konkolaachisaa,የመንጃ ፈቃድ ሰነድ
+driver.missing.doc_health_certificate,health certificate,ragaa fayyaa,የጤና ሰርተፊኬት
+driver.missing.doc_vehicle_registration,vehicle registration document,sanada galmee konkolaataa,የተሽከርካሪ ምዝገባ ሰነድ
+driver.missing.driving_experience_years,years of experience,waggoota muuxannoo,የልምድ ዓመታት
+driver.missing.emergency_contact,emergency contact,nama yeroo rakkoo,የአደጋ ጊዜ ተጠሪ
+driver.missing.familiar_regions,regions,naannolee,ክልሎች
+driver.missing.licence_expiry,a valid licence expiry date,guyyaa dhumaa hayyamaa sirrii,ትክክለኛ የመንጃ ፈቃድ ማብቂያ ቀን
+driver.missing.licence_number,licence number,lakkoofsa hayyamaa,የመንጃ ፈቃድ ቁጥር
+driver.missing.vehicle,your vehicle,konkolaataa kee,ተሽከርካሪዎ
+driver.reviewNote,Note from our team,Yaadannoo garee keenyaa,ከቡድናችን የተሰጠ ማስታወሻ
+driver.status.approved,Approved,Mirkanaa'eera,ጸድቋል
+driver.status.changes_requested,Changes requested,Sirreeffamni gaafatameera,ማስተካከያ ተጠይቋል
+driver.status.draft,Finish your registration,Galmee kee xumuri,ምዝገባዎን ያጠናቅቁ
+driver.status.pending,Under review,Madaallii irra jira,በግምገማ ላይ
+driver.status.rejected,Not approved,Hin mirkanoofne,አልጸደቀም
+driver.status.suspended,Paused,Dhaabbateera,ታግዷል
+driver.statusBody.approved,You can now see and bid on jobs.,Amma hojiiwwan arguu fi gatii dhiyeessuu dandeessa.,አሁን ሥራዎችን ማየትና ዋጋ ማቅረብ ይችላሉ።
+driver.statusBody.changes_requested,Our team asked for changes. Update your details and submit again.,Gareen keenya sirreeffama gaafateera. Odeeffannoo kee sirreessiitii irra deebi'ii galchi.,ቡድናችን ማስተካከያ ጠይቋል። ዝርዝሮችዎን አስተካክለው እንደገና ያስገቡ።
+driver.statusBody.draft,"Complete the steps below, then submit. Our team checks every driver before they can bid on jobs.",Tarkaanfiiwwan armaan gadii xumuriitii galchi. Gareen keenya konkolaachisaa hunda osoo gatii hin dhiyeessin dura ni qorata.,ከታች ያሉትን ደረጃዎች ያጠናቅቁ፣ ከዚያም ያስገቡ። ቡድናችን እያንዳንዱን አሽከርካሪ ዋጋ ከማቅረቡ በፊት ይመረምራል።
+driver.statusBody.pending,Thanks! Our team is checking your details. We'll let you know when you can start bidding.,Galatoomi! Gareen keenya odeeffannoo kee qorachaa jira. Yeroo gatii dhiyeessuu dandeessu sitti beeksifna.,እናመሰግናለን! ቡድናችን ዝርዝሮችዎን እየመረመረ ነው። ዋጋ ማቅረብ ሲችሉ እናሳውቅዎታለን።
+driver.statusBody.rejected,Your registration was not approved. Please contact support.,Galmeen kee hin mirkanoofne. Maaloo deeggarsa qunnami.,ምዝገባዎ አልጸደቀም። እባክዎ ድጋፍን ያግኙ።
+driver.statusBody.suspended,Your account is paused. Please contact support.,Herregni kee dhaabbateera. Maaloo deeggarsa qunnami.,መለያዎ ታግዷል። እባክዎ ድጋፍን ያግኙ።
+driver.stepDone,Done,Xumurameera,ተጠናቋል
+driver.stepTodo,To do,Hafeera,ይቀራል
+driver.steps.details,Your details,Odeeffannoo kee,የእርስዎ ዝርዝሮች
+driver.steps.detailsHint,"Licence, experience, regions, emergency contact","Hayyama konkolaachisuu, muuxannoo, naannolee, nama yeroo rakkoo",መንጃ ፈቃድ፣ ልምድ፣ ክልሎች፣ የአደጋ ጊዜ ተጠሪ
+driver.steps.documents,Documents,Ragaalee,ሰነዶች
+driver.steps.documentsHint,"Licence, health certificate, vehicle registration","Hayyama konkolaachisaa, ragaa fayyaa, galmee konkolaataa",መንጃ ፈቃድ፣ የጤና ሰርተፊኬት፣ የተሽከርካሪ ምዝገባ
+driver.steps.vehicle,Your vehicle,Konkolaataa kee,ተሽከርካሪዎ
+driver.steps.vehicleHint,"Type, number plate, capacity","Gosa, lakkoofsa gabatee, dandeettii baachuu",አይነት፣ የሰሌዳ ቁጥር፣ የመጫን አቅም
+driver.submit,Submit for review,Madaalliif galchi,ለግምገማ አስገባ
+driver.submitted,Submitted for review.,Madaalliif galfameera.,ለግምገማ ገብቷል።
+driver.vehicle.brand,Brand,Maqaa daldalaa,ምርት
+driver.vehicle.capacity,Load capacity,Dandeettii baachuu,የመጫን አቅም
+driver.vehicle.category,Vehicle type,Gosa konkolaataa,የተሽከርካሪ አይነት
+driver.vehicle.dimensions,Cargo space (optional),Bakka fe'umsaa (dirqama miti),የጭነት ቦታ (አማራጭ)
+driver.vehicle.height,Height (cm),Ol-dheerina (cm),ቁመት (ሴ.ሜ)
+driver.vehicle.length,Length (cm),Dheerina (cm),ርዝመት (ሴ.ሜ)
+driver.vehicle.model,Model,Moodeela,ሞዴል
+driver.vehicle.odometer,Current mileage,Kiloomeetira ammaa,አሁን ያለው ኪሎሜትር
+driver.vehicle.plate,Number plate,Lakkoofsa gabatee,የሰሌዳ ቁጥር
+driver.vehicle.plateHint,For example AA 3 12345,Fakkeenyaaf AA 3 12345,ለምሳሌ AA 3 12345
+driver.vehicle.title,Your vehicle,Konkolaataa kee,ተሽከርካሪዎ
+driver.vehicle.unitKg,kg,kg,ኪ.ግ
+driver.vehicle.unitKm,km,km,ኪ.ሜ
+driver.vehicle.unitMi,miles,maayilii,ማይል
+driver.vehicle.unitTonnes,tonnes,toonii,ቶን
+driver.vehicle.width,Width (cm),Bal'ina (cm),ስፋት (ሴ.ሜ)
+errors.accountNotCreated,"We couldn't create this account. If you already have one, sign in instead.","Herrega kana uumuu hin dandeenye. Herrega yoo qabaatte, seeni.",ይህን መለያ መፍጠር አልቻልንም። መለያ ካለዎት ይግቡ።
+errors.amountInvalid,"Enter an amount like 18500 or 18,500.50.","Hanga akka 18500 ykn 18,500.50 galchi.","እንደ 18500 ወይም 18,500.50 ያለ መጠን ያስገቡ።"
+errors.chooseOne,Choose at least one.,Yoo xiqqaate tokko filadhu.,ቢያንስ አንዱን ይምረጡ።
+errors.coordsInvalid,"Enter latitude and longitude as numbers, e.g. 9.0301 and 38.7406.","Latitude fi longitude lakkoofsaan galchi, fkn 9.0301 fi 38.7406.",ላቲትዩድ እና ሎንጊትዩድ በቁጥር ያስገቡ፣ ለምሳሌ 9.0301 እና 38.7406።
+errors.dateFuture,This date is in the future.,Guyyaan kun gara fuulduraati.,ይህ ቀን ወደፊት ነው።
+errors.dateInPast,This date has already passed.,Guyyaan kun darbeera.,ይህ ቀን አልፏል።
+errors.dateTooSoon,Choose a later date.,Guyyaa booda jiru filadhu.,ቆየት ያለ ቀን ይምረጡ።
+errors.deadlinePast,Choose a time at least 10 minutes from now.,Yeroo yoo xiqqaate daqiiqaa 10 booda jiru filadhu.,ቢያንስ ከአሁን 10 ደቂቃ በኋላ ያለ ጊዜ ይምረጡ።
+errors.descriptionTooShort,Describe the goods in a few words.,Meeshaa jechoota muraasaan ibsi.,ዕቃውን በጥቂት ቃላት ይግለጹ።
+errors.emailInvalid,Enter a valid email address.,Imeelii sirrii galchi.,ትክክለኛ ኢሜይል ያስገቡ።
+errors.emailNotAuthorized,This test server can't send email to that address yet. Use an approved address or ask the team.,Tajaajilli qorannoo kun ammaaf teessoo kanatti imeelii erguu hin danda'u. Teessoo hayyamame fayyadami ykn garee gaafadhu.,ይህ የሙከራ አገልጋይ ወደዚህ አድራሻ ገና ኢሜይል መላክ አይችልም። የተፈቀደ አድራሻ ይጠቀሙ ወይም ቡድኑን ይጠይቁ።
+errors.emailNotConfirmed,Confirm your email first: open the link we sent you.,Dura imeelii kee mirkaneessi: geessituu siif ergine bani.,መጀመሪያ ኢሜይልዎን ያረጋግጡ፤ የላክነውን አገናኝ ይክፈቱ።
+errors.invalidCredentials,Email or password is incorrect.,Imeeliin ykn jechi icciitii sirrii miti.,ኢሜይል ወይም የይለፍ ቃል ትክክል አይደለም።
+errors.invalidPhoneCredentials,Phone number or password is incorrect.,Lakkoofsi bilbilaa ykn jechi icciitii sirrii miti.,ስልክ ቁጥር ወይም የይለፍ ቃል ትክክል አይደለም።
+errors.mustBePositive,Must be more than 0.,0 caaluu qaba.,ከ0 በላይ መሆን አለበት።
+errors.nameTooLong,This name is too long.,Maqaan kun baay'ee dheeraadha.,ይህ ስም በጣም ረጅም ነው።
+errors.nameTooShort,Enter your full name.,Maqaa kee guutuu galchi.,ሙሉ ስምዎን ያስገቡ።
+errors.network,No connection. Check your internet and try again.,Walqunnamtiin hin jiru. Interneetii kee mirkaneessii irra deebi'ii yaali.,ግንኙነት የለም። ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።
+errors.notConfigured,The app is not connected to the server yet.,Appiin ammaaf tajaajila waliin hin walqunnamne.,መተግበሪያው ገና ከአገልጋዩ ጋር አልተገናኘም።
+errors.numberInvalid,Enter a number.,Lakkoofsa galchi.,ቁጥር ያስገቡ።
+errors.passwordTooLong,Use at most 72 characters.,Qubee 72 hin caalin.,ከ72 ቁምፊዎች አይበልጥ።
+errors.passwordTooShort,Use at least 8 characters.,Yoo xiqqaate qubee 8 fayyadami.,ቢያንስ 8 ቁምፊዎች ይጠቀሙ።
+errors.passwordsDoNotMatch,The passwords do not match.,Jechoonni icciitii wal hin simatan.,የይለፍ ቃሎቹ አይመሳሰሉም።
+errors.phoneAnyInvalid,"Enter a phone number with country code, e.g. +251 91 123 4567.","Lakkoofsa bilbilaa koodii biyyaa waliin galchi, fkn. +251 91 123 4567.",ስልክ ቁጥር ከአገር ኮድ ጋር ያስገቡ፤ ለምሳሌ +251 91 123 4567።
+errors.phoneInvalid,"Enter an Ethiopian mobile number, e.g. 0911 23 45 67.","Lakkoofsa moobaayilaa Itoophiyaa galchi, fkn. 0911 23 45 67.",የኢትዮጵያ ሞባይል ቁጥር ያስገቡ፣ ለምሳሌ 0911 23 45 67።
+errors.plateInvalid,"Use letters, numbers and dashes only, for example AA 3 12345.","Qubee, lakkoofsaa fi sarara qofa fayyadami, fkn. AA 3 12345.",ፊደላት፣ ቁጥሮችና ሰረዝ ብቻ ይጠቀሙ፤ ለምሳሌ AA 3 12345።
+errors.plateTaken,This number plate is already registered.,Lakkoofsi gabatee kun duraan galmaa'eera.,ይህ የሰሌዳ ቁጥር አስቀድሞ ተመዝግቧል።
+errors.required,This field is required.,Bakki kun barbaachisaadha.,ይህ መስክ ያስፈልጋል።
+errors.roleRequired,Choose customer or driver.,Maamila ykn konkolaachisaa filadhu.,ደንበኛ ወይም አሽከርካሪ ይምረጡ።
+errors.samePassword,Choose a password you have not used before.,Jecha icciitii kanaan dura hin fayyadamne filadhu.,ከዚህ በፊት ያልተጠቀሙበትን የይለፍ ቃል ይምረጡ።
+errors.signUpClosed,New accounts are not being accepted right now.,Yeroo ammaa herregni haaraan hin fudhatamu.,አሁን አዲስ መለያዎች አይቀበሉም።
+errors.tooLarge,This number is too large.,Lakkoofsi kun baay'ee guddaadha.,ይህ ቁጥር በጣም ትልቅ ነው።
+errors.tooLong,This is too long.,Kun baay'ee dheeraadha.,ይህ በጣም ረጅም ነው።
+errors.tooManyAttempts,Too many attempts. Wait a few minutes and try again.,Yaaliin baay'ateera. Daqiiqaa muraasa eegii irra deebi'ii yaali.,በጣም ብዙ ሙከራዎች። ጥቂት ደቂቃዎች ጠብቀው እንደገና ይሞክሩ።
+errors.txnRequired,Enter the transaction reference from your receipt or SMS.,Lakkoofsa daddabarsaa nagahee ykn SMS kee irraa galchi.,ከደረሰኝዎ ወይም ከኤስኤምኤስ የግብይት ማጣቀሻውን ያስገቡ።
+errors.unknown,Something went wrong. Please try again.,Rakkoon uumameera. Maaloo irra deebi'ii yaali.,የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።
+errors.urlInvalid,Paste a web link starting with https://,Liinkii https:// jalqabu maxxansi,በhttps:// የሚጀምር ሊንክ ይለጥፉ
+jobs.availableFrom,Available from {{date}},{{date}} irraa jira,ከ{{date}} ጀምሮ ዝግጁ
+jobs.availableFromLabel,Earliest date you can collect,Guyyaa jalqabaa fudhachuu dandeessu,መጫን የሚችሉበት የመጀመሪያ ቀን
+jobs.bidPrivate,Other drivers and the customer cannot see your bid.,Konkolaachiftoonni biroo fi maamilli dorgommii kee arguu hin danda’an.,ሌሎች ሾፌሮች እና ደንበኛው ጨረታዎን ማየት አይችሉም።
+jobs.bidStatus.not_selected,Not selected,Hin filatamne,አልተመረጡም
+jobs.bidStatus.selected,Selected,Filatame,ተመርጠዋል
+jobs.bidStatus.submitted,Waiting,Eeggachaa,በመጠበቅ ላይ
+jobs.bidStatus.withdrawn,Withdrawn,Haqame,ተሰርዟል
+jobs.bidStatusBody.not_selected,Another driver was selected this time.,Yeroo kana konkolaachisaan biraa filatame.,በዚህ ጊዜ ሌላ ሾፌር ተመርጧል።
+jobs.bidStatusBody.selected,You were selected. We will confirm the next steps with you.,Filatamteetta. Tarkaanfiiwwan itti aanan siif ni mirkaneessina.,ተመርጠዋል። ቀጣይ ደረጃዎችን ከእርስዎ ጋር እናረጋግጣለን።
+jobs.bidStatusBody.submitted,Our team will choose a driver after bidding closes. You will be notified.,Gareen keenya erga dorgommiin cufamee booda konkolaachisaa filata. Siif ni beeksifama.,ጨረታው ከተዘጋ በኋላ ቡድናችን ሾፌር ይመርጣል። ይነገርዎታል።
+jobs.bidStatusBody.withdrawn,You withdrew this bid.,Dorgommii kana haqxeetta.,ይህን ጨረታ ሰርዘዋል።
+jobs.boardHint,Jobs that fit your vehicle. New jobs appear here automatically.,Hojiiwwan konkolaataa keetiif mijatan. Hojiiwwan haaraan ofumaan asitti mul’atu.,ለተሽከርካሪዎ የሚስማሙ ስራዎች። አዲስ ስራዎች በራሳቸው እዚህ ይታያሉ።
+jobs.closed,Closed,Cufame,ተዘግቷል
+jobs.closedNoBid,Bidding has closed for this job.,Dorgommiin hojii kanaaf cufameera.,ለዚህ ስራ ጨረታው ተዘግቷል።
+jobs.closesInDays,Closes in {{d}} d {{h}} h,Guyyaa {{d}} sa’aatii {{h}} keessatti cufama,በ{{d}} ቀን {{h}} ሰዓት ይዘጋል
+jobs.closesInHours,Closes in {{h}} h {{m}} min,Sa’aatii {{h}} daqiiqaa {{m}} keessatti cufama,በ{{h}} ሰዓት {{m}} ደቂቃ ይዘጋል
+jobs.collection,Collection,Fudhannaa,መጫኛ
+jobs.collectionOn,"Collection {{date}}, {{window}}","Fudhannaa {{date}}, {{window}}",መጫኛ {{date}}፣ {{window}}
+jobs.deadline,Bidding,Dorgommii,ጨረታ
+jobs.emptyBody,New jobs for your vehicle appear here as soon as they are published.,Hojiiwwan haaraan konkolaataa keetiif akkuma maxxanfamaniin asitti mul’atu.,ለተሽከርካሪዎ አዲስ ስራዎች እንደወጡ እዚህ ይታያሉ።
+jobs.emptyTitle,No jobs right now,Amma hojiin hin jiru,አሁን ስራ የለም
+jobs.errors.alreadyBid,You have already bid on this job.,Hojii kana irratti dorgomteetta.,በዚህ ስራ ላይ አስቀድመው ተወዳድረዋል።
+jobs.errors.cannotBid,"You can’t bid on this job (it may have closed, or your vehicle or documents do not qualify).","Hojii kana irratti dorgomuu hin dandeessu (cufamee ta’uu danda’a, ykn konkolaataan ykn sanadoonni kee hin ga’an).",በዚህ ስራ ላይ መወዳደር አይችሉም (ተዘግቶ ሊሆን ይችላል፣ ወይም ተሽከርካሪዎ ወይም ሰነዶችዎ አያሟሉም)።
+jobs.exactLater,Exact addresses and directions are shared with the selected driver once the customer has paid.,Teessoon sirrii fi kallattiin erga maamilli kaffalee booda konkolaachisaa filatameef kennama.,ትክክለኛ አድራሻዎች እና አቅጣጫዎች ደንበኛው ከከፈለ በኋላ ለተመረጠው ሾፌር ይሰጣሉ።
+jobs.gone,This job is no longer available.,Hojiin kun amma hin jiru.,ይህ ስራ ከአሁን በኋላ የለም።
+jobs.noBids,Your bids appear here.,Dorgommiiwwan kee asitti mul’atu.,ጨረታዎችዎ እዚህ ይታያሉ።
+jobs.noFittingVehicle,None of your approved vehicles fits this job.,Konkolaataan kee raggaasifame kamiyyuu hojii kanaaf hin mijatu.,ከጸደቁ ተሽከርካሪዎችዎ አንዱም ለዚህ ስራ አይስማማም።
+jobs.notApprovedBody,Finish your registration and wait for our team’s review. Expired documents also pause jobs.,Galmee kee xumuriitii ilaalcha garee keenyaa eegi. Sanadoonni yeroon isaanii darbes hojii dhaabu.,ምዝገባዎን ያጠናቅቁ እና የቡድናችንን ግምገማ ይጠብቁ። ጊዜያቸው ያለፈ ሰነዶችም ስራዎችን ያቆማሉ።
+jobs.notApprovedTitle,Jobs appear once you are approved,Hojiiwwan erga raggaasifamtee booda mul’atu,ስራዎች ከጸደቁ በኋላ ይታያሉ
+jobs.note,Note (optional),Yaada (filannoo),ማስታወሻ (አማራጭ)
+jobs.noteHint,E.g. experience with this route,Fkn muuxannoo karaa kanaa,ለምሳሌ በዚህ መስመር ያለዎት ልምድ
+jobs.placeBid,Place a bid,Dorgommii galchi,ጨረታ ያቅርቡ
+jobs.price,Your price (ETB),Gatii kee (ETB),የእርስዎ ዋጋ (ብር)
+jobs.priceHint,"The total you want for this job, e.g. 18500","Waliigala hojii kanaaf barbaaddu, fkn 18500",ለዚህ ስራ የሚፈልጉት ጠቅላላ ዋጋ፣ ለምሳሌ 18500
+jobs.sendBid,Send bid,Dorgommii ergi,ጨረታ ላክ
+jobs.title,Job,Hojii,ስራ
+jobs.vehicle,Vehicle,Konkolaataa,ተሽከርካሪ
+jobs.vehicleNeeded,Vehicle needed,Konkolaataa barbaachisu,የሚያስፈልገው ተሽከርካሪ
+jobs.youBid,You bid,Dorgomteetta,ተወዳድረዋል
+jobs.yourBid,Your bid,Dorgommii kee,የእርስዎ ጨረታ
+landing.customers.body,"From small vans to lorries, the right vehicle for your load.","Konkolaataa xiqqaa irraa hanga loorii gurguddaatti, kan fe'umsa keetiif ta'u.",ከትንሽ ቫን እስከ ከባድ የጭነት መኪና፣ ለጭነትዎ የሚሆን ተሽከርካሪ።
+landing.customers.p1,"One price, no haggling","Gatii tokko, falmii malee",አንድ ዋጋ፣ ድርድር የለም
+landing.customers.p2,"Small vans, medium trucks and lorries","Konkolaattota xixiqqoo, fe'umsaa giddu-galeessaa fi loorii",ትንሽ ቫኖች፣ መካከለኛና ከባድ የጭነት መኪናዎች
+landing.customers.p3,Your phone number stays private,Lakkoofsi bilbila keetii dhoksaan eegama,ስልክ ቁጥርዎ በሚስጥር ይጠበቃል
+landing.customers.p4,"Support from our team, in your language",Deeggarsa garee keenyaa afaan keetiin,በቋንቋዎ ከቡድናችን ድጋፍ
+landing.customers.title,For customers,Maamiltootaaf,ለደንበኞች
+landing.drivers.body,Find jobs that fit your vehicle and bid your own price.,Hojiiwwan konkolaataa kee waliin walsimatan argadhu; gatii mataa keetii dhiyeessi.,ከተሽከርካሪዎ ጋር የሚስማሙ ሥራዎችን ያግኙ፤ የራስዎን ዋጋ ያቅርቡ።
+landing.drivers.cta,Register as a driver,Akka konkolaachisaatti galmaa'i,እንደ አሽከርካሪ ይመዝገቡ
+landing.drivers.p1,Jobs matched to your vehicle,Hojiiwwan konkolaataa kee waliin walsimatan,ከተሽከርካሪዎ ጋር የሚስማሙ ሥራዎች
+landing.drivers.p2,"Bid your own price, privately",Gatii mataa keetii dhoksaan dhiyeessi,የራስዎን ዋጋ በሚስጥር ያቅርቡ
+landing.drivers.p3,Advance paid before collection,Kaffaltii duraa fe'uu dura,ከመጫን በፊት ቅድመ ክፍያ
+landing.drivers.p4,Balance paid after delivery,Kaffaltii hafe erga dhaqqabsiisee booda,ከማድረስ በኋላ ቀሪ ክፍያ
+landing.drivers.title,For drivers,Konkolaachiftootaaf,ለአሽከርካሪዎች
+landing.final.body,Send your request today. We handle the rest.,Har'a gaaffii kee ergi; kan hafe nuti ni raawwanna.,ጥያቄዎን ዛሬ ይላኩ፤ ቀሪውን እኛ እንይዛለን።
+landing.final.title,Ready to move something?,Waan geejjibsiiftu qabdaa?,የሚያጓጉዙት ነገር አለ?
+landing.footer.rights,Freight Ethiopia (working name),Freight Ethiopia (maqaa hojii),Freight Ethiopia (የሥራ ስም)
+landing.hero.badge,Operator-managed freight across Ethiopia,"Geejjiba fe'umsaa operaatarri bulchu, Itoophiyaa guutuu keessatti",በመላው ኢትዮጵያ በኦፕሬተር የሚተዳደር የጭነት ማጓጓዣ
+landing.hero.ctaPrimary,Request transport,Geejjiba gaafadhu,ማጓጓዣ ይጠይቁ
+landing.hero.ctaSecondary,Drive with us,Nu waliin konkolaachisi,ከእኛ ጋር ያሽከርክሩ
+landing.hero.note,Pay by bank transfer or mobile money.,Dabarsa baankii ykn maallaqa moobaayilaan kaffali.,በባንክ ዝውውር ወይም በሞባይል ገንዘብ ይክፈሉ።
+landing.hero.subtitle,"Tell us what you are sending. We find a verified driver, give you one clear price, and keep you updated until delivery.","Maal akka ergitu nutti himi. Konkolaachisaa mirkanaa'e ni barbaadna, gatii ifa tokko siif kennina, hanga dhaqqabutti odeeffannoo siif kennina.",ምን እንደሚልኩ ይንገሩን። የተረጋገጠ አሽከርካሪ እናገኛለን፣ አንድ ግልጽ ዋጋ እንሰጥዎታለን፣ እስከ ማድረሻ ድረስም እናሳውቅዎታለን።
+landing.hero.title1,Move your goods across Ethiopia,Meeshaa kee Itoophiyaa guutuu keessa geejjibsiisi,ዕቃዎን በመላው ኢትዮጵያ ያጓጉዙ
+landing.hero.title2,without the guesswork.,shakkii tokko malee.,ያለ ምንም ግምት።
+landing.how.s1.body,"Describe the goods, weight and size, and drop pins for pickup and delivery.","Meeshaa, ulfaatina fi hamma isaa ibsi; iddoo fe'umsaa fi dhaqqabsiisaa kaartaa irratti agarsiisi.",ዕቃውን፣ ክብደቱንና መጠኑን ይግለጹ፤ የመጫኛና የማድረሻ ቦታዎችን በካርታ ላይ ያመልክቱ።
+landing.how.s1.title,Send your request,Gaaffii kee ergi,ጥያቄዎን ይላኩ
+landing.how.s2.body,"Verified drivers bid privately. Our team picks the best fit for your load, not just the lowest price.","Konkolaachiftoonni mirkanaa'an gatii dhuunfaan dhiyeessu. Gareen keenya gatii gadi aanaa qofa osoo hin taane, kan fe'umsa keetiif ta'u filata.",የተረጋገጡ አሽከርካሪዎች በግል ዋጋ ያቀርባሉ። ቡድናችን ዝቅተኛውን ዋጋ ብቻ ሳይሆን ለጭነትዎ የሚስማማውን ይመርጣል።
+landing.how.s2.title,We find the right driver,Konkolaachisaa sirrii argina,ትክክለኛውን አሽከርካሪ እናገኛለን
+landing.how.s3.body,You receive a single quote. Pay by bank transfer or mobile money using your booking reference.,Gatiin tokko siif ergama. Lakkoofsa qabsiisa keetiin dabarsa baankii ykn maallaqa moobaayilaan kaffali.,አንድ የዋጋ ቅናሽ ይደርስዎታል። በቦታ ማስያዣ ቁጥርዎ በባንክ ዝውውር ወይም በሞባይል ገንዘብ ይክፈሉ።
+landing.how.s3.title,Get one clear price,Gatii ifa tokko argadhu,አንድ ግልጽ ዋጋ ያግኙ
+landing.how.s4.body,"Follow your goods on the map once the journey starts, until delivery is confirmed.","Erga imalli jalqabee booda, hanga dhaqqabuun mirkanaa'utti meeshaa kee kaartaa irratti hordofi.",ጉዞው ከጀመረ በኋላ ማድረሱ እስኪረጋገጥ ድረስ ዕቃዎን በካርታ ላይ ይከታተሉ።
+landing.how.s4.title,Track it to the door,Hanga balbalaatti hordofi,እስከ በር ድረስ ይከታተሉ
+landing.how.title,How it works,Akkamitti hojjeta,እንዴት ይሠራል
+landing.mock.amount,"11,500 birr","Birrii 11,500","11,500 ብር"
+landing.mock.booking,Booking,Qabsiisa,ቦታ ማስያዣ
+landing.mock.collected,Collected,Fe'ame,ተጭኗል
+landing.mock.delivered,Delivered,Dhaqqabe,ደርሷል
+landing.mock.example,Example,Fakkeenya,ምሳሌ
+landing.mock.inTransit,In transit,Imala irra,በጉዞ ላይ
+landing.mock.paid,Payment verified,Kaffaltiin mirkanaa'e,ክፍያ ተረጋግጧል
+landing.mock.route,Adama → Addis Ababa,Adaamaa → Finfinnee,አዳማ → አዲስ አበባ
+landing.mock.total,Total price,Gatii waliigalaa,ጠቅላላ ዋጋ
+landing.mock.updated,Updated 2 minutes ago,Daqiiqaa 2 dura haaromfame,ከ2 ደቂቃ በፊት ተዘምኗል
+landing.nav.customers,For customers,Maamiltootaaf,ለደንበኞች
+landing.nav.drivers,For drivers,Konkolaachiftootaaf,ለአሽከርካሪዎች
+landing.nav.how,How it works,Akkamitti hojjeta,እንዴት ይሠራል
+landing.trust.languages.body,"English, Afaan Oromoo and Amharic.","Ingiliffa, Afaan Oromoo fi Amaariffa.",እንግሊዝኛ፣ አፋን ኦሮሞ እና አማርኛ።
+landing.trust.languages.title,Three languages,Afaanota sadii,ሦስት ቋንቋዎች
+landing.trust.payments.body,Every payment is confirmed against our account before your goods move.,"Meeshaan kee osoo hin sochoo'in dura, kaffaltiin hundi herrega keenya irratti ni mirkanaa'a.",ዕቃዎ ከመንቀሳቀሱ በፊት እያንዳንዱ ክፍያ ከሂሳባችን ጋር ይረጋገጣል።
+landing.trust.payments.title,Payments checked by people,Kaffaltiin namaan mirkanaa'a,ክፍያዎች በሰው ይረጋገጣሉ
+landing.trust.privacy.body,Customers and drivers never see each other's phone numbers.,Maamiltoonni fi konkolaachiftoonni lakkoofsa bilbilaa walii hin argan.,ደንበኞችና አሽከርካሪዎች አንዳቸው የሌላውን ስልክ ቁጥር አያዩም።
+landing.trust.privacy.title,Private by design,Dhuunfaan eegame,ግላዊነት የተጠበቀ
+landing.trust.title,Built on trust,Amanamummaa irratti kan ijaarame,በእምነት ላይ የተገነባ
+landing.trust.verified.body,Licences and vehicles are checked by our team before a driver can bid.,"Konkolaachisaan gatii osoo hin dhiyeessin dura, hayyamni konkolaachisuu fi konkolaataan garee keenyaan ni qoratama.",አሽከርካሪ ዋጋ ከማቅረቡ በፊት መንጃ ፈቃድና ተሽከርካሪ በቡድናችን ይመረመራሉ።
+landing.trust.verified.title,Verified drivers,Konkolaachiftoota mirkanaa'an,የተረጋገጡ አሽከርካሪዎች
+language.label,Language,Afaan,ቋንቋ
+money.accept,Accept price,Gatii fudhadhu,ዋጋውን ተቀበል
+money.amount,Amount to pay,Hanga kaffaltii,የሚከፈል መጠን
+money.amountPaid,Amount paid (ETB),Hanga kaffalame (ETB),የተከፈለ መጠን (ብር)
+money.checking,We are checking your payment,Kaffaltii kee mirkaneessaa jirra,ክፍያዎን እያረጋገጥን ነው
+money.checkingBody,This usually takes a few hours during working days. You will be notified.,Kun yeroo baay’ee guyyaa hojii keessatti sa’aatii muraasa fudhata. Siif ni beeksifama.,ይህ ብዙውን ጊዜ በሥራ ቀናት ጥቂት ሰዓታት ይወስዳል። ይነገርዎታል።
+money.errors.dateFuture,The payment date cannot be in the future.,Guyyaan kaffaltii gara fuulduraa ta’uu hin danda’u.,የክፍያ ቀን ወደፊት ሊሆን አይችልም።
+money.errors.notAwaiting,This booking is not waiting for payment.,Ajajni kun kaffaltii hin eeggatu.,ይህ ትዕዛዝ ክፍያ እየጠበቀ አይደለም።
+money.errors.proofRequired,Add a photo or PDF of your receipt.,Suuraa ykn PDF nagahee kee dabali.,የደረሰኝዎን ፎቶ ወይም PDF ያክሉ።
+money.errors.quoteExpired,This price has expired. We will send you a new one.,Gatiin kun yeroon isaa darbeera. Gatii haaraa siif ni ergina.,ይህ ዋጋ ጊዜው አልፏል። አዲስ እንልክልዎታለን።
+money.errors.quoteNotOpen,This price is no longer open.,Gatiin kun amma banaa miti.,ይህ ዋጋ ከአሁን በኋላ ክፍት አይደለም።
+money.errors.txnRequired,Enter the transaction reference.,Lakkoofsa daddabarsaa galchi.,የግብይት ማጣቀሻውን ያስገቡ።
+money.howToPay,How to pay,Akkaataa kaffaltii,እንዴት እንደሚከፍሉ
+money.iPaid,I have paid,Kaffaleera,ከፍያለሁ
+money.includes,Includes transport and our service.,Geejjibaa fi tajaajila keenya of keessaa qaba.,ማጓጓዣን እና አገልግሎታችንን ያካትታል።
+money.method,How did you pay?,Akkamitti kaffalte?,እንዴት ከፈሉ?
+money.methods.bank_transfer,Bank transfer,Daddabarsa baankii,የባንክ ዝውውር
+money.methods.mobile_money,Mobile money,Maallaqa moobaayilaa,የሞባይል ገንዘብ
+money.notPaidYet,Sending this does not confirm the payment: our team checks it first.,Kana erguun kaffaltii hin mirkaneessu: gareen keenya dura ni mirkaneessa.,ይህን መላክ ክፍያውን አያረጋግጥም፦ ቡድናችን በመጀመሪያ ያረጋግጠዋል።
+money.paid,Payment confirmed,Kaffaltiin mirkanaa’eera,ክፍያ ተረጋግጧል
+money.paidBody,Thank you. We received {{amount}}.,Galatoomi. {{amount}} argannee jirra.,እናመሰግናለን። {{amount}} ደርሶናል።
+money.paidOn,Date paid,Guyyaa kaffalame,የተከፈለበት ቀን
+money.paidTo,Paid to,Kan itti kaffalte,የተከፈለው ለ
+money.proof,Proof of payment (photo or PDF of the receipt),Ragaa kaffaltii (suuraa ykn PDF nagahee),የክፍያ ማስረጃ (የደረሰኙ ፎቶ ወይም PDF)
+money.questions,Questions about the price? Contact support before accepting.,Waa’ee gatii gaaffii qabdaa? Osoo hin fudhatin dura deeggarsa quunnami.,ስለ ዋጋው ጥያቄ አለዎት? ከመቀበልዎ በፊት ድጋፍን ያግኙ።
+money.reference,Your reference,Lakkoofsa kee,የእርስዎ ማጣቀሻ
+money.rejected,We could not confirm your last payment: {{reason}},Kaffaltii kee isa dhumaa mirkaneessuu hin dandeenye: {{reason}},የመጨረሻ ክፍያዎን ማረጋገጥ አልቻልንም፦ {{reason}}
+money.send,Send payment details,Odeeffannoo kaffaltii ergi,የክፍያ ዝርዝር ላክ
+money.submittedLine,You sent {{amount}} (ref. {{ref}}) on {{date}}.,{{amount}} (lakk. {{ref}}) {{date}} ergiteetta.,{{amount}} (ማጣቀሻ {{ref}}) በ{{date}} ልከዋል።
+money.txnRef,Transaction reference,Lakkoofsa daddabarsaa,የግብይት ማጣቀሻ
+money.txnRefHint,From your bank receipt or confirmation SMS,Nagahee baankii ykn SMS mirkaneessaa irraa,ከባንክ ደረሰኝዎ ወይም ከማረጋገጫ ኤስኤምኤስ
+money.useReference,Write this reference in the transfer note so we can find your payment.,Akka kaffaltii kee argannuuf lakkoofsa kana yaada daddabarsaa keessatti barreessi.,ክፍያዎን እንድናገኝ ይህን ማጣቀሻ በዝውውር ማስታወሻው ላይ ይጻፉ።
+money.validUntil,Valid until {{date}},Hanga {{date}} hojii irra oola,እስከ {{date}} የሚሰራ
+money.yourPrice,Your price,Gatii kee,የእርስዎ ዋጋ
+nav.backToStart,Back to start,Gara jalqabaatti deebi'i,ወደ መጀመሪያ ተመለስ
+nav.customer.account,Account,Herrega,መለያ
+nav.customer.bookings,Bookings,Qabsiisota,ቦታ ማስያዣዎች
+nav.customer.newRequest,New request,Gaaffii haaraa,አዲስ ጥያቄ
+nav.customer.support,Support,Deeggarsa,ድጋፍ
+nav.driver.account,Account,Herrega,መለያ
+nav.driver.bids,My bids,Gatii dhiyeessa koo,የእኔ ዋጋ ቅናሾች
+nav.driver.deliveries,Deliveries,Geejjiboota,ማድረሻዎች
+nav.driver.jobs,Jobs,Hojiiwwan,ሥራዎች
+nav.driver.status,Status,Haala,ሁኔታ
+notifications.empty,No notifications yet.,Ammaaf beeksisni hin jiru.,እስካሁን ማሳወቂያ የለም።
+notifications.title,Notifications,Beeksisa,ማሳወቂያዎች
+notifications.unread,{{count}} unread notifications,Beeksisa hin dubbifamne {{count}},{{count}} ያልተነበቡ ማሳወቂያዎች
+notify.advancePaid,Your advance for {{job_code}} has been paid.,Kaffaltiin duraa kee {{job_code}}f kaffalameera.,ለ{{job_code}} ቅድመ ክፍያዎ ተከፍሏል።
+notify.balancePaid,Your balance for {{job_code}} has been paid.,Hambaan kee {{job_code}}f kaffalameera.,ለ{{job_code}} ቀሪዎ ተከፍሏል።
+notify.bidNotSelected,Your bid on {{job_code}} was not selected this time.,Dorgommiin kee {{job_code}} irratti yeroo kana hin filatamne.,በ{{job_code}} ላይ ያቀረቡት ጨረታ በዚህ ጊዜ አልተመረጠም።
+notify.bidSelected,Your bid on {{job_code}} was selected.,Dorgommiin kee {{job_code}} irratti filatameera.,በ{{job_code}} ላይ ያቀረቡት ጨረታ ተመርጧል።
+notify.deliveryConfirmed,Delivery for {{job_code}} confirmed.,Geessuun {{job_code}} mirkanaa’eera.,የ{{job_code}} ማድረስ ተረጋግጧል።
+notify.deliveryRejected,Delivery for {{job_code}} needs attention: check the app.,Geessuun {{job_code}} xiyyeeffannaa barbaada: appii ilaali.,የ{{job_code}} ማድረስ ትኩረት ይፈልጋል፦ መተግበሪያውን ይመልከቱ።
+notify.quoteUpdated,{{reference}}: your price was updated,{{reference}}: gatiin kee haaromfameera,{{reference}}፦ ዋጋዎ ተሻሽሏል
+notify.shipmentStatus,{{reference}}: {{statusLabel}},{{reference}}: {{statusLabel}},{{reference}}፦ {{statusLabel}}
+onboarding.accountLoadFailed,We couldn't load your account.,Herrega kee fe'uu hin dandeenye.,መለያዎን መጫን አልቻልንም።
+onboarding.getStarted,Get started,Jalqabi,ይጀምሩ
+onboarding.haveAccount,I already have an account,Herrega qaba,መለያ አለኝ
+onboarding.loadingAccount,Loading your account…,Herregni kee fe'amaa jira…,መለያዎ በመጫን ላይ…
+onboarding.next,Next,Itti aanu,ቀጣይ
+onboarding.retry,Try again,Irra deebi'ii yaali,እንደገና ይሞክሩ
+onboarding.s1Body,Tell us what you're moving and where. We find the right vehicle for it.,Maal fi eessatti akka geejjibsiiftu nutti himi. Konkolaataa sirrii nuti barbaanna.,ምን እና የት እንደሚያጓጉዙ ይንገሩን። ትክክለኛውን ተሽከርካሪ እኛ እናገኛለን።
+onboarding.s1Title,Send goods anywhere in Ethiopia,Meeshaa Itoophiyaa keessatti bakka barbaadde ergi,ዕቃዎን በመላው ኢትዮጵያ ይላኩ
+onboarding.s2Body,"Every driver is checked by our team. You get a single quote, no haggling.",Konkolaachisaan hundi garee keenyaan ni qoratama. Falmii malee gatii tokko argatta.,እያንዳንዱ አሽከርካሪ በቡድናችን ይመረመራል። ያለ ድርድር አንድ ዋጋ ያገኛሉ።
+onboarding.s2Title,"Verified drivers, one clear price","Konkolaachiftoota mirkanaa'an, gatii ifa tokko",የተረጋገጡ አሽከርካሪዎች፣ አንድ ግልጽ ዋጋ
+onboarding.s3Body,"Pay securely, then track your goods until delivery is confirmed.","Nagaan kaffali, achiis hanga dhaqqabuun mirkanaa'utti meeshaa kee hordofi.",በደህንነት ይክፈሉ፣ ከዚያም ማድረሱ እስኪረጋገጥ ዕቃዎን ይከታተሉ።
+onboarding.s3Title,Follow it to the door,Hanga balbalaatti hordofi,እስከ በር ድረስ ይከታተሉ
+onboarding.skip,Skip,Darbi,ዝለል
+placeholder.comingSoon,This screen is not built yet.,Fuulli kun ammaaf hin hojjetamne.,ይህ ገጽ ገና አልተሰራም።
+region.addis_ababa,Addis Ababa,Finfinnee,አዲስ አበባ
+region.afar,Afar,Affaar,አፋር
+region.amhara,Amhara,Amaaraa,አማራ
+region.benishangul_gumuz,Benishangul-Gumuz,Beenishaangul Gumuz,ቤኒሻንጉል ጉሙዝ
+region.central_ethiopia,Central Ethiopia,Itoophiyaa Giddugaleessaa,ማዕከላዊ ኢትዮጵያ
+region.dire_dawa,Dire Dawa,Dirre Dhawaa,ድሬዳዋ
+region.gambela,Gambela,Gaambeellaa,ጋምቤላ
+region.harari,Harari,Hararii,ሐረሪ
+region.oromia,Oromia,Oromiyaa,ኦሮሚያ
+region.sidama,Sidama,Sidaamaa,ሲዳማ
+region.somali,Somali,Somaalee,ሶማሌ
+region.south_ethiopia,South Ethiopia,Itoophiyaa Kibbaa,ደቡብ ኢትዮጵያ
+region.south_west_ethiopia,South West Ethiopia,Itoophiyaa Kibba Lixaa,ደቡብ ምዕራብ ኢትዮጵያ
+region.tigray,Tigray,Tigraay,ትግራይ
+request.back,Back,Duubatti,ተመለስ
+request.done.another,Make another request,Gaaffii biraa godhi,ሌላ ጥያቄ ያቅርቡ
+request.done.body,Our team will review it and get back to you.,"Gareen keenya ni ilaala, deebii siif kenna.",ቡድናችን ገምግሞ ያገኝዎታል።
+request.done.reference,Your reference,Lakkoofsa kee,የእርስዎ ማጣቀሻ ቁጥር
+request.done.title,Request sent,Gaaffiin ergameera,ጥያቄው ተልኳል
+request.done.viewBookings,See my bookings,Ajajawwan koo ilaali,ትዕዛዞቼን ይመልከቱ
+request.edit,Edit,Sirreessi,አስተካክል
+request.entitlement,I confirm I am entitled to send these goods and that they are described truthfully.,Meeshaalee kana erguuf mirga akkan qabuu fi dhugaan akka ibsaman nan mirkaneessa.,እነዚህን ዕቃዎች ለመላክ መብት እንዳለኝ እና በእውነት እንደተገለጹ አረጋግጣለሁ።
+request.errors.cargoNotAllowed,We cannot carry this type of goods.,Gosa meeshaa kana fe’uu hin dandeenyu.,ይህን ዓይነት ዕቃ ማጓጓዝ አንችልም።
+request.errors.entitlement,Please confirm the statement above.,Maaloo ibsa armaan olii mirkaneessi.,እባክዎ ከላይ ያለውን ያረጋግጡ።
+request.fixErrors,Check the highlighted fields.,Iddoowwan mallattoo qaban ilaali.,ምልክት የተደረገባቸውን ቦታዎች ይመልከቱ።
+request.goods.category,Type of goods,Gosa meeshaa,የዕቃ ዓይነት
+request.goods.description,What are you sending?,Maal ergaa jirta?,ምን እየላኩ ነው?
+request.goods.descriptionHint,"E.g. 40 sacks of teff, 2 sofas","Fkn kiisha xaafii 40, sofaa 2",ለምሳሌ 40 ኩንታል ጤፍ፣ 2 ሶፋ
+request.goods.photos,Photos ({{count}}/{{max}}),Suuraalee ({{count}}/{{max}}),ፎቶዎች ({{count}}/{{max}})
+request.goods.photosShort,Photos: {{count}},Suuraalee: {{count}},ፎቶዎች፦ {{count}}
+request.goods.quantity,Number of items,Lakkoofsa meeshaa,የዕቃዎች ብዛት
+request.goods.quantityHint,"Sacks, boxes, pieces…","Kiisha, saanduqa, kutaa…",ኩንታል፣ ካርቶን፣ ቁራጭ…
+request.goods.quantityShort,Items: {{count}},Meeshaa: {{count}},ብዛት፦ {{count}}
+request.goods.size,"Size of the largest item (optional, cm)","Hamma meeshaa guddaa (filannoo, cm)",የትልቁ ዕቃ መጠን (አማራጭ፣ ሴ.ሜ)
+request.goods.weight,Total weight,Ulfaatina waliigalaa,ጠቅላላ ክብደት
+request.next,Next,Itti aanu,ቀጣይ
+request.photo,Photo,Suuraa,ፎቶ
+request.place.city,Town or city,Magaalaa,ከተማ
+request.place.coords,"Coordinates: {{lat}}, {{lng}}","Koordineetii: {{lat}}, {{lng}}","መጋጠሚያዎች፦ {{lat}}, {{lng}}"
+request.place.deliveryIntro,Where should the goods be delivered?,Meeshaan eessatti geeffamuu qaba?,ዕቃው የት ይድረስ?
+request.place.directions,Directions and landmarks,Kallattii fi mallattoolee,አቅጣጫ እና ምልክቶች
+request.place.directionsHint,"E.g. behind the main bus station, blue gate","Fkn buufata awutobisii guddaa duuba, karra cuquliisaa",ለምሳሌ ከዋናው አውቶቡስ ተራ ጀርባ፣ ሰማያዊ በር
+request.place.enterCoords,Enter coordinates instead,Koordineetii galchi,መጋጠሚያዎችን ያስገቡ
+request.place.lat,Latitude,Latitude,ላቲትዩድ
+request.place.lng,Longitude,Longitude,ሎንጊትዩድ
+request.place.located,Location captured (within about {{metres}} m).,Bakki qabameera (gara m {{metres}} keessatti).,ቦታ ተመዝግቧል (በግምት {{metres}} ሜ ውስጥ)።
+request.place.locationDenied,Location access is off. You can still type the place or paste a maps link.,Hayyamni bakkaa cufaa dha. Bakka barreessuu ykn liinkii kaartaa maxxansuu dandeessa.,የቦታ ፈቃድ ጠፍቷል። ቦታውን መጻፍ ወይም የካርታ ሊንክ መለጠፍ ይችላሉ።
+request.place.locationFailed,Could not get your location. Try again outside or paste a maps link.,Bakka kee argachuu hin dandeenye. Alatti irra deebi’ii yaali ykn liinkii kaartaa maxxansi.,ቦታዎን ማግኘት አልተቻለም። ከቤት ውጭ እንደገና ይሞክሩ ወይም የካርታ ሊንክ ይለጥፉ።
+request.place.mapsUrl,Maps link (optional),Liinkii kaartaa (filannoo),የካርታ ሊንክ (አማራጭ)
+request.place.mapsUrlHint,Paste a link from your maps app,Liinkii appii kaartaa keetii maxxansi,ከካርታ መተግበሪያዎ ሊንክ ይለጥፉ
+request.place.noCoords,no exact location,bakki sirrii hin jiru,ትክክለኛ ቦታ የለም
+request.place.pickupIntro,Where should the driver collect the goods?,Konkolaachisaan meeshaa eessaa fudhachuu qaba?,ሾፌሩ ዕቃውን ከየት ይውሰድ?
+request.place.region,Region,Naannoo,ክልል
+request.place.useMyLocation,Use my location,Bakka koo fayyadami,አሁን ያለሁበትን ቦታ ተጠቀም
+request.receipt,Goods receipt,Nagahee meeshaa,የዕቃ ደረሰኝ
+request.receiptHint,"Optional: a receipt or invoice for the goods (photo or PDF). Only you, our team and, once payment is confirmed, your driver can see it.","Filannoo: nagahee ykn invoice meeshaa (suuraa ykn PDF). Ati, gareen keenya fi, kaffaltiin erga mirkanaa’ee booda, konkolaachisaan kee qofatu arga.",አማራጭ፦ የዕቃው ደረሰኝ ወይም ኢንቮይስ (ፎቶ ወይም PDF)። እርስዎ፣ ቡድናችን እና ክፍያ ከተረጋገጠ በኋላ ሾፌርዎ ብቻ ያዩታል።
+request.remove,Remove,Haqi,አስወግድ
+request.removePhoto,Remove photo,Suuraa haqi,ፎቶ አስወግድ
+request.schedule.date,Preferred collection date,Guyyaa fudhannaa filatamu,የሚፈልጉት የመጫኛ ቀን
+request.schedule.dateHint,At least {{hours}} hours from now.,Yoo xiqqaate sa’aatii {{hours}} booda.,ቢያንስ ከአሁን {{hours}} ሰዓት በኋላ።
+request.schedule.handling,Handling notes (optional),Yaada qabannaa (filannoo),የአያያዝ ማስታወሻ (አማራጭ)
+request.schedule.handlingHint,"E.g. fragile, keep dry, needs two people to load","Fkn caccabaa, gogaa eegi, fe’uuf nama lama barbaachisa",ለምሳሌ ተሰባሪ፣ ደረቅ ያድርጉ፣ ለመጫን ሁለት ሰው ያስፈልጋል
+request.schedule.noGuarantee,This is your preference; we confirm the collection time with you.,Kun filannoo kee ti; yeroo fudhannaa siif mirkaneessina.,ይህ ምርጫዎ ነው፤ የመጫኛ ሰዓቱን ከእርስዎ ጋር እናረጋግጣለን።
+request.schedule.window,Preferred time,Yeroo filatamu,የሚፈልጉት ሰዓት
+request.stepOf,Step {{step}} of {{total}},Tarkaanfii {{step}} kan {{total}},ደረጃ {{step}} ከ{{total}}
+request.steps.delivery,Delivery,Geessuu,ማድረሻ
+request.steps.goods,Your goods,Meeshaa kee,ዕቃዎ
+request.steps.pickup,Pickup,Fudhannaa,መጫኛ
+request.steps.review,Check and send,Ilaalii ergi,ይፈትሹና ይላኩ
+request.steps.schedule,When,Yoom,መቼ
+request.submit,Send request,Gaaffii ergi,ጥያቄ ላክ
+request.windows.afternoon,Afternoon,Waaree booda,ከሰዓት
+request.windows.full_day,Any time,Yeroo kamiyyuu,በማንኛውም ሰዓት
+request.windows.morning,Morning,Ganama,ጠዋት
+role.admin,Administration,Bulchiinsa,አስተዳደር
+role.customer,Customer,Maamila,ደንበኛ
+role.driver,Driver,Konkolaachisaa,አሽከርካሪ
+tracking.backgroundOn,Continues in the background until you submit the delivery.,Hanga geessuu ergitutti duubaan itti fufa.,ማድረሱን እስኪያስገቡ ድረስ ከበስተጀርባ ይቀጥላል።
+tracking.customerTitle,Where your goods are,Meeshaan kee eessa jira,ዕቃዎ የት ነው
+tracking.expoGo,Preview app: location is shared only while the app is open.,Appii agarsiisaa: bakki yeroo appiin banaa ta’e qofa qoodama.,የቅድመ እይታ መተግበሪያ፦ አካባቢ የሚጋራው መተግበሪያው ክፍት ሲሆን ብቻ ነው።
+tracking.justNow,Just now,Amma,አሁን
+tracking.keepOpen,"Keep the app open, or allow location ""Always"" so sharing continues in the background.","Appii banaa dhiisi, ykn bakkaa ""Yeroo hunda"" hayyami akka qooddannaan duubaan itti fufuuf.","መተግበሪያውን ክፍት ያድርጉ፣ ወይም ማጋራቱ ከበስተጀርባ እንዲቀጥል አካባቢን ""ሁልጊዜ"" ይፍቀዱ።"
+tracking.lastSent,Last sent {{time}},Kan dhumaa {{time}} ergame,መጨረሻ የተላከው {{time}}
+tracking.live,Live,Kallattiin,በቀጥታ
+tracking.minutesAgo,{{count}} min ago,Daqiiqaa {{count}} dura,ከ{{count}} ደቂቃ በፊት
+tracking.noPositionYet,Waiting for the first position from the truck.,Bakka jalqabaa konkolaataa irraa eeggachaa jira.,ከተሽከርካሪው የመጀመሪያውን አካባቢ በመጠበቅ ላይ።
+tracking.notSharing,Location not shared,Bakki hin qoodamne,አካባቢ አልተጋራም
+tracking.offline,No connection: positions are saved and sent later.,Quunnamtiin hin jiru: bakki ni kuufama booda ni ergama.,ግንኙነት የለም፦ አካባቢዎች ተቀምጠው በኋላ ይላካሉ።
+tracking.permissionDenied,Allow location access to share the truck position during the delivery.,Yeroo geessuu bakka konkolaataa qooddachuuf hayyama bakkaa kenni.,በማድረስ ጊዜ የተሽከርካሪውን አካባቢ ለማጋራት የአካባቢ ፈቃድ ይስጡ።
+tracking.queued,{{count}} positions waiting for a connection,Bakki {{count}} quunnamtii eeggachaa jira,{{count}} አካባቢዎች ግንኙነት በመጠበቅ ላይ
+tracking.resume,Share location,Bakka qoodi,አካባቢ አጋራ
+tracking.sharing,Sharing your location,Bakka kee qooddachaa jirta,አካባቢዎን እያጋሩ ነው
+tracking.stale,Not recent,Haaraa miti,የቅርብ አይደለም
+tracking.staleBody,No new position for a while (weak signal or the phone is off). This is the last known position.,Yeroo dheeraaf bakki haaraan hin dhufne (sigiinaalli laafaa ykn bilbilli dhaamee). Kun bakka dhumaa beekamuu dha.,ለተወሰነ ጊዜ አዲስ አካባቢ አልመጣም (ደካማ ምልክት ወይም ስልኩ ጠፍቷል)። ይህ የመጨረሻው የታወቀ አካባቢ ነው።
+upload.cancel,Cancel,Haqi,ይቅር
+upload.checking,Checking the file…,Faayilli mirkanaa’aa jira…,ፋይሉ እየተረጋገጠ ነው…
+upload.choosePdf,Choose a PDF,PDF filadhu,PDF ይምረጡ
+upload.choosePhoto,Choose a photo,Suuraa filadhu,ፎቶ ይምረጡ
+upload.done,Uploaded,Olkaa’ameera,ተጭኗል
+upload.errors.empty,This file is empty.,Faayilli kun duwwaa dha.,ይህ ፋይል ባዶ ነው።
+upload.errors.expired,This document has already expired.,Sanadni kun yeroon isaa darbeera.,ይህ ሰነድ ጊዜው አልፏል።
+upload.errors.expiryRequired,Add the expiry date.,Guyyaa itti xumuramu galchi.,የሚያበቃበትን ቀን ያስገቡ።
+upload.errors.failed,The upload didn't finish. Try again.,Olkaa’uun hin xumuramne. Irra deebi’ii yaali.,መጫኑ አልተጠናቀቀም። እንደገና ይሞክሩ።
+upload.errors.mismatch,This file isn't what its name says. Choose another file.,Faayilli kun waan maqaan isaa jedhu miti. Faayila biraa filadhu.,ይህ ፋይል ስሙ የሚለውን አይደለም። ሌላ ፋይል ይምረጡ።
+upload.errors.network,No connection. The upload will continue when you are back online.,Quunnamtiin hin jiru. Yommuu deebitu olkaa’uun itti fufa.,ግንኙነት የለም። ሲመለሱ መጫኑ ይቀጥላል።
+upload.errors.notAllowed,You can't upload this right now.,Amma kana olkaa’uu hin dandeessu.,አሁን ይህን መጫን አይችሉም።
+upload.errors.tooLarge,This file is larger than 10 MB.,Faayilli kun MB 10 ol.,ይህ ፋይል ከ10 MB በላይ ነው።
+upload.errors.type,"Use a JPEG, PNG or WebP photo, or a PDF.","Suuraa JPEG, PNG ykn WebP, ykn PDF fayyadami.",JPEG፣ PNG ወይም WebP ፎቶ ወይም PDF ይጠቀሙ።
+upload.permissionCamera,Allow camera access in Settings to take a photo.,Suuraa kaasuuf Settings keessatti kaameraa hayyami.,ፎቶ ለማንሳት በSettings ውስጥ ካሜራን ይፍቀዱ።
+upload.permissionPhotos,Allow photo access in Settings to choose a photo.,Suuraa filachuuf Settings keessatti suuraalee hayyami.,ፎቶ ለመምረጥ በSettings ውስጥ ፎቶዎችን ይፍቀዱ።
+upload.retry,Try again,Irra deebi’ii yaali,እንደገና ይሞክሩ
+upload.takePhoto,Take a photo,Suuraa kaasi,ፎቶ ያንሱ
+upload.uploading,Uploading… {{percent}}%,Olkaa’aa jira… {{percent}}%,በመጫን ላይ… {{percent}}%
+upload.waiting,Waiting for connection…,Quunnamtii eeggachaa jira…,ግንኙነትን በመጠበቅ ላይ…
+vehicleCategory.lorry,Lorry,Loorii,ከባድ የጭነት መኪና
+vehicleCategory.medium_truck,Medium truck,Konkolaataa fe'umsaa giddu-galeessaa,መካከለኛ የጭነት መኪና
+vehicleCategory.other,Other,Kan biraa,ሌላ
+vehicleCategory.small_van,Small van,Konkolaataa xiqqaa (vaanii),ትንሽ ቫን
+web.journeyInApp,Start the journey in the Freight Ethiopia app on your phone: it shares the truck’s position with the customer during the trip.,Imala appii Freight Ethiopia bilbila kee irratti jalqabi: imala keessatti bakka konkolaataa maamilaaf qooda.,ጉዞውን በስልክዎ ላይ ባለው የFreight Ethiopia መተግበሪያ ይጀምሩ፦ በጉዞው ጊዜ የተሽከርካሪውን አካባቢ ለደንበኛው ያጋራል።
+web.trackingInApp,Keep the Freight Ethiopia app open on your phone during the trip so the truck’s position is shared.,Akka bakki konkolaataa qoodamuuf imala keessatti appii Freight Ethiopia bilbila kee irratti banaa dhiisi.,የተሽከርካሪው አካባቢ እንዲጋራ በጉዞው ጊዜ የFreight Ethiopia መተግበሪያን በስልክዎ ላይ ክፍት ያድርጉ።
+web.upload,Upload,Olkaa’i,ጫን
+web.uploadingFile,Uploading file {{n}} of {{total}}…,Faayila {{n}} kan {{total}} olkaa’aa jira…,ፋይል {{n}} ከ{{total}} በመጫን ላይ…
+welcome.devNotice,Development version. Fake data only.,Gosa qorannoo. Ragaa sobaa qofa.,የሙከራ ስሪት። የሐሰት መረጃ ብቻ።
+welcome.subtitle,Operator-managed bookings for customers and drivers.,Qabsiisa operaatarri bulchu maamiltootaa fi konkolaachiftootaaf.,ለደንበኞችና ለአሽከርካሪዎች በኦፕሬተር የሚተዳደር ቦታ ማስያዣ።

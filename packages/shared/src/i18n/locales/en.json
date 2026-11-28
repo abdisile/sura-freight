@@ -47,7 +47,8 @@
     "confirmedTitle": "Email confirmed",
     "confirmedBody": "Your email address is confirmed. Go back to the Freight Ethiopia app and sign in.",
     "confirmFailedTitle": "This link didn't work",
-    "confirmFailedBody": "The link may have expired or already been used. Try signing in to the app. If your email isn't confirmed yet, sign up again to get a new link."
+    "confirmFailedBody": "The link may have expired or already been used. Try signing in to the app. If your email isn't confirmed yet, sign up again to get a new link.",
+    "checkEmailBodyWeb": "We sent a confirmation link to {{email}}. Open it to finish creating your account."
   },
   "role": {
     "customer": "Customer",
@@ -1045,5 +1046,11 @@
       "moved": "This delivery has moved on. The screen shows the current step.",
       "notAllowed": "This is not your delivery."
     }
+  },
+  "web": {
+    "uploadingFile": "Uploading file {{n}} of {{total}}…",
+    "journeyInApp": "Start the journey in the Freight Ethiopia app on your phone: it shares the truck’s position with the customer during the trip.",
+    "trackingInApp": "Keep the Freight Ethiopia app open on your phone during the trip so the truck’s position is shared.",
+    "upload": "Upload"
   }
 }

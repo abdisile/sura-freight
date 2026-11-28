@@ -1,6 +1,12 @@
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { Suspense } from 'react';
 
-// PLACEHOLDER: built in a later milestone (see docs/MILESTONES.md).
+import { SignInForm } from './SignInForm';
+
+// ?next=… is only known per request: read inside Suspense (Cache Components).
 export default function SignInPage() {
-  return <PlaceholderScreen titleKey="auth.signIn" path="/sign-in" />;
+  return (
+    <Suspense fallback={<main className="min-h-screen flex-1" aria-busy="true" />}>
+      <SignInForm />
+    </Suspense>
+  );
 }

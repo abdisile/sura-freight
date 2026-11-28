@@ -44,17 +44,27 @@ export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => voi
       );
     }
     let joined = false;
-    channel.subscribe((status) => {
-      if (status !== 'SUBSCRIBED') return;
-      // Re-joined after a dropped connection: catch up on anything missed meanwhile.
-      if (joined) fire();
-      joined = true;
+    let cancelled = false;
+    // Subscribe only once the session is known: Realtime checks Row Level Security with this
+    // token, so subscribing before the session loads would hear nothing (as an anonymous visitor).
+    const ready = supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void supabase.realtime.setAuth(data.session.access_token);
+    });
+    void ready.then(() => {
+      if (cancelled) return;
+      channel.subscribe((status) => {
+        if (status !== 'SUBSCRIBED') return;
+        // Re-joined after a dropped connection: catch up on anything missed meanwhile.
+        if (joined) fire();
+        joined = true;
+      });
     });
     const appState = AppState.addEventListener('change', (state) => {
       if (state === 'active') fire();
     });
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
       appState.remove();
       void supabase.removeChannel(channel);
