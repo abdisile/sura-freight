@@ -1,3 +1,4 @@
+import { setApiClient } from '@freight/shared/api';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
@@ -37,3 +38,6 @@ export function getSupabase(): SupabaseClient {
   }
   return client;
 }
+
+// The shared data functions (packages/shared/src/api) use this app's signed-in client.
+setApiClient(getSupabase);
