@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import i18n from './i18n';
 import { getSupabase, supabaseConfigured } from './supabase';
+import { stopTracking } from './tracking';
 
 export type Profile = {
   id: string;
@@ -97,6 +98,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       signOut: async () => {
         // `local` clears this device even when the phone is offline.
+        // Location sharing never continues after sign-out.
+        await stopTracking().catch(() => {});
         await getSupabase().auth.signOut({ scope: 'local' });
       },
     }),

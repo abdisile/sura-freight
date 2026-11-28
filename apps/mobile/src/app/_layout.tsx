@@ -1,4 +1,6 @@
 import '@/lib/i18n';
+// Registers the background location task before anything else runs (driver journeys).
+import '@/lib/tracking';
 
 // Per-weight imports so only the weights we use are bundled. All fonts ship inside the app.
 import { BricolageGrotesque_600SemiBold } from '@expo-google-fonts/bricolage-grotesque/600SemiBold';
@@ -107,6 +109,7 @@ function RootNavigator({ background }: { background: string }) {
             <Stack.Screen name="driver-vehicle" />
             <Stack.Screen name="driver-documents" />
             <Stack.Screen name="job/[id]" />
+            <Stack.Screen name="assignment/[id]" />
           </Stack.Protected>
           <Stack.Protected guard={signedIn && (role === 'customer' || role === 'driver')}>
             <Stack.Screen name="notifications" />

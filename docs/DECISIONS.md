@@ -358,11 +358,13 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Suggested default:** The driver uploads at least one delivery photo and the recipient's name. An operator confirms. Optionally, a 6-digit code the customer gives the recipient.
 - **Meanwhile:** `config: delivery.confirmed_by = "operator"`, `delivery.require_code = false`.
 
+- **Built (M6) with the suggested default, awaiting approval:** at least one delivery photo and the recipient's name; an operator confirms or sends it back with a reason. Customers do not see the photos. The 6-digit code (`delivery.require_code`) is not built.
 ### D-41 Cancellations and refunds
 - **Source:** Pages 4, 5 and 8.
 - **Suggested default:** Admins only can cancel, with a reason. Refunds are recorded manually in a refund ledger. Tracking stops on cancellation.
 - **Meanwhile:** The `cancelled` state is **not built** until approved. This is the most urgent of the "after approval" states, since tracking must stop on it.
 
+- **Still not built (M6).** Until it is, tracking stops at delivery submission only; a booking cannot yet be cancelled. Needed before launch.
 ### D-42 Disputes, failed delivery, damage or loss
 - **Source:** Pages 4, 5 and 8.
 - **Suggested default:** The admin flags a booking as `disputed` (a flag, not a state), which freezes settlement until resolved, with notes.
@@ -378,6 +380,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Suggested default:** Send a position every 60 s while moving, at most every 5 minutes when stationary. Mark positions stale after 10 minutes. Queue positions offline and upload them in order. Keep positions for 90 days after settlement, then delete them (needs Legal confirmation).
 - **Meanwhile:** `config: tracking.interval_s = 60`, `tracking.stale_after_s = 600`, `tracking.retention_days = null` (keep until decided, flagged).
 
+- **Built (M6) with the suggested defaults, awaiting approval:** position every `tracking.interval_s` (60 s) or 30 m, stale after `tracking.stale_after_s` (10 min), offline queue uploaded in order. A nightly job (pg_cron) deletes positions `tracking.retention_days` after settlement; the setting is null, so nothing is deleted until Legal confirms a period.
 ### D-45 Notification channels
 - **Source:** Page 8 "Operations: notifications", page 6.
 - **Suggested default:** In-app notifications (stored in our database) from M4. Push from M7, through Expo Push → FCM/APNs, which are abroad (D-50), with payloads holding no personal data. SMS only after D-50.

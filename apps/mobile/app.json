@@ -43,10 +43,11 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Freight Ethiopia uses your location only when you tap \"Use my location\" to fill in a pickup or delivery place.",
-          "locationAlwaysAndWhenInUsePermission": false,
-          "isIosBackgroundLocationEnabled": false,
-          "isAndroidBackgroundLocationEnabled": false
+          "locationWhenInUsePermission": "Freight Ethiopia uses your location when you tap \"Use my location\", and during a delivery you are driving to share the truck position with the customer.",
+          "locationAlwaysAndWhenInUsePermission": "During a delivery you are driving, Freight Ethiopia shares the truck position with the customer even when the app is in the background. Sharing stops automatically at delivery.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],

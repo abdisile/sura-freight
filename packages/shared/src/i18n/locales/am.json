@@ -459,6 +459,64 @@
         "balance": "ቀሪ"
       },
       "amount": "መጠን"
+    },
+    "delivery": {
+      "title": "ማድረስ",
+      "position": "የተሽከርካሪው አካባቢ",
+      "positionAt": "{{at}} ተልኳል · እስካሁን {{count}} አካባቢዎች",
+      "evidence": "የማድረስ ማስረጃ",
+      "recipient": "የተቀበለው",
+      "reviewHint": "ፎቶዎቹን እና ተቀባዩን ያረጋግጡ፣ ከዚያ ያጽድቁ። መመለስ ጉዞውን እንደገና ይከፍታል እና ሾፌሩ ይነገረዋል።",
+      "reason": "የመመለሻ ምክንያት",
+      "reasonHint": "ምክንያት (ለመመለስ ያስፈልጋል)፣ ለምሳሌ ፎቶው ዕቃውን አያሳይም",
+      "confirm": "ማድረሱን አረጋግጥ",
+      "sendBack": "ወደ ሾፌሩ መልስ",
+      "settleTitle": "የሾፌሩን ቀሪ ይክፈሉ፦ {{amount}}",
+      "settle": "የቀሪ ክፍያ መዝግብ",
+      "settled": "ቀሪ {{amount}} በ{{method}} {{at}} ተከፍሏል",
+      "events": {
+        "collected": "ተጭኗል",
+        "journey_started": "ጉዞ ተጀመረ",
+        "delivery_submitted": "ማድረስ ቀርቧል",
+        "delivery_confirmed": "ማድረስ ተረጋግጧል",
+        "delivery_rejected": "ተመልሷል",
+        "note": "ማስታወሻ"
+      },
+      "done": {
+        "confirmed": "ማድረሱ ተረጋግጧል። ሾፌሩ ተነግሮታል።",
+        "rejected": "ወደ ሾፌሩ ተመልሷል።",
+        "settled": "ቀሪ ተመዝግቧል። ትዕዛዙ ተጠናቋል።"
+      },
+      "errors": {
+        "reason_required": "መጀመሪያ ምክንያት ይጻፉ።",
+        "invalid_transition": "ይህ ትዕዛዝ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ደረጃ ያሳያል።",
+        "already_recorded": "ቀሪው አስቀድሞ ተከፍሏል።",
+        "invalid_method": "ቀሪው እንዴት እንደተከፈለ ይምረጡ።",
+        "date_future": "የክፍያ ጊዜው ወደፊት ሊሆን አይችልም።"
+      }
+    },
+    "activity": {
+      "title": "እንቅስቃሴ",
+      "subtitle": "ማን መቼ ምን እንዳደረገ። እዚህ ያለ ምንም ነገር ሊቀየር ወይም ሊሰረዝ አይችልም።",
+      "area": "ክፍል",
+      "action": "ድርጊት",
+      "from": "ከ",
+      "empty": "ምንም አልተገኘም።",
+      "when": "መቼ",
+      "who": "ማን",
+      "what": "ምን",
+      "more": "ተጨማሪ አሳይ",
+      "entities": {
+        "all": "ሁሉም",
+        "shipments": "ትዕዛዞች",
+        "driver_profiles": "ሾፌሮች",
+        "driver_documents": "ሰነዶች",
+        "payments": "ክፍያዎች",
+        "payouts": "ለሾፌሮች ክፍያዎች",
+        "job_posts": "ስራዎች",
+        "app_settings": "ቅንብሮች",
+        "bids": "ጨረታዎች"
+      }
     }
   },
   "errors": {
@@ -860,7 +918,10 @@
     "bidSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ ተመርጧል።",
     "bidNotSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ በዚህ ጊዜ አልተመረጠም።",
     "quoteUpdated": "{{reference}}፦ ዋጋዎ ተሻሽሏል",
-    "advancePaid": "ለ{{job_code}} ቅድመ ክፍያዎ ተከፍሏል።"
+    "advancePaid": "ለ{{job_code}} ቅድመ ክፍያዎ ተከፍሏል።",
+    "deliveryConfirmed": "የ{{job_code}} ማድረስ ተረጋግጧል።",
+    "deliveryRejected": "የ{{job_code}} ማድረስ ትኩረት ይፈልጋል፦ መተግበሪያውን ይመልከቱ።",
+    "balancePaid": "ለ{{job_code}} ቀሪዎ ተከፍሏል።"
   },
   "money": {
     "yourPrice": "የእርስዎ ዋጋ",
@@ -913,6 +974,76 @@
     "balance": "ቀሪ",
     "balanceAfter": "{{amount}} · ከማድረስ በኋላ",
     "nextCollection": "ትክክለኛ የመጫኛ እና የማድረሻ ዝርዝሮች ከመጫኑ በፊት እዚህ ይታያሉ።",
-    "nextPayment": "ደንበኛው ከከፈለ እና ቅድመ ክፍያዎ ከተላከ በኋላ እናረጋግጥልዎታለን።"
+    "nextPayment": "ደንበኛው ከከፈለ እና ቅድመ ክፍያዎ ከተላከ በኋላ እናረጋግጥልዎታለን።",
+    "openForDetails": "ለዝርዝሮች እና አቅጣጫዎች ይክፈቱ።"
+  },
+  "tracking": {
+    "sharing": "አካባቢዎን እያጋሩ ነው",
+    "notSharing": "አካባቢ አልተጋራም",
+    "backgroundOn": "ማድረሱን እስኪያስገቡ ድረስ ከበስተጀርባ ይቀጥላል።",
+    "keepOpen": "መተግበሪያውን ክፍት ያድርጉ፣ ወይም ማጋራቱ ከበስተጀርባ እንዲቀጥል አካባቢን \"ሁልጊዜ\" ይፍቀዱ።",
+    "expoGo": "የቅድመ እይታ መተግበሪያ፦ አካባቢ የሚጋራው መተግበሪያው ክፍት ሲሆን ብቻ ነው።",
+    "lastSent": "መጨረሻ የተላከው {{time}}",
+    "queued": "{{count}} አካባቢዎች ግንኙነት በመጠበቅ ላይ",
+    "resume": "አካባቢ አጋራ",
+    "permissionDenied": "በማድረስ ጊዜ የተሽከርካሪውን አካባቢ ለማጋራት የአካባቢ ፈቃድ ይስጡ።",
+    "offline": "ግንኙነት የለም፦ አካባቢዎች ተቀምጠው በኋላ ይላካሉ።",
+    "customerTitle": "ዕቃዎ የት ነው",
+    "live": "በቀጥታ",
+    "stale": "የቅርብ አይደለም",
+    "staleBody": "ለተወሰነ ጊዜ አዲስ አካባቢ አልመጣም (ደካማ ምልክት ወይም ስልኩ ጠፍቷል)። ይህ የመጨረሻው የታወቀ አካባቢ ነው።",
+    "justNow": "አሁን",
+    "minutesAgo": "ከ{{count}} ደቂቃ በፊት",
+    "noPositionYet": "ከተሽከርካሪው የመጀመሪያውን አካባቢ በመጠበቅ ላይ።"
+  },
+  "assignment": {
+    "title": "ማድረስ",
+    "steps": {
+      "advance_paid": "ተከፍሏል፣ ቅድመ ክፍያ ተልኳል",
+      "collected": "ተጭኗል",
+      "in_transit": "በጉዞ ላይ",
+      "delivered": "ደርሷል",
+      "settled": "ቀሪ ተከፍሏል"
+    },
+    "statusBody": {
+      "waiting": "የደንበኛውን ክፍያ በመጠበቅ ላይ። ትክክለኛ ዝርዝሮች ክፍያው ከተረጋገጠ በኋላ እዚህ ይታያሉ።",
+      "paid": "ደንበኛው ከፍሏል። ቅድመ ክፍያዎ በመንገድ ላይ ነው።",
+      "advance_paid": "ወደ መጫኛ ቦታው ይሂዱ እና ዕቃዎቹ በተሽከርካሪዎ ላይ ሲሆኑ ያረጋግጡ።",
+      "collected": "ሲነሱ ጉዞውን ይጀምሩ። ከዚያ አካባቢዎ ለደንበኛው ይጋራል።",
+      "in_transit": "በጉዞ ላይ። በማድረሻ ቦታው ፎቶ ያንሱ እና ዕቃውን የተቀበለውን ያስገቡ።",
+      "delivery_review": "ቡድናችን ማድረሱን እስኪያረጋግጥ በመጠበቅ ላይ። የአካባቢ ማጋራት ቆሟል።",
+      "delivered": "ማድረሱ ተረጋግጧል። ቀሪዎ ይከፈላል።",
+      "settled": "ተጠናቋል። ቀሪዎ ተከፍሏል።"
+    },
+    "confirmCollection": "ዕቃው ተጭኗል",
+    "startJourney": "ጉዞ ጀምር",
+    "deliveryTitle": "ማድረስ",
+    "photos": "የማድረስ ፎቶዎች፦ {{count}}",
+    "recipient": "የተቀበለው",
+    "recipientHint": "ዕቃውን የተቀበለው ሰው ስም",
+    "deliveryNote": "ማስታወሻ (አማራጭ)",
+    "submitDelivery": "ማድረስ አስገባ",
+    "noCoords": "ትክክለኛ መጋጠሚያ የለም፦ አቅጣጫውን ይጠቀሙ ወይም ይደውሉልን።",
+    "openMaps": "በካርታ ክፈት",
+    "exactLater": "ትክክለኛው አድራሻ ደንበኛው ከከፈለ በኋላ ይጋራል።",
+    "viewReceipt": "የዕቃ ደረሰኝ {{n}} ይመልከቱ",
+    "contact": "ጥያቄ አለዎት? ያግኙን",
+    "contactSoon": "የመገናኛ ቁጥራችን በቅርቡ እዚህ ይታያል።",
+    "contactNote": "ለእርስዎ እና ለደንበኛው ደህንነት ሁሉም ግንኙነት በቡድናችን በኩል ያልፋል።",
+    "chips": {
+      "paid": "ተከፍሏል",
+      "collected": "ተጭኗል",
+      "in_transit": "በጉዞ ላይ",
+      "delivery_review": "በማረጋገጥ ላይ",
+      "delivered": "ደርሷል",
+      "settled": "ቀሪ ተከፍሏል"
+    },
+    "errors": {
+      "notPaid": "ክፍያው እስኪረጋገጥ እና ቅድመ ክፍያዎ እስኪመዘገብ ይጠብቁ።",
+      "photoRequired": "ቢያንስ አንድ የማድረስ ፎቶ ያክሉ።",
+      "recipientRequired": "ዕቃውን የተቀበለውን ያስገቡ።",
+      "moved": "ይህ ማድረስ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ደረጃ ያሳያል።",
+      "notAllowed": "ይህ የእርስዎ ማድረስ አይደለም።"
+    }
   }
 }

@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M5 — Finance (you asked to continue building on 2026-11-28; hands-on tests of M3–M5 still open)
-- **Current task:** M5 done in code; waiting for your hands-on test and approval before M6 (delivery and tracking)
+- **Current milestone:** M6 — Delivery (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
+- **Current task:** M6 done in code; 6.11 (tracking on a real Android and iPhone with a development build) needs you. Next: M7 (website customer/driver screens, push notifications)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,15 @@
 ---
 
 ## Log
+
+### 2026-11-28 — Milestone 6 (delivery and live tracking)
+- Migrations `20261128140000_delivery.sql` (+ `141000` settlement check): release condition (D-39), `driver_assignment_details`, `issue_shipment_file_access` (logged links to goods receipts), `journey_events`, `location_updates` (inserts only while collected/in transit; RLS), `shipment_latest_location` with `is_stale`, nightly retention job (pg_cron; off until D-44 is decided), `delivery_evidence` (+ bucket rules), `driver_confirm_collection` (needs verified payment and recorded advance), `driver_start_journey`, `driver_submit_delivery` (photo + recipient), `confirm_delivery` (operator; send back with a reason), `admin_record_settlement` (once, idempotent, only after delivery is confirmed).
+- Driver app: job screen from Deliveries with steps, exact places and directions once paid, "Open in maps" (the phone's own maps app), goods receipt viewer, business contact (never the customer's); Goods collected → Start journey (shares location) → delivery photos + recipient → submit (sharing stops). Tracking module: background with a development build, while open in Expo Go; offline queue in order; stops on delivery and on sign-out.
+- Customer app: "Where your goods are" with the latest real position, time, Live / Not recent, open in maps; updates live.
+- Staff website: Delivery card (live truck position, journey events, delivery photos and recipient, Confirm / Send back, record balance), Activity page (audit log with filters, amounts in birr).
+- `apps/mobile/eas.json` and README steps for a development build (needed for background tracking, task 6.11).
+- Lifecycle API test (13): one booking submitted → settled through all transitions, with AT2–AT5 checks. Live check with three browsers: collection, journey with position, delivery, confirmation and settlement all appeared on the other screens without reloading.
+- Tests: 159 unit/API, 95 database checks.
 
 ### 2026-11-28 — Milestone 5 (finance)
 - Migrations `20261128120000_finance.sql` (+ fixes `121000` quote expiry null setting, `122000` transaction reference matching, `123000` live signal for drivers): `booking_finance` (generated customer total and driver balance, fee ≥ 0, 0 ≤ advance ≤ driver price; staff only), `quotes` (total only), `payment_accounts` (FAKE placeholders, D-29), `payment_proofs`, `payments`, `payouts` (one advance and one balance per assignment, idempotency keys).

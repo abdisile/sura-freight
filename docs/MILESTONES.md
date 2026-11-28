@@ -188,16 +188,16 @@ Fake payment account placeholders are fine for dev. No real bank details in the 
 **Goal:** assignment details released, collection, goods documents, live tracking, delivery confirmation, final settlement, activity history.
 
 ### Tasks
-- [ ] 6.1 `[CODE]` `driver_assignment_details` RPC (exact locations, directions, signed goods-receipt URLs only after the release condition, D-39; never customer contact). Tests.
-- [ ] 6.2 `[CODE]` Driver: assignment detail + goods-document viewer + business contact.
-- [ ] 6.3 `[CODE]` RPCs + journey events: `driver_confirm_collection` (requires `advance_paid`), `driver_start_journey`. Driver buttons.
-- [ ] 6.4 `[CODE]` Migration: `location_updates` + insert/select RLS tied to status, `shipment_latest_location` RPC with `is_stale`, retention purge job (pg_cron, D-44). Tests.
-- [ ] 6.5 `[CODE]` Driver background tracking: EAS **development build** (not Expo Go), expo-location + TaskManager, permission prompts, offline queue with ordered upload, automatic stop on delivery or cancellation.
-- [ ] 6.6 `[CODE]` Customer tracking view: latest position, timestamp, stale badge, Realtime updates. Map display per D-17; until then, coordinates + "open in maps" link. Never simulated positions.
-- [ ] 6.7 `[CODE]` Delivery evidence upload + `driver_submit_delivery` + admin delivery review + `confirm_delivery` (per D-40).
-- [ ] 6.8 `[CODE]` `admin_record_settlement` (only after `delivered`, idempotent, unique) + admin payouts ledger screen + driver view of payouts.
-- [ ] 6.9 `[CODE]` Admin web: activity history (audit log viewer with filters).
-- [ ] 6.10 `[CODE]` End-to-end lifecycle API test (all 16 transitions, three roles). Portability check.
+- [x] 6.1 `[CODE]` `driver_assignment_details` RPC (exact locations, directions, signed goods-receipt URLs only after the release condition, D-39; never customer contact). Tests.
+- [x] 6.2 `[CODE]` Driver: assignment detail + goods-document viewer + business contact.
+- [x] 6.3 `[CODE]` RPCs + journey events: `driver_confirm_collection` (requires `advance_paid`), `driver_start_journey`. Driver buttons.
+- [x] 6.4 `[CODE]` Migration: `location_updates` + insert/select RLS tied to status, `shipment_latest_location` RPC with `is_stale`, retention purge job (pg_cron, D-44). Tests.
+- [x] 6.5 `[CODE]` Driver background tracking: EAS **development build** (not Expo Go), expo-location + TaskManager, permission prompts, offline queue with ordered upload, automatic stop on delivery or cancellation.
+- [x] 6.6 `[CODE]` Customer tracking view: latest position, timestamp, stale badge, Realtime updates. Map display per D-17; until then, coordinates + "open in maps" link. Never simulated positions.
+- [x] 6.7 `[CODE]` Delivery evidence upload + `driver_submit_delivery` + admin delivery review + `confirm_delivery` (per D-40).
+- [x] 6.8 `[CODE]` `admin_record_settlement` (only after `delivered`, idempotent, unique) + admin payouts ledger screen + driver view of payouts.
+- [x] 6.9 `[CODE]` Admin web: activity history (audit log viewer with filters).
+- [x] 6.10 `[CODE]` End-to-end lifecycle API test (all 16 transitions, three roles). Portability check.
 - [ ] 6.11 `[YOU]` Test tracking on one real Android and one real iPhone (dev build). Report battery and accuracy.
 
 ### Done when

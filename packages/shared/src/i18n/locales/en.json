@@ -459,6 +459,64 @@
         "balance": "Balance"
       },
       "amount": "Amount"
+    },
+    "delivery": {
+      "title": "Delivery",
+      "position": "Truck position",
+      "positionAt": "Sent {{at}} · {{count}} positions so far",
+      "evidence": "Delivery proof",
+      "recipient": "Received by",
+      "reviewHint": "Check the photos and the recipient, then confirm. Sending it back reopens the journey and the driver is notified.",
+      "reason": "Reason for sending back",
+      "reasonHint": "Reason (needed to send back), e.g. photo does not show the goods",
+      "confirm": "Confirm delivery",
+      "sendBack": "Send back to driver",
+      "settleTitle": "Pay the driver’s balance: {{amount}}",
+      "settle": "Record balance payment",
+      "settled": "Balance {{amount}} paid by {{method}} on {{at}}",
+      "events": {
+        "collected": "Collected",
+        "journey_started": "Journey started",
+        "delivery_submitted": "Delivery submitted",
+        "delivery_confirmed": "Delivery confirmed",
+        "delivery_rejected": "Sent back",
+        "note": "Note"
+      },
+      "done": {
+        "confirmed": "Delivery confirmed. The driver has been notified.",
+        "rejected": "Sent back to the driver.",
+        "settled": "Balance recorded. The booking is settled."
+      },
+      "errors": {
+        "reason_required": "Write a reason first.",
+        "invalid_transition": "This booking has moved on. The page shows its current step.",
+        "already_recorded": "The balance was already paid.",
+        "invalid_method": "Choose how the balance was paid.",
+        "date_future": "The payment time cannot be in the future."
+      }
+    },
+    "activity": {
+      "title": "Activity",
+      "subtitle": "Who did what and when. Nothing here can be changed or deleted.",
+      "area": "Area",
+      "action": "Action",
+      "from": "From",
+      "empty": "Nothing found.",
+      "when": "When",
+      "who": "Who",
+      "what": "What",
+      "more": "Show more",
+      "entities": {
+        "all": "Everything",
+        "shipments": "Bookings",
+        "driver_profiles": "Drivers",
+        "driver_documents": "Documents",
+        "payments": "Payments",
+        "payouts": "Payouts",
+        "job_posts": "Jobs",
+        "app_settings": "Settings",
+        "bids": "Bids"
+      }
     }
   },
   "errors": {
@@ -860,7 +918,10 @@
     "bidSelected": "Your bid on {{job_code}} was selected.",
     "bidNotSelected": "Your bid on {{job_code}} was not selected this time.",
     "quoteUpdated": "{{reference}}: your price was updated",
-    "advancePaid": "Your advance for {{job_code}} has been paid."
+    "advancePaid": "Your advance for {{job_code}} has been paid.",
+    "deliveryConfirmed": "Delivery for {{job_code}} confirmed.",
+    "deliveryRejected": "Delivery for {{job_code}} needs attention: check the app.",
+    "balancePaid": "Your balance for {{job_code}} has been paid."
   },
   "money": {
     "yourPrice": "Your price",
@@ -913,6 +974,76 @@
     "balance": "Balance",
     "balanceAfter": "{{amount}} · after delivery",
     "nextCollection": "Exact pickup and delivery details will appear here before collection.",
-    "nextPayment": "We will confirm once the customer has paid and your advance is sent."
+    "nextPayment": "We will confirm once the customer has paid and your advance is sent.",
+    "openForDetails": "Open for details and directions."
+  },
+  "tracking": {
+    "sharing": "Sharing your location",
+    "notSharing": "Location not shared",
+    "backgroundOn": "Continues in the background until you submit the delivery.",
+    "keepOpen": "Keep the app open, or allow location \"Always\" so sharing continues in the background.",
+    "expoGo": "Preview app: location is shared only while the app is open.",
+    "lastSent": "Last sent {{time}}",
+    "queued": "{{count}} positions waiting for a connection",
+    "resume": "Share location",
+    "permissionDenied": "Allow location access to share the truck position during the delivery.",
+    "offline": "No connection: positions are saved and sent later.",
+    "customerTitle": "Where your goods are",
+    "live": "Live",
+    "stale": "Not recent",
+    "staleBody": "No new position for a while (weak signal or the phone is off). This is the last known position.",
+    "justNow": "Just now",
+    "minutesAgo": "{{count}} min ago",
+    "noPositionYet": "Waiting for the first position from the truck."
+  },
+  "assignment": {
+    "title": "Delivery",
+    "steps": {
+      "advance_paid": "Paid and advance sent",
+      "collected": "Collected",
+      "in_transit": "On the way",
+      "delivered": "Delivered",
+      "settled": "Balance paid"
+    },
+    "statusBody": {
+      "waiting": "Waiting for the customer’s payment. Exact details appear here once it is verified.",
+      "paid": "The customer has paid. Your advance is on its way.",
+      "advance_paid": "Go to the pickup place and confirm when the goods are on your truck.",
+      "collected": "Start the journey when you leave. Your position is then shared with the customer.",
+      "in_transit": "On the way. At the delivery place, take photos and enter who received the goods.",
+      "delivery_review": "Waiting for our team to confirm the delivery. Location sharing has stopped.",
+      "delivered": "Delivery confirmed. Your balance will be paid.",
+      "settled": "Done. Your balance has been paid."
+    },
+    "confirmCollection": "Goods collected",
+    "startJourney": "Start journey",
+    "deliveryTitle": "Delivery",
+    "photos": "Delivery photos: {{count}}",
+    "recipient": "Received by",
+    "recipientHint": "Name of the person who received the goods",
+    "deliveryNote": "Note (optional)",
+    "submitDelivery": "Submit delivery",
+    "noCoords": "No exact coordinates: use the directions or call us.",
+    "openMaps": "Open in maps",
+    "exactLater": "The exact address is shared once the customer has paid.",
+    "viewReceipt": "View goods receipt {{n}}",
+    "contact": "Questions? Contact us",
+    "contactSoon": "Our contact number will appear here soon.",
+    "contactNote": "For your safety and the customer’s, all contact goes through our team.",
+    "chips": {
+      "paid": "Paid",
+      "collected": "Collected",
+      "in_transit": "On the way",
+      "delivery_review": "Being checked",
+      "delivered": "Delivered",
+      "settled": "Balance paid"
+    },
+    "errors": {
+      "notPaid": "Wait until the payment is verified and your advance is recorded.",
+      "photoRequired": "Add at least one delivery photo.",
+      "recipientRequired": "Enter who received the goods.",
+      "moved": "This delivery has moved on. The screen shows the current step.",
+      "notAllowed": "This is not your delivery."
+    }
   }
 }

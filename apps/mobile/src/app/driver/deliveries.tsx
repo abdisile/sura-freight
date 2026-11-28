@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { formatSantim } from '@freight/shared';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { formatDay } from '@/components/booking-status';
@@ -88,13 +88,19 @@ export default function DriverDeliveriesScreen() {
           renderItem={({ item }) => {
             const m = item.money;
             const advancePaid = !!m?.advance_paid_at;
+            const step = item.bookingStatus;
+            const strong = advancePaid || step === 'delivered' || step === 'settled';
             return (
-              <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push({ pathname: '/assignment/[id]', params: { id: item.id } })}
+                style={({ pressed }) => [styles.card, { backgroundColor: theme.backgroundElement, opacity: pressed ? 0.85 : 1 }]}
+              >
                 <View style={styles.between}>
                   <Text style={[styles.code, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{item.job?.job_code}</Text>
-                  <View style={[styles.chip, { backgroundColor: advancePaid ? Brand.coral : theme.backgroundSelected }]}>
-                    <Text style={[styles.chipText, { color: advancePaid ? Brand.navy : theme.text, fontFamily: type.bodyMedium }]}>
-                      {t(advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment')}
+                  <View style={[styles.chip, { backgroundColor: strong ? Brand.coral : theme.backgroundSelected }]}>
+                    <Text style={[styles.chipText, { color: strong ? Brand.navy : theme.text, fontFamily: type.bodyMedium }]}>
+                      {step && step !== 'advance_paid' && step !== 'paid' && advancePaid ? t(`assignment.chips.${step}`) : t(advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment')}
                     </Text>
                   </View>
                 </View>
@@ -125,9 +131,9 @@ export default function DriverDeliveriesScreen() {
                   </View>
                 )}
                 <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>
-                  {t(advancePaid ? 'deliveries.nextCollection' : 'deliveries.nextPayment')}
+                  {t(advancePaid ? 'deliveries.openForDetails' : 'deliveries.nextPayment')}
                 </Text>
-              </View>
+              </Pressable>
             );
           }}
         />

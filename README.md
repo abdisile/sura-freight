@@ -35,6 +35,27 @@ node scripts/create-admin.mjs --email you@example.com --name "Your Name"
 
 It prints a one-time password. Open http://localhost:3000/en/admin, sign in, and connect an authenticator app (Google or Microsoft Authenticator) when asked. Every later sign-in asks for the 6-digit code.
 
+## Live tracking on a real phone (development build)
+
+Expo Go can share the truck position only while the app is open. Background sharing (the driver's
+phone in a pocket, screen off) needs a **development build** of the app (MILESTONES 6.5, 6.11):
+
+1. Create a free Expo account, then from `apps/mobile`: `npx eas login`.
+2. Add the development launcher (only now: once it is installed, `npx expo start` opens the
+   development build instead of Expo Go; use `npx expo start --go` to keep using Expo Go):
+   `npx expo install expo-dev-client`
+3. Give EAS the two public values (never the service role key):
+   `npx eas env:create --environment development --name EXPO_PUBLIC_SUPABASE_URL --value <SUPABASE_URL> --visibility plaintext`
+   `npx eas env:create --environment development --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <SUPABASE_ANON_KEY> --visibility plaintext`
+   (and `EXPO_PUBLIC_SITE_URL` the same way).
+4. Build: `npx eas build --profile development --platform android` (iPhone needs an Apple
+   Developer account or a registered device: `--platform ios`).
+5. Install the build from the link EAS prints, run `npx expo start` on this computer and open it.
+
+When a driver starts a journey, Android shows a notification while the position is shared and iPhone
+shows the blue location indicator. Sharing stops by itself when the delivery is submitted; the
+database also refuses positions outside an active journey.
+
 ## Checks
 
 - `npm run typecheck`: TypeScript in all packages

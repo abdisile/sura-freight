@@ -6,6 +6,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { AuthLayout } from '@/components/auth-layout';
 import { BookingMoney } from '@/components/booking-money';
+import { BookingTracking } from '@/components/booking-tracking';
 import { BookingStatusChip, formatDay, formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
@@ -79,6 +80,8 @@ export default function BookingDetailScreen() {
               ))}
             </View>
           </View>
+
+          <BookingTracking shipmentId={booking.id} status={booking.status} lastLocationAt={booking.last_location_at} />
 
           <BookingMoney shipmentId={booking.id} status={booking.status} reference={booking.reference} />
 

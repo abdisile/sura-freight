@@ -11,6 +11,7 @@ import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
 
+import { DeliveryStep } from './DeliveryStep';
 import { MoneyStep } from './MoneyStep';
 
 type Shipment = Record<string, string | number | boolean | null> & {
@@ -392,6 +393,11 @@ export function ShipmentReview() {
                                 <span className="block text-xs text-muted">{t('admin.shipments.yearsDriving', { n: b.driver.years })}</span>
                               )}
                               {b.note && <span className="mt-1 block text-xs">“{b.note}”</span>}
+                              {b.status !== 'submitted' && (
+                                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${b.status === 'selected' ? 'bg-coral text-navy' : 'bg-white/10 text-muted'}`}>
+                                  {t(`admin.shipments.bidStatuses.${b.status}`)}
+                                </span>
+                              )}
                             </td>
                             <td className="px-3 py-2 font-semibold tabular-nums">{formatSantim(b.price_santim)}</td>
                             <td className="px-3 py-2">
@@ -430,11 +436,7 @@ export function ShipmentReview() {
                                     {t('admin.shipments.select')}
                                   </button>
                                 )
-                              ) : (
-                                <span className={`whitespace-nowrap text-xs font-semibold ${b.status === 'selected' ? 'text-coral' : 'text-muted'}`}>
-                                  {t(`admin.shipments.bidStatuses.${b.status}`)}
-                                </span>
-                              )}
+                              ) : null}
                             </td>
                           </tr>
                         ))}
@@ -460,6 +462,12 @@ export function ShipmentReview() {
           {!['submitted', 'under_review', 'bidding_open'].includes(s.status) && (
             <Card title={t('admin.money.title')}>
               <MoneyStep shipmentId={id} status={s.status} reference={s.reference} driverPrice={data.assignment?.agreed_driver_price_santim ?? null} />
+            </Card>
+          )}
+
+          {['collected', 'in_transit', 'delivery_review', 'delivered', 'settled'].includes(s.status) && (
+            <Card title={t('admin.delivery.title')}>
+              <DeliveryStep shipmentId={id} status={s.status} recipient={(s.delivery_recipient as string) ?? null} />
             </Card>
           )}
 

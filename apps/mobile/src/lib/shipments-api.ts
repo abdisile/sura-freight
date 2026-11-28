@@ -74,6 +74,7 @@ export type BookingDetail = BookingSummary & {
   delivery_region: string;
   delivery_directions: string | null;
   coords_missing: boolean;
+  last_location_at: string | null;
   timeline: { status: BookingStatus; at: string }[];
   photos: number;
   receipts: number;
@@ -85,7 +86,7 @@ export async function loadBooking(id: string): Promise<BookingDetail> {
     supabase
       .from('shipments')
       .select(
-        'id, reference, status, pickup_city, delivery_city, preferred_collection_date, preferred_window, created_at, goods_description, cargo_category, weight_kg, length_cm, width_cm, height_cm, quantity, handling_notes, pickup_region, pickup_directions, delivery_region, delivery_directions, coords_missing',
+        'id, reference, status, pickup_city, delivery_city, preferred_collection_date, preferred_window, created_at, goods_description, cargo_category, weight_kg, length_cm, width_cm, height_cm, quantity, handling_notes, pickup_region, pickup_directions, delivery_region, delivery_directions, coords_missing, last_location_at',
       )
       .eq('id', id)
       .single(),

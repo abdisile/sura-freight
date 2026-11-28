@@ -255,6 +255,13 @@ Drivers get exact details only through RPC `driver_assignment_details(assignment
 - Tables with columns some readers must not see (e.g. payment verification notes, M5) must not rely on the change payload: keep the signal-only pattern or exclude them from the publication.
 - Drivers cannot read booking_finance or shipments, so changes there are relayed by **touching the driver's own assignment row** (`assignments.updated_at`, triggers on booking_finance and on shipment status). The app then re-reads the driver's own amounts via `driver_assignment_money()`.
 
+### 3.10 Delivery as built (M6)
+- Release (D-39): `app.details_released()` compares the booking status with `release.driver_details_after` using the enum's lifecycle order. `driver_assignment_details()` returns area-level data always and exact places, directions, handling notes and goods receipts only after release; never customer contact (the business contact from `support.contact` instead).
+- Goods receipts for the driver come through `document-url` (`fileId`) → `issue_shipment_file_access()`, which logs every access like driver documents.
+- Customers hear about new positions through `shipments.last_location_at` (updated by a trigger), then read `shipment_latest_location()`; they never read `location_updates` directly (no driver identity).
+- The app shares positions only in `in_transit` (database accepts `collected` and `in_transit`); queued offline and uploaded in order; background via a development build (expo-task-manager), foreground in Expo Go.
+- Delivery photos: bucket `delivery-evidence`, path `{assignment_id}/{uuid}`, upload only while in transit, recorded by `upload-finalise`.
+
 ### 3.9 Finance as built (M5)
 - `payments` has **no customer policy**: customers read their own payments through `customer_payments(shipment_id)`, which leaves out flags and the staff note. A customer-visible `rejection_reason` is separate from the internal `verification_note`.
 - Payment proofs: bucket `payment-proofs`, path `{shipment_id}/{uuid}.{ext}`, uploaded while the booking is `awaiting_payment`, recorded in `payment_proofs` by `upload-finalise` (byte-level type check). A payment must reference an unused proof.

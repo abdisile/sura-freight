@@ -459,6 +459,64 @@
         "balance": "Hambaa"
       },
       "amount": "Hanga"
+    },
+    "delivery": {
+      "title": "Geessuu",
+      "position": "Bakka konkolaataa",
+      "positionAt": "{{at}} ergame · hanga ammaatti bakka {{count}}",
+      "evidence": "Ragaa geessuu",
+      "recipient": "Kan fudhate",
+      "reviewHint": "Suuraa fi nama fudhate ilaaliitii mirkaneessi. Deebisuun imala irra deebi’ee bana, konkolaachisaaf ni beeksifama.",
+      "reason": "Sababa deebisuu",
+      "reasonHint": "Sababa (deebisuuf barbaachisa), fkn suuraan meeshaa hin agarsiisu",
+      "confirm": "Geessuu mirkaneessi",
+      "sendBack": "Konkolaachisaatti deebisi",
+      "settleTitle": "Hambaa konkolaachisaa kaffali: {{amount}}",
+      "settle": "Kaffaltii hambaa galmeessi",
+      "settled": "Hambaan {{amount}} {{method}}n {{at}} kaffalame",
+      "events": {
+        "collected": "Fudhatame",
+        "journey_started": "Imalli jalqabe",
+        "delivery_submitted": "Geessuun ergame",
+        "delivery_confirmed": "Geessuun mirkanaa’e",
+        "delivery_rejected": "Deebi’e",
+        "note": "Yaada"
+      },
+      "done": {
+        "confirmed": "Geessuun mirkanaa’eera. Konkolaachisaaf beeksifameera.",
+        "rejected": "Konkolaachisaatti deebi’eera.",
+        "settled": "Hambaan galmaa’eera. Ajajni xumurameera."
+      },
+      "errors": {
+        "reason_required": "Dura sababa barreessi.",
+        "invalid_transition": "Ajajni kun tarkaanfateera. Fuulli tarkaanfii ammaa agarsiisa.",
+        "already_recorded": "Hambaan duraan kaffalameera.",
+        "invalid_method": "Hambaan akkamitti akka kaffalame filadhu.",
+        "date_future": "Yeroon kaffaltii gara fuulduraa ta’uu hin danda’u."
+      }
+    },
+    "activity": {
+      "title": "Sochii",
+      "subtitle": "Eenyu yoom maal akka hojjete. Asitti homtuu jijjiiramuu ykn haqamuu hin danda’u.",
+      "area": "Kutaa",
+      "action": "Gocha",
+      "from": "Irraa",
+      "empty": "Homtuu hin argamne.",
+      "when": "Yoom",
+      "who": "Eenyu",
+      "what": "Maal",
+      "more": "Dabalata agarsiisi",
+      "entities": {
+        "all": "Hunda",
+        "shipments": "Ajajawwan",
+        "driver_profiles": "Konkolaachiftoota",
+        "driver_documents": "Sanadoota",
+        "payments": "Kaffaltii",
+        "payouts": "Kaffaltii konkolaachiftootaa",
+        "job_posts": "Hojiiwwan",
+        "app_settings": "Qindaa’ina",
+        "bids": "Dorgommii"
+      }
     }
   },
   "errors": {
@@ -860,7 +918,10 @@
     "bidSelected": "Dorgommiin kee {{job_code}} irratti filatameera.",
     "bidNotSelected": "Dorgommiin kee {{job_code}} irratti yeroo kana hin filatamne.",
     "quoteUpdated": "{{reference}}: gatiin kee haaromfameera",
-    "advancePaid": "Kaffaltiin duraa kee {{job_code}}f kaffalameera."
+    "advancePaid": "Kaffaltiin duraa kee {{job_code}}f kaffalameera.",
+    "deliveryConfirmed": "Geessuun {{job_code}} mirkanaa’eera.",
+    "deliveryRejected": "Geessuun {{job_code}} xiyyeeffannaa barbaada: appii ilaali.",
+    "balancePaid": "Hambaan kee {{job_code}}f kaffalameera."
   },
   "money": {
     "yourPrice": "Gatii kee",
@@ -913,6 +974,76 @@
     "balance": "Hambaa",
     "balanceAfter": "{{amount}} · erga geessee booda",
     "nextCollection": "Odeeffannoon sirrii fudhannaa fi geessuu osoo hin fudhatin dura asitti mul’ata.",
-    "nextPayment": "Erga maamilli kaffalee kaffaltiin duraa kee ergamee booda siif ni mirkaneessina."
+    "nextPayment": "Erga maamilli kaffalee kaffaltiin duraa kee ergamee booda siif ni mirkaneessina.",
+    "openForDetails": "Odeeffannoo fi kallattiif bani."
+  },
+  "tracking": {
+    "sharing": "Bakka kee qooddachaa jirta",
+    "notSharing": "Bakki hin qoodamne",
+    "backgroundOn": "Hanga geessuu ergitutti duubaan itti fufa.",
+    "keepOpen": "Appii banaa dhiisi, ykn bakkaa \"Yeroo hunda\" hayyami akka qooddannaan duubaan itti fufuuf.",
+    "expoGo": "Appii agarsiisaa: bakki yeroo appiin banaa ta’e qofa qoodama.",
+    "lastSent": "Kan dhumaa {{time}} ergame",
+    "queued": "Bakki {{count}} quunnamtii eeggachaa jira",
+    "resume": "Bakka qoodi",
+    "permissionDenied": "Yeroo geessuu bakka konkolaataa qooddachuuf hayyama bakkaa kenni.",
+    "offline": "Quunnamtiin hin jiru: bakki ni kuufama booda ni ergama.",
+    "customerTitle": "Meeshaan kee eessa jira",
+    "live": "Kallattiin",
+    "stale": "Haaraa miti",
+    "staleBody": "Yeroo dheeraaf bakki haaraan hin dhufne (sigiinaalli laafaa ykn bilbilli dhaamee). Kun bakka dhumaa beekamuu dha.",
+    "justNow": "Amma",
+    "minutesAgo": "Daqiiqaa {{count}} dura",
+    "noPositionYet": "Bakka jalqabaa konkolaataa irraa eeggachaa jira."
+  },
+  "assignment": {
+    "title": "Geessuu",
+    "steps": {
+      "advance_paid": "Kaffalame fi kaffaltiin duraa ergame",
+      "collected": "Fudhatame",
+      "in_transit": "Karaa irra",
+      "delivered": "Geeffame",
+      "settled": "Hambaan kaffalame"
+    },
+    "statusBody": {
+      "waiting": "Kaffaltii maamilaa eeggachaa. Odeeffannoon sirrii erga mirkanaa’ee booda asitti mul’ata.",
+      "paid": "Maamilli kaffaleera. Kaffaltiin duraa kee karaa irra jira.",
+      "advance_paid": "Bakka fudhannaa deemiitii yeroo meeshaan konkolaataa kee irra jiraatu mirkaneessi.",
+      "collected": "Yeroo ka’ittu imala jalqabi. Achiis bakki kee maamilaaf qoodama.",
+      "in_transit": "Karaa irra. Bakka geessuutti suuraa kaasiitii nama meeshaa fudhate galchi.",
+      "delivery_review": "Gareen keenya geessuu akka mirkaneessu eeggachaa. Qooddannaan bakkaa dhaabbateera.",
+      "delivered": "Geessuun mirkanaa’eera. Hambaan kee ni kaffalama.",
+      "settled": "Xumurame. Hambaan kee kaffalameera."
+    },
+    "confirmCollection": "Meeshaan fudhatameera",
+    "startJourney": "Imala jalqabi",
+    "deliveryTitle": "Geessuu",
+    "photos": "Suuraa geessuu: {{count}}",
+    "recipient": "Kan fudhate",
+    "recipientHint": "Maqaa nama meeshaa fudhatee",
+    "deliveryNote": "Yaada (filannoo)",
+    "submitDelivery": "Geessuu ergi",
+    "noCoords": "Koordineetiin sirrii hin jiru: kallattii fayyadami ykn nu bilbili.",
+    "openMaps": "Kaartaa keessatti bani",
+    "exactLater": "Teessoon sirrii erga maamilli kaffalee booda qoodama.",
+    "viewReceipt": "Nagahee meeshaa {{n}} ilaali",
+    "contact": "Gaaffii qabdaa? Nu quunnami",
+    "contactSoon": "Lakkoofsi quunnamtii keenyaa dhiyootti asitti mul’ata.",
+    "contactNote": "Nageenya keetii fi maamilaaf quunnamtiin hundi garee keenya keessa darba.",
+    "chips": {
+      "paid": "Kaffalame",
+      "collected": "Fudhatame",
+      "in_transit": "Karaa irra",
+      "delivery_review": "Mirkanaa’aa jira",
+      "delivered": "Geeffame",
+      "settled": "Hambaan kaffalame"
+    },
+    "errors": {
+      "notPaid": "Hanga kaffaltiin mirkanaa’ee kaffaltiin duraa kee galmaa’utti eegi.",
+      "photoRequired": "Yoo xiqqaate suuraa geessuu tokko dabali.",
+      "recipientRequired": "Nama meeshaa fudhate galchi.",
+      "moved": "Geessuun kun tarkaanfateera. Fuulli tarkaanfii ammaa agarsiisa.",
+      "notAllowed": "Kun geessuu kee miti."
+    }
   }
 }

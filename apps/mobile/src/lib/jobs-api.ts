@@ -107,6 +107,8 @@ export type MyAssignment = {
   created_at: string;
   job: Pick<Job, 'job_code' | 'pickup_city' | 'delivery_city' | 'collection_date' | 'collection_window'> | null;
   money: { agreed_driver_price_santim: number; advance_santim: number | null; balance_santim: number | null; advance_paid_at: string | null; balance_paid_at: string | null } | null;
+  /** Booking step as the driver may know it (from driver_assignment_details). */
+  bookingStatus: string | null;
 };
 
 /** The driver's own assignments with their own amounts only (never the fee or the customer total). */
@@ -118,7 +120,77 @@ export async function loadMyAssignments(): Promise<MyAssignment[]> {
     .order('created_at', { ascending: false })
     .limit(50);
   if (error) throw error;
-  const rows = (data ?? []) as unknown as Omit<MyAssignment, 'money'>[];
-  const money = await Promise.all(rows.map((a) => supabase.rpc('driver_assignment_money', { p_assignment_id: a.id })));
-  return rows.map((a, i) => ({ ...a, money: (money[i].data?.[0] as MyAssignment['money']) ?? null }));
+  const rows = (data ?? []) as unknown as Omit<MyAssignment, 'money' | 'bookingStatus'>[];
+  const [money, details] = await Promise.all([
+    Promise.all(rows.map((a) => supabase.rpc('driver_assignment_money', { p_assignment_id: a.id }))),
+    Promise.all(rows.map((a) => supabase.rpc('driver_assignment_details', { p_assignment_id: a.id }))),
+  ]);
+  return rows.map((a, i) => ({
+    ...a,
+    money: (money[i].data?.[0] as MyAssignment['money']) ?? null,
+    bookingStatus: (details[i].data as { status?: string } | null)?.status ?? null,
+  }));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Delivery (M6). Exact places, directions and receipts arrive only after the customer has paid
+// (D-39); never the customer's name or phone.
+// ---------------------------------------------------------------------------------------------
+
+type Place = { region: string; city: string; lat?: number | null; lng?: number | null; maps_url?: string | null; directions?: string | null };
+export type AssignmentDetails = {
+  assignment_id: string;
+  shipment_id: string;
+  job_code: string;
+  status: string;
+  assignment_status: string;
+  released: boolean;
+  goods_summary: string;
+  cargo_category: string;
+  weight_kg: number;
+  quantity: number;
+  collection_date: string;
+  collection_window: PreferredWindow;
+  handling_notes: string | null;
+  pickup: Place;
+  delivery: Place;
+  receipts: { id: string; mime_type: string }[];
+  support: { phone?: string | null; hours?: string | null; placeholder?: boolean };
+};
+
+export async function loadAssignment(id: string): Promise<{ details: AssignmentDetails; money: MyAssignment['money']; photos: number }> {
+  const supabase = getSupabase();
+  const [details, money, photos] = await Promise.all([
+    supabase.rpc('driver_assignment_details', { p_assignment_id: id }),
+    supabase.rpc('driver_assignment_money', { p_assignment_id: id }),
+    supabase.from('delivery_evidence').select('id', { count: 'exact', head: true }).eq('assignment_id', id),
+  ]);
+  const error = details.error ?? money.error ?? photos.error;
+  if (error) throw error;
+  return { details: details.data as AssignmentDetails, money: (money.data?.[0] as MyAssignment['money']) ?? null, photos: photos.count ?? 0 };
+}
+
+/** Driver journey actions. Returns null, or an i18n error key. */
+export async function journeyAction(
+  action: 'driver_confirm_collection' | 'driver_start_journey' | 'driver_submit_delivery',
+  assignmentId: string,
+  extra: Record<string, unknown> = {},
+): Promise<string | null> {
+  const { error } = await getSupabase().rpc(action, { p_assignment_id: assignmentId, ...extra });
+  if (!error) return null;
+  const known: Record<string, string> = {
+    not_paid: 'assignment.errors.notPaid',
+    photo_required: 'assignment.errors.photoRequired',
+    recipient_required: 'assignment.errors.recipientRequired',
+    invalid_transition: 'assignment.errors.moved',
+  };
+  return known[error.hint ?? ''] ?? (error.code === '42501' ? 'assignment.errors.notAllowed' : 'errors.network');
+}
+
+/** A short-lived, logged link to a goods receipt (document-url). */
+export async function receiptLink(fileId: string): Promise<string | null> {
+  const supabase = getSupabase();
+  const { data, error } = await supabase.functions.invoke<{ path: string }>('document-url', { body: { fileId, purpose: 'collection' } });
+  if (error || !data?.path) return null;
+  return `${(process.env.EXPO_PUBLIC_SUPABASE_URL ?? '').replace(/\/+$/, '')}${data.path}`;
 }
