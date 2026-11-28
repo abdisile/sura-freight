@@ -22,17 +22,8 @@ export function BookingStatusChip({ status }: { status: BookingStatus }) {
   );
 }
 
-const locale = (lang: string) => (lang === 'am' ? 'am-ET' : lang === 'om' ? 'om-ET' : 'en-GB');
-
-/** "16 Nov 2026" for a YYYY-MM-DD date, in the app language. */
-export function formatDay(iso: string, lang: string): string {
-  return new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
-/** "16 Nov 2026, 14:05" for a timestamp, in the app language. */
-export function formatMoment(iso: string, lang: string): string {
-  return new Date(iso).toLocaleString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-}
+// Dates and times: one shared implementation for the app and the website (D-47, Ethiopian time).
+export { formatDay, formatMoment } from '@freight/shared';
 
 const styles = StyleSheet.create({
   chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },

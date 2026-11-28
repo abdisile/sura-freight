@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M7 — Languages and apps (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
-- **Current task:** M7: website customer/driver screens, translation export and Docker image done. Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
+- **Current task:** M7: website customer/driver screens, translation export, Docker image, text audit and date formatting done; next 7.6 (poor connectivity). Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,12 @@
 ---
 
 ## Log
+
+### 2026-11-28 — M7 tasks 7.1 and 7.4 (text audit, dates, Ethiopic font)
+- **7.1** `scripts/check-hardcoded-text.mjs` (part of `npm test`) finds words typed straight into screens instead of translation keys; one found and translated (activity filter hint). Every error code the database sends back that a person can trigger now has a message; two were missing (payment account no longer available, staff note too long; the note box now stops at 2,000 characters). Errors the screen doesn't explain itself now say "Something went wrong" when the server answered, and "No connection" only when the request never arrived (shared `fallbackErrorKey`).
+- **7.4** One shared date formatter for the website and the app (D-47): times in Ethiopian time (Africa/Addis_Ababa) on any device, calendar dates never shift a day, Gregorian calendar, Western digits, translated month names. All staff pages and the app's date fields use it.
+- **Ethiopic font:** the text audit also fails if an app screen shows text without the Ethiopic-capable font. Website check in a browser: every Amharic element on the public pages renders in Noto Ethiopic at phone and desktop width.
+- Tests: 165 unit/API (new: date formatting, error messages), 95 database checks, i18n 847 keys.
 
 ### 2026-11-28 — Milestone 7: website for customers and drivers, translations export, Docker image
 - **7.5a Website customer and driver areas** (brief page 2, D-58): sign-in (email or phone), sign-up (role from the landing page), forgot/reset password; customer bookings, booking page (status and timeline, price and Accept, payment instructions and form with proof, live position), new request; driver registration (status, details, vehicle, documents), job board, job page with bid form, My bids, Deliveries and job page (collection, delivery photos and recipient; the journey itself starts in the phone app, which shares the position). Notifications page and bell. Same responsive layout at phone and desktop widths; colours follow the device theme.

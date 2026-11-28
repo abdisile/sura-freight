@@ -1,12 +1,13 @@
 'use client';
 
-import { formatSantim } from '@freight/shared';
+import { fallbackErrorKey, formatSantim } from '@freight/shared';
 import { useCallback, useEffect, useState } from 'react';
 
 import { useNow } from '@/lib/clock';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatMoment } from '@/lib/format';
 
 type Event = { type: string; note: string | null; at: string };
 type Photo = { id: string; url?: string };
@@ -89,8 +90,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
 
   if (!data) return <p className="text-sm text-muted">…</p>;
   const supabase = createClient();
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
-  const moment = (iso: string) => new Date(iso).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const moment = (iso: string) => formatMoment(iso, lang);
   const stale = data.latest ? now - new Date(data.latest.recorded_at).getTime() > data.staleAfter * 1000 : false;
   const balancePayout = data.payouts.find((p) => p.kind === 'balance');
 
@@ -103,7 +103,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
       const known = ['reason_required', 'invalid_transition', 'already_recorded', 'invalid_method', 'date_future'];
       setMessage({
         tone: 'error',
-        text: error.code === '42501' ? t('admin.review.errors.notAllowed') : known.includes(error.hint ?? '') ? t(`admin.delivery.errors.${error.hint}`) : t('errors.network'),
+        text: error.code === '42501' ? t('admin.review.errors.notAllowed') : known.includes(error.hint ?? '') ? t(`admin.delivery.errors.${error.hint}`) : t(fallbackErrorKey(error)),
       });
       return;
     }

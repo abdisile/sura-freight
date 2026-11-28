@@ -1,6 +1,6 @@
 'use client';
 
-import { formatSantim, publishJobSchema, timeLeft } from '@freight/shared';
+import { fallbackErrorKey, formatSantim, publishJobSchema, timeLeft } from '@freight/shared';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
@@ -13,6 +13,7 @@ import { createClient } from '@/lib/supabase/client';
 
 import { DeliveryStep } from './DeliveryStep';
 import { MoneyStep } from './MoneyStep';
+import { formatDay, formatMoment } from '@/lib/format';
 
 type Shipment = Record<string, string | number | boolean | null> & {
   id: string;
@@ -162,15 +163,13 @@ export function ShipmentReview() {
       : null,
     reload,
   );
+  const day = (iso: string) => formatDay(String(iso), lang);
+  const moment = (iso: string) => formatMoment(iso, lang);
 
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
-  const day = (iso: string) => new Date(`${String(iso).slice(0, 10)}T12:00:00`).toLocaleDateString(locale, { dateStyle: 'medium' });
-  const moment = (iso: string) => new Date(iso).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
-
-  function explain(error: { code?: string; hint?: string }) {
+  function explain(error: { code?: string; hint?: string; message?: string }) {
     if (error.code === '42501') return t('admin.review.errors.notAllowed');
-    const known = ['invalid_transition', 'summary_required', 'deadline_past', 'receipt_required', 'bid_not_available', 'job_not_open', 'driver_not_eligible', 'vehicle_not_eligible'];
-    return known.includes(error.hint ?? '') ? t(`admin.shipments.errors.${error.hint}`) : t('errors.network');
+    const known = ['invalid_transition', 'summary_required', 'deadline_past', 'receipt_required', 'bid_not_available', 'job_not_open', 'driver_not_eligible', 'vehicle_not_eligible', 'too_long'];
+    return known.includes(error.hint ?? '') ? t(`admin.shipments.errors.${error.hint}`) : t(fallbackErrorKey(error));
   }
 
   async function run(action: string, call: () => PromiseLike<{ error: { code?: string; hint?: string } | null }>, done: string) {
@@ -475,6 +474,7 @@ export function ShipmentReview() {
             <p className="mb-2 text-xs text-muted">{t('admin.shipments.noteHint')}</p>
             <textarea
               rows={3}
+              maxLength={2000}
               value={noteValue}
               onChange={(e) => setNote(e.target.value)}
               className="w-full rounded-xl border border-white/15 bg-transparent p-3 text-sm"

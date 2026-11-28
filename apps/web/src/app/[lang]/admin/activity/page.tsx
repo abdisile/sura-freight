@@ -9,6 +9,7 @@ import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatMoment } from '@/lib/format';
 
 const PAGE = 50;
 const ENTITIES = ['all', 'shipments', 'driver_profiles', 'driver_documents', 'payments', 'payouts', 'job_posts', 'app_settings'] as const;
@@ -71,8 +72,6 @@ export default function AdminActivityPage() {
       active = false;
     };
   }, [ready, filters, pages, version]);
-
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
   const link = (r: Row) =>
     r.entity === 'shipments' && r.entity_id
       ? `/${lang}/admin/shipments/${r.entity_id}`
@@ -115,7 +114,7 @@ export default function AdminActivityPage() {
               setPages(1);
               setFilters({ ...filters, action: e.target.value });
             }}
-            placeholder="payment"
+            placeholder={t('admin.activity.actionHint')}
             className="rounded-xl border border-white/15 bg-transparent p-2.5 text-sm placeholder:text-muted"
           />
         </label>
@@ -152,7 +151,7 @@ export default function AdminActivityPage() {
                 const href = link(r);
                 return (
                   <tr key={r.id} className="border-t border-white/10 align-top">
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">{new Date(r.at).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-muted">{formatMoment(r.at, lang)}</td>
                     <td className="px-4 py-3">
                       {r.actor}
                       {r.actor_role && <span className="block text-xs text-muted">{t(`role.${r.actor_role}`, { defaultValue: r.actor_role })}</span>}

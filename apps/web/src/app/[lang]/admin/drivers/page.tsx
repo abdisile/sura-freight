@@ -8,6 +8,7 @@ import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatDay } from '@/lib/format';
 
 const FILTERS = ['pending', 'changes_requested', 'approved', 'suspended', 'rejected', 'draft'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -76,7 +77,7 @@ export default function AdminDriversPage() {
     };
   }, [session.status, filter, t, version]);
 
-  const formatDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : `${lang}-ET`, { dateStyle: 'medium' }) : '—');
+  const formatDate = (iso: string | null) => (iso ? formatDay(iso, lang) : '—');
 
   return (
     <AdminShell active="drivers" title={t('admin.drivers.title')} subtitle={t('admin.drivers.subtitle')} path="/drivers">

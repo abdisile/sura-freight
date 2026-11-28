@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { formatDay } from '@freight/shared';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -113,13 +114,7 @@ export function DateField({
               },
             ]}
           >
-            {current
-              ? current.toLocaleDateString(i18n.language === 'am' ? 'am-ET' : i18n.language === 'om' ? 'om-ET' : 'en-GB', {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                })
-              : t('driver.details.selectDate')}
+            {current && value ? formatDay(value, i18n.language) : t('driver.details.selectDate')}
           </Text>
         </Pressable>
       )}

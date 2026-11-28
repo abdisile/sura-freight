@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { LANGUAGE_NAMES, isLanguage } from '@freight/shared';
+import { LANGUAGE_NAMES, fallbackErrorKey, isLanguage } from '@freight/shared';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -11,6 +11,7 @@ import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
 import { SUPABASE_URL } from '@/lib/supabase/env';
+import { formatDay } from '@/lib/format';
 
 type Status = 'draft' | 'pending' | 'changes_requested' | 'approved' | 'suspended' | 'rejected';
 type DocStatus = 'pending_scan' | 'pending_review' | 'approved' | 'rejected';
@@ -108,10 +109,9 @@ export function DriverReview() {
     fetchReview(id).then(apply, () => setLoadFailed(true));
   }, [session.status, id, apply]);
 
-  const formatDate = (iso: string | null) =>
-    iso ? new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString(lang === 'en' ? 'en-GB' : `${lang}-ET`, { dateStyle: 'medium' }) : '—';
+  const formatDate = (iso: string | null) => (iso ? formatDay(iso, lang) : '—');
 
-  function explain(error: { code?: string; hint?: string; details?: string }) {
+  function explain(error: { code?: string; hint?: string; details?: string; message?: string }) {
     if (error.code === '42501') return t('admin.review.errors.notAllowed');
     if (error.hint === 'note_required') return t('admin.review.errors.noteRequired');
     if (error.hint === 'invalid_transition') return t('admin.review.errors.invalidTransition');
@@ -123,7 +123,7 @@ export function DriverReview() {
         .map((item) => (item.startsWith('check_') ? t(`admin.checklist.${item.slice(6)}`) : t(`driver.documents.types.${item.slice(4)}`)));
       return t('admin.review.errors.notReady', { items: items.join(', ') });
     }
-    return t('errors.network');
+    return t(fallbackErrorKey(error));
   }
 
   async function openDocument(doc: DriverDoc) {

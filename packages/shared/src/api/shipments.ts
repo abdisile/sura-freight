@@ -1,5 +1,6 @@
 // Shared data access for the website and the apps (moved from apps/mobile/src/lib). Every query
 // runs as the signed-in user, so Row Level Security decides what comes back.
+import { fallbackErrorKey } from '../errors';
 import type { BookingStatus, PreferredWindow } from '../shipments';
 
 import { db } from './client';
@@ -37,7 +38,7 @@ export async function submitShipment(payload: Record<string, unknown>): Promise<
     case 'entitlement_required':
       return { errorKey: 'request.errors.entitlement' };
   }
-  return { errorKey: error?.code === '23514' || error?.code === '22P02' ? 'errors.unknown' : 'errors.network' };
+  return { errorKey: fallbackErrorKey(error) };
 }
 
 export type BookingSummary = {
@@ -145,7 +146,7 @@ export async function acceptQuote(quoteId: string): Promise<string | null> {
   if (!error) return null;
   if (error.hint === 'quote_expired') return 'money.errors.quoteExpired';
   if (error.hint === 'quote_not_open') return 'money.errors.quoteNotOpen';
-  return 'errors.network';
+  return fallbackErrorKey(error);
 }
 
 /** Submits the payment details after the proof is uploaded. Returns null, or an i18n error key. */
@@ -165,6 +166,8 @@ export async function submitPayment(shipmentId: string, p: {
     txn_required: 'money.errors.txnRequired',
     date_future: 'money.errors.dateFuture',
     invalid_transition: 'money.errors.notAwaiting',
+    no_quote: 'money.errors.notAwaiting',
+    invalid_account: 'money.errors.accountUnavailable',
   };
-  return known[error.hint ?? ''] ?? 'errors.network';
+  return known[error.hint ?? ''] ?? fallbackErrorKey(error);
 }

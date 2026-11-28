@@ -9,6 +9,7 @@ import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatDay } from '@/lib/format';
 
 const FILTERS = ['submitted', 'under_review', 'bidding_open', 'driver_selected', 'all'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -86,9 +87,7 @@ export function ShipmentQueue() {
       active = false;
     };
   }, [ready, filter, version]);
-
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
-  const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(locale, { dateStyle: 'medium' });
+  const day = (iso: string) => formatDay(iso, lang);
 
   return (
     <AdminShell active="shipments" title={t('admin.shipments.title')} subtitle={t('admin.shipments.subtitle')} path="/shipments">

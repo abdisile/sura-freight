@@ -9,6 +9,7 @@ import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatMoment } from '@/lib/format';
 
 type Row = {
   id: string;
@@ -58,8 +59,6 @@ export default function AdminPayoutsPage() {
       active = false;
     };
   }, [ready, version]);
-
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
   const total = (rows ?? []).reduce((sum, r) => sum + r.amount_santim, 0);
 
   return (
@@ -85,7 +84,7 @@ export default function AdminPayoutsPage() {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.id} className="border-t border-white/10">
-                    <td className="px-4 py-3">{new Date(r.paid_at).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })}</td>
+                    <td className="px-4 py-3">{formatMoment(r.paid_at, lang)}</td>
                     <td className="px-4 py-3 font-semibold tabular-nums">
                       <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="underline-offset-2 hover:underline">
                         {r.shipment?.reference}

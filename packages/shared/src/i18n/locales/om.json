@@ -343,7 +343,8 @@
         "bid_not_available": "Dorgommiin kun amma filatamuu hin danda’u.",
         "job_not_open": "Hojiin kun amma banaa miti.",
         "driver_not_eligible": "Konkolaachisaan kun amma raggaasifamaa miti (fkn sanadni yeroon isaa darbe).",
-        "vehicle_not_eligible": "Konkolaataan kun amma hojii kanaaf hin mijatu."
+        "vehicle_not_eligible": "Konkolaataan kun amma hojii kanaaf hin mijatu.",
+        "too_long": "Yaadni kun baay'ee dheeraadha (yoo baay'ate qubee 2,000)."
       },
       "statuses": {
         "submitted": "Haaraa",
@@ -517,7 +518,8 @@
         "job_posts": "Hojiiwwan",
         "app_settings": "Qindaa’ina",
         "bids": "Dorgommii"
-      }
+      },
+      "actionHint": "fkn kaffaltii"
     }
   },
   "errors": {
@@ -960,7 +962,8 @@
       "proofRequired": "Suuraa ykn PDF nagahee kee dabali.",
       "txnRequired": "Lakkoofsa daddabarsaa galchi.",
       "dateFuture": "Guyyaan kaffaltii gara fuulduraa ta’uu hin danda’u.",
-      "notAwaiting": "Ajajni kun kaffaltii hin eeggatu."
+      "notAwaiting": "Ajajni kun kaffaltii hin eeggatu.",
+      "accountUnavailable": "Herregni kaffaltii kun amma hin jiru. Fuula haaromsii kan biraa filadhu."
     }
   },
   "deliveries": {

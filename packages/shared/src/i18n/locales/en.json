@@ -343,7 +343,8 @@
         "bid_not_available": "This bid can no longer be selected.",
         "job_not_open": "This job is no longer open.",
         "driver_not_eligible": "This driver is no longer approved (for example, a document expired).",
-        "vehicle_not_eligible": "This vehicle no longer fits the job."
+        "vehicle_not_eligible": "This vehicle no longer fits the job.",
+        "too_long": "This note is too long (2,000 characters at most)."
       },
       "statuses": {
         "submitted": "New",
@@ -517,7 +518,8 @@
         "job_posts": "Jobs",
         "app_settings": "Settings",
         "bids": "Bids"
-      }
+      },
+      "actionHint": "e.g. payment"
     }
   },
   "errors": {
@@ -960,7 +962,8 @@
       "proofRequired": "Add a photo or PDF of your receipt.",
       "txnRequired": "Enter the transaction reference.",
       "dateFuture": "The payment date cannot be in the future.",
-      "notAwaiting": "This booking is not waiting for payment."
+      "notAwaiting": "This booking is not waiting for payment.",
+      "accountUnavailable": "This payment account is no longer available. Reload the page and choose another one."
     }
   },
   "deliveries": {

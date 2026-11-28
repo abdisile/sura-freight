@@ -343,7 +343,8 @@
         "bid_not_available": "ይህ ጨረታ ከአሁን በኋላ ሊመረጥ አይችልም።",
         "job_not_open": "ይህ ስራ ከአሁን በኋላ ክፍት አይደለም።",
         "driver_not_eligible": "ይህ ሾፌር ከአሁን በኋላ የጸደቀ አይደለም (ለምሳሌ ሰነድ ጊዜው አልፏል)።",
-        "vehicle_not_eligible": "ይህ ተሽከርካሪ ከአሁን በኋላ ለስራው ተስማሚ አይደለም።"
+        "vehicle_not_eligible": "ይህ ተሽከርካሪ ከአሁን በኋላ ለስራው ተስማሚ አይደለም።",
+        "too_long": "ይህ ማስታወሻ በጣም ረጅም ነው (ቢበዛ 2,000 ፊደላት)።"
       },
       "statuses": {
         "submitted": "አዲስ",
@@ -517,7 +518,8 @@
         "job_posts": "ስራዎች",
         "app_settings": "ቅንብሮች",
         "bids": "ጨረታዎች"
-      }
+      },
+      "actionHint": "ለምሳሌ ክፍያ"
     }
   },
   "errors": {
@@ -960,7 +962,8 @@
       "proofRequired": "የደረሰኝዎን ፎቶ ወይም PDF ያክሉ።",
       "txnRequired": "የግብይት ማጣቀሻውን ያስገቡ።",
       "dateFuture": "የክፍያ ቀን ወደፊት ሊሆን አይችልም።",
-      "notAwaiting": "ይህ ትዕዛዝ ክፍያ እየጠበቀ አይደለም።"
+      "notAwaiting": "ይህ ትዕዛዝ ክፍያ እየጠበቀ አይደለም።",
+      "accountUnavailable": "ይህ የክፍያ ሂሳብ ከአሁን በኋላ አይገኝም። ገጹን አድሱና ሌላ ይምረጡ።"
     }
   },
   "deliveries": {

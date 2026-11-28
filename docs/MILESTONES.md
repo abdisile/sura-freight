@@ -219,10 +219,10 @@ D-39, D-40, D-41 (tracking stop on cancellation), D-42, D-43, D-44, D-17 (map di
 **Goal:** complete translations, a polished responsive website, and Android and iPhone builds on the shared backend.
 
 ### Tasks
-- [ ] 7.1 `[CODE]` String audit: no hard-coded text, all keys in en. Server error codes mapped to i18n keys.
+- [x] 7.1 `[CODE]` String audit: no hard-coded text, all keys in en. Server error codes mapped to i18n keys.
 - [x] 7.2 `[CODE]` Machine-draft Afaan Oromo and Amharic, marked `needsReview`. Export a CSV for reviewers.
 - [ ] 7.3 `[OWNER]` Fluent reviewers correct the CSV (D-48). `[CODE]` imports it and clears the markers.
-- [ ] 7.4 `[CODE]` Date, number and calendar formatting per D-47. Ethiopic font check on every screen.
+- [x] 7.4 `[CODE]` Date, number and calendar formatting per D-47. Ethiopic font check on every screen.
 - [ ] 7.5 `[CODE]` Responsive pass on the Next.js website: customer and driver flows at phone, tablet and desktop widths. Admin desktop layout.
 - [x] 7.5a `[CODE]` Customer and driver website screens required by page 2 of the brief, reusing the shared API helpers and validation from the app (moved here by D-58).
 - [ ] 7.6 `[CODE]` Poor-connectivity pass: offline banner, retry queue for actions, resumable uploads, session restore after app kill. Tests.

@@ -1,11 +1,12 @@
 'use client';
 
-import { formatSantim, parseBirrToSantim } from '@freight/shared';
+import { fallbackErrorKey, formatSantim, parseBirrToSantim } from '@freight/shared';
 import { useCallback, useEffect, useState } from 'react';
 
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatDay, formatMoment } from '@/lib/format';
 
 type Finance = { driver_price_santim: number; business_fee_santim: number; customer_total_santim: number; advance_santim: number; driver_balance_santim: number };
 type Quote = { id: string; total_santim: number; status: string; sent_at: string; expires_at: string | null };
@@ -107,15 +108,14 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
   if (!data) return <p className="text-sm text-muted" aria-busy="true">…</p>;
 
   const supabase = createClient();
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
-  const moment = (iso: string) => new Date(iso).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
+  const moment = (iso: string) => formatMoment(iso, lang);
   const openQuote = data.quotes.find((q) => q.status === 'sent' || q.status === 'accepted');
   const pending = data.payments.find((p) => p.status === 'submitted');
   const advancePayout = data.payouts.find((p) => p.kind === 'advance');
 
-  function explain(error: { code?: string; hint?: string }) {
+  function explain(error: { code?: string; hint?: string; message?: string }) {
     if (error.code === '42501') return t('admin.review.errors.notAllowed');
-    return error.hint && t(`admin.money.errors.${error.hint}`) !== `admin.money.errors.${error.hint}` ? t(`admin.money.errors.${error.hint}`) : t('errors.network');
+    return error.hint && t(`admin.money.errors.${error.hint}`) !== `admin.money.errors.${error.hint}` ? t(`admin.money.errors.${error.hint}`) : t(fallbackErrorKey(error));
   }
   async function run(action: string, call: () => PromiseLike<{ error: { code?: string; hint?: string } | null; data?: unknown }>, done: string) {
     setBusy(action);
@@ -207,7 +207,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
             <Line label={t('admin.money.txnRef')} value={pending.transaction_ref} />
             <Line label={t('admin.money.claimed')} value={formatSantim(pending.amount_claimed_santim)} />
             <Line label={t('admin.money.quoted')} value={openQuote ? formatSantim(openQuote.total_santim) : '—'} />
-            <Line label={t('admin.money.paidOn')} value={new Date(`${pending.paid_on}T12:00:00`).toLocaleDateString(locale, { dateStyle: 'medium' })} />
+            <Line label={t('admin.money.paidOn')} value={formatDay(pending.paid_on, lang)} />
           </div>
           {pending.flags.length > 0 && (
             <div className="flex flex-wrap gap-2">

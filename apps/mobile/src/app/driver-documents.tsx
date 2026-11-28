@@ -32,6 +32,7 @@ import {
   type UploadHandle,
   type UploadState,
 } from '@/lib/upload';
+import { formatDay } from '@/components/booking-status';
 
 const tomorrow = () => {
   const d = new Date();
@@ -190,9 +191,7 @@ function DocumentCard({
   const statusKey = !doc ? 'none' : expired ? 'expired' : doc.status;
   const good = doc && !expired && doc.status === 'approved';
   const bad = !doc ? required : expired || doc.status === 'rejected';
-  const locale = i18n.language === 'am' ? 'am-ET' : i18n.language === 'om' ? 'om-ET' : 'en-GB';
-  const formatDate = (iso: string) =>
-    new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+  const formatDate = (iso: string) => formatDay(iso, i18n.language);
   // A usable document keeps its upload form folded away behind "Replace".
   const [replacingId, setReplacingId] = useState<string | null>(null);
   const showForm = !doc || bad || replacingId === doc.id || upload?.phase === 'failed';

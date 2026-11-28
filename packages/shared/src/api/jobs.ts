@@ -1,5 +1,6 @@
 // Shared data access for the website and the apps (moved from apps/mobile/src/lib). Every query
 // runs as the signed-in user, so Row Level Security decides what comes back.
+import { fallbackErrorKey } from '../errors';
 import type { BidStatus, JobStatus } from '../jobs';
 import type { PreferredWindow } from '../shipments';
 
@@ -79,8 +80,7 @@ export async function placeBid(values: { jobId: string; vehicleId: string; price
   if (!error) return null;
   if (error.code === '23505') return 'jobs.errors.alreadyBid';
   if (error.code === '42501') return 'jobs.errors.cannotBid';
-  if (error.code === '23514') return 'errors.unknown';
-  return 'errors.network';
+  return fallbackErrorKey(error);
 }
 
 export type BidWithJob = MyBid & { job: Pick<Job, 'job_code' | 'pickup_city' | 'delivery_city' | 'collection_date' | 'collection_window' | 'status'> | null };
@@ -187,7 +187,7 @@ export async function journeyAction(
     recipient_required: 'assignment.errors.recipientRequired',
     invalid_transition: 'assignment.errors.moved',
   };
-  return known[error.hint ?? ''] ?? (error.code === '42501' ? 'assignment.errors.notAllowed' : 'errors.network');
+  return known[error.hint ?? ''] ?? (error.code === '42501' ? 'assignment.errors.notAllowed' : fallbackErrorKey(error));
 }
 
 /** Path of a short-lived, logged link to a goods receipt (document-url); apps add their Supabase URL. */

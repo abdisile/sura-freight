@@ -1,5 +1,6 @@
 // Shared data access for the website and the apps (moved from apps/mobile/src/lib). Every query
 // runs as the signed-in user, so Row Level Security decides what comes back.
+import { fallbackErrorKey } from '../errors';
 import type { DriverApprovalStatus } from '../drivers';
 import type { DriverDocumentType } from '../uploads';
 import { DRIVER_DOCUMENT_TYPES } from '../uploads';
@@ -125,7 +126,7 @@ export function detailsComplete(p: DriverProfile): boolean {
 /** Saves the driver's details. Returns an i18n error key, or null on success. */
 export async function saveDetails(userId: string, values: Partial<DriverProfile>): Promise<string | null> {
   const { data, error } = await db().from('driver_profiles').update(values).eq('user_id', userId).select('user_id');
-  if (error) return error.code === '23514' ? 'errors.unknown' : 'errors.network';
+  if (error) return fallbackErrorKey(error);
   // No row updated: details are locked (submitted for review).
   return data.length ? null : 'driver.details.locked';
 }
@@ -139,7 +140,7 @@ export async function saveVehicle(userId: string, existingId: string | null, val
   if (error) {
     if (error.code === '23505') return 'errors.plateTaken';
     if (error.code === '23514' || error.code === '42501') return 'driver.details.locked';
-    return 'errors.network';
+    return fallbackErrorKey(error);
   }
   return data.length ? null : 'driver.details.locked';
 }
@@ -150,5 +151,5 @@ export async function submitForReview(): Promise<{ key: string; items?: string[]
   if (!error) return null;
   if (error.hint === 'incomplete') return { key: 'driver.incomplete', items: (error.details ?? '').split(',').filter(Boolean) };
   if (error.hint === 'already_submitted') return { key: 'driver.submitted' };
-  return { key: 'errors.network' };
+  return { key: fallbackErrorKey(error) };
 }

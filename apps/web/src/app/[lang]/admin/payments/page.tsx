@@ -9,6 +9,7 @@ import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
+import { formatMoment } from '@/lib/format';
 
 type Row = {
   id: string;
@@ -56,8 +57,6 @@ export default function AdminPaymentsPage() {
       active = false;
     };
   }, [ready, showAll, version]);
-
-  const locale = lang === 'en' ? 'en-GB' : `${lang}-ET`;
 
   return (
     <AdminShell active="payments" title={t('admin.money.paymentsTitle')} subtitle={t('admin.money.paymentsSubtitle')} path="/payments">
@@ -109,7 +108,7 @@ export default function AdminPaymentsPage() {
                       </span>
                     ))}
                   </td>
-                  <td className="px-4 py-3">{new Date(r.created_at).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })}</td>
+                  <td className="px-4 py-3">{formatMoment(r.created_at, lang)}</td>
                   <td className="px-4 py-3 text-right">
                     <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="rounded-full border border-white/20 px-3 py-1.5 font-semibold hover:bg-white/10">
                       {t('admin.drivers.open')}
