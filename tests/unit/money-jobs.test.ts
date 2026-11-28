@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { fieldErrors } from '../../packages/shared/src/auth/schemas';
 import { bidSchema, publishJobSchema, timeLeft } from '../../packages/shared/src/jobs';
-import { formatSantim, parseBirrToSantim } from '../../packages/shared/src/money';
+import { formatSantim, parseBirrToSantim, paymentSchema } from '../../packages/shared/src/money';
 
 const errs = (result: { error?: Parameters<typeof fieldErrors>[0] }) => fieldErrors(result.error!);
 
@@ -16,6 +16,12 @@ describe('money in integer santim', () => {
     expect(parseBirrToSantim('12.345')).toBeNaN();
     expect(parseBirrToSantim('-5')).toBeNaN();
     expect(parseBirrToSantim('1e5')).toBeNaN();
+  });
+
+  it('adds amounts exactly: "0.1" + "0.2" birr is 30 santim (floats would give 30.000000000000004)', () => {
+    expect((0.1 + 0.2) * 100).not.toBe(30); // 30.000000000000004: why floats are never used
+    expect(parseBirrToSantim('0.1')! + parseBirrToSantim('0.2')!).toBe(30);
+    expect(Number.isInteger(parseBirrToSantim('19.99')!)).toBe(true);
   });
 
   it('formats santim as birr', () => {
@@ -56,5 +62,22 @@ describe('bids and publishing', () => {
     const now = Date.parse('2026-11-28T10:00:00Z');
     expect(timeLeft('2026-11-29T15:30:00Z', now)).toEqual({ days: 1, hours: 5, minutes: 30 });
     expect(timeLeft('2026-11-28T09:00:00Z', now)).toBeNull();
+  });
+});
+
+describe('payment details (D-30)', () => {
+  const schema = paymentSchema('2026-11-28');
+  it('needs a method, a transaction reference, an amount and a date not in the future', () => {
+    expect(schema.parse({ method: 'bank_transfer', accountId: '', transactionRef: ' FT123 ', amount: '11,500', paidOn: '2026-11-28' })).toMatchObject({
+      accountId: null,
+      transactionRef: 'FT123',
+      amount: 1_150_000,
+    });
+    expect(errs(schema.safeParse({ method: '', accountId: '', transactionRef: 'x', amount: '0', paidOn: '2026-11-29' }))).toMatchObject({
+      method: 'errors.chooseOne',
+      transactionRef: 'errors.txnRequired',
+      amount: 'errors.mustBePositive',
+      paidOn: 'errors.dateFuture',
+    });
   });
 });

@@ -290,34 +290,41 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Source:** Page 1 (bank transfer + mobile money confirmed), page 5 ("Providers and account details are not yet chosen").
 - **Suggested default:** Admins manage a `payment_accounts` table (method, provider name, account name, number, instructions per language). Dev uses fake accounts marked `PLACEHOLDER(D-29)`.
 
+- **Built (M5) with placeholders:** `payment_accounts` holds two FAKE accounts ("Example Bank (placeholder)", "Example Mobile Money (placeholder)") with instructions in en/om/am. Staff with `manage_settings` can edit them; real details are added only on the production project.
 ### D-30 Customer payment submission fields (Recommended)
 - **Source:** Page 5: method, transaction number, amount, date, proof.
 - **Suggested default:** Approve all of them, with proof required.
 
+- **Built (M5) as recommended, awaiting approval:** method, account paid to, transaction reference, amount, date paid, and a required proof.
 ### D-31 Fee breakdown shown to customer?
 - **Source:** Page 5 ("Confirm whether fee breakdown is shown").
 - **Suggested default:** Customers see the total only. Drivers see only their agreed driver price.
 - **Meanwhile:** `config: finance.show_fee_breakdown = false`. The customer-facing quote stores the total; the breakdown is in an admin-only table.
 
+- **Built (M5) as suggested:** customers see the total only; drivers their price, advance and balance only.
 ### D-32 Currency rounding and santim
 - **Source:** Page 5 ("Define rounding").
 - **Suggested default:** All amounts are stored as integer **santim** (1 birr = 100 santim). Admin inputs accept at most 2 decimals and are never rounded silently. Totals are pure integer addition, so no rounding is needed. Optional config to force whole-birr amounts.
 - **Meanwhile:** `config: finance.whole_birr_only = false`.
 
+- **Built (M5) as suggested:** integer santim everywhere; `finance.whole_birr_only` is enforced by `admin_send_quote` when switched on.
 ### D-33 Under- and overpayment handling
 - **Source:** Page 5 ("Flag ... under/overpayments").
 - **Suggested default:** The verifier enters the amount actually received. Underpayment flags the payment and keeps the booking in `payment_review`. Overpayment is accepted and flagged for a manual refund decision (D-41).
 
+- **Built (M5) as suggested, awaiting approval:** underpaid stays in review (flagged); overpaid is verified and flagged for a refund decision.
 ### D-34 Quote expiry
 - **Source:** Pages 5 and 8.
 - **Suggested default:** 48 hours, after which the admin re-quotes.
 - **Meanwhile:** `config: quotes.expiry_hours = null` (no expiry) until decided.
 
+- **Built (M5):** `quotes.expiry_hours` is honoured when set; it is null (no expiry) until decided.
 ### D-35 Quote rejection policy
 - **Source:** Page 4 ("Track quote rejection ... after the owner approves").
 - **Suggested default:** A customer may decline with a reason. The booking returns to the admin, who can re-quote, reselect or cancel.
 - **Meanwhile:** No reject button until approved. The customer contacts support (D-46).
 
+- **Built (M5) without a decline button,** as stated; customers contact support.
 ### D-36 Taxes and invoicing
 - **Source:** Page 5.
 - **Suggested default:** Out of scope for the pilot unless Legal says otherwise. The schema has nullable `tax_santim` on finance rows (no logic yet).
@@ -327,6 +334,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Why it matters:** To pay drivers, staff need a destination. Storing it in the system creates a sensitive record.
 - **Suggested default:** At launch, don't store driver bank details. Staff pay using details held in the business's own banking or mobile-money tools, and record method + external reference in the payout ledger. Revisit after Legal review.
 
+- **Built (M5) as suggested:** no driver bank details stored; staff record method (bank transfer, mobile money, cash; "none" for a zero advance) and an optional external reference.
 ### D-38 Who owns the business accounts
 - **Source:** Page 5 ("account ownership").
 - **Suggested default:** Owner decision only. It affects nothing in the code.

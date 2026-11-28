@@ -49,3 +49,19 @@ export const birrAmount = z.string().transform((value, ctx) => {
   }
   return santim;
 });
+
+export const PAYMENT_METHODS = ['bank_transfer', 'mobile_money'] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+
+/** Customer payment details (D-30). `today` is YYYY-MM-DD; the proof is checked separately. */
+export const paymentSchema = (today: string) =>
+  z.object({
+    method: z.enum(PAYMENT_METHODS, 'errors.chooseOne'),
+    accountId: z.string().transform((v) => (v === '' ? null : v)),
+    transactionRef: z.string().trim().min(3, 'errors.txnRequired').max(100, 'errors.tooLong'),
+    amount: birrAmount,
+    paidOn: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, 'errors.required')
+      .refine((d) => d <= today, 'errors.dateFuture'),
+  });

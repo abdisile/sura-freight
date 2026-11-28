@@ -15,8 +15,8 @@ const NAV: { key: string; path?: string }[] = [
   { key: 'drivers', path: '/drivers' },
   { key: 'shipments', path: '/shipments' },
   { key: 'jobs', path: '/shipments?status=bidding_open' },
-  { key: 'payments' },
-  { key: 'payouts' },
+  { key: 'payments', path: '/payments' },
+  { key: 'payouts', path: '/payouts' },
   { key: 'activity' },
   { key: 'settings' },
 ];

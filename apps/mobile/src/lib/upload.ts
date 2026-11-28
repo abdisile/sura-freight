@@ -310,16 +310,18 @@ export async function uploadDriverDocument(params: {
 }
 
 /**
- * Uploads a goods photo or goods receipt for the customer's own request (path <shipment id>/<random>).
+ * Uploads a goods photo, goods receipt or payment proof for the customer's own booking
+ * (path <shipment id>/<random>; each kind has its own private bucket).
  * Throws UploadError at once for a wrong type or size; later problems arrive as a 'failed' state.
  */
 export async function uploadShipmentFile(params: {
   file: PickedFile;
   shipmentId: string;
-  kind: 'goods_photo' | 'goods_receipt';
+  kind: 'goods_photo' | 'goods_receipt' | 'payment_proof';
   onState: (state: UploadState) => void;
 }): Promise<UploadHandle> {
-  const bucket: UploadBucket = params.kind === 'goods_photo' ? 'shipment-photos' : 'goods-receipts';
+  const bucket: UploadBucket =
+    params.kind === 'goods_photo' ? 'shipment-photos' : params.kind === 'payment_proof' ? 'payment-proofs' : 'goods-receipts';
   const problem = checkUploadFile(bucket, params.file);
   if (problem) throw new UploadError(problem);
   const { data } = await getSupabase().auth.getSession();

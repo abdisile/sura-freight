@@ -49,6 +49,8 @@ export default function NotificationsScreen() {
     if (n.params.reference) {
       const id = await bookingIdByReference(n.params.reference);
       if (id) router.push({ pathname: '/booking/[id]', params: { id } });
+    } else if (n.type.startsWith('payout')) {
+      router.navigate('/driver/deliveries');
     } else if (n.params.job_code) {
       router.navigate('/driver/bids');
     }

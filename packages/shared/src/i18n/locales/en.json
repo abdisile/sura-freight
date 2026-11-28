@@ -324,7 +324,7 @@
         "selected": "Selected",
         "not_selected": "Not selected"
       },
-      "assigned": "Assigned to {{name}} for {{price}}. Next: the customer quote (milestone 5).",
+      "assigned": "Assigned to {{name}} for {{price}}.",
       "note": "Internal note",
       "noteHint": "Only staff see this.",
       "saveNote": "Save note",
@@ -363,6 +363,102 @@
       "goods": "Goods",
       "description": "Description",
       "yearsDriving": "{{n}} years driving"
+    },
+    "money": {
+      "title": "Money",
+      "quote": "Quote for the customer",
+      "requote": "Change the quote",
+      "driverPrice": "Driver price (agreed)",
+      "fee": "Business fee (ETB)",
+      "advance": "Driver advance (ETB)",
+      "customerTotal": "Customer pays",
+      "driverBalance": "Driver balance after delivery",
+      "quoteHint": "The customer sees only the total. The driver sees only their price, advance and balance.",
+      "sendQuote": "Send quote",
+      "sendNewQuote": "Send new quote",
+      "quoteLine": "Quote {{total}} · {{status}} · sent {{at}}",
+      "quoteStatuses": {
+        "sent": "waiting for the customer",
+        "accepted": "accepted",
+        "declined": "declined",
+        "expired": "expired",
+        "superseded": "replaced"
+      },
+      "waitingPayment": "Waiting for the customer to pay with reference {{reference}}.",
+      "verifyTitle": "Check the payment",
+      "method": "Method",
+      "methods": {
+        "bank_transfer": "Bank transfer",
+        "mobile_money": "Mobile money",
+        "cash": "Cash",
+        "none": "Nothing to pay (zero advance)"
+      },
+      "txnRef": "Transaction reference",
+      "claimed": "Customer says they paid",
+      "quoted": "Quoted total",
+      "paidOn": "Paid on",
+      "flags": {
+        "duplicate_txn_ref": "Reference used before",
+        "underpaid": "Less than the total",
+        "overpaid": "More than the total"
+      },
+      "proof": "Payment proof",
+      "received": "Amount actually received (ETB)",
+      "internalNote": "Internal note (optional)",
+      "rejectReason": "Reason for the customer (needed to reject)",
+      "rejectReasonHint": "E.g. no transfer with this reference arrived",
+      "verify": "Payment received",
+      "reject": "Reject",
+      "advanceTitle": "Pay the driver’s advance: {{amount}}",
+      "advanceHint": "Pay it with the business’s own banking or mobile money, then record it here. No driver bank details are stored (D-37).",
+      "externalRef": "Transfer reference (optional)",
+      "paidAt": "Paid at",
+      "recordAdvance": "Record advance",
+      "advanceRecorded": "Advance {{amount}} paid by {{method}} on {{at}}",
+      "history": "Earlier payments",
+      "paymentStatuses": {
+        "submitted": "to check",
+        "verified": "verified",
+        "rejected": "rejected"
+      },
+      "done": {
+        "quoted": "Quote sent. The customer has been notified.",
+        "requoted": "New quote sent.",
+        "verified": "Payment verified. The booking is paid.",
+        "underpaid": "Recorded as less than the total. The booking stays in payment review.",
+        "rejected": "Payment rejected. The customer sees your reason.",
+        "advance": "Advance recorded. The driver has been notified."
+      },
+      "errors": {
+        "invalid_amounts": "Enter a fee of 0 or more and an advance between 0 and the driver price.",
+        "invalid_fee": "The fee must be 0 or more.",
+        "invalid_advance": "The advance must be between 0 and the driver price.",
+        "whole_birr_only": "Use whole birr amounts.",
+        "no_assignment": "No driver is assigned.",
+        "invalid_transition": "This booking has moved on. The page shows its current status.",
+        "reason_required": "Write a reason for the customer.",
+        "amount_required": "Enter the amount actually received.",
+        "already_decided": "This payment was already decided.",
+        "key_required": "Please try again.",
+        "invalid_method": "Choose how the advance was paid.",
+        "date_future": "The payment time cannot be in the future.",
+        "already_recorded": "The advance was already recorded."
+      },
+      "paymentsTitle": "Payments",
+      "paymentsSubtitle": "Check customer payments against the bank or mobile money account.",
+      "toVerify": "To verify",
+      "noPayments": "No payments here.",
+      "submitted": "Submitted",
+      "payoutsTitle": "Payouts",
+      "payoutsSubtitle": "Advances (and later balances) paid to drivers.",
+      "noPayouts": "No payouts recorded yet.",
+      "payoutsTotal": "{{count}} payouts, {{total}} in total",
+      "kind": "Kind",
+      "kinds": {
+        "advance": "Advance",
+        "balance": "Balance"
+      },
+      "amount": "Amount"
     }
   },
   "errors": {
@@ -400,7 +496,9 @@
     "coordsInvalid": "Enter latitude and longitude as numbers, e.g. 9.0301 and 38.7406.",
     "dateTooSoon": "Choose a later date.",
     "amountInvalid": "Enter an amount like 18500 or 18,500.50.",
-    "deadlinePast": "Choose a time at least 10 minutes from now."
+    "deadlinePast": "Choose a time at least 10 minutes from now.",
+    "txnRequired": "Enter the transaction reference from your receipt or SMS.",
+    "dateFuture": "This date is in the future."
   },
   "onboarding": {
     "s1Title": "Send goods anywhere in Ethiopia",
@@ -760,6 +858,61 @@
   "notify": {
     "shipmentStatus": "{{reference}}: {{statusLabel}}",
     "bidSelected": "Your bid on {{job_code}} was selected.",
-    "bidNotSelected": "Your bid on {{job_code}} was not selected this time."
+    "bidNotSelected": "Your bid on {{job_code}} was not selected this time.",
+    "quoteUpdated": "{{reference}}: your price was updated",
+    "advancePaid": "Your advance for {{job_code}} has been paid."
+  },
+  "money": {
+    "yourPrice": "Your price",
+    "includes": "Includes transport and our service.",
+    "validUntil": "Valid until {{date}}",
+    "accept": "Accept price",
+    "questions": "Questions about the price? Contact support before accepting.",
+    "checking": "We are checking your payment",
+    "submittedLine": "You sent {{amount}} (ref. {{ref}}) on {{date}}.",
+    "checkingBody": "This usually takes a few hours during working days. You will be notified.",
+    "paid": "Payment confirmed",
+    "paidBody": "Thank you. We received {{amount}}.",
+    "rejected": "We could not confirm your last payment: {{reason}}",
+    "howToPay": "How to pay",
+    "amount": "Amount to pay",
+    "reference": "Your reference",
+    "useReference": "Write this reference in the transfer note so we can find your payment.",
+    "methods": {
+      "bank_transfer": "Bank transfer",
+      "mobile_money": "Mobile money"
+    },
+    "iPaid": "I have paid",
+    "method": "How did you pay?",
+    "paidTo": "Paid to",
+    "txnRef": "Transaction reference",
+    "txnRefHint": "From your bank receipt or confirmation SMS",
+    "amountPaid": "Amount paid (ETB)",
+    "paidOn": "Date paid",
+    "proof": "Proof of payment (photo or PDF of the receipt)",
+    "send": "Send payment details",
+    "notPaidYet": "Sending this does not confirm the payment: our team checks it first.",
+    "errors": {
+      "quoteExpired": "This price has expired. We will send you a new one.",
+      "quoteNotOpen": "This price is no longer open.",
+      "proofRequired": "Add a photo or PDF of your receipt.",
+      "txnRequired": "Enter the transaction reference.",
+      "dateFuture": "The payment date cannot be in the future.",
+      "notAwaiting": "This booking is not waiting for payment."
+    }
+  },
+  "deliveries": {
+    "empty": "Jobs you are selected for appear here.",
+    "readySoon": "Advance paid",
+    "waitingPayment": "Waiting for payment",
+    "agreedPrice": "Your agreed price",
+    "advance": "Advance",
+    "notSetYet": "Not set yet",
+    "paidOn": "{{amount}} · paid {{date}}",
+    "notPaidYet": "{{amount}} · not paid yet",
+    "balance": "Balance",
+    "balanceAfter": "{{amount}} · after delivery",
+    "nextCollection": "Exact pickup and delivery details will appear here before collection.",
+    "nextPayment": "We will confirm once the customer has paid and your advance is sent."
   }
 }

@@ -324,7 +324,7 @@
         "selected": "ተመርጧል",
         "not_selected": "አልተመረጠም"
       },
-      "assigned": "ለ{{name}} በ{{price}} ተሰጥቷል። ቀጣይ፦ የደንበኛ ዋጋ (ደረጃ 5)።",
+      "assigned": "ለ{{name}} በ{{price}} ተሰጥቷል።",
       "note": "የውስጥ ማስታወሻ",
       "noteHint": "ሠራተኞች ብቻ ያዩታል።",
       "saveNote": "ማስታወሻ አስቀምጥ",
@@ -363,6 +363,102 @@
       "goods": "ዕቃ",
       "description": "መግለጫ",
       "yearsDriving": "{{n}} ዓመት የመንዳት ልምድ"
+    },
+    "money": {
+      "title": "ገንዘብ",
+      "quote": "ለደንበኛው ዋጋ",
+      "requote": "ዋጋውን ቀይር",
+      "driverPrice": "የሾፌር ዋጋ (የተስማሙበት)",
+      "fee": "የአገልግሎት ክፍያ (ብር)",
+      "advance": "የሾፌር ቅድመ ክፍያ (ብር)",
+      "customerTotal": "ደንበኛው የሚከፍለው",
+      "driverBalance": "ከማድረስ በኋላ የሾፌር ቀሪ",
+      "quoteHint": "ደንበኛው ጠቅላላውን ብቻ ያያል። ሾፌሩ ዋጋውን፣ ቅድመ ክፍያውን እና ቀሪውን ብቻ ያያል።",
+      "sendQuote": "ዋጋ ላክ",
+      "sendNewQuote": "አዲስ ዋጋ ላክ",
+      "quoteLine": "ዋጋ {{total}} · {{status}} · {{at}} ተልኳል",
+      "quoteStatuses": {
+        "sent": "ደንበኛውን በመጠበቅ ላይ",
+        "accepted": "ተቀባይነት አግኝቷል",
+        "declined": "ውድቅ ሆኗል",
+        "expired": "ጊዜው አልፏል",
+        "superseded": "ተተክቷል"
+      },
+      "waitingPayment": "ደንበኛው በማጣቀሻ {{reference}} እስኪከፍል በመጠበቅ ላይ።",
+      "verifyTitle": "ክፍያውን ያረጋግጡ",
+      "method": "ዘዴ",
+      "methods": {
+        "bank_transfer": "የባንክ ዝውውር",
+        "mobile_money": "የሞባይል ገንዘብ",
+        "cash": "ጥሬ ገንዘብ",
+        "none": "የሚከፈል የለም (ዜሮ ቅድመ ክፍያ)"
+      },
+      "txnRef": "የግብይት ማጣቀሻ",
+      "claimed": "ደንበኛው ከፍያለሁ ያለው",
+      "quoted": "የተጠቀሰው ጠቅላላ",
+      "paidOn": "የተከፈለበት",
+      "flags": {
+        "duplicate_txn_ref": "ማጣቀሻው ከዚህ በፊት ጥቅም ላይ ውሏል",
+        "underpaid": "ከጠቅላላው ያነሰ",
+        "overpaid": "ከጠቅላላው የበለጠ"
+      },
+      "proof": "የክፍያ ማስረጃ",
+      "received": "በትክክል የደረሰው መጠን (ብር)",
+      "internalNote": "የውስጥ ማስታወሻ (አማራጭ)",
+      "rejectReason": "ለደንበኛው ምክንያት (ውድቅ ለማድረግ ያስፈልጋል)",
+      "rejectReasonHint": "ለምሳሌ በዚህ ማጣቀሻ ምንም ዝውውር አልደረሰም",
+      "verify": "ክፍያ ደርሷል",
+      "reject": "ውድቅ አድርግ",
+      "advanceTitle": "የሾፌሩን ቅድመ ክፍያ ይክፈሉ፦ {{amount}}",
+      "advanceHint": "በድርጅቱ የባንክ ወይም የሞባይል ገንዘብ ይክፈሉ፣ ከዚያ እዚህ ይመዝግቡ። የሾፌር የባንክ መረጃ አይቀመጥም (D-37)።",
+      "externalRef": "የዝውውር ማጣቀሻ (አማራጭ)",
+      "paidAt": "የተከፈለበት",
+      "recordAdvance": "ቅድመ ክፍያ መዝግብ",
+      "advanceRecorded": "ቅድመ ክፍያ {{amount}} በ{{method}} {{at}} ተከፍሏል",
+      "history": "የቀድሞ ክፍያዎች",
+      "paymentStatuses": {
+        "submitted": "የሚረጋገጥ",
+        "verified": "ተረጋግጧል",
+        "rejected": "ውድቅ ሆኗል"
+      },
+      "done": {
+        "quoted": "ዋጋ ተልኳል። ደንበኛው ተነግሮታል።",
+        "requoted": "አዲስ ዋጋ ተልኳል።",
+        "verified": "ክፍያ ተረጋግጧል። ትዕዛዙ ተከፍሏል።",
+        "underpaid": "ከጠቅላላው ያነሰ ተብሎ ተመዝግቧል። ትዕዛዙ በክፍያ ግምገማ ላይ ይቆያል።",
+        "rejected": "ክፍያው ውድቅ ሆኗል። ደንበኛው ምክንያትዎን ያያል።",
+        "advance": "ቅድመ ክፍያ ተመዝግቧል። ሾፌሩ ተነግሮታል።"
+      },
+      "errors": {
+        "invalid_amounts": "ከ0 በላይ ወይም እኩል የሆነ ክፍያ እና በ0 እና በሾፌሩ ዋጋ መካከል ቅድመ ክፍያ ያስገቡ።",
+        "invalid_fee": "ክፍያው 0 ወይም ከዚያ በላይ መሆን አለበት።",
+        "invalid_advance": "ቅድመ ክፍያው በ0 እና በሾፌሩ ዋጋ መካከል መሆን አለበት።",
+        "whole_birr_only": "ሙሉ ብር ይጠቀሙ።",
+        "no_assignment": "ሾፌር አልተመደበም።",
+        "invalid_transition": "ይህ ትዕዛዝ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ሁኔታ ያሳያል።",
+        "reason_required": "ለደንበኛው ምክንያት ይጻፉ።",
+        "amount_required": "በትክክል የደረሰውን መጠን ያስገቡ።",
+        "already_decided": "ይህ ክፍያ አስቀድሞ ተወስኗል።",
+        "key_required": "እባክዎ እንደገና ይሞክሩ።",
+        "invalid_method": "ቅድመ ክፍያው እንዴት እንደተከፈለ ይምረጡ።",
+        "date_future": "የክፍያ ጊዜው ወደፊት ሊሆን አይችልም።",
+        "already_recorded": "ቅድመ ክፍያው አስቀድሞ ተመዝግቧል።"
+      },
+      "paymentsTitle": "ክፍያዎች",
+      "paymentsSubtitle": "የደንበኛ ክፍያዎችን ከባንክ ወይም ከሞባይል ገንዘብ ሂሳብ ጋር ያረጋግጡ።",
+      "toVerify": "የሚረጋገጡ",
+      "noPayments": "እዚህ ምንም ክፍያ የለም።",
+      "submitted": "የቀረበው",
+      "payoutsTitle": "ለሾፌሮች ክፍያዎች",
+      "payoutsSubtitle": "ለሾፌሮች የተከፈሉ ቅድመ ክፍያዎች (እና በኋላ ቀሪዎች)።",
+      "noPayouts": "እስካሁን የተመዘገበ ክፍያ የለም።",
+      "payoutsTotal": "{{count}} ክፍያዎች፣ በጠቅላላ {{total}}",
+      "kind": "ዓይነት",
+      "kinds": {
+        "advance": "ቅድመ ክፍያ",
+        "balance": "ቀሪ"
+      },
+      "amount": "መጠን"
     }
   },
   "errors": {
@@ -400,7 +496,9 @@
     "coordsInvalid": "ላቲትዩድ እና ሎንጊትዩድ በቁጥር ያስገቡ፣ ለምሳሌ 9.0301 እና 38.7406።",
     "dateTooSoon": "ቆየት ያለ ቀን ይምረጡ።",
     "amountInvalid": "እንደ 18500 ወይም 18,500.50 ያለ መጠን ያስገቡ።",
-    "deadlinePast": "ቢያንስ ከአሁን 10 ደቂቃ በኋላ ያለ ጊዜ ይምረጡ።"
+    "deadlinePast": "ቢያንስ ከአሁን 10 ደቂቃ በኋላ ያለ ጊዜ ይምረጡ።",
+    "txnRequired": "ከደረሰኝዎ ወይም ከኤስኤምኤስ የግብይት ማጣቀሻውን ያስገቡ።",
+    "dateFuture": "ይህ ቀን ወደፊት ነው።"
   },
   "onboarding": {
     "s1Title": "ዕቃዎን በመላው ኢትዮጵያ ይላኩ",
@@ -760,6 +858,61 @@
   "notify": {
     "shipmentStatus": "{{reference}}፦ {{statusLabel}}",
     "bidSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ ተመርጧል።",
-    "bidNotSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ በዚህ ጊዜ አልተመረጠም።"
+    "bidNotSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ በዚህ ጊዜ አልተመረጠም።",
+    "quoteUpdated": "{{reference}}፦ ዋጋዎ ተሻሽሏል",
+    "advancePaid": "ለ{{job_code}} ቅድመ ክፍያዎ ተከፍሏል።"
+  },
+  "money": {
+    "yourPrice": "የእርስዎ ዋጋ",
+    "includes": "ማጓጓዣን እና አገልግሎታችንን ያካትታል።",
+    "validUntil": "እስከ {{date}} የሚሰራ",
+    "accept": "ዋጋውን ተቀበል",
+    "questions": "ስለ ዋጋው ጥያቄ አለዎት? ከመቀበልዎ በፊት ድጋፍን ያግኙ።",
+    "checking": "ክፍያዎን እያረጋገጥን ነው",
+    "submittedLine": "{{amount}} (ማጣቀሻ {{ref}}) በ{{date}} ልከዋል።",
+    "checkingBody": "ይህ ብዙውን ጊዜ በሥራ ቀናት ጥቂት ሰዓታት ይወስዳል። ይነገርዎታል።",
+    "paid": "ክፍያ ተረጋግጧል",
+    "paidBody": "እናመሰግናለን። {{amount}} ደርሶናል።",
+    "rejected": "የመጨረሻ ክፍያዎን ማረጋገጥ አልቻልንም፦ {{reason}}",
+    "howToPay": "እንዴት እንደሚከፍሉ",
+    "amount": "የሚከፈል መጠን",
+    "reference": "የእርስዎ ማጣቀሻ",
+    "useReference": "ክፍያዎን እንድናገኝ ይህን ማጣቀሻ በዝውውር ማስታወሻው ላይ ይጻፉ።",
+    "methods": {
+      "bank_transfer": "የባንክ ዝውውር",
+      "mobile_money": "የሞባይል ገንዘብ"
+    },
+    "iPaid": "ከፍያለሁ",
+    "method": "እንዴት ከፈሉ?",
+    "paidTo": "የተከፈለው ለ",
+    "txnRef": "የግብይት ማጣቀሻ",
+    "txnRefHint": "ከባንክ ደረሰኝዎ ወይም ከማረጋገጫ ኤስኤምኤስ",
+    "amountPaid": "የተከፈለ መጠን (ብር)",
+    "paidOn": "የተከፈለበት ቀን",
+    "proof": "የክፍያ ማስረጃ (የደረሰኙ ፎቶ ወይም PDF)",
+    "send": "የክፍያ ዝርዝር ላክ",
+    "notPaidYet": "ይህን መላክ ክፍያውን አያረጋግጥም፦ ቡድናችን በመጀመሪያ ያረጋግጠዋል።",
+    "errors": {
+      "quoteExpired": "ይህ ዋጋ ጊዜው አልፏል። አዲስ እንልክልዎታለን።",
+      "quoteNotOpen": "ይህ ዋጋ ከአሁን በኋላ ክፍት አይደለም።",
+      "proofRequired": "የደረሰኝዎን ፎቶ ወይም PDF ያክሉ።",
+      "txnRequired": "የግብይት ማጣቀሻውን ያስገቡ።",
+      "dateFuture": "የክፍያ ቀን ወደፊት ሊሆን አይችልም።",
+      "notAwaiting": "ይህ ትዕዛዝ ክፍያ እየጠበቀ አይደለም።"
+    }
+  },
+  "deliveries": {
+    "empty": "የተመረጡባቸው ስራዎች እዚህ ይታያሉ።",
+    "readySoon": "ቅድመ ክፍያ ተከፍሏል",
+    "waitingPayment": "ክፍያ በመጠበቅ ላይ",
+    "agreedPrice": "የተስማሙበት ዋጋ",
+    "advance": "ቅድመ ክፍያ",
+    "notSetYet": "እስካሁን አልተወሰነም",
+    "paidOn": "{{amount}} · {{date}} ተከፍሏል",
+    "notPaidYet": "{{amount}} · እስካሁን አልተከፈለም",
+    "balance": "ቀሪ",
+    "balanceAfter": "{{amount}} · ከማድረስ በኋላ",
+    "nextCollection": "ትክክለኛ የመጫኛ እና የማድረሻ ዝርዝሮች ከመጫኑ በፊት እዚህ ይታያሉ።",
+    "nextPayment": "ደንበኛው ከከፈለ እና ቅድመ ክፍያዎ ከተላከ በኋላ እናረጋግጥልዎታለን።"
   }
 }

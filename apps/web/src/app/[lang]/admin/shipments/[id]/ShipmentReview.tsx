@@ -11,6 +11,8 @@ import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
 
+import { MoneyStep } from './MoneyStep';
+
 type Shipment = Record<string, string | number | boolean | null> & {
   id: string;
   reference: string;
@@ -429,7 +431,7 @@ export function ShipmentReview() {
                                   </button>
                                 )
                               ) : (
-                                <span className={`text-xs font-semibold ${b.status === 'selected' ? 'text-coral' : 'text-muted'}`}>
+                                <span className={`whitespace-nowrap text-xs font-semibold ${b.status === 'selected' ? 'text-coral' : 'text-muted'}`}>
                                   {t(`admin.shipments.bidStatuses.${b.status}`)}
                                 </span>
                               )}
@@ -454,6 +456,12 @@ export function ShipmentReview() {
               </p>
             )}
           </Card>
+
+          {!['submitted', 'under_review', 'bidding_open'].includes(s.status) && (
+            <Card title={t('admin.money.title')}>
+              <MoneyStep shipmentId={id} status={s.status} reference={s.reference} driverPrice={data.assignment?.agreed_driver_price_santim ?? null} />
+            </Card>
+          )}
 
           <Card title={t('admin.shipments.note')}>
             <p className="mb-2 text-xs text-muted">{t('admin.shipments.noteHint')}</p>

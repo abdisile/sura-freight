@@ -102,3 +102,66 @@ export async function loadBooking(id: string): Promise<BookingDetail> {
     receipts: kinds.filter((k) => k === 'goods_receipt').length,
   };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Money (M5). Customers only ever see the total (D-31).
+// ---------------------------------------------------------------------------------------------
+
+export type Quote = { id: string; total_santim: number; status: 'sent' | 'accepted' | 'declined' | 'expired' | 'superseded'; sent_at: string; expires_at: string | null };
+export type PaymentAccount = { id: string; method: 'bank_transfer' | 'mobile_money'; provider: string; account_name: string; account_number: string; instructions: Record<string, string> };
+export type CustomerPayment = {
+  id: string;
+  method: 'bank_transfer' | 'mobile_money';
+  transaction_ref: string;
+  amount_claimed_santim: number;
+  paid_on: string;
+  status: 'submitted' | 'verified' | 'rejected';
+  rejection_reason: string | null;
+  created_at: string;
+};
+
+export async function loadMoney(shipmentId: string): Promise<{ quote: Quote | null; accounts: PaymentAccount[]; payments: CustomerPayment[] }> {
+  const supabase = getSupabase();
+  const [quotes, accounts, payments] = await Promise.all([
+    supabase.from('quotes').select('id, total_santim, status, sent_at, expires_at').eq('shipment_id', shipmentId).in('status', ['sent', 'accepted']).order('sent_at', { ascending: false }).limit(1),
+    supabase.from('payment_accounts').select('id, method, provider, account_name, account_number, instructions').eq('active', true).order('sort_order'),
+    supabase.rpc('customer_payments', { p_shipment_id: shipmentId }),
+  ]);
+  const error = quotes.error ?? accounts.error ?? payments.error;
+  if (error) throw error;
+  return {
+    quote: ((quotes.data ?? [])[0] as Quote) ?? null,
+    accounts: (accounts.data ?? []) as PaymentAccount[],
+    payments: (payments.data ?? []) as CustomerPayment[],
+  };
+}
+
+/** Returns null, or an i18n error key. */
+export async function acceptQuote(quoteId: string): Promise<string | null> {
+  const { error } = await getSupabase().rpc('customer_accept_quote', { p_quote_id: quoteId });
+  if (!error) return null;
+  if (error.hint === 'quote_expired') return 'money.errors.quoteExpired';
+  if (error.hint === 'quote_not_open') return 'money.errors.quoteNotOpen';
+  return 'errors.network';
+}
+
+/** Submits the payment details after the proof is uploaded. Returns null, or an i18n error key. */
+export async function submitPayment(shipmentId: string, p: {
+  method: string;
+  payment_account_id: string | null;
+  transaction_ref: string;
+  amount_santim: number;
+  paid_on: string;
+  proof_id: string;
+  idempotency_key: string;
+}): Promise<string | null> {
+  const { error } = await getSupabase().rpc('customer_submit_payment', { p_shipment_id: shipmentId, p });
+  if (!error) return null;
+  const known: Record<string, string> = {
+    proof_required: 'money.errors.proofRequired',
+    txn_required: 'money.errors.txnRequired',
+    date_future: 'money.errors.dateFuture',
+    invalid_transition: 'money.errors.notAwaiting',
+  };
+  return known[error.hint ?? ''] ?? 'errors.network';
+}

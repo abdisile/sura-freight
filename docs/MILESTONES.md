@@ -160,14 +160,14 @@ Nothing new, unless D-27 adds staff accounts. Then tell me fake test staff names
 **Goal:** operator quote, manual fee and advance, payment reference, payment verification, and payout records.
 
 ### Tasks
-- [ ] 5.1 `[CODE]` `src/lib/money.ts` (integer santim parsing/formatting, birr display, no floats) + unit tests.
-- [ ] 5.2 `[CODE]` Migration: `booking_finance` (generated total and balance, checks), `quotes`, `payment_accounts` (placeholder data, D-29), `payments`, `payouts` (unique per assignment + kind, idempotency keys) + RLS + pgTAP.
-- [ ] 5.3 `[CODE]` Admin web: quote screen. Enter fee and advance, preview total and balance, send quote (`admin_send_quote`).
-- [ ] 5.4 `[CODE]` Customer: quote view (total only per D-31, expiry per D-34) + accept (`customer_accept_quote`). Decline is behind D-35.
-- [ ] 5.5 `[CODE]` Customer: payment instructions (reference, accounts in their language) + payment submission form (method, transaction ref, amount, date, proof upload).
-- [ ] 5.6 `[CODE]` Admin web: payment verification queue + detail (claimed vs received, proof viewer, duplicate/under/over flags) + `admin_verify_payment` (idempotent).
-- [ ] 5.7 `[CODE]` Admin web: advance recording (`admin_record_advance`) + advance ledger view. Driver: view own agreed price and advance status.
-- [ ] 5.8 `[CODE]` API and pgTAP finance tests. Portability check.
+- [x] 5.1 `[CODE]` `src/lib/money.ts` (integer santim parsing/formatting, birr display, no floats) + unit tests.
+- [x] 5.2 `[CODE]` Migration: `booking_finance` (generated total and balance, checks), `quotes`, `payment_accounts` (placeholder data, D-29), `payments`, `payouts` (unique per assignment + kind, idempotency keys) + RLS + pgTAP.
+- [x] 5.3 `[CODE]` Admin web: quote screen. Enter fee and advance, preview total and balance, send quote (`admin_send_quote`).
+- [x] 5.4 `[CODE]` Customer: quote view (total only per D-31, expiry per D-34) + accept (`customer_accept_quote`). Decline is behind D-35.
+- [x] 5.5 `[CODE]` Customer: payment instructions (reference, accounts in their language) + payment submission form (method, transaction ref, amount, date, proof upload).
+- [x] 5.6 `[CODE]` Admin web: payment verification queue + detail (claimed vs received, proof viewer, duplicate/under/over flags) + `admin_verify_payment` (idempotent).
+- [x] 5.7 `[CODE]` Admin web: advance recording (`admin_record_advance`) + advance ledger view. Driver: view own agreed price and advance status.
+- [x] 5.8 `[CODE]` API and pgTAP finance tests. Portability check.
 
 ### Done when
 - **AT4:** submitting payment proof moves the booking only to `payment_review` and never to `paid`. A customer cannot call `admin_verify_payment` or update payment rows. A reused transaction reference is flagged.

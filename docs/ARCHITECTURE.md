@@ -253,6 +253,14 @@ Drivers get exact details only through RPC `driver_assignment_details(assignment
 - Realtime "Postgres changes" checks the same RLS as the API before sending a change, so a user only hears about rows they may read.
 - Clients treat a change as a **signal only** and re-read through the normal API (`useLiveRefresh` in `apps/mobile/src/lib/realtime.ts` and `apps/web/src/lib/realtime.ts`). They also re-read when the connection comes back and when the app or tab returns to the foreground, so a dropped connection never leaves a stale screen.
 - Tables with columns some readers must not see (e.g. payment verification notes, M5) must not rely on the change payload: keep the signal-only pattern or exclude them from the publication.
+- Drivers cannot read booking_finance or shipments, so changes there are relayed by **touching the driver's own assignment row** (`assignments.updated_at`, triggers on booking_finance and on shipment status). The app then re-reads the driver's own amounts via `driver_assignment_money()`.
+
+### 3.9 Finance as built (M5)
+- `payments` has **no customer policy**: customers read their own payments through `customer_payments(shipment_id)`, which leaves out flags and the staff note. A customer-visible `rejection_reason` is separate from the internal `verification_note`.
+- Payment proofs: bucket `payment-proofs`, path `{shipment_id}/{uuid}.{ext}`, uploaded while the booking is `awaiting_payment`, recorded in `payment_proofs` by `upload-finalise` (byte-level type check). A payment must reference an unused proof.
+- Transaction references are compared on letters and digits only (`app.normalise_txn_ref`), so a reused reference is flagged however it is typed.
+- Idempotency: `customer_submit_payment` (submit key), `admin_verify_payment` (decision key; same key returns the first result, a different key cannot decide twice), `admin_record_advance` (payout key; unique (assignment, kind) makes a second advance impossible).
+- Underpayment (D-33) records the received amount and the `underpaid` flag and keeps the booking in `payment_review`; overpayment verifies and flags `overpaid`.
 - Retention is set per D-44 and purged by a scheduled SQL function (pg_cron, which works when self-hosting).
 
 ### 3.7 Notifications and support

@@ -100,3 +100,25 @@ export async function loadDriverStanding(userId: string): Promise<{ status: stri
   if (error) throw error;
   return { status: data.approval_status as string, eligible: data.approval_status === 'approved' };
 }
+
+export type MyAssignment = {
+  id: string;
+  status: 'active' | 'completed' | 'cancelled';
+  created_at: string;
+  job: Pick<Job, 'job_code' | 'pickup_city' | 'delivery_city' | 'collection_date' | 'collection_window'> | null;
+  money: { agreed_driver_price_santim: number; advance_santim: number | null; balance_santim: number | null; advance_paid_at: string | null; balance_paid_at: string | null } | null;
+};
+
+/** The driver's own assignments with their own amounts only (never the fee or the customer total). */
+export async function loadMyAssignments(): Promise<MyAssignment[]> {
+  const supabase = getSupabase();
+  const { data, error } = await supabase
+    .from('assignments')
+    .select('id, status, created_at, job:job_posts(job_code, pickup_city, delivery_city, collection_date, collection_window)')
+    .order('created_at', { ascending: false })
+    .limit(50);
+  if (error) throw error;
+  const rows = (data ?? []) as unknown as Omit<MyAssignment, 'money'>[];
+  const money = await Promise.all(rows.map((a) => supabase.rpc('driver_assignment_money', { p_assignment_id: a.id })));
+  return rows.map((a, i) => ({ ...a, money: (money[i].data?.[0] as MyAssignment['money']) ?? null }));
+}

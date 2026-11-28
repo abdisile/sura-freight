@@ -324,7 +324,7 @@
         "selected": "Filatame",
         "not_selected": "Hin filatamne"
       },
-      "assigned": "{{name}}f {{price}}n kenname. Itti aanu: gatii maamilaa (sadarkaa 5).",
+      "assigned": "{{name}}f {{price}}n kenname.",
       "note": "Yaada keessaa",
       "noteHint": "Hojjettoota qofatu arga.",
       "saveNote": "Yaada olkaa’i",
@@ -363,6 +363,102 @@
       "goods": "Meeshaa",
       "description": "Ibsa",
       "yearsDriving": "Waggaa {{n}} konkolaachise"
+    },
+    "money": {
+      "title": "Maallaqa",
+      "quote": "Gatii maamilaaf",
+      "requote": "Gatii jijjiiri",
+      "driverPrice": "Gatii konkolaachisaa (waliigalame)",
+      "fee": "Kaffaltii tajaajilaa (ETB)",
+      "advance": "Kaffaltii duraa konkolaachisaa (ETB)",
+      "customerTotal": "Maamilli kan kaffalu",
+      "driverBalance": "Hambaa konkolaachisaa erga geessee booda",
+      "quoteHint": "Maamilli waliigala qofa arga. Konkolaachisaan gatii, kaffaltii duraa fi hambaa isaa qofa arga.",
+      "sendQuote": "Gatii ergi",
+      "sendNewQuote": "Gatii haaraa ergi",
+      "quoteLine": "Gatii {{total}} · {{status}} · {{at}} ergame",
+      "quoteStatuses": {
+        "sent": "maamila eeggachaa",
+        "accepted": "fudhatame",
+        "declined": "didame",
+        "expired": "yeroon darbe",
+        "superseded": "bakka bu’e"
+      },
+      "waitingPayment": "Maamilli lakkoofsa {{reference}}n akka kaffalu eeggachaa jira.",
+      "verifyTitle": "Kaffaltii mirkaneessi",
+      "method": "Mala",
+      "methods": {
+        "bank_transfer": "Daddabarsa baankii",
+        "mobile_money": "Maallaqa moobaayilaa",
+        "cash": "Maallaqa harkaa",
+        "none": "Kaffaltiin hin jiru (kaffaltii duraa zeeroo)"
+      },
+      "txnRef": "Lakkoofsa daddabarsaa",
+      "claimed": "Maamilli kan kaffale jedhu",
+      "quoted": "Waliigala gatii",
+      "paidOn": "Kan kaffalame",
+      "flags": {
+        "duplicate_txn_ref": "Lakkoofsi duraan fayyadame",
+        "underpaid": "Waliigalaa gadi",
+        "overpaid": "Waliigalaa ol"
+      },
+      "proof": "Ragaa kaffaltii",
+      "received": "Hanga dhugumaan argame (ETB)",
+      "internalNote": "Yaada keessaa (filannoo)",
+      "rejectReason": "Sababa maamilaaf (diduuf barbaachisa)",
+      "rejectReasonHint": "Fkn daddabarsi lakkoofsa kanaan hin dhufne",
+      "verify": "Kaffaltiin argameera",
+      "reject": "Didi",
+      "advanceTitle": "Kaffaltii duraa konkolaachisaa kaffali: {{amount}}",
+      "advanceHint": "Baankii ykn maallaqa moobaayilaa dhaabbataatiin kaffaliitii asitti galmeessi. Odeeffannoon baankii konkolaachisaa hin kuufamu (D-37).",
+      "externalRef": "Lakkoofsa daddabarsaa (filannoo)",
+      "paidAt": "Kan kaffalame",
+      "recordAdvance": "Kaffaltii duraa galmeessi",
+      "advanceRecorded": "Kaffaltiin duraa {{amount}} {{method}}n {{at}} kaffalame",
+      "history": "Kaffaltiiwwan duraanii",
+      "paymentStatuses": {
+        "submitted": "mirkaneessuuf",
+        "verified": "mirkanaa’e",
+        "rejected": "didame"
+      },
+      "done": {
+        "quoted": "Gatiin ergameera. Maamilaaf beeksifameera.",
+        "requoted": "Gatiin haaraan ergameera.",
+        "verified": "Kaffaltiin mirkanaa’eera. Ajajni kaffalameera.",
+        "underpaid": "Waliigalaa gadi ta’ee galmaa’e. Ajajni ilaalcha kaffaltii keessa tura.",
+        "rejected": "Kaffaltiin didameera. Maamilli sababa kee arga.",
+        "advance": "Kaffaltiin duraa galmaa’eera. Konkolaachisaaf beeksifameera."
+      },
+      "errors": {
+        "invalid_amounts": "Kaffaltii 0 ykn isaa ol, fi kaffaltii duraa 0 fi gatii konkolaachisaa gidduu galchi.",
+        "invalid_fee": "Kaffaltiin 0 ykn isaa ol ta’uu qaba.",
+        "invalid_advance": "Kaffaltiin duraa 0 fi gatii konkolaachisaa gidduu ta’uu qaba.",
+        "whole_birr_only": "Qarshii guutuu fayyadami.",
+        "no_assignment": "Konkolaachisaan hin ramadamne.",
+        "invalid_transition": "Ajajni kun tarkaanfateera. Fuulli haala ammaa agarsiisa.",
+        "reason_required": "Maamilaaf sababa barreessi.",
+        "amount_required": "Hanga dhugumaan argame galchi.",
+        "already_decided": "Kaffaltiin kun duraan murtaa’eera.",
+        "key_required": "Maaloo irra deebi’ii yaali.",
+        "invalid_method": "Kaffaltiin duraa akkamitti akka kaffalame filadhu.",
+        "date_future": "Yeroon kaffaltii gara fuulduraa ta’uu hin danda’u.",
+        "already_recorded": "Kaffaltiin duraa duraan galmaa’eera."
+      },
+      "paymentsTitle": "Kaffaltiiwwan",
+      "paymentsSubtitle": "Kaffaltii maamilaa herrega baankii ykn moobaayilaa wajjin mirkaneessi.",
+      "toVerify": "Mirkaneessuuf",
+      "noPayments": "Kaffaltiin asitti hin jiru.",
+      "submitted": "Kan ergame",
+      "payoutsTitle": "Kaffaltii konkolaachiftootaa",
+      "payoutsSubtitle": "Kaffaltii duraa (fi booda hambaa) konkolaachiftootaaf kaffalame.",
+      "noPayouts": "Ammaaf kaffaltiin hin galmoofne.",
+      "payoutsTotal": "Kaffaltii {{count}}, waliigala {{total}}",
+      "kind": "Gosa",
+      "kinds": {
+        "advance": "Kaffaltii duraa",
+        "balance": "Hambaa"
+      },
+      "amount": "Hanga"
     }
   },
   "errors": {
@@ -400,7 +496,9 @@
     "coordsInvalid": "Latitude fi longitude lakkoofsaan galchi, fkn 9.0301 fi 38.7406.",
     "dateTooSoon": "Guyyaa booda jiru filadhu.",
     "amountInvalid": "Hanga akka 18500 ykn 18,500.50 galchi.",
-    "deadlinePast": "Yeroo yoo xiqqaate daqiiqaa 10 booda jiru filadhu."
+    "deadlinePast": "Yeroo yoo xiqqaate daqiiqaa 10 booda jiru filadhu.",
+    "txnRequired": "Lakkoofsa daddabarsaa nagahee ykn SMS kee irraa galchi.",
+    "dateFuture": "Guyyaan kun gara fuulduraati."
   },
   "onboarding": {
     "s1Title": "Meeshaa Itoophiyaa keessatti bakka barbaadde ergi",
@@ -760,6 +858,61 @@
   "notify": {
     "shipmentStatus": "{{reference}}: {{statusLabel}}",
     "bidSelected": "Dorgommiin kee {{job_code}} irratti filatameera.",
-    "bidNotSelected": "Dorgommiin kee {{job_code}} irratti yeroo kana hin filatamne."
+    "bidNotSelected": "Dorgommiin kee {{job_code}} irratti yeroo kana hin filatamne.",
+    "quoteUpdated": "{{reference}}: gatiin kee haaromfameera",
+    "advancePaid": "Kaffaltiin duraa kee {{job_code}}f kaffalameera."
+  },
+  "money": {
+    "yourPrice": "Gatii kee",
+    "includes": "Geejjibaa fi tajaajila keenya of keessaa qaba.",
+    "validUntil": "Hanga {{date}} hojii irra oola",
+    "accept": "Gatii fudhadhu",
+    "questions": "Waa’ee gatii gaaffii qabdaa? Osoo hin fudhatin dura deeggarsa quunnami.",
+    "checking": "Kaffaltii kee mirkaneessaa jirra",
+    "submittedLine": "{{amount}} (lakk. {{ref}}) {{date}} ergiteetta.",
+    "checkingBody": "Kun yeroo baay’ee guyyaa hojii keessatti sa’aatii muraasa fudhata. Siif ni beeksifama.",
+    "paid": "Kaffaltiin mirkanaa’eera",
+    "paidBody": "Galatoomi. {{amount}} argannee jirra.",
+    "rejected": "Kaffaltii kee isa dhumaa mirkaneessuu hin dandeenye: {{reason}}",
+    "howToPay": "Akkaataa kaffaltii",
+    "amount": "Hanga kaffaltii",
+    "reference": "Lakkoofsa kee",
+    "useReference": "Akka kaffaltii kee argannuuf lakkoofsa kana yaada daddabarsaa keessatti barreessi.",
+    "methods": {
+      "bank_transfer": "Daddabarsa baankii",
+      "mobile_money": "Maallaqa moobaayilaa"
+    },
+    "iPaid": "Kaffaleera",
+    "method": "Akkamitti kaffalte?",
+    "paidTo": "Kan itti kaffalte",
+    "txnRef": "Lakkoofsa daddabarsaa",
+    "txnRefHint": "Nagahee baankii ykn SMS mirkaneessaa irraa",
+    "amountPaid": "Hanga kaffalame (ETB)",
+    "paidOn": "Guyyaa kaffalame",
+    "proof": "Ragaa kaffaltii (suuraa ykn PDF nagahee)",
+    "send": "Odeeffannoo kaffaltii ergi",
+    "notPaidYet": "Kana erguun kaffaltii hin mirkaneessu: gareen keenya dura ni mirkaneessa.",
+    "errors": {
+      "quoteExpired": "Gatiin kun yeroon isaa darbeera. Gatii haaraa siif ni ergina.",
+      "quoteNotOpen": "Gatiin kun amma banaa miti.",
+      "proofRequired": "Suuraa ykn PDF nagahee kee dabali.",
+      "txnRequired": "Lakkoofsa daddabarsaa galchi.",
+      "dateFuture": "Guyyaan kaffaltii gara fuulduraa ta’uu hin danda’u.",
+      "notAwaiting": "Ajajni kun kaffaltii hin eeggatu."
+    }
+  },
+  "deliveries": {
+    "empty": "Hojiiwwan ati itti filatamte asitti mul’atu.",
+    "readySoon": "Kaffaltiin duraa kaffalame",
+    "waitingPayment": "Kaffaltii eeggachaa",
+    "agreedPrice": "Gatii kee waliigalame",
+    "advance": "Kaffaltii duraa",
+    "notSetYet": "Ammaaf hin murtoofne",
+    "paidOn": "{{amount}} · {{date}} kaffalame",
+    "notPaidYet": "{{amount}} · ammaaf hin kaffalamne",
+    "balance": "Hambaa",
+    "balanceAfter": "{{amount}} · erga geessee booda",
+    "nextCollection": "Odeeffannoon sirrii fudhannaa fi geessuu osoo hin fudhatin dura asitti mul’ata.",
+    "nextPayment": "Erga maamilli kaffalee kaffaltiin duraa kee ergamee booda siif ni mirkaneessina."
   }
 }

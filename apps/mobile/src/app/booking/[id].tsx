@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { AuthLayout } from '@/components/auth-layout';
+import { BookingMoney } from '@/components/booking-money';
 import { BookingStatusChip, formatDay, formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
@@ -78,6 +79,8 @@ export default function BookingDetailScreen() {
               ))}
             </View>
           </View>
+
+          <BookingMoney shipmentId={booking.id} status={booking.status} reference={booking.reference} />
 
           <Section title={t('request.steps.goods')}>
             <Line>{booking.goods_description}</Line>

@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M4 — Jobs and bids (you asked to continue on 2026-11-28; M3's hands-on test 3.16 is still open)
-- **Current task:** M4 done in code; waiting for your hands-on test of M3 + M4 and approval before M5 (finance)
+- **Current milestone:** M5 — Finance (you asked to continue building on 2026-11-28; hands-on tests of M3–M5 still open)
+- **Current task:** M5 done in code; waiting for your hands-on test and approval before M6 (delivery and tracking)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,16 @@
 ---
 
 ## Log
+
+### 2026-11-28 — Milestone 5 (finance)
+- Migrations `20261128120000_finance.sql` (+ fixes `121000` quote expiry null setting, `122000` transaction reference matching, `123000` live signal for drivers): `booking_finance` (generated customer total and driver balance, fee ≥ 0, 0 ≤ advance ≤ driver price; staff only), `quotes` (total only), `payment_accounts` (FAKE placeholders, D-29), `payment_proofs`, `payments`, `payouts` (one advance and one balance per assignment, idempotency keys).
+- RPCs: `admin_send_quote` (driver_selected → quoted; re-quote replaces the open quote), `customer_accept_quote` (→ awaiting_payment), `customer_submit_payment` (→ payment_review, never paid; reused transaction reference flagged; idempotent), `admin_verify_payment` (verify → paid, reject with a reason for the customer → awaiting_payment, underpaid stays in review; idempotent), `admin_record_advance` (paid → advance_paid; idempotent; second advance impossible), `customer_payments`, `driver_assignment_money`.
+- Staff website: Money card on each booking (quote with live total and balance preview, payment check with proof viewer and flags, record advance), Payments queue, Payouts ledger, live dashboard count of payments to verify.
+- Customer app: "Your price" (total only) and Accept; payment instructions with the reference and accounts in the app language; payment form with proof (resumable, byte-checked upload); "We are checking your payment" → "Payment confirmed".
+- Driver app: Deliveries tab with agreed price, advance (paid or not) and balance; notified when the advance is paid.
+- Bugs found by the tests and fixed: a JSON-null setting broke quoting; a reused reference typed differently was not flagged; the driver did not hear about amounts set by staff (now relayed through their own assignment row).
+- Checked live with three browsers: worked example 10,000 + 1,500 = 11,500, advance 3,000 → balance 7,000; quote, accept, payment with proof, verification and advance all appeared on the other screens without reloading.
+- Tests: 146 unit/API (14 new finance API tests: AT4, AT6, idempotency, who sees what), 95 database checks (finance rules on the table definitions).
 
 ### 2026-11-28 — Live updates and milestone 4 (jobs and bids)
 - The Supabase dev project had been paused by the free plan; restored it.
