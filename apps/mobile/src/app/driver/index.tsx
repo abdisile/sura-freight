@@ -86,7 +86,7 @@ export default function DriverStatusScreen() {
     { key: 'documents', icon: 'document-text' as const, done: documentsDone, onPress: () => router.push('/driver-documents') },
   ];
 
-  const statusTone = status === 'approved' ? Brand.coral : status === 'rejected' || status === 'suspended' ? theme.accentText : theme.text;
+  const statusTone = status === 'approved' ? Brand.coral : status === 'rejected' || status === 'suspended' ? theme.danger : theme.text;
 
   async function submit() {
     setBusy(true);

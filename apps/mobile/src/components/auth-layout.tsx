@@ -1,18 +1,20 @@
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BrandMark } from '@/components/brand-mark';
+import { CurvedHeader, HeaderBack } from '@/components/curved-header';
+import { Card } from '@/components/ui';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
 import { LanguageSwitcher } from './language-switcher';
 
 /**
- * Shared frame for sign-in, sign-up and password screens: back button, language chips,
- * a large title, and a scrolling form that stays above the keyboard.
+ * Shared frame for sign-in, sign-up and password screens (docs/DESIGN.md): a curved green header with
+ * the brand mark, title and language picker, and the form in a white card that overlaps the curve and
+ * stays above the keyboard.
  */
 export function AuthLayout({
   title,
@@ -28,47 +30,41 @@ export function AuthLayout({
   footer?: ReactNode;
   showBack?: boolean;
 }) {
-  const { t } = useTranslation();
   const theme = useTheme();
   const type = useTypeface();
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <SafeAreaView style={styles.screen}>
-        <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView
+          contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 32 }]}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <CurvedHeader>
             <View style={styles.topRow}>
-              {showBack ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('nav.backToStart')}
-                  hitSlop={10}
-                  onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-                  style={[styles.back, { backgroundColor: theme.backgroundElement }]}
-                >
-                  <Ionicons name="chevron-back" size={22} color={theme.text} />
-                </Pressable>
-              ) : (
-                <View />
-              )}
-              <LanguageSwitcher />
+              {showBack ? <HeaderBack /> : <View />}
+              <LanguageSwitcher onDark />
             </View>
-
-            <View style={styles.header}>
-              <Text accessibilityRole="header" style={[styles.title, { color: theme.text, fontFamily: type.display }]}>
+            <Animated.View entering={FadeInDown.duration(420).reduceMotion(ReduceMotion.System)} style={styles.brandRow}>
+              <BrandMark size={52} />
+            </Animated.View>
+            <Animated.View entering={FadeInDown.delay(80).duration(420).reduceMotion(ReduceMotion.System)} style={styles.heading}>
+              <Text accessibilityRole="header" style={[styles.title, { fontFamily: type.heading }]}>
                 {title}
               </Text>
-              {subtitle && <Text style={[styles.subtitle, { color: theme.textSecondary, fontFamily: type.body }]}>{subtitle}</Text>}
-            </View>
+              {subtitle && <Text style={[styles.subtitle, { fontFamily: type.body }]}>{subtitle}</Text>}
+            </Animated.View>
+            <View style={styles.overlapSpace} />
+          </CurvedHeader>
 
-            <View style={styles.form}>
-              {children}
-            </View>
-
+          <Animated.View entering={FadeInDown.delay(160).duration(460).reduceMotion(ReduceMotion.System)} style={styles.body}>
+            <Card style={styles.form}>{children}</Card>
             {footer && <View>{footer}</View>}
-          </ScrollView>
-        </KeyboardAvoidingView>
-      </SafeAreaView>
+          </Animated.View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 }
@@ -81,7 +77,7 @@ export function AuthSwitch({ question, action, onPress }: { question: string; ac
     <View style={styles.switchRow}>
       <Text style={[styles.switchText, { color: theme.textSecondary, fontFamily: type.body }]}>{question}</Text>
       <Pressable accessibilityRole="link" hitSlop={8} onPress={onPress}>
-        <Text style={[styles.switchText, { color: theme.accentText, fontFamily: type.bodyBold }]}>{action}</Text>
+        <Text style={[styles.switchText, { color: theme.primaryText, fontFamily: type.bodyBold }]}>{action}</Text>
       </Pressable>
     </View>
   );
@@ -89,13 +85,15 @@ export function AuthSwitch({ question, action, onPress }: { question: string; ac
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: 22, paddingBottom: 40, gap: 24, flexGrow: 1 },
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
-  back: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  header: { gap: 10, marginTop: 4 },
-  title: { fontSize: 34, lineHeight: 40, letterSpacing: -0.8 },
-  subtitle: { fontSize: 15.5, lineHeight: 23 },
-  form: { gap: 18 },
+  scroll: { flexGrow: 1 },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 42 },
+  brandRow: { marginTop: 4 },
+  heading: { gap: 8 },
+  title: { color: '#FFFFFF', fontSize: 28, lineHeight: 36, letterSpacing: -0.4 },
+  subtitle: { color: 'rgba(255,255,255,0.86)', fontSize: 15, lineHeight: 22 },
+  overlapSpace: { height: 18 },
+  body: { paddingHorizontal: 20, marginTop: -30, gap: 18 },
+  form: { gap: 18, padding: 20 },
   switchRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   switchText: { fontSize: 15 },
 });

@@ -196,12 +196,12 @@ export default function NewRequestScreen() {
                 <Ionicons
                   name={u.state.phase === 'done' ? 'checkmark-circle' : u.state.phase === 'failed' ? 'alert-circle' : u.state.phase === 'waiting' ? 'cloud-offline-outline' : 'cloud-upload-outline'}
                   size={18}
-                  color={u.state.phase === 'failed' ? theme.accentText : theme.text}
+                  color={u.state.phase === 'failed' ? theme.danger : theme.text}
                 />
                 <Text numberOfLines={1} style={[styles.small, styles.flex, { color: theme.text, fontFamily: type.body }]}>
                   {t(u.kind === 'goods_photo' ? 'request.photo' : 'request.receipt')}
                 </Text>
-                <Text style={[styles.small, { color: u.state.phase === 'failed' ? theme.accentText : theme.textSecondary, fontFamily: type.body }]}>
+                <Text style={[styles.small, { color: u.state.phase === 'failed' ? theme.danger : theme.textSecondary, fontFamily: type.body }]}>
                   {u.state.phase === 'uploading'
                     ? t('upload.uploading', { percent: u.state.percent })
                     : u.state.phase === 'waiting'

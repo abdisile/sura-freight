@@ -168,7 +168,7 @@ export default function AssignmentScreen() {
                 {t(trackingThis && tracking.trip?.mode === 'background' ? 'tracking.backgroundOn' : trackingIsBackgroundCapable ? 'tracking.keepOpen' : 'tracking.expoGo')}
               </Text>
               {tracking.lastSentAt && trackingThis && <Text style={small()}>{t('tracking.lastSent', { time: formatMoment(tracking.lastSentAt, i18n.language) })}</Text>}
-              {tracking.queued > 0 && <Text style={small(theme.accentText)}>{t('tracking.queued', { count: tracking.queued })}</Text>}
+              {tracking.queued > 0 && <Text style={small(theme.sun)}>{t('tracking.queued', { count: tracking.queued })}</Text>}
               {!trackingThis && <Button label={t('tracking.resume')} icon="radio" variant="secondary" size="md" onPress={() => startTracking(id, d.shipment_id)} />}
             </View>
           )}
@@ -210,7 +210,7 @@ export default function AssignmentScreen() {
                 {d.released ? (
                   <>
                     {place.directions ? <Text style={small(theme.text)}>{place.directions}</Text> : null}
-                    {place.lat != null && place.lng != null ? <Text selectable style={small()}>{`${place.lat}, ${place.lng}`}</Text> : <Text style={small(theme.accentText)}>{t('assignment.noCoords')}</Text>}
+                    {place.lat != null && place.lng != null ? <Text selectable style={small()}>{`${place.lat}, ${place.lng}`}</Text> : <Text style={small(theme.danger)}>{t('assignment.noCoords')}</Text>}
                     {(place.lat != null || place.maps_url) && <Button label={t('assignment.openMaps')} icon="map-outline" iconPosition="left" variant="secondary" size="md" onPress={() => openMaps(place)} />}
                   </>
                 ) : (

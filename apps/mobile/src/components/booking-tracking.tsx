@@ -67,7 +67,7 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
             {`${position.lat}, ${position.lng}`}
             {position.accuracy_m ? ` · ±${Math.round(position.accuracy_m)} m` : ''}
           </Text>
-          {stale && <Text style={[styles.small, { color: theme.accentText, fontFamily: type.body }]}>{t('tracking.staleBody')}</Text>}
+          {stale && <Text style={[styles.small, { color: theme.danger, fontFamily: type.body }]}>{t('tracking.staleBody')}</Text>}
           <Button label={t('assignment.openMaps')} icon="map-outline" iconPosition="left" variant="secondary" size="md" onPress={open} />
         </>
       ) : (

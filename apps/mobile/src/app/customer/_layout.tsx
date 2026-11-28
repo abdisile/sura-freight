@@ -5,7 +5,7 @@ export default function CustomerLayout() {
   return (
     <RoleTabs
       tabs={[
-        { name: 'index', titleKey: 'nav.customer.bookings', icon: { idle: 'cube-outline', active: 'cube' } },
+        { name: 'index', titleKey: 'mobile.nav.home', icon: { idle: 'home-outline', active: 'home' } },
         { name: 'new-request', titleKey: 'nav.customer.newRequest', icon: { idle: 'add-circle-outline', active: 'add-circle' } },
         { name: 'support', titleKey: 'nav.customer.support', icon: { idle: 'chatbubble-ellipses-outline', active: 'chatbubble-ellipses' } },
         { name: 'account', titleKey: 'nav.customer.account', icon: { idle: 'person-outline', active: 'person' } },

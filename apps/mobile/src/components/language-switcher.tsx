@@ -11,7 +11,7 @@ import { useTheme } from '@/hooks/use-theme';
 
 /**
  * Compact language picker: one small button with the current language that opens a short
- * list (bottom sheet). `onDark` is for navy backgrounds.
+ * list (bottom sheet). `onDark` is for the green headers.
  */
 export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
   const { i18n, t } = useTranslation();
@@ -21,7 +21,8 @@ export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
   const current: Language = isLanguage(i18n.language) ? i18n.language : 'en';
 
   const fg = onDark ? Brand.cream : theme.text;
-  const border = onDark ? 'rgba(244,237,224,0.25)' : theme.backgroundSelected;
+  const border = onDark ? 'rgba(255,255,255,0.35)' : theme.backgroundSelected;
+  const fill = onDark ? 'rgba(255,255,255,0.14)' : theme.surface;
 
   return (
     <>
@@ -30,7 +31,7 @@ export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
         accessibilityLabel={`${t('language.label')}: ${LANGUAGE_NAMES[current]}`}
         hitSlop={6}
         onPress={() => setOpen(true)}
-        style={[styles.button, { borderColor: border }]}
+        style={[styles.button, { borderColor: border, backgroundColor: fill }]}
       >
         <Ionicons name="globe-outline" size={16} color={fg} />
         <Text style={[styles.buttonText, { color: fg, fontFamily: typefaceFor(current).bodyMedium }]}>{LANGUAGE_NAMES[current]}</Text>
@@ -53,7 +54,7 @@ export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
                       setOpen(false);
                       if (!selected) i18n.changeLanguage(code);
                     }}
-                    style={[styles.option, selected && { backgroundColor: theme.backgroundElement }]}
+                    style={[styles.option, selected && { backgroundColor: theme.primaryFaint }]}
                   >
                     {/* Each name is drawn in its own script's font. */}
                     <Text style={[styles.optionText, { color: theme.text, fontFamily: typefaceFor(code).bodyMedium }]}>{LANGUAGE_NAMES[code]}</Text>

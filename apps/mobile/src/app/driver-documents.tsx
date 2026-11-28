@@ -230,8 +230,8 @@ function DocumentCard({
       </View>
 
       <View style={styles.statusRow}>
-        <View style={[styles.dot, { backgroundColor: good ? Brand.coral : bad ? theme.accentText : theme.textSecondary }]} />
-        <Text style={[styles.status, { color: bad ? theme.accentText : theme.text, fontFamily: type.bodyMedium }]}>
+        <View style={[styles.dot, { backgroundColor: good ? Brand.coral : bad ? theme.danger : theme.textSecondary }]} />
+        <Text style={[styles.status, { color: bad ? theme.danger : theme.text, fontFamily: type.bodyMedium }]}>
           {t(`driver.documents.status.${statusKey}`)}
         </Text>
       </View>

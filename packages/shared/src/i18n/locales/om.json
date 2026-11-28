@@ -1061,5 +1061,42 @@
     "title": "Interneetii hin qabdu",
     "body": "Wanti argitu haaraa ta'uu dhiisuu danda'a. Wanti barreessite ni eegama: yeroo interneetiin deebi'u ergi.",
     "back": "Interneetiin deebi'eera. Amma haaraadha."
+  },
+  "mobile": {
+    "back": "Duubatti",
+    "loading": "Fe'aa jira…",
+    "splash": {
+      "footer": "Meeshaalee Itoophiyaa keessatti geejjibsiisuu"
+    },
+    "nav": {
+      "home": "Mana"
+    },
+    "greeting": {
+      "morning": "Akkam bulte, {{name}}",
+      "afternoon": "Akkam ooltee, {{name}}",
+      "evening": "Galgala gaarii, {{name}}",
+      "morningPlain": "Akkam bulte",
+      "afternoonPlain": "Akkam ooltee",
+      "eveningPlain": "Galgala gaarii"
+    },
+    "customer": {
+      "headline": "Har'a meeshaan kee eessa deema?",
+      "heroTitle": "Meeshaalee Itoophiyaa guutuutti ergi",
+      "heroBody": "Maal fi eessa akka ta'e nutti himi. Konkolaachiftoonni mirkanaa'an gatii dhiyeessu, nuti filannee si beeksifna.",
+      "tileNew": "Gaaffii haaraa",
+      "tileTrack": "Hordofi",
+      "statActive": "Hojii irra",
+      "statAction": "Si barbaachisa",
+      "statDone": "Geeffame",
+      "attentionTitle": "Xiyyeeffannaa kee barbaada",
+      "attentionQuote": "Gatiin {{reference}} qophaa'eera",
+      "attentionPay": "Itti fufuuf {{reference}} kaffali",
+      "filter": {
+        "active": "Hojii irra",
+        "done": "Xumurame",
+        "all": "Hunda"
+      },
+      "noneInFilter": "Ammaaf homtuu hin jiru."
+    }
   }
 }

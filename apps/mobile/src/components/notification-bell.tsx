@@ -11,8 +11,8 @@ import { useAuth } from '@/lib/auth';
 import { unreadCount } from '@/lib/notifications-api';
 import { useLiveRefresh } from '@/lib/realtime';
 
-/** Bell with the number of unread notifications. Updates live. */
-export function NotificationBell() {
+/** Bell with the number of unread notifications. Updates live. `onDark` for the green headers. */
+export function NotificationBell({ onDark = false }: { onDark?: boolean }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const type = useTypeface();
@@ -34,9 +34,9 @@ export function NotificationBell() {
       accessibilityLabel={count ? t('notifications.unread', { count }) : t('notifications.title')}
       onPress={() => router.push('/notifications')}
       hitSlop={10}
-      style={[styles.bell, { backgroundColor: theme.backgroundElement }]}
+      style={[styles.bell, { backgroundColor: onDark ? 'rgba(255,255,255,0.18)' : theme.surface }]}
     >
-      <Ionicons name={count ? 'notifications' : 'notifications-outline'} size={22} color={theme.text} />
+      <Ionicons name={count ? 'notifications' : 'notifications-outline'} size={22} color={onDark ? '#FFFFFF' : theme.text} />
       {count > 0 && (
         <View style={styles.badge}>
           <Text style={[styles.badgeText, { fontFamily: type.bodyBold }]}>{count > 9 ? '9+' : count}</Text>
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 9,
     paddingHorizontal: 4,
-    backgroundColor: Brand.coral,
+    backgroundColor: Brand.sun,
     alignItems: 'center',
     justifyContent: 'center',
   },

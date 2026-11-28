@@ -86,7 +86,7 @@ export function DateField({
               color: theme.text,
               fontFamily: type.body,
               backgroundColor: theme.backgroundElement,
-              borderColor: error ? theme.accentText : theme.backgroundSelected,
+              borderColor: error ? theme.danger : theme.backgroundSelected,
             },
           ]}
         />
@@ -100,7 +100,7 @@ export function DateField({
             styles.box,
             {
               backgroundColor: theme.backgroundElement,
-              borderColor: error ? theme.accentText : theme.backgroundSelected,
+              borderColor: error ? theme.danger : theme.backgroundSelected,
             },
           ]}
         >
@@ -118,7 +118,7 @@ export function DateField({
           </Text>
         </Pressable>
       )}
-      {error && <Text style={[styles.error, { color: theme.accentText, fontFamily: type.bodyMedium }]}>{t(error)}</Text>}
+      {error && <Text style={[styles.error, { color: theme.danger, fontFamily: type.bodyMedium }]}>{t(error)}</Text>}
 
       {Platform.OS === 'ios' && (
         <Modal visible={iosOpen} transparent animationType="fade" onRequestClose={() => setIosOpen(false)}>

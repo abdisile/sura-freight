@@ -30,7 +30,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(true);
 
-  const borderColor = error ? theme.accentText : focused ? theme.accent : theme.backgroundSelected;
+  const borderColor = error ? theme.danger : focused ? theme.accent : theme.backgroundSelected;
 
   return (
     <View style={styles.wrap}>
@@ -68,8 +68,8 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
       </View>
       {error ? (
         <View style={styles.messageRow}>
-          <Ionicons name="alert-circle" size={15} color={theme.accentText} />
-          <Text accessibilityLiveRegion="polite" style={[styles.message, { color: theme.accentText, fontFamily: type.bodyMedium }]}>
+          <Ionicons name="alert-circle" size={15} color={theme.danger} />
+          <Text accessibilityLiveRegion="polite" style={[styles.message, { color: theme.danger, fontFamily: type.bodyMedium }]}>
             {t(error)}
           </Text>
         </View>

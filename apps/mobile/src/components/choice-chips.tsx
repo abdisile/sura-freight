@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -49,12 +48,12 @@ export function ChoiceChips({
               style={[
                 styles.chip,
                 selected
-                  ? { backgroundColor: Brand.coral, borderColor: Brand.coral }
+                  ? { backgroundColor: theme.primary, borderColor: theme.primary }
                   : { backgroundColor: theme.backgroundElement, borderColor: theme.backgroundSelected },
               ]}
             >
-              {selected && multiple && <Ionicons name="checkmark" size={15} color={Brand.navy} />}
-              <Text style={{ color: selected ? Brand.navy : theme.text, fontFamily: selected ? type.bodyBold : type.bodyMedium, fontSize: 14 }}>
+              {selected && multiple && <Ionicons name="checkmark" size={15} color={theme.onPrimary} />}
+              <Text style={{ color: selected ? theme.onPrimary : theme.text, fontFamily: selected ? type.bodyBold : type.bodyMedium, fontSize: 14 }}>
                 {option.label}
               </Text>
             </Pressable>
@@ -62,7 +61,7 @@ export function ChoiceChips({
         })}
       </View>
       {error && errorText && (
-        <Text accessibilityLiveRegion="polite" style={[styles.error, { color: theme.accentText, fontFamily: type.bodyMedium }]}>
+        <Text accessibilityLiveRegion="polite" style={[styles.error, { color: theme.danger, fontFamily: type.bodyMedium }]}>
           {errorText}
         </Text>
       )}

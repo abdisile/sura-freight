@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -43,7 +42,7 @@ export function RolePicker({
           />
         ))}
       </View>
-      {error && <Text style={[styles.error, { color: theme.accentText, fontFamily: type.bodyMedium }]}>{t(error)}</Text>}
+      {error && <Text style={[styles.error, { color: theme.danger, fontFamily: type.bodyMedium }]}>{t(error)}</Text>}
     </View>
   );
 }
@@ -71,15 +70,15 @@ function RoleCard({
       onPress={onPress}
       style={styles.flex}
     >
-      <View style={[styles.card, { backgroundColor: theme.backgroundElement, borderColor: selected ? Brand.coral : theme.backgroundSelected }]}>
-        <View style={[styles.iconCircle, { backgroundColor: selected ? Brand.coral : theme.backgroundSelected }]}>
-          <Ionicons name={icon} size={20} color={selected ? Brand.navy : theme.text} />
+      <View style={[styles.card, { backgroundColor: theme.backgroundElement, borderColor: selected ? theme.primary : theme.line, borderWidth: selected ? 2 : 1 }]}>
+        <View style={[styles.iconCircle, { backgroundColor: selected ? theme.primary : theme.primaryFaint }]}>
+          <Ionicons name={icon} size={20} color={selected ? theme.onPrimary : theme.primary} />
         </View>
         <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{title}</Text>
         <Text style={[styles.hint, { color: theme.textSecondary, fontFamily: type.body }]}>{hint}</Text>
         {selected && (
           <View style={styles.check}>
-            <Ionicons name="checkmark-circle" size={22} color={Brand.coral} />
+            <Ionicons name="checkmark-circle" size={22} color={theme.primary} />
           </View>
         )}
       </View>

@@ -237,7 +237,7 @@ function PaymentForm({ shipmentId, reference, quote, accounts, rejected }: { shi
             </View>
           </View>
         )}
-        {errors.proof && <Text style={[styles.small, { color: theme.accentText, fontFamily: type.bodyMedium }]}>{t(errors.proof)}</Text>}
+        {errors.proof && <Text style={[styles.small, { color: theme.danger, fontFamily: type.bodyMedium }]}>{t(errors.proof)}</Text>}
         {busy && upload && upload.phase !== 'done' && (
           <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>
             {upload.phase === 'uploading' ? t('upload.uploading', { percent: upload.percent }) : upload.phase === 'waiting' ? t('upload.waiting') : t('upload.checking')}

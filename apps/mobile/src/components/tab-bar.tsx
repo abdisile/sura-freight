@@ -1,18 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Brand } from '@/constants/theme';
+import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
+import { tapFeedback } from '@/lib/haptics';
 
 export type TabIcon = { idle: keyof typeof Ionicons.glyphMap; active: keyof typeof Ionicons.glyphMap };
 
 /**
- * Bottom navigation bar following current platform guidance: 3–5 destinations, icon + always-visible
- * label, a filled icon and a pill highlight for the active tab (Material 3 style, also at home on iOS),
- * 48pt+ touch targets and safe-area padding.
+ * Bottom navigation (docs/DESIGN.md, like the reference): a white bar with rounded top corners and a
+ * soft shadow; the active tab gets a green pill behind a filled icon that springs in, and a bold green
+ * label. 3–5 destinations, always-visible labels, 52pt+ touch targets, safe-area padding.
  */
 export function TabBar({
   state,
@@ -25,12 +28,7 @@ export function TabBar({
   const insets = useSafeAreaInsets();
 
   return (
-    <View
-      style={[
-        styles.bar,
-        { backgroundColor: theme.background, borderTopColor: theme.backgroundSelected, paddingBottom: Math.max(insets.bottom, 10) },
-      ]}
-    >
+    <View style={[styles.bar, { backgroundColor: theme.surface, paddingBottom: Math.max(insets.bottom, 10) }, cardShadow(theme), styles.lift]}>
       {state.routes.map((route, index) => {
         const focused = state.index === index;
         const options = descriptors[route.key]?.options;
@@ -39,6 +37,7 @@ export function TabBar({
         const onPress = () => {
           const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!focused && !event.defaultPrevented) {
+            tapFeedback();
             navigateToTab(route.key);
           }
         };
@@ -73,7 +72,13 @@ function TabItem({
 }) {
   const theme = useTheme();
   const type = useTypeface();
-  const color = focused ? theme.text : theme.textSecondary;
+  const active = useSharedValue(focused ? 1 : 0);
+  useEffect(() => {
+    active.value = withSpring(focused ? 1 : 0, { damping: 16, stiffness: 220 });
+  }, [focused, active]);
+  const pill = useAnimatedStyle(() => ({ opacity: active.value, transform: [{ scaleX: 0.6 + active.value * 0.4 }] }));
+  const lift = useAnimatedStyle(() => ({ transform: [{ translateY: -active.value * 1.5 }] }));
+  const color = focused ? theme.primary : theme.textSecondary;
 
   return (
     <Pressable
@@ -84,16 +89,11 @@ function TabItem({
       onLongPress={onLongPress}
       style={styles.item}
     >
-      <View style={styles.iconWrap}>
-        {focused && <View style={styles.pill} />}
-        <View>
-          <Ionicons name={focused ? (icon?.active ?? 'ellipse') : (icon?.idle ?? 'ellipse-outline')} size={22} color={focused ? Brand.navy : color} />
-        </View>
-      </View>
-      <Text
-        numberOfLines={1}
-        style={[styles.label, { color, fontFamily: focused ? type.bodyBold : type.bodyMedium }]}
-      >
+      <Animated.View style={[styles.iconWrap, lift]}>
+        <Animated.View style={[styles.pill, { backgroundColor: theme.primarySoft }, pill]} />
+        <Ionicons name={focused ? (icon?.active ?? 'ellipse') : (icon?.idle ?? 'ellipse-outline')} size={22} color={color} />
+      </Animated.View>
+      <Text numberOfLines={1} style={[styles.label, { color, fontFamily: focused ? type.bodyBold : type.bodyMedium }]}>
         {label}
       </Text>
     </Pressable>
@@ -101,10 +101,10 @@ function TabItem({
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 10, paddingHorizontal: 6 },
+  bar: { flexDirection: 'row', paddingTop: 10, paddingHorizontal: 6, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
+  lift: { shadowOffset: { width: 0, height: -6 }, elevation: 12 },
   item: { flex: 1, alignItems: 'center', gap: 4, minHeight: 52 },
   iconWrap: { width: 60, height: 32, alignItems: 'center', justifyContent: 'center' },
-  // coral pill behind the active icon; the icon turns navy for contrast on coral.
-  pill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 16, backgroundColor: Brand.coral },
+  pill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 16 },
   label: { fontSize: 11.5, letterSpacing: 0.1 },
 });

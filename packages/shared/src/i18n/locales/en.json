@@ -1061,5 +1061,42 @@
     "title": "You're offline",
     "body": "What you see may be out of date. What you type is kept: send it when you're back online.",
     "back": "Back online. Up to date again."
+  },
+  "mobile": {
+    "back": "Back",
+    "loading": "Loading…",
+    "splash": {
+      "footer": "Moving goods across Ethiopia"
+    },
+    "nav": {
+      "home": "Home"
+    },
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}",
+      "morningPlain": "Good morning",
+      "afternoonPlain": "Good afternoon",
+      "eveningPlain": "Good evening"
+    },
+    "customer": {
+      "headline": "Where are your goods going today?",
+      "heroTitle": "Send goods across Ethiopia",
+      "heroBody": "Tell us what and where. Approved drivers bid, we choose and keep you updated.",
+      "tileNew": "New request",
+      "tileTrack": "Track",
+      "statActive": "Active",
+      "statAction": "Need you",
+      "statDone": "Delivered",
+      "attentionTitle": "Needs your attention",
+      "attentionQuote": "Your price for {{reference}} is ready",
+      "attentionPay": "Pay for {{reference}} to continue",
+      "filter": {
+        "active": "Active",
+        "done": "Completed",
+        "all": "All"
+      },
+      "noneInFilter": "Nothing here yet."
+    }
   }
 }

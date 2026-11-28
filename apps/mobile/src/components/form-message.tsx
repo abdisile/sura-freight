@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -25,7 +24,7 @@ export function FormMessage({ tone, children }: { tone: 'error' | 'success' | 'i
       <Ionicons
         name={error ? 'alert-circle' : tone === 'success' ? 'checkmark-circle' : 'information-circle'}
         size={20}
-        color={error ? theme.accentText : tone === 'success' ? Brand.coral : theme.textSecondary}
+        color={error ? theme.danger : tone === 'success' ? theme.primary : theme.textSecondary}
       />
       <Text style={[styles.text, { color: theme.text, fontFamily: type.bodyMedium }]}>{children}</Text>
     </View>

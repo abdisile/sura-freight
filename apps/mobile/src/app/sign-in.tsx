@@ -62,7 +62,7 @@ export default function SignInScreen() {
       footer={<AuthSwitch question={t('auth.noAccount')} action={t('auth.createAccount')} onPress={() => router.replace('/sign-up')} />}
     >
       {/* Email or phone number, each with the password (D-05). */}
-      <View accessibilityRole="tablist" style={[styles.segment, { backgroundColor: theme.backgroundElement }]}>
+      <View accessibilityRole="tablist" style={[styles.segment, { backgroundColor: theme.primaryFaint }]}>
         {(['email', 'phone'] as const).map((option) => {
           const selected = method === option;
           return (
@@ -75,9 +75,9 @@ export default function SignInScreen() {
                 setErrors({});
                 setFormError(null);
               }}
-              style={[styles.segmentItem, selected && { backgroundColor: theme.text }]}
+              style={[styles.segmentItem, selected && { backgroundColor: theme.primary }]}
             >
-              <Text style={{ color: selected ? theme.background : theme.textSecondary, fontFamily: type.bodyBold, fontSize: 14 }}>
+              <Text style={{ color: selected ? theme.onPrimary : theme.textSecondary, fontFamily: type.bodyBold, fontSize: 14 }}>
                 {t(option === 'email' ? 'auth.withEmail' : 'auth.withPhone')}
               </Text>
             </Pressable>

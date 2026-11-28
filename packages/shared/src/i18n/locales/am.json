@@ -1061,5 +1061,42 @@
     "title": "ከመስመር ውጭ ነዎት",
     "body": "የሚያዩት መረጃ ያረጀ ሊሆን ይችላል። የጻፉት ይቀመጣል፤ ግንኙነቱ ሲመለስ ይላኩት።",
     "back": "ግንኙነቱ ተመልሷል። መረጃው ታድሷል።"
+  },
+  "mobile": {
+    "back": "ተመለስ",
+    "loading": "በመጫን ላይ…",
+    "splash": {
+      "footer": "እቃዎችን በመላው ኢትዮጵያ ማጓጓዝ"
+    },
+    "nav": {
+      "home": "መነሻ"
+    },
+    "greeting": {
+      "morning": "እንደምን አደሩ፣ {{name}}",
+      "afternoon": "እንደምን ዋሉ፣ {{name}}",
+      "evening": "እንደምን አመሹ፣ {{name}}",
+      "morningPlain": "እንደምን አደሩ",
+      "afternoonPlain": "እንደምን ዋሉ",
+      "eveningPlain": "እንደምን አመሹ"
+    },
+    "customer": {
+      "headline": "ዛሬ እቃዎ ወዴት ይሄዳል?",
+      "heroTitle": "እቃዎችን በመላው ኢትዮጵያ ይላኩ",
+      "heroBody": "ምን እና ወዴት እንደሆነ ይንገሩን። የጸደቁ አሽከርካሪዎች ዋጋ ያቀርባሉ፤ እኛ መርጠን እናሳውቅዎታለን።",
+      "tileNew": "አዲስ ጥያቄ",
+      "tileTrack": "ይከታተሉ",
+      "statActive": "በሂደት ላይ",
+      "statAction": "እርስዎን ይጠብቃሉ",
+      "statDone": "ደርሰዋል",
+      "attentionTitle": "ትኩረትዎን ይፈልጋል",
+      "attentionQuote": "የ{{reference}} ዋጋ ተዘጋጅቷል",
+      "attentionPay": "ለመቀጠል ለ{{reference}} ይክፈሉ",
+      "filter": {
+        "active": "በሂደት ላይ",
+        "done": "የተጠናቀቁ",
+        "all": "ሁሉም"
+      },
+      "noneInFilter": "እስካሁን ምንም የለም።"
+    }
   }
 }
