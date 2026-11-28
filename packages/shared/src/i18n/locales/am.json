@@ -544,6 +544,96 @@
       "mfa": "በማረጋገጫ መተግበሪያ ባለሁለት ደረጃ መግቢያ",
       "audit": "እያንዳንዱ ድርጊት በስምዎ ይመዘገባል",
       "documents": "የሚከፍቱት እያንዳንዱ ሰነድ ይመዘገባል"
+    },
+    "analytics": {
+      "subtitle": "ከመድረኩ የቀጥታ ቁጥሮች። አዝማሚያዎች ከቀዳሚው ጊዜ ጋር ይነጻጸራሉ።",
+      "kpi": {
+        "bookings": "በዚህ ሳምንት የተያዙ",
+        "drivers": "የጸደቁ አሽከርካሪዎች",
+        "payments": "የሚረጋገጡ ክፍያዎች",
+        "fees": "በዚህ ወር የተገኘ የአገልግሎት ክፍያ",
+        "deliveries": "በዚህ ወር የደረሱ"
+      },
+      "vsLastWeek": "ከባለፈው ሳምንት ጋር",
+      "vsLastMonth": "ከባለፈው ወር ጋር",
+      "chart": {
+        "title": "በሳምንት የተያዙ",
+        "subtitle": "ያለፉት 8 ሳምንታት",
+        "total": "ቦታ ማስያዣዎች"
+      },
+      "funnel": {
+        "title": "ቦታ ማስያዣዎች አሁን የት ናቸው",
+        "received": "ደርሷል",
+        "finding": "አሽከርካሪ በመፈለግ ላይ",
+        "quote": "ዋጋ እና ክፍያ",
+        "paid": "ተከፍሏል፣ በዝግጅት ላይ",
+        "moving": "በመንገድ ላይ",
+        "delivered": "ደርሷል"
+      },
+      "queues": "የሚጠብቅ ስራ",
+      "activity": "የቅርብ ጊዜ እንቅስቃሴ",
+      "viewAll": "ሁሉንም ይመልከቱ"
+    },
+    "settings": {
+      "title": "ቅንብሮች",
+      "subtitle": "የመድረክ ቅንብሮች እና የክፍያ ሂሳቦች። እያንዳንዱ ለውጥ ምክንያት ይፈልጋል፣ ይመዘገባልም።",
+      "noPermission": "ይህን ገጽ ለመክፈት የቅንብሮች ፈቃድ ያስፈልግዎታል።",
+      "general": "አጠቃላይ",
+      "public": "ለደንበኞች እና ለአሽከርካሪዎች ይታያል",
+      "staffOnly": "ለሰራተኞች ብቻ",
+      "updated": "{{date}} ተዘምኗል",
+      "notSet": "እስካሁን አልተቀመጠም",
+      "reason": "የለውጡ ምክንያት",
+      "reasonRequired": "የለውጡን አጭር ምክንያት ይጻፉ።",
+      "save": "አስቀምጥ",
+      "undo": "ቀልብስ",
+      "close": "ዝጋ",
+      "saved": "ተቀምጧል።",
+      "errors": {
+        "invalid_value": "ይህ እሴት የተሳሳተ አይነት ነው ወይም አይፈቀድም።"
+      },
+      "accounts": {
+        "title": "የክፍያ ሂሳቦች",
+        "body": "ደንበኞች የሚከፍሉበት። ክፍያ በሚጠብቅ እያንዳንዱ ቦታ ማስያዣ ላይ ይታያል።",
+        "fakeHint": "ልማት፦ የሐሰት የሂሳብ ቁጥሮችን ብቻ ይጠቀሙ።",
+        "add": "ሂሳብ ያክሉ",
+        "provider": "ባንክ ወይም አቅራቢ",
+        "name": "የሂሳብ ስም",
+        "number": "የሂሳብ ቁጥር",
+        "instructions": "መመሪያዎች ({{language}})",
+        "shown": "ለደንበኞች ይታያል",
+        "active": "ይታያል",
+        "inactive": "ተደብቋል",
+        "invalid": "ዘዴውን፣ አቅራቢውን፣ የሂሳብ ስሙን እና ቁጥሩን ይሙሉ።"
+      }
+    },
+    "staff": {
+      "title": "ሰራተኞች",
+      "subtitle": "ማን ምን ማድረግ ይችላል። እያንዳንዱ ለውጥ ምክንያት ይፈልጋል፣ ይመዘገባልም።",
+      "noPermission": "ይህን ገጽ ለመክፈት የሰራተኞች ፈቃድ ያስፈልግዎታል።",
+      "newStaff": "አዲስ የሰራተኛ መለያዎች በኦፕሬተሩ (scripts/create-admin.mjs) ይፈጠራሉ፣ ከዚያም እዚህ ይታያሉ።",
+      "you": "እርስዎ",
+      "reason": "የለውጡ ምክንያት",
+      "confirm": "አረጋግጥ",
+      "cancel": "ሰርዝ",
+      "grant": "{{permission}} ስጥ",
+      "revoke": "{{permission}} አንሳ",
+      "saved": "ፈቃዱ ተዘምኗል።",
+      "permissions": {
+        "review_shipments": "ጥያቄዎችን መገምገም",
+        "manage_jobs": "ስራዎች እና ዋጋዎች",
+        "verify_documents": "የአሽከርካሪ ሰነዶች",
+        "verify_payments": "ክፍያዎችን ማረጋገጥ",
+        "record_payouts": "ለአሽከርካሪዎች መክፈል",
+        "manage_staff": "ሰራተኞችን ማስተዳደር",
+        "manage_settings": "ቅንብሮች"
+      },
+      "errors": {
+        "reason_required": "የለውጡን አጭር ምክንያት ይጻፉ።",
+        "self_lockout": "የራስዎን የሰራተኞች ፈቃድ ማንሳት አይችሉም።",
+        "not_staff": "ይህ መለያ የሰራተኛ መለያ አይደለም።",
+        "invalid_value": "የሆነ ነገር ጎድሏል። እንደገና ይሞክሩ።"
+      }
     }
   },
   "errors": {

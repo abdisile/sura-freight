@@ -544,6 +544,96 @@
       "mfa": "Seensa tarkaanfii lamaa appii mirkaneessaa waliin",
       "audit": "Gochi hundi maqaa kee waliin galmaa'a",
       "documents": "Sanadni ati bante hundi ni galmaa'a"
+    },
+    "analytics": {
+      "subtitle": "Lakkoofsota yeroo qabatamaa waltajjii irraa. Adeemsonni yeroo darbe waliin wal bira qabamu.",
+      "kpi": {
+        "bookings": "Ajajawwan torban kanaa",
+        "drivers": "Konkolaachistota mirkanaa'an",
+        "payments": "Kaffaltiiwwan mirkanaa'uu qaban",
+        "fees": "Kaffaltii tajaajilaa ji'a kanaa",
+        "deliveries": "Geejjiboota ji'a kanaa"
+      },
+      "vsLastWeek": "torban darbe waliin",
+      "vsLastMonth": "ji'a darbe waliin",
+      "chart": {
+        "title": "Ajajawwan torbaniin",
+        "subtitle": "Torbanoota 8 darban",
+        "total": "ajajawwan"
+      },
+      "funnel": {
+        "title": "Ajajawwan amma eessa jiru",
+        "received": "Fudhatame",
+        "finding": "Konkolaachisaa barbaadaa",
+        "quote": "Gatii fi kaffaltii",
+        "paid": "Kaffalame, qophaa'aa",
+        "moving": "Karaa irra",
+        "delivered": "Geeffame"
+      },
+      "queues": "Hojii eegaa jiru",
+      "activity": "Sochii dhiyoo",
+      "viewAll": "Hunda ilaali"
+    },
+    "settings": {
+      "title": "Qindaa'ina",
+      "subtitle": "Qindaa'ina waltajjii fi herregoota kaffaltii. Jijjiiramni kamiyyuu sababa barbaada, ni galmaa'as.",
+      "noPermission": "Fuula kana banuuf hayyama qindaa'inaa barbaadda.",
+      "general": "Waliigalaa",
+      "public": "Maamiltootaa fi konkolaachistootaaf ni mul'ata",
+      "staffOnly": "Hojjettoota qofa",
+      "updated": "{{date}} haaromfame",
+      "notSet": "Ammaaf hin qindoofne",
+      "reason": "Sababa jijjiiramaa",
+      "reasonRequired": "Sababa gabaabaa jijjiiramaa barreessi.",
+      "save": "Olkaa'i",
+      "undo": "Deebisi",
+      "close": "Cufi",
+      "saved": "Olkaa'ameera.",
+      "errors": {
+        "invalid_value": "Gatiin kun gosa dogoggoraa qaba ykn hin hayyamamu."
+      },
+      "accounts": {
+        "title": "Herregoota kaffaltii",
+        "body": "Bakka maamiltoonni itti kaffalan. Ajaja kaffaltii eegu hunda irratti mul'ata.",
+        "fakeHint": "Guddina: lakkoofsa herregaa sobaa qofa fayyadami.",
+        "add": "Herrega dabali",
+        "provider": "Baankii ykn dhiyeessaa",
+        "name": "Maqaa herregaa",
+        "number": "Lakkoofsa herregaa",
+        "instructions": "Qajeelfama ({{language}})",
+        "shown": "Maamiltootaaf mul'ata",
+        "active": "Ni mul'ata",
+        "inactive": "Dhokfame",
+        "invalid": "Mala, dhiyeessaa, maqaa herregaa fi lakkoofsa guuti."
+      }
+    },
+    "staff": {
+      "title": "Hojjettoota",
+      "subtitle": "Eenyu maal gochuu danda'a. Jijjiiramni kamiyyuu sababa barbaada, ni galmaa'as.",
+      "noPermission": "Fuula kana banuuf hayyama hojjettootaa barbaadda.",
+      "newStaff": "Herregoonni hojjettootaa haaraan hojjechiisaan (scripts/create-admin.mjs) uumamu, achii asitti mul'atu.",
+      "you": "Ati",
+      "reason": "Sababa jijjiiramaa",
+      "confirm": "Mirkaneessi",
+      "cancel": "Haqi",
+      "grant": "{{permission}} kenni",
+      "revoke": "{{permission}} haqi",
+      "saved": "Hayyamni haaromfameera.",
+      "permissions": {
+        "review_shipments": "Gaaffiiwwan ilaaluu",
+        "manage_jobs": "Hojii fi gatii",
+        "verify_documents": "Sanadoota konkolaachistootaa",
+        "verify_payments": "Kaffaltii mirkaneessuu",
+        "record_payouts": "Konkolaachistootaaf kaffaluu",
+        "manage_staff": "Hojjettoota bulchuu",
+        "manage_settings": "Qindaa'ina"
+      },
+      "errors": {
+        "reason_required": "Sababa gabaabaa jijjiiramaa barreessi.",
+        "self_lockout": "Hayyama hojjettootaa kee mataa keetii haquu hin dandeessu.",
+        "not_staff": "Herregni kun herrega hojjettootaa miti.",
+        "invalid_value": "Wanti tokko dhabameera. Irra deebi'ii yaali."
+      }
     }
   },
   "errors": {

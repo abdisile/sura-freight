@@ -69,19 +69,19 @@ export default function AdminPaymentsPage() {
               setRows(null);
               setShowAll(all);
             }}
-            className={`rounded-full px-4 py-1.5 text-sm ${showAll === all ? 'bg-coral font-semibold text-navy' : 'border border-white/15 hover:bg-white/10'}`}
+            className={`rounded-full px-4 py-1.5 text-sm ${showAll === all ? 'bg-brand-600 font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
           >
             {t(all ? 'admin.shipments.all' : 'admin.money.toVerify')}
           </button>
         ))}
       </div>
-      {failed && <p role="alert" className="mt-6 text-sm text-coral">{t('errors.network')}</p>}
+      {failed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
       {!rows && !failed && <p className="mt-6 text-sm text-muted">…</p>}
       {rows && rows.length === 0 && <p className="mt-6 text-sm text-muted">{t('admin.money.noPayments')}</p>}
       {rows && rows.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="bg-white/[0.04] text-muted">
+            <thead className="bg-canvas text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t('admin.shipments.reference')}</th>
                 <th className="px-4 py-3 font-medium">{t('admin.money.claimed')}</th>
@@ -93,24 +93,24 @@ export default function AdminPaymentsPage() {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-t border-white/10 align-top">
+                <tr key={r.id} className="border-t border-line align-top">
                   <td className="px-4 py-3 font-semibold tabular-nums">
                     {r.shipment?.reference}
                     {showAll && <span className="block text-xs font-normal text-muted">{t(`admin.money.paymentStatuses.${r.status}`)}</span>}
                   </td>
-                  <td className={`px-4 py-3 tabular-nums ${r.quote && r.amount_claimed_santim !== r.quote.total_santim ? 'text-coral' : ''}`}>{formatSantim(r.amount_claimed_santim)}</td>
+                  <td className={`px-4 py-3 tabular-nums ${r.quote && r.amount_claimed_santim !== r.quote.total_santim ? 'text-danger' : ''}`}>{formatSantim(r.amount_claimed_santim)}</td>
                   <td className="px-4 py-3 tabular-nums">{r.quote ? formatSantim(r.quote.total_santim) : '—'}</td>
                   <td className="px-4 py-3">
                     {r.transaction_ref}
                     {r.flags.map((f) => (
-                      <span key={f} className="ml-2 rounded-full border border-coral px-2 py-0.5 text-xs text-coral">
+                      <span key={f} className="ml-2 rounded-full border border-danger/50 px-2 py-0.5 text-xs text-danger">
                         {t(`admin.money.flags.${f}`)}
                       </span>
                     ))}
                   </td>
                   <td className="px-4 py-3">{formatMoment(r.created_at, lang)}</td>
                   <td className="px-4 py-3 text-right">
-                    <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="rounded-full border border-white/20 px-3 py-1.5 font-semibold hover:bg-white/10">
+                    <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="rounded-full border border-line px-3 py-1.5 font-semibold hover:bg-brand-50">
                       {t('admin.drivers.open')}
                     </Link>
                   </td>

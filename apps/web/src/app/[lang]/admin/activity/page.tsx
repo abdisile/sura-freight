@@ -97,7 +97,7 @@ export default function AdminActivityPage() {
               setPages(1);
               setFilters({ ...filters, entity: e.target.value as Filters['entity'] });
             }}
-            className="rounded-xl border border-white/15 bg-navy p-2.5 text-sm"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
           >
             {ENTITIES.map((e) => (
               <option key={e} value={e}>
@@ -115,7 +115,7 @@ export default function AdminActivityPage() {
               setFilters({ ...filters, action: e.target.value });
             }}
             placeholder={t('admin.activity.actionHint')}
-            className="rounded-xl border border-white/15 bg-transparent p-2.5 text-sm placeholder:text-muted"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 placeholder:text-muted"
           />
         </label>
         <label className="grid gap-1 text-sm">
@@ -127,18 +127,18 @@ export default function AdminActivityPage() {
               setPages(1);
               setFilters({ ...filters, from: e.target.value });
             }}
-            className="rounded-xl border border-white/15 bg-transparent p-2.5 text-sm [color-scheme:dark]"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
           />
         </label>
       </div>
 
-      {failed && <p role="alert" className="mt-6 text-sm text-coral">{t('errors.network')}</p>}
+      {failed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
       {!result && !failed && <p className="mt-6 text-sm text-muted">…</p>}
       {result && result.rows.length === 0 && <p className="mt-6 text-sm text-muted">{t('admin.activity.empty')}</p>}
       {result && result.rows.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-white/[0.04] text-muted">
+            <thead className="bg-canvas text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t('admin.activity.when')}</th>
                 <th className="px-4 py-3 font-medium">{t('admin.activity.who')}</th>
@@ -150,7 +150,7 @@ export default function AdminActivityPage() {
               {result.rows.map((r) => {
                 const href = link(r);
                 return (
-                  <tr key={r.id} className="border-t border-white/10 align-top">
+                  <tr key={r.id} className="border-t border-line align-top">
                     <td className="whitespace-nowrap px-4 py-3 text-muted">{formatMoment(r.at, lang)}</td>
                     <td className="px-4 py-3">
                       {r.actor}
@@ -176,7 +176,7 @@ export default function AdminActivityPage() {
         </div>
       )}
       {result?.more && (
-        <button type="button" onClick={() => setPages((p) => p + 1)} className="mt-4 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+        <button type="button" onClick={() => setPages((p) => p + 1)} className="mt-4 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:bg-brand-50">
           {t('admin.activity.more')}
         </button>
       )}

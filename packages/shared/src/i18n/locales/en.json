@@ -544,6 +544,96 @@
       "mfa": "Two-step sign-in with an authenticator app",
       "audit": "Every action is recorded with your name",
       "documents": "Every document you open is logged"
+    },
+    "analytics": {
+      "subtitle": "Live numbers from the platform. Trends compare with the previous period.",
+      "kpi": {
+        "bookings": "Bookings this week",
+        "drivers": "Approved drivers",
+        "payments": "Payments to check",
+        "fees": "Fees earned this month",
+        "deliveries": "Deliveries this month"
+      },
+      "vsLastWeek": "vs last week",
+      "vsLastMonth": "vs last month",
+      "chart": {
+        "title": "Bookings per week",
+        "subtitle": "Last 8 weeks",
+        "total": "bookings"
+      },
+      "funnel": {
+        "title": "Where bookings are now",
+        "received": "Received",
+        "finding": "Finding a driver",
+        "quote": "Price and payment",
+        "paid": "Paid, preparing",
+        "moving": "On the way",
+        "delivered": "Delivered"
+      },
+      "queues": "Work waiting",
+      "activity": "Recent activity",
+      "viewAll": "View all"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Platform settings and payment accounts. Every change needs a reason and is recorded.",
+      "noPermission": "You need the settings permission to open this page.",
+      "general": "General",
+      "public": "Visible to customers and drivers",
+      "staffOnly": "Staff only",
+      "updated": "Updated {{date}}",
+      "notSet": "Not set yet",
+      "reason": "Reason for the change",
+      "reasonRequired": "Write a short reason for the change.",
+      "save": "Save",
+      "undo": "Undo",
+      "close": "Close",
+      "saved": "Saved.",
+      "errors": {
+        "invalid_value": "This value has the wrong type or is not allowed."
+      },
+      "accounts": {
+        "title": "Payment accounts",
+        "body": "Where customers pay. Shown on every booking that waits for payment.",
+        "fakeHint": "Development: use fake account numbers only.",
+        "add": "Add account",
+        "provider": "Bank or provider",
+        "name": "Account name",
+        "number": "Account number",
+        "instructions": "Instructions ({{language}})",
+        "shown": "Shown to customers",
+        "active": "Shown",
+        "inactive": "Hidden",
+        "invalid": "Fill in the method, provider, account name and number."
+      }
+    },
+    "staff": {
+      "title": "Staff",
+      "subtitle": "Who can do what. Every change needs a reason and is recorded.",
+      "noPermission": "You need the staff permission to open this page.",
+      "newStaff": "New staff accounts are created by the operator (scripts/create-admin.mjs) and then appear here.",
+      "you": "You",
+      "reason": "Reason for the change",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "grant": "Give {{permission}}",
+      "revoke": "Remove {{permission}}",
+      "saved": "Permission updated.",
+      "permissions": {
+        "review_shipments": "Review requests",
+        "manage_jobs": "Jobs and quotes",
+        "verify_documents": "Driver documents",
+        "verify_payments": "Verify payments",
+        "record_payouts": "Pay drivers",
+        "manage_staff": "Manage staff",
+        "manage_settings": "Settings"
+      },
+      "errors": {
+        "reason_required": "Write a short reason for the change.",
+        "self_lockout": "You cannot remove your own staff permission.",
+        "not_staff": "This account is not a staff account.",
+        "invalid_value": "Something is missing. Try again."
+      }
     }
   },
   "errors": {

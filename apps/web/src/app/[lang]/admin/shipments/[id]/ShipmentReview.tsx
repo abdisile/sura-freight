@@ -190,7 +190,7 @@ export function ShipmentReview() {
   if (!data) {
     return (
       <AdminShell active="shipments" title={t('admin.shipments.title')} path={`/shipments/${id}`}>
-        {loadFailed ? <p role="alert" className="text-sm text-coral">{t('errors.network')}</p> : <p className="text-sm text-muted" aria-busy="true">…</p>}
+        {loadFailed ? <p role="alert" className="text-sm text-danger">{t('errors.network')}</p> : <p className="text-sm text-muted" aria-busy="true">…</p>}
       </AdminShell>
     );
   }
@@ -233,7 +233,7 @@ export function ShipmentReview() {
               <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
                 {photos.map((p) =>
                   p.url ? (
-                    <a key={p.id} href={p.url} target="_blank" rel="noreferrer noopener" className="block overflow-hidden rounded-xl border border-white/10">
+                    <a key={p.id} href={p.url} target="_blank" rel="noreferrer noopener" className="block overflow-hidden rounded-xl border border-line">
                       {/* eslint-disable-next-line @next/next/no-img-element -- short-lived private link */}
                       <img src={p.url} alt={t('request.photo')} className="aspect-square w-full object-cover" />
                     </a>
@@ -312,7 +312,7 @@ export function ShipmentReview() {
                     rows={2}
                     value={form.goodsSummary}
                     onChange={(e) => setPublish({ ...form, goodsSummary: e.target.value })}
-                    className="w-full rounded-xl border border-white/15 bg-transparent p-3 text-sm"
+                    className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
                   />
                 </Field>
                 <div className="grid gap-4 sm:grid-cols-3">
@@ -320,7 +320,7 @@ export function ShipmentReview() {
                     <select
                       value={form.requiredVehicleCategory}
                       onChange={(e) => setPublish({ ...form, requiredVehicleCategory: e.target.value })}
-                      className="w-full rounded-xl border border-white/15 bg-navy p-2.5 text-sm"
+                      className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
                     >
                       <option value="">{t('admin.shipments.anyVehicle')}</option>
                       {data.vehicleCategories.map((c) => (
@@ -335,7 +335,7 @@ export function ShipmentReview() {
                       inputMode="numeric"
                       value={form.approxDistanceKm}
                       onChange={(e) => setPublish({ ...form, approxDistanceKm: e.target.value })}
-                      className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm"
+                      className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
                     />
                   </Field>
                   <Field label={t('admin.shipments.deadline')} error={publishErrors.bidDeadline && t(publishErrors.bidDeadline)}>
@@ -343,7 +343,7 @@ export function ShipmentReview() {
                       type="datetime-local"
                       value={form.bidDeadline}
                       onChange={(e) => setPublish({ ...form, bidDeadline: e.target.value })}
-                      className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm [color-scheme:dark]"
+                      className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
                     />
                   </Field>
                 </div>
@@ -359,7 +359,7 @@ export function ShipmentReview() {
             {data.job && (
               <div className="grid gap-4">
                 <div className="flex flex-wrap items-center gap-3 text-sm">
-                  <span className="rounded-full bg-white/10 px-3 py-1 font-semibold tabular-nums">{data.job.job_code}</span>
+                  <span className="rounded-full bg-brand-50 px-3 py-1 font-semibold tabular-nums">{data.job.job_code}</span>
                   <span className="text-muted">
                     {data.job.status === 'open'
                       ? left
@@ -374,9 +374,9 @@ export function ShipmentReview() {
                 <h3 className="font-display text-base font-bold">{t('admin.shipments.bidsTitle', { count: data.bids.length })}</h3>
                 {data.bids.length === 0 && <p className="text-sm text-muted">{t('admin.shipments.noBids')}</p>}
                 {data.bids.length > 0 && (
-                  <div className="overflow-x-auto rounded-xl border border-white/10">
+                  <div className="overflow-x-auto rounded-xl border border-line">
                     <table className="w-full min-w-[520px] text-left text-sm">
-                      <thead className="bg-white/[0.04] text-muted">
+                      <thead className="bg-canvas text-muted">
                         <tr>
                           <th className="px-3 py-2 font-medium">{t('admin.shipments.driver')}</th>
                           <th className="px-3 py-2 font-medium">{t('admin.shipments.price')}</th>
@@ -387,7 +387,7 @@ export function ShipmentReview() {
                       </thead>
                       <tbody>
                         {data.bids.map((b) => (
-                          <tr key={b.id} className={`border-t border-white/10 align-top ${b.status === 'not_selected' ? 'opacity-50' : ''}`}>
+                          <tr key={b.id} className={`border-t border-line align-top ${b.status === 'not_selected' ? 'opacity-50' : ''}`}>
                             <td className="px-3 py-2">
                               <span className="font-semibold">{b.driver.name}</span>
                               <span className="block text-xs text-muted tabular-nums">{b.driver.phone}</span>
@@ -396,7 +396,7 @@ export function ShipmentReview() {
                               )}
                               {b.note && <span className="mt-1 block text-xs">“{b.note}”</span>}
                               {b.status !== 'submitted' && (
-                                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${b.status === 'selected' ? 'bg-coral text-navy' : 'bg-white/10 text-muted'}`}>
+                                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${b.status === 'selected' ? 'bg-brand-600 text-white' : 'bg-brand-50 text-muted'}`}>
                                   {t(`admin.shipments.bidStatuses.${b.status}`)}
                                 </span>
                               )}
@@ -433,7 +433,7 @@ export function ShipmentReview() {
                                   <button
                                     type="button"
                                     onClick={() => setConfirmBid(b.id)}
-                                    className="rounded-full border border-white/20 px-3 py-1.5 font-semibold hover:bg-white/10"
+                                    className="rounded-full border border-line px-3 py-1.5 font-semibold hover:bg-brand-50"
                                   >
                                     {t('admin.shipments.select')}
                                   </button>
@@ -447,7 +447,7 @@ export function ShipmentReview() {
                   </div>
                 )}
                 {selected && data.assignment && (
-                  <p className="rounded-xl border border-coral/40 bg-coral/10 p-3 text-sm">
+                  <p className="rounded-xl border border-danger/40 bg-danger-100 p-3 text-sm">
                     {t('admin.shipments.assigned', { name: selected.driver.name, price: formatSantim(data.assignment.agreed_driver_price_santim) })}
                   </p>
                 )}
@@ -455,7 +455,7 @@ export function ShipmentReview() {
             )}
 
             {message && (
-              <p role={message.tone === 'error' ? 'alert' : 'status'} className={`mt-4 text-sm ${message.tone === 'error' ? 'text-coral' : ''}`}>
+              <p role={message.tone === 'error' ? 'alert' : 'status'} className={`mt-4 text-sm ${message.tone === 'error' ? 'text-danger' : ''}`}>
                 {message.text}
               </p>
             )}
@@ -480,7 +480,7 @@ export function ShipmentReview() {
               maxLength={2000}
               value={noteValue}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-transparent p-3 text-sm"
+              className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
             />
             <div className="mt-2">
               <button
@@ -489,7 +489,7 @@ export function ShipmentReview() {
                 onClick={() =>
                   run('note', () => supabase.rpc('admin_set_shipment_note', { p_shipment_id: id, p_note: noteValue }), 'admin.shipments.done.noteSaved')
                 }
-                className="rounded-full border border-white/20 px-4 py-1.5 text-sm font-semibold hover:bg-white/10 disabled:opacity-40"
+                className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:bg-brand-50 disabled:opacity-40"
               >
                 {t('admin.shipments.saveNote')}
               </button>
@@ -499,7 +499,7 @@ export function ShipmentReview() {
           <Card title={t('booking.statusTitle')}>
             <ol className="grid gap-2 text-sm">
               {data.history.map((h, i) => (
-                <li key={i} className="flex flex-wrap justify-between gap-2 border-t border-white/5 pt-2 first:border-t-0 first:pt-0">
+                <li key={i} className="flex flex-wrap justify-between gap-2 border-t border-line pt-2 first:border-t-0 first:pt-0">
                   <span>
                     <span className="font-semibold">{t(`admin.shipments.statuses.${h.to_status}`)}</span>
                     {h.reason && <span className="text-muted"> · {h.reason}</span>}
@@ -517,7 +517,7 @@ export function ShipmentReview() {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+    <section className="card animate-rise p-5">
       <h2 className="mb-4 font-display text-lg font-bold">{title}</h2>
       {children}
     </section>
@@ -526,9 +526,9 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 
 function Item({ label, value, warn, extra }: { label: string; value: string | null | undefined; warn?: boolean; extra?: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-3 border-t border-white/5 py-2 text-sm first:border-t-0">
+    <div className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-3 border-t border-line py-2 text-sm first:border-t-0">
       <span className="text-muted">{label}</span>
-      <span className={`break-words ${warn ? 'text-coral' : ''}`}>
+      <span className={`break-words ${warn ? 'text-danger' : ''}`}>
         {extra}
         {value || (extra ? null : '—')}
       </span>
@@ -542,7 +542,7 @@ function Field({ label, hint, error, children }: { label: string; hint?: string;
       <span className="text-muted">{label}</span>
       {children}
       {hint && !error && <span className="text-xs text-muted">{hint}</span>}
-      {error && <span className="text-xs text-coral">{error}</span>}
+      {error && <span className="text-xs text-danger">{error}</span>}
     </label>
   );
 }
@@ -553,7 +553,7 @@ function Primary({ children, onClick, busy, submit }: { children: React.ReactNod
       type={submit ? 'submit' : 'button'}
       onClick={onClick}
       disabled={busy}
-      className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-navy disabled:opacity-50"
+      className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
     >
       {busy ? '…' : children}
     </button>

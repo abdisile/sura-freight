@@ -102,20 +102,20 @@ export function ShipmentQueue() {
               setRows(null);
               router.replace(`/${lang}/admin/shipments${f === 'submitted' ? '' : `?status=${f}`}`);
             }}
-            className={`rounded-full px-4 py-1.5 text-sm ${f === filter ? 'bg-coral font-semibold text-navy' : 'border border-white/15 hover:bg-white/10'}`}
+            className={`rounded-full px-4 py-1.5 text-sm ${f === filter ? 'bg-brand-600 font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
           >
             {t(f === 'all' ? 'admin.shipments.all' : `admin.shipments.statuses.${f}`)}
           </button>
         ))}
       </div>
 
-      {failed && <p role="alert" className="mt-6 text-sm text-coral">{t('errors.network')}</p>}
+      {failed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
       {!rows && !failed && <p className="mt-6 text-sm text-muted" aria-busy="true">…</p>}
       {rows && rows.length === 0 && <p className="mt-6 text-sm text-muted">{t('admin.shipments.empty')}</p>}
       {rows && rows.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/10">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
           <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-white/[0.04] text-muted">
+            <thead className="bg-canvas text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{t('admin.shipments.reference')}</th>
                 <th className="px-4 py-3 font-medium">{t('admin.shipments.customer')}</th>
@@ -128,13 +128,13 @@ export function ShipmentQueue() {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.id} className="border-t border-white/10">
+                <tr key={row.id} className="border-t border-line">
                   <td className="px-4 py-3 font-semibold tabular-nums">{row.reference}</td>
                   <td className="px-4 py-3">{row.customer}</td>
                   <td className="px-4 py-3">
                     {row.pickup_city} → {row.delivery_city}
                     {row.coords_missing && (
-                      <span className="ml-2 rounded-full border border-coral px-2 py-0.5 text-xs text-coral">{t('admin.shipments.noCoords')}</span>
+                      <span className="ml-2 rounded-full border border-danger/50 px-2 py-0.5 text-xs text-danger">{t('admin.shipments.noCoords')}</span>
                     )}
                   </td>
                   <td className="px-4 py-3 tabular-nums">{Number(row.weight_kg).toLocaleString()} kg</td>
@@ -143,7 +143,7 @@ export function ShipmentQueue() {
                   </td>
                   <td className="px-4 py-3">{filter === 'all' ? t(`admin.shipments.statuses.${row.status}`) : (row.bids ?? '—')}</td>
                   <td className="px-4 py-3 text-right">
-                    <Link href={`/${lang}/admin/shipments/${row.id}`} className="rounded-full border border-white/20 px-3 py-1.5 font-semibold hover:bg-white/10">
+                    <Link href={`/${lang}/admin/shipments/${row.id}`} className="rounded-full border border-line px-3 py-1.5 font-semibold hover:bg-brand-50">
                       {t('admin.drivers.open')}
                     </Link>
                   </td>
