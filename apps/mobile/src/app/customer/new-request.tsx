@@ -12,6 +12,7 @@ import {
   type PlaceValues,
   type ScheduleValues,
 } from '@freight/shared';
+import * as Crypto from 'expo-crypto';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -59,6 +60,8 @@ export default function NewRequestScreen() {
   const [receipt, setReceipt] = useState<PickedFile | null>(null);
   const [entitled, setEntitled] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // One key per request form: sending again after a lost answer returns the same booking (M7.6).
+  const clientKey = useRef<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ reference: string; uploads: FileUpload[] } | null>(null);
@@ -105,7 +108,8 @@ export default function NewRequestScreen() {
     if (!g || !p || !d || !s) return;
     setSubmitting(true);
     setMessage(null);
-    const created = await submitShipment(shipmentPayload(g, p, d, s));
+    clientKey.current ??= Crypto.randomUUID();
+    const created = await submitShipment(shipmentPayload(g, p, d, s), clientKey.current);
     setSubmitting(false);
     if ('errorKey' in created) {
       setMessage(created.errorKey);
@@ -141,6 +145,7 @@ export default function NewRequestScreen() {
     setEntitled(false);
     setParsed({});
     setResult(null);
+    clientKey.current = null;
     goTo(0);
   }
 

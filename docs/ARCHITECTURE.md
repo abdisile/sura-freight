@@ -270,6 +270,13 @@ Drivers get exact details only through RPC `driver_assignment_details(assignment
 - Underpayment (D-33) records the received amount and the `underpaid` flag and keeps the booking in `payment_review`; overpayment verifies and flags `overpaid`.
 - Retention is set per D-44 and purged by a scheduled SQL function (pg_cron, which works when self-hosting).
 
+### 3.11 Poor connectivity as built (M7.6)
+- **Reads** are tried again automatically (twice, after 0.8 s and 2.5 s) when the network drops: the Supabase clients use `retryingFetch` (`packages/shared/src/retry.ts`). Writes are never repeated by the fetch layer, because a write may have arrived even when its answer was lost.
+- **Writes that are safe to repeat** carry a key and use `retryOnNetwork`: a shipment request (`shipments.client_key`, unique per customer; a repeat returns the booking already made) and a payment submission (`submit_key`). Staff payment, advance and settlement actions already have idempotency keys.
+- **Offline banner** on every website page and app screen; "Back online" for a few seconds when the connection returns. Every live screen also refetches on reconnect (`useLiveRefresh`), and the driver's queued positions are sent at once.
+- **Errors:** "No connection" only when the request never reached the server (`isNetworkError`); a server refusal the screen doesn't explain shows "Something went wrong".
+- Already in place: resumable uploads (TUS, persisted per user), session kept in the Keychain/Keystore across restarts (an interrupted write reads as signed out, never as a broken session), offline queue for positions.
+
 ### 3.7 Notifications and support
 
 **notifications** — user_id, type, i18n_key, params jsonb (booking reference only; **no** locations, documents, names or phone numbers), read_at.

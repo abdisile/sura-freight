@@ -9,4 +9,5 @@ export * from './shipments';
 export * from './jobs';
 export * from './money';
 export * from './errors';
+export * from './retry';
 export * from './format';

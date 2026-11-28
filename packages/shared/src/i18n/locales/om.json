@@ -1055,5 +1055,10 @@
     "journeyInApp": "Imala appii Freight Ethiopia bilbila kee irratti jalqabi: imala keessatti bakka konkolaataa maamilaaf qooda.",
     "trackingInApp": "Akka bakki konkolaataa qoodamuuf imala keessatti appii Freight Ethiopia bilbila kee irratti banaa dhiisi.",
     "upload": "Olkaa’i"
+  },
+  "offline": {
+    "title": "Interneetii hin qabdu",
+    "body": "Wanti argitu haaraa ta'uu dhiisuu danda'a. Wanti barreessite ni eegama: yeroo interneetiin deebi'u ergi.",
+    "back": "Interneetiin deebi'eera. Amma haaraadha."
   }
 }

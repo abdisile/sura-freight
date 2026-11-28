@@ -7,6 +7,7 @@ import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useEffect, useRef } from 'react';
 import { AppState } from 'react-native';
 
+import { onReconnect } from './online';
 import { getSupabase } from './supabase';
 
 export type LiveSource = { table: string; filter?: string };
@@ -14,8 +15,9 @@ export type LiveSource = { table: string; filter?: string };
 let channelCount = 0;
 
 /**
- * Calls onChange (debounced) when one of these tables changes, when the connection comes back
- * after a drop, and when the app returns to the foreground. Pass null to pause (e.g. before the
+ * Calls onChange (debounced) when one of these tables changes, when the live connection re-joins
+ * after a drop, when the phone's network returns after being offline, and when the app returns to
+ * the foreground. Pass null to pause (e.g. before the
  * user id is known).
  */
 export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => void) {
@@ -62,11 +64,14 @@ export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => voi
     const appState = AppState.addEventListener('change', (state) => {
       if (state === 'active') fire();
     });
+    // Back online after being offline (M7.6): catch up on anything missed meanwhile.
+    const stopReconnect = onReconnect(fire);
 
     return () => {
       cancelled = true;
       clearTimeout(timer);
       appState.remove();
+      stopReconnect();
       void supabase.removeChannel(channel);
     };
   }, [key]);

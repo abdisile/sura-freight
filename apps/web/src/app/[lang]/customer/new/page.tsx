@@ -3,7 +3,7 @@
 import { earliestCollectionDate, fieldErrors, goodsSchema, placeSchema, PREFERRED_WINDOWS, scheduleSchema, shipmentPayload } from '@freight/shared';
 import { loadFormOptions, submitShipment, type FormOptions } from '@freight/shared/api';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Button, Card, Chips, Field, Loading, Notice, TextArea } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
@@ -19,6 +19,8 @@ export default function NewRequestPage() {
   const { lang, t } = useT();
   const router = useRouter();
   const [options, setOptions] = useState<FormOptions | null>(null);
+  // One key per request form: sending again after a lost answer returns the same booking (M7.6).
+  const clientKey = useRef<string | null>(null);
   const [goods, setGoods] = useState({ description: '', cargoCategory: '', weight: '', weightUnit: 'kg' as 'kg' | 't', length: '', width: '', height: '', quantity: '1' });
   const [pickup, setPickup] = useState<PlaceForm>(emptyPlace);
   const [delivery, setDelivery] = useState<PlaceForm>(emptyPlace);
@@ -59,7 +61,8 @@ export default function NewRequestPage() {
     }
     setBusy(true);
     setMessage(null);
-    const created = await submitShipment(shipmentPayload(checks.goods.data, checks.pickup.data, checks.delivery.data, checks.schedule.data));
+    clientKey.current ??= crypto.randomUUID();
+    const created = await submitShipment(shipmentPayload(checks.goods.data, checks.pickup.data, checks.delivery.data, checks.schedule.data), clientKey.current);
     if ('errorKey' in created) {
       setBusy(false);
       setMessage(created.errorKey);

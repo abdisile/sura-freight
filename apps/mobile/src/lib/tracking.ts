@@ -14,6 +14,7 @@ import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
+import { onReconnect } from './online';
 import { getSupabase } from './supabase';
 
 const TASK = 'freight-location-updates';
@@ -201,5 +202,8 @@ export async function restoreTracking(): Promise<Trip | null> {
   if (queue.length) void flushQueue();
   return trip;
 }
+
+// Back online (M7.6): send what was queued at once instead of waiting for the next position.
+onReconnect(() => void flushQueue());
 
 export const trackingIsBackgroundCapable = Platform.OS !== 'web' && !isExpoGo;

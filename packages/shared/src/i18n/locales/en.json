@@ -1055,5 +1055,10 @@
     "journeyInApp": "Start the journey in the Freight Ethiopia app on your phone: it shares the truck’s position with the customer during the trip.",
     "trackingInApp": "Keep the Freight Ethiopia app open on your phone during the trip so the truck’s position is shared.",
     "upload": "Upload"
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "What you see may be out of date. What you type is kept: send it when you're back online.",
+    "back": "Back online. Up to date again."
   }
 }

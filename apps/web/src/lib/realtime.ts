@@ -14,7 +14,8 @@ let channelCount = 0;
 
 /**
  * Calls onChange (debounced) when one of these tables changes, when the connection comes back
- * after a drop, and when the browser tab becomes visible again. Pass null to pause.
+ * after a drop, when the network returns after being offline, and when the browser tab becomes
+ * visible again. Pass null to pause.
  */
 export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => void) {
   const callback = useRef(onChange);
@@ -60,11 +61,14 @@ export function useLiveRefresh(sources: LiveSource[] | null, onChange: () => voi
       if (document.visibilityState === 'visible') fire();
     };
     document.addEventListener('visibilitychange', onVisible);
+    // Back online after being offline (M7.6): catch up on anything missed meanwhile.
+    window.addEventListener('online', fire);
 
     return () => {
       cancelled = true;
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', fire);
       void supabase.removeChannel(channel);
     };
   }, [key]);

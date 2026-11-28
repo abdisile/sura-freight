@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M7 — Languages and apps (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
-- **Current task:** M7: website customer/driver screens, translation export, Docker image, text audit and date formatting done; next 7.6 (poor connectivity). Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
+- **Current task:** M7: website customer/driver screens, translation export, Docker image, text audit and date formatting done; poor-connectivity pass done; next 7.5 (responsive check at tablet width). Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,13 @@
 ---
 
 ## Log
+
+### 2026-11-28 — M7 task 7.6 (poor connectivity)
+- **Offline banner** on every website page (bottom; it never blocks a button) and every app screen (small pill at the top, leaving the back button visible). "Back online" shows for a few seconds when the connection returns, and every live screen catches up by itself. Found in testing: the first website banner covered the Send button on a phone-sized screen; fixed.
+- **Retries:** reads are tried again automatically when the network drops. A shipment request now carries a key (migration `20261128150000_poor_connectivity.sql`): sending it again after a lost answer, or three copies arriving at once, gives one booking. Payment submissions retry the same way (they already had a key). The driver's queued positions are sent as soon as the phone is back online.
+- **Session restore:** new tests show a large session survives an app restart, and a write cut off by the app being killed reads as "signed out", never as a broken session.
+- Checked in a browser (website and the app's web preview): offline banner; staff published a booking while the customer was offline, and it appeared once back online without reloading; a request sent while offline kept everything typed, said "No connection", and went through once online as exactly one booking.
+- Tests: 178 unit/API (new: retries, session storage, duplicate-safe requests), 95 database checks, i18n 850 keys.
 
 ### 2026-11-28 — M7 tasks 7.1 and 7.4 (text audit, dates, Ethiopic font)
 - **7.1** `scripts/check-hardcoded-text.mjs` (part of `npm test`) finds words typed straight into screens instead of translation keys; one found and translated (activity filter hint). Every error code the database sends back that a person can trigger now has a message; two were missing (payment account no longer available, staff note too long; the note box now stops at 2,000 characters). Errors the screen doesn't explain itself now say "Something went wrong" when the server answered, and "No connection" only when the request never arrived (shared `fallbackErrorKey`).

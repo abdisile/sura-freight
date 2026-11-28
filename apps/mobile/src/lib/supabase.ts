@@ -1,3 +1,4 @@
+import { retryingFetch } from '@freight/shared';
 import { setApiClient } from '@freight/shared/api';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
@@ -20,6 +21,8 @@ export function getSupabase(): SupabaseClient {
   }
   if (!client) {
     client = createClient(url, anonKey, {
+      // Reads are tried again if the connection drops (M7.6).
+      global: { fetch: retryingFetch() },
       auth: {
         storage: authStorage,
         autoRefreshToken: true,

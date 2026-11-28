@@ -157,3 +157,36 @@ describe('goods photos and receipts', () => {
     expect((await finaliseUpload(otherCustomer, { bucket: 'shipment-photos', path: photo.path })).status).not.toBe(200);
   });
 });
+
+describe('poor connectivity (M7.6)', () => {
+  it('sending the same request twice (lost answer, retry) creates one booking', async () => {
+    const key = randomUUID();
+    const first = await customer.client.rpc('customer_submit_shipment', { p: request({ client_key: key }) });
+    expect(first.error).toBeNull();
+    // The retry arrives even after the collection date stopped being valid: it still finds the booking.
+    const again = await customer.client.rpc('customer_submit_shipment', { p: request({ client_key: key, preferred_collection_date: inDays(0) }) });
+    expect(again.error).toBeNull();
+    expect(again.data[0]).toEqual(first.data[0]);
+
+    const { data: rows } = await serviceClient.from('shipments').select('id').eq('customer_id', customer.id).eq('client_key', key);
+    expect(rows).toHaveLength(1);
+    const { data: history } = await serviceClient.from('shipment_status_history').select('id').eq('shipment_id', first.data[0].id);
+    expect(history).toHaveLength(1);
+  });
+
+  it('two copies arriving at the same moment still make one booking', async () => {
+    const key = randomUUID();
+    const results = await Promise.all([1, 2, 3].map(() => customer.client.rpc('customer_submit_shipment', { p: request({ client_key: key }) })));
+    for (const r of results) expect(r.error).toBeNull();
+    expect(new Set(results.map((r) => r.data[0].id)).size).toBe(1);
+  });
+
+  it("another customer's key never returns someone else's booking", async () => {
+    const key = randomUUID();
+    const mine = await customer.client.rpc('customer_submit_shipment', { p: request({ client_key: key }) });
+    const theirs = await otherCustomer.client.rpc('customer_submit_shipment', { p: request({ client_key: key }) });
+    expect(theirs.error).toBeNull();
+    expect(theirs.data[0].id).not.toBe(mine.data[0].id);
+    expect(theirs.data[0].reference).not.toBe(mine.data[0].reference);
+  });
+});

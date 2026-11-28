@@ -1,6 +1,7 @@
 // Shared data access for the website and the apps (moved from apps/mobile/src/lib). Every query
 // runs as the signed-in user, so Row Level Security decides what comes back.
 import { fallbackErrorKey } from '../errors';
+import { retryOnNetwork } from '../retry';
 import type { BookingStatus, PreferredWindow } from '../shipments';
 
 import { db } from './client';
@@ -24,9 +25,17 @@ export async function loadFormOptions(): Promise<FormOptions> {
   };
 }
 
-/** Creates the request. Returns its id and reference, or an i18n error key. */
-export async function submitShipment(payload: Record<string, unknown>): Promise<{ id: string; reference: string } | { errorKey: string }> {
-  const { data, error } = await db().rpc('customer_submit_shipment', { p: payload });
+/**
+ * Creates the request. Returns its id and reference, or an i18n error key. clientKey is chosen once
+ * per form: if the answer is lost on a weak connection, sending again (automatically or by pressing
+ * Send) returns the same booking instead of creating a second one (M7.6).
+ */
+export async function submitShipment(
+  payload: Record<string, unknown>,
+  clientKey?: string,
+): Promise<{ id: string; reference: string } | { errorKey: string }> {
+  const send = () => db().rpc('customer_submit_shipment', { p: clientKey ? { ...payload, client_key: clientKey } : payload });
+  const { data, error } = clientKey ? await retryOnNetwork(send) : await send();
   if (!error && data?.[0]) return data[0] as { id: string; reference: string };
   switch (error?.hint) {
     case 'date_too_soon':
@@ -159,7 +168,8 @@ export async function submitPayment(shipmentId: string, p: {
   proof_id: string;
   idempotency_key: string;
 }): Promise<string | null> {
-  const { error } = await db().rpc('customer_submit_payment', { p_shipment_id: shipmentId, p });
+  // Safe to repeat: the idempotency key makes a second arrival return the first result.
+  const { error } = await retryOnNetwork(() => db().rpc('customer_submit_payment', { p_shipment_id: shipmentId, p }));
   if (!error) return null;
   const known: Record<string, string> = {
     proof_required: 'money.errors.proofRequired',

@@ -24,8 +24,10 @@ import { AnimatedSplash } from '@/components/animated-splash';
 import { AuthLayout } from '@/components/auth-layout';
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
+import { OfflineBanner } from '@/components/offline-banner';
 import { Colors } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { onReconnect } from '@/lib/online';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -121,6 +123,7 @@ function RootNavigator({ background }: { background: string }) {
           <Stack.Screen name="reset-password" />
         </Stack>
       )}
+      <OfflineBanner />
       <AnimatedSplash ready={ready} />
     </>
   );
@@ -130,6 +133,8 @@ function RootNavigator({ background }: { background: string }) {
 function AccountProblem() {
   const { t } = useTranslation();
   const { reloadProfile, signOut } = useAuth();
+  // Try again by itself as soon as the connection is back (M7.6).
+  useEffect(() => onReconnect(() => void reloadProfile()), [reloadProfile]);
   return (
     <AuthLayout title={t('onboarding.accountLoadFailed')} showBack={false}>
       <FormMessage tone="error">{t('errors.network')}</FormMessage>

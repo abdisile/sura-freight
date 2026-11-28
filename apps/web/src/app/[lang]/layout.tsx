@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Fraunces, Noto_Sans_Ethiopic, Noto_Serif_Ethiopic, Plus_Jakarta_Sans } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { BRAND_NAME, isLanguage, LANGUAGES } from '@freight/shared';
+import { OfflineBanner } from '@/components/OfflineBanner';
 import '../globals.css';
 
 // next/font downloads these at build time and serves them from our own domain,
@@ -42,6 +43,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
           <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
         </noscript>
         {children}
+        <OfflineBanner lang={lang} />
       </body>
     </html>
   );

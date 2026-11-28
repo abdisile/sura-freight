@@ -225,7 +225,7 @@ D-39, D-40, D-41 (tracking stop on cancellation), D-42, D-43, D-44, D-17 (map di
 - [x] 7.4 `[CODE]` Date, number and calendar formatting per D-47. Ethiopic font check on every screen.
 - [ ] 7.5 `[CODE]` Responsive pass on the Next.js website: customer and driver flows at phone, tablet and desktop widths. Admin desktop layout.
 - [x] 7.5a `[CODE]` Customer and driver website screens required by page 2 of the brief, reusing the shared API helpers and validation from the app (moved here by D-58).
-- [ ] 7.6 `[CODE]` Poor-connectivity pass: offline banner, retry queue for actions, resumable uploads, session restore after app kill. Tests.
+- [x] 7.6 `[CODE]` Poor-connectivity pass: offline banner, retry queue for actions, resumable uploads, session restore after app kill. Tests.
 - [ ] 7.7 `[CODE]` Push notifications (if D-45 approved): `push_tokens`, `notify` Edge Function, generic payloads.
 - [ ] 7.8 `[YOU]` Create business-owned Google Play and Apple Developer accounts. Confirm app identifiers (D-53, after D-02).
 - [ ] 7.9 `[CODE]` EAS profiles (development, preview, production), app icons and names from config. Android internal-testing build.
