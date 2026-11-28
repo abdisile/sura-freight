@@ -29,7 +29,7 @@ export function Card({
           {action}
         </div>
       )}
-      <div className="grid gap-3">{children}</div>
+      <div className="grid grid-cols-1 gap-3">{children}</div>
     </section>
   );
 }
@@ -195,12 +195,6 @@ export function Line({ label, value, strong }: { label: string; value: ReactNode
   );
 }
 
-export function Pill({ children, strong }: { children: ReactNode; strong?: boolean }) {
-  return (
-    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${strong ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-700'}`}>{children}</span>
-  );
-}
-
 export function Loading({ rows = 3 }: { rows?: number }) {
   return (
     <div className="grid gap-3" aria-busy="true" aria-live="polite">
@@ -217,7 +211,7 @@ export type Tone = 'wait' | 'move' | 'done' | 'problem' | 'idle';
 const WAIT = ['submitted', 'under_review', 'quoted', 'awaiting_payment', 'payment_review', 'delivery_review', 'pending', 'pending_review', 'pending_scan', 'sent'];
 const MOVE = ['bidding_open', 'driver_selected', 'paid', 'advance_paid', 'collected', 'in_transit', 'open', 'active'];
 const DONE = ['delivered', 'settled', 'approved', 'verified', 'ready', 'completed', 'accepted', 'selected'];
-const PROBLEM = ['rejected', 'suspended', 'changes_requested', 'declined', 'cancelled', 'not_selected'];
+const PROBLEM = ['rejected', 'suspended', 'changes_requested', 'declined', 'cancelled', 'not_selected', 'expired'];
 
 export function toneFor(status: string): Tone {
   if (WAIT.includes(status)) return 'wait';
@@ -287,14 +281,15 @@ export function CountUp({ value, format = (n) => n.toLocaleString() }: { value: 
 }
 
 /** Trend pill: a real change against the previous period (never invented). */
-export function Trend({ current, previous, suffix }: { current: number; previous: number; suffix: string }) {
+export function Trend({ current, previous, suffix, format }: { current: number; previous: number; suffix: string; format?: (n: number) => string }) {
   if (previous === 0 && current === 0) return null;
   const up = current >= previous;
   const pct = previous === 0 ? null : Math.round(((current - previous) / previous) * 100);
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${up ? 'bg-brand-50 text-brand-600' : 'bg-danger-100 text-danger'}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${up ? 'bg-brand-50 text-brand-600' : 'bg-danger-100 text-danger'}`}>
       <Icon name={up ? 'arrowUp' : 'arrowDown'} size={12} strokeWidth={2.5} />
-      {pct === null ? `+${current}` : `${pct > 0 ? '+' : ''}${pct}%`} {suffix}
+      <span className="num">{pct === null ? `+${format ? format(current) : current}` : `${pct > 0 ? '+' : ''}${pct}%`}</span>
+      <span className="hidden sm:inline">{suffix}</span>
     </span>
   );
 }
@@ -309,6 +304,7 @@ export function StatCard({
   href,
   tone = 'brand',
   delay = 0,
+  className = '',
 }: {
   icon: IconName;
   label: string;
@@ -319,6 +315,7 @@ export function StatCard({
   href?: string;
   tone?: 'brand' | 'sun' | 'danger' | 'ink';
   delay?: number;
+  className?: string;
 }) {
   const chip = {
     brand: 'bg-brand-50 text-brand-600',
@@ -339,7 +336,7 @@ export function StatCard({
       {hint && <p className="mt-2 text-xs text-muted">{hint}</p>}
     </>
   );
-  const cls = 'card card-hover animate-rise block p-5';
+  const cls = `card card-hover animate-rise block p-5 ${className}`;
   return href ? (
     <Link href={href} className={cls} style={{ animationDelay: `${delay}ms` }}>
       {body}
@@ -356,16 +353,16 @@ export function IconTile({ icon, label, href, badge, delay = 0 }: { icon: IconNa
   return (
     <Link
       href={href}
-      className="card card-hover animate-rise group flex flex-col items-center gap-2.5 px-3 py-4 text-center"
+      className="card card-hover animate-rise group flex min-w-0 flex-col items-center gap-2 px-1.5 py-3 text-center sm:gap-2.5 sm:px-3 sm:py-4"
       style={{ animationDelay: `${delay}ms` }}
     >
-      <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white">
+      <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white sm:h-14 sm:w-14">
         <Icon name={icon} size={26} />
         {!!badge && (
           <span className="absolute -right-1.5 -top-1.5 min-w-5 rounded-full bg-sun px-1.5 text-center text-xs font-bold text-[#451a03]">{badge > 9 ? '9+' : badge}</span>
         )}
       </span>
-      <span className="text-sm font-semibold text-ink">{label}</span>
+      <span className="max-w-full break-words text-xs font-semibold leading-tight text-ink sm:text-sm">{label}</span>
     </Link>
   );
 }

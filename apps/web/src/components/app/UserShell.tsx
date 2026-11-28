@@ -138,7 +138,7 @@ export function UserShell({
             </Link>
           ))}
         </nav>
-        <div className="mt-auto grid gap-3">
+        <div className="mt-auto grid grid-cols-1 gap-3">
           <div className="flex items-center gap-3 rounded-2xl bg-canvas p-3">
             <Avatar name={session.name || session.email} size={38} />
             <div className="min-w-0">

@@ -101,7 +101,7 @@ export default function AccountPage() {
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
       {!profile && !failed && <Loading rows={3} />}
       {profile && (
-        <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <Card title={t('web.account.profile')}>
             <Field label={t('web.account.fullName')} autoComplete="name" value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} error={errors.fullName && t(errors.fullName)} />
             {role === 'customer' && (
@@ -119,7 +119,7 @@ export default function AccountPage() {
               value={form.language ? [form.language] : []}
               onChange={(v) => setForm({ ...form, language: (v[0] as Language) ?? '' })}
             />
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <ReadOnly icon="phone" label={t('account.phone')} value={profile.phone ?? '—'} hint={t('web.account.phoneLocked')} />
               <ReadOnly icon="mail" label={t('account.email')} value={email || '—'} />
             </div>
@@ -168,11 +168,11 @@ export default function AccountPage() {
 
 function ReadOnly({ icon, label, value, hint }: { icon: IconName; label: string; value: string; hint?: string }) {
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-0 grid-cols-1 gap-1.5">
       <span className="text-sm font-semibold text-ink-2">{label}</span>
-      <span className="flex items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 text-ink-2">
+      <span className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 text-ink-2">
         <Icon name={icon} size={16} className="text-muted" />
-        <span className="num truncate">{value}</span>
+        <span className="num min-w-0 truncate">{value}</span>
         <Icon name="lock" size={14} className="ml-auto shrink-0 text-muted" />
       </span>
       {hint && <span className="text-xs text-muted">{hint}</span>}

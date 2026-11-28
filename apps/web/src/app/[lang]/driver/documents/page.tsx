@@ -4,7 +4,7 @@ import { DRIVER_DOCUMENT_TYPES, todayIso, type DriverDocumentType } from '@freig
 import { canEdit, documentExpired, loadRegistration, type Registration } from '@freight/shared/api';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Field, fileInputClass, Loading, Notice, Pill } from '@/components/app/ui';
+import { Button, Card, Field, fileInputClass, Loading, Notice, StatusChip } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -99,7 +99,7 @@ function DocumentCard({
       title={
         <span className="flex items-center justify-between gap-3">
           {t(`driver.documents.types.${type}`)}
-          <Pill strong={status === 'approved'}>{t(`driver.documents.status.${status}`)}</Pill>
+          <StatusChip status={status}>{t(`driver.documents.status.${status}`)}</StatusChip>
         </span>
       }
     >

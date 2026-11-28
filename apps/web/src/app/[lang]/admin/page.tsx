@@ -179,7 +179,7 @@ export default function AdminDashboardPage() {
         </p>
       )}
 
-      <section className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
+      <section className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
         <StatCard
           icon="package"
           label={t('admin.analytics.kpi.bookings')}
@@ -201,8 +201,9 @@ export default function AdminDashboardPage() {
           label={t('admin.analytics.kpi.fees')}
           value={v(data?.feesThisMonth)}
           format={(n) => formatSantim(n)}
-          trend={data && <Trend current={data.feesThisMonth} previous={data.feesLastMonth} suffix={t('admin.analytics.vsLastMonth')} />}
+          trend={data && <Trend current={data.feesThisMonth} previous={data.feesLastMonth} suffix={t('admin.analytics.vsLastMonth')} format={(n) => formatSantim(n)} />}
           delay={180}
+          className="col-span-2 2xl:col-span-1"
         />
         <StatCard
           icon="checkCircle"
@@ -230,16 +231,16 @@ export default function AdminDashboardPage() {
               </span>
             )}
           </div>
-          <div className="mt-6 flex h-48 items-end gap-2 sm:gap-3" role="img" aria-label={t('admin.analytics.chart.title')}>
+          <div className="mt-6 flex h-48 items-end gap-1.5 sm:gap-3" role="img" aria-label={t('admin.analytics.chart.title')}>
             {(data?.weeks ?? Array.from({ length: WEEKS }, () => null)).map((w, i) => (
-              <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
+              <div key={i} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
                 {w && <span className="num text-xs font-semibold text-white/90">{w.count}</span>}
                 <div
                   className={`w-full origin-bottom animate-grow rounded-t-xl ${i === WEEKS - 1 ? 'bg-sun' : 'bg-white/85'}`}
                   style={{ height: w ? `${Math.max(4, (w.count / max) * 100)}%` : '20%', animationDelay: `${i * 70}ms`, opacity: w ? 1 : 0.25 }}
                   title={w ? `${formatDay(w.start.toISOString(), lang)}: ${w.count}` : undefined}
                 />
-                <span className="text-[10px] font-medium text-white/70 sm:text-xs">{w ? formatDay(w.start.toISOString(), lang).replace(/\s\d{4}$/, '') : ''}</span>
+                <span className="whitespace-nowrap text-[10px] font-medium leading-none text-white/70 sm:text-xs">{w ? formatDay(w.start.toISOString(), lang).replace(/\s\d{4}$/, '') : ''}</span>
               </div>
             ))}
           </div>

@@ -150,15 +150,17 @@ export default function DriverStatusPage() {
               <ul className="grid gap-3">
                 {steps.map((step, i) => (
                   <li key={step.key} className="animate-rise" style={{ animationDelay: `${i * 70}ms` }}>
-                    <Link href={`/${lang}${step.href}`} className="flex items-center gap-4 rounded-2xl border border-line p-4 transition hover:border-brand-500 hover:bg-brand-50/50">
-                      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${step.done ? 'bg-brand-600 text-white' : 'bg-canvas text-muted'}`}>
+                    <Link href={`/${lang}${step.href}`} className="flex items-center gap-3 rounded-2xl border border-line p-3.5 transition hover:border-brand-500 hover:bg-brand-50/50 sm:gap-4 sm:p-4">
+                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 ${step.done ? 'bg-brand-600 text-white' : 'bg-canvas text-muted'}`}>
                         <Icon name={step.done ? 'check' : step.icon} size={22} strokeWidth={step.done ? 3 : 2} />
                       </span>
-                      <span className="grid flex-1">
-                        <span className="font-semibold text-ink">{t(`driver.steps.${step.key}`)}</span>
+                      <span className="grid min-w-0 flex-1 gap-0.5">
+                        <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                          <span className="font-semibold text-ink">{t(`driver.steps.${step.key}`)}</span>
+                          <StatusChip status={step.done ? 'approved' : 'draft'}>{t(step.done ? 'driver.stepDone' : 'driver.stepTodo')}</StatusChip>
+                        </span>
                         <span className="text-sm text-muted">{t(`driver.steps.${step.key}Hint`)}</span>
                       </span>
-                      <StatusChip status={step.done ? 'approved' : 'draft'}>{t(step.done ? 'driver.stepDone' : 'driver.stepTodo')}</StatusChip>
                     </Link>
                   </li>
                 ))}

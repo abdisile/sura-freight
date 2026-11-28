@@ -117,7 +117,7 @@ export default function CustomerBookingsPage() {
         </section>
       )}
 
-      <div id="bookings" className="scroll-mt-24">
+      <div id="bookings" className="mt-8 scroll-mt-24">
         <SectionTitle>{t('web.customerHome.listTitle')}</SectionTitle>
         <div role="tablist" aria-label={t('web.customerHome.listTitle')} className="mb-4 flex gap-2 overflow-x-auto pb-1">
           {(['all', 'active', 'needs', 'done'] as Filter[]).map((f) => (

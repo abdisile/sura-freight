@@ -93,8 +93,10 @@ export default function DriverVehiclePage() {
   return (
     <UserShell role="driver" active="/driver" path="/driver/vehicle" back={{ href: '/driver', label: t('nav.driver.status') }} title={t('driver.vehicle.title')}>
       {!form && !message && <Loading />}
-      {message && <Notice tone="error">{t(message)}</Notice>}
-      {locked && <Notice tone="info">{t('driver.details.locked')}</Notice>}
+      <div className="mb-5 grid gap-3 empty:hidden">
+        {message && <Notice tone="error">{t(message)}</Notice>}
+        {locked && <Notice tone="info">{t('driver.details.locked')}</Notice>}
+      </div>
       {form && data && (
         <fieldset disabled={locked} className="grid gap-5 lg:grid-cols-2">
           <Card>

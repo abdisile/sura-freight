@@ -58,7 +58,7 @@ export default function DriverJobsPage() {
                 <div className="flex items-center justify-between gap-3">
                   <span className="num text-sm font-semibold text-muted">{job.job_code}</span>
                   {state.bidJobIds.has(job.id) ? (
-                    <StatusChip status="selected">{t('jobs.youBid')}</StatusChip>
+                    <StatusChip status="pending">{t('jobs.youBid')}</StatusChip>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-100 px-2.5 py-1 text-xs font-semibold text-sun-ink">
                       <Icon name="clock" size={13} />
