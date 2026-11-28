@@ -3,13 +3,14 @@ import { DRIVER_DOCUMENT_TYPES, type DriverDocumentType } from '@freight/shared'
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 
-import { AuthLayout } from '@/components/auth-layout';
+import { Screen } from '@/components/curved-header';
+import { SkeletonList } from '@/components/ui';
 import { Button } from '@/components/button';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
-import { Brand } from '@/constants/theme';
+import { Brand, cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -45,7 +46,6 @@ type Source = 'camera' | 'library' | 'pdf';
 /** Driver documents: licence, health certificate, vehicle registration (+ optional other). */
 export default function DriverDocumentsScreen() {
   const { t } = useTranslation();
-  const theme = useTheme();
   const { session } = useAuth();
   const userId = session?.user.id;
 
@@ -133,8 +133,8 @@ export default function DriverDocumentsScreen() {
   const types = docs ? [...docs.required, ...DRIVER_DOCUMENT_TYPES.filter((d) => !docs.required.includes(d))] : [];
 
   return (
-    <AuthLayout title={t('driver.documents.title')} subtitle={t('driver.documents.subtitle')}>
-      {!docs && !loadError && <ActivityIndicator color={theme.accent} />}
+    <Screen back title={t('driver.documents.title')} subtitle={t('driver.documents.subtitle')}>
+      {!docs && !loadError && <SkeletonList count={2} />}
       {loadError && (
         <View style={styles.list}>
           <FormMessage tone="error">{t('errors.network')}</FormMessage>
@@ -158,7 +158,7 @@ export default function DriverDocumentsScreen() {
           ))}
         </View>
       )}
-    </AuthLayout>
+    </Screen>
   );
 }
 
@@ -216,7 +216,7 @@ function DocumentCard({
             : null;
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+    <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       <View style={styles.header}>
         <View style={[styles.icon, { backgroundColor: good ? Brand.coral : theme.backgroundSelected }]}>
           <Ionicons name={good ? 'checkmark' : 'document-text-outline'} size={18} color={good ? Brand.navy : theme.text} />
@@ -296,7 +296,7 @@ function DocumentCard({
 
 const styles = StyleSheet.create({
   list: { gap: 14 },
-  card: { borderRadius: 24, padding: 16, gap: 10 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   icon: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },

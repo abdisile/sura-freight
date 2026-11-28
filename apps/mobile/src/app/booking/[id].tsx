@@ -1,22 +1,25 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { BOOKING_STATUSES } from '@freight/shared';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
-import { AuthLayout } from '@/components/auth-layout';
 import { BookingMoney } from '@/components/booking-money';
+import { bookingProgress, BookingStatusChip, formatDay, formatMoment } from '@/components/booking-status';
 import { BookingTracking } from '@/components/booking-tracking';
-import { BookingStatusChip, formatDay, formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
+import { Screen } from '@/components/curved-header';
 import { FormMessage } from '@/components/form-message';
-import { Brand } from '@/constants/theme';
+import { Card, CardTitle, Enter, ProgressBar, Skeleton } from '@/components/ui';
+import { Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useLiveRefresh } from '@/lib/realtime';
 import { loadBooking, type BookingDetail } from '@/lib/shipments-api';
 
-/** Customer booking detail: status and timeline only (no prices or driver until later milestones). */
+/** Customer booking detail: status and timeline, live position, price and payment, goods, route, schedule. */
 export default function BookingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation();
@@ -51,105 +54,202 @@ export default function BookingDetailScreen() {
     load,
   );
 
-  const text = (style: object, color: string = theme.text) => [style, { color, fontFamily: type.body }];
+  const next = booking ? BOOKING_STATUSES[BOOKING_STATUSES.indexOf(booking.status) + 1] : undefined;
 
   return (
-    <AuthLayout title={booking?.reference ?? t('booking.title')}>
+    <Screen
+      back
+      fallback="/customer"
+      eyebrow={t('booking.title')}
+      title={booking?.reference ?? t('booking.title')}
+      headerExtra={
+        booking ? (
+          <View style={styles.headerExtra}>
+            <BookingStatusChip status={booking.status} onDark />
+            <Text style={[styles.headerBody, { fontFamily: type.body }]}>{t(`booking.statusBody.${booking.status}`)}</Text>
+          </View>
+        ) : null
+      }
+    >
       {failed && (
-        <View style={styles.block}>
+        <Card>
           <FormMessage tone="error">{t('errors.network')}</FormMessage>
           <Button label={t('onboarding.retry')} icon="refresh" onPress={load} />
-        </View>
+        </Card>
       )}
-      {!booking && !failed && <ActivityIndicator color={theme.accent} />}
+      {!booking && !failed && (
+        <Card>
+          <Skeleton width="50%" height={18} />
+          <Skeleton height={10} />
+          <Skeleton width="70%" height={14} />
+          <Skeleton width="60%" height={14} />
+        </Card>
+      )}
       {booking && (
-        <View style={styles.block}>
-          <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
-            <View style={styles.row}>
-              <Text style={[styles.cardTitle, { color: theme.text, fontFamily: type.bodyBold }]}>{t('booking.statusTitle')}</Text>
-              <BookingStatusChip status={booking.status} />
-            </View>
-            <Text style={text(styles.small, theme.textSecondary)}>{t(`booking.statusBody.${booking.status}`)}</Text>
-            <View style={styles.timeline}>
-              {booking.timeline.map((entry, i) => (
-                <View key={`${entry.status}-${i}`} style={styles.timelineRow}>
-                  <View style={[styles.dot, { backgroundColor: i === booking.timeline.length - 1 ? Brand.coral : theme.textSecondary }]} />
-                  <Text style={[styles.small, styles.flex, { color: theme.text, fontFamily: type.bodyMedium }]}>{t(`booking.status.${entry.status}`)}</Text>
-                  <Text style={text(styles.small, theme.textSecondary)}>{formatMoment(entry.at, i18n.language)}</Text>
-                </View>
-              ))}
-            </View>
-          </View>
+        <>
+          <Enter index={0}>
+            <Card>
+              <CardTitle icon="git-commit-outline" title={t('booking.statusTitle')} />
+              <ProgressBar value={bookingProgress(booking.status)} />
+              <View style={styles.timeline}>
+                {booking.timeline.map((entry, i) => {
+                  const current = i === booking.timeline.length - 1;
+                  return (
+                    <View key={`${entry.status}-${i}`} style={styles.step}>
+                      <View style={styles.rail}>
+                        {current ? <PulseDot color={theme.primary} /> : <View style={[styles.doneDot, { backgroundColor: theme.primary }]}><Ionicons name="checkmark" size={11} color="#FFFFFF" /></View>}
+                        {(i < booking.timeline.length - 1 || next) && <View style={[styles.railLine, { backgroundColor: i < booking.timeline.length - 1 ? theme.primary : theme.line }]} />}
+                      </View>
+                      <View style={styles.stepText}>
+                        <Text style={[styles.stepTitle, { color: theme.text, fontFamily: current ? type.bodyBold : type.bodyMedium }]}>{t(`booking.status.${entry.status}`)}</Text>
+                        <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{formatMoment(entry.at, i18n.language)}</Text>
+                      </View>
+                    </View>
+                  );
+                })}
+                {next && (
+                  <View style={styles.step}>
+                    <View style={styles.rail}>
+                      <View style={[styles.nextDot, { borderColor: theme.line }]} />
+                    </View>
+                    <View style={styles.stepText}>
+                      <Text style={[styles.stepTitle, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{t(`booking.status.${next}`)}</Text>
+                      <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('mobile.booking.nextStep')}</Text>
+                    </View>
+                  </View>
+                )}
+              </View>
+            </Card>
+          </Enter>
 
+          {/* These render nothing until their step is reached, so they are not wrapped (no empty gaps). */}
           <BookingTracking shipmentId={booking.id} status={booking.status} lastLocationAt={booking.last_location_at} />
-
           <BookingMoney shipmentId={booking.id} status={booking.status} reference={booking.reference} />
 
-          <Section title={t('request.steps.goods')}>
-            <Line>{booking.goods_description}</Line>
-            <Line muted>
-              {`${t(`cargo.${booking.cargo_category}`)} · ${Number(booking.weight_kg).toLocaleString()} kg · ${t('request.goods.quantityShort', { count: booking.quantity })}`}
-            </Line>
-            {booking.length_cm && booking.width_cm && booking.height_cm ? (
-              <Line muted>{`${booking.length_cm} × ${booking.width_cm} × ${booking.height_cm} cm`}</Line>
-            ) : null}
-            <Line muted>
-              {`${t('request.goods.photosShort', { count: booking.photos })} · ${t('booking.receipts', { count: booking.receipts })}`}
-            </Line>
-          </Section>
+          <Enter index={3}>
+            <Card>
+              <CardTitle icon="cube-outline" title={t('request.steps.goods')} />
+              <Text style={[styles.body, { color: theme.text, fontFamily: type.bodyMedium }]}>{booking.goods_description}</Text>
+              <View style={styles.facts}>
+                <Fact icon="shape-outline" label={t(`cargo.${booking.cargo_category}`)} />
+                <Fact icon="weight-kilogram" label={`${Number(booking.weight_kg).toLocaleString()} kg`} />
+                <Fact icon="package-variant" label={t('request.goods.quantityShort', { count: booking.quantity })} />
+                {booking.length_cm && booking.width_cm && booking.height_cm ? (
+                  <Fact icon="ruler-square" label={`${booking.length_cm} × ${booking.width_cm} × ${booking.height_cm} cm`} />
+                ) : null}
+                <Fact icon="image-multiple-outline" label={t('request.goods.photosShort', { count: booking.photos })} />
+                <Fact icon="receipt" label={t('booking.receipts', { count: booking.receipts })} />
+              </View>
+            </Card>
+          </Enter>
 
-          <Section title={t('booking.route')}>
-            <View style={styles.routeRow}>
-              <Ionicons name="radio-button-on" size={14} color={Brand.coral} />
-              <Line>{`${booking.pickup_city}, ${t(`region.${booking.pickup_region}`)}`}</Line>
-            </View>
-            {booking.pickup_directions ? <Line muted>{booking.pickup_directions}</Line> : null}
-            <View style={styles.routeRow}>
-              <Ionicons name="location" size={14} color={Brand.coral} />
-              <Line>{`${booking.delivery_city}, ${t(`region.${booking.delivery_region}`)}`}</Line>
-            </View>
-            {booking.delivery_directions ? <Line muted>{booking.delivery_directions}</Line> : null}
-            {booking.coords_missing && <Line muted>{t('booking.coordsMissing')}</Line>}
-          </Section>
+          <Enter index={4}>
+            <Card>
+              <CardTitle icon="map-outline" title={t('booking.route')} />
+              <View style={styles.route}>
+                <View style={styles.routeRail}>
+                  <View style={[styles.pickupDot, { borderColor: theme.primary }]} />
+                  <View style={[styles.dashed, { borderColor: theme.line }]} />
+                  <Ionicons name="location" size={20} color={Palette.sun} />
+                </View>
+                <View style={styles.routeText}>
+                  <Place
+                    label={t('mobile.booking.pickup')}
+                    title={`${booking.pickup_city}, ${t(`region.${booking.pickup_region}`)}`}
+                    note={booking.pickup_directions}
+                  />
+                  <Place
+                    label={t('mobile.booking.delivery')}
+                    title={`${booking.delivery_city}, ${t(`region.${booking.delivery_region}`)}`}
+                    note={booking.delivery_directions}
+                  />
+                </View>
+              </View>
+              {booking.coords_missing && (
+                <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('booking.coordsMissing')}</Text>
+              )}
+            </Card>
+          </Enter>
 
-          <Section title={t('request.steps.schedule')}>
-            <Line>{`${formatDay(booking.preferred_collection_date, i18n.language)} · ${t(`request.windows.${booking.preferred_window}`)}`}</Line>
-            {booking.handling_notes ? <Line muted>{booking.handling_notes}</Line> : null}
-            <Line muted>{t('request.schedule.noGuarantee')}</Line>
-          </Section>
-        </View>
+          <Enter index={5}>
+            <Card>
+              <CardTitle icon="calendar-outline" title={t('request.steps.schedule')} />
+              <Text style={[styles.body, { color: theme.text, fontFamily: type.bodyBold }]}>
+                {`${formatDay(booking.preferred_collection_date, i18n.language)} · ${t(`request.windows.${booking.preferred_window}`)}`}
+              </Text>
+              {booking.handling_notes ? <Text style={[styles.small, { color: theme.ink2, fontFamily: type.body }]}>{booking.handling_notes}</Text> : null}
+              <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('request.schedule.noGuarantee')}</Text>
+            </Card>
+          </Enter>
+        </>
       )}
-    </AuthLayout>
+    </Screen>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  const theme = useTheme();
-  const type = useTypeface();
+/** Soft pulsing dot for the current step. */
+function PulseDot({ color }: { color: string }) {
+  const reduced = useReducedMotion();
+  const pulse = useSharedValue(0);
+  useEffect(() => {
+    if (!reduced) pulse.value = withRepeat(withTiming(1, { duration: 1400 }), -1, false);
+  }, [pulse, reduced]);
+  const halo = useAnimatedStyle(() => ({ opacity: 0.45 * (1 - pulse.value), transform: [{ scale: 1 + pulse.value * 1.4 }] }));
   return (
-    <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
-      <Text style={[styles.cardTitle, { color: theme.text, fontFamily: type.bodyBold }]}>{title}</Text>
-      {children}
+    <View style={styles.pulseWrap}>
+      <Animated.View style={[styles.halo, { backgroundColor: color }, halo]} />
+      <View style={[styles.pulseCore, { backgroundColor: color }]} />
     </View>
   );
 }
 
-function Line({ children, muted }: { children: string; muted?: boolean }) {
+function Fact({ icon, label }: { icon: keyof typeof MaterialCommunityIcons.glyphMap; label: string }) {
   const theme = useTheme();
   const type = useTypeface();
-  return <Text style={[styles.small, styles.flexShrink, { color: muted ? theme.textSecondary : theme.text, fontFamily: type.body }]}>{children}</Text>;
+  return (
+    <View style={[styles.fact, { backgroundColor: theme.primaryFaint }]}>
+      <MaterialCommunityIcons name={icon} size={15} color={theme.primary} />
+      <Text style={[styles.factText, { color: theme.text, fontFamily: type.bodyMedium }]}>{label}</Text>
+    </View>
+  );
+}
+
+function Place({ label, title, note }: { label: string; title: string; note?: string | null }): ReactNode {
+  const theme = useTheme();
+  const type = useTypeface();
+  return (
+    <View style={styles.place}>
+      <Text style={[styles.placeLabel, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{label}</Text>
+      <Text style={[styles.body, { color: theme.text, fontFamily: type.bodyBold }]}>{title}</Text>
+      {note ? <Text style={[styles.small, { color: theme.ink2, fontFamily: type.body }]}>{note}</Text> : null}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  block: { gap: 14 },
-  flex: { flex: 1 },
-  flexShrink: { flexShrink: 1 },
-  card: { borderRadius: 24, padding: 16, gap: 8 },
-  cardTitle: { fontSize: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  small: { fontSize: 14, lineHeight: 20 },
-  routeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  timeline: { gap: 8, marginTop: 4 },
-  timelineRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
+  headerExtra: { gap: 8 },
+  headerBody: { color: 'rgba(255,255,255,0.88)', fontSize: 14, lineHeight: 20 },
+  small: { fontSize: 13, lineHeight: 18 },
+  body: { fontSize: 15, lineHeight: 21 },
+  timeline: { marginTop: 4 },
+  step: { flexDirection: 'row', gap: 12, minHeight: 50 },
+  rail: { width: 22, alignItems: 'center' },
+  railLine: { width: 2, flex: 1, marginVertical: 2, borderRadius: 1 },
+  doneDot: { width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  nextDot: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderStyle: 'dashed' },
+  pulseWrap: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
+  halo: { position: 'absolute', width: 20, height: 20, borderRadius: 10 },
+  pulseCore: { width: 14, height: 14, borderRadius: 7, borderWidth: 3, borderColor: '#FFFFFF' },
+  stepText: { flex: 1, paddingBottom: 10, gap: 2 },
+  stepTitle: { fontSize: 14.5 },
+  facts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  fact: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 999 },
+  factText: { fontSize: 13 },
+  route: { flexDirection: 'row', gap: 12 },
+  routeRail: { alignItems: 'center', width: 20, paddingTop: 22 },
+  pickupDot: { width: 14, height: 14, borderRadius: 7, borderWidth: 3 },
+  dashed: { flex: 1, borderLeftWidth: 2, borderStyle: 'dashed', marginVertical: 4, minHeight: 24 },
+  routeText: { flex: 1, gap: 16 },
+  place: { gap: 2 },
+  placeLabel: { fontSize: 12, letterSpacing: 0.4, textTransform: 'uppercase' },
 });

@@ -1,25 +1,29 @@
-import { Ionicons } from '@expo/vector-icons';
 import { formatEthiopianPhone } from '@freight/shared';
+import Constants from 'expo-constants';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 
-import { Brand } from '@/constants/theme';
+import { Button } from '@/components/button';
+import { Screen } from '@/components/curved-header';
+import { Card, CardTitle, Divider, Enter, MenuRow, StatusChip } from '@/components/ui';
+import { Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 
-import { Button } from './button';
 import { LanguageSwitcher } from './language-switcher';
 
-/** Account tab for customers and drivers: who is signed in, language, sign out. */
+/** Account tab for customers and drivers: profile, edit, settings, shortcuts, sign out. */
 export function AccountScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const type = useTypeface();
   const { session, profile, signOut } = useAuth();
   const [busy, setBusy] = useState(false);
+  const driver = profile?.role === 'driver';
 
   const name = profile?.full_name ?? '';
   const initials = name
@@ -29,84 +33,100 @@ export function AccountScreen() {
     .map((part) => part[0]?.toUpperCase())
     .join('');
 
-  const rows: { icon: keyof typeof Ionicons.glyphMap; label: string; value: string }[] = [
-    { icon: 'mail-outline', label: t('account.email'), value: session?.user.email ?? '' },
-    { icon: 'call-outline', label: t('account.phone'), value: profile?.phone ? formatEthiopianPhone(profile.phone) : '' },
-    { icon: 'briefcase-outline', label: t('account.role'), value: profile ? t(`role.${profile.role}`) : '' },
-  ];
-
   return (
-    <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>
-            {t('account.title')}
+    <Screen
+      overlap={30}
+      headerExtra={
+        <View style={styles.profile}>
+          <Animated.View entering={ZoomIn.duration(420).reduceMotion(ReduceMotion.System)} style={styles.avatar}>
+            <Text style={[styles.initials, { fontFamily: type.heading }]}>{initials || '?'}</Text>
+          </Animated.View>
+          <Text style={[styles.name, { fontFamily: type.heading }]} numberOfLines={1}>
+            {name || t('account.title')}
           </Text>
-
-          <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
-            <View style={styles.avatar}>
-              <Text style={[styles.initials, { fontFamily: type.display }]}>{initials || '?'}</Text>
+          {profile && (
+            <View style={styles.center}>
+              <StatusChip label={t(`role.${profile.role}`)} onDark />
             </View>
-            <View style={styles.flex}>
-              <Text style={[styles.name, { color: theme.text, fontFamily: type.bodyBold }]} numberOfLines={1}>{name}</Text>
-              {profile && (
-                <View style={styles.badge}>
-                  <Text style={[styles.badgeText, { fontFamily: type.bodyBold }]}>{t(`role.${profile.role}`)}</Text>
-                </View>
-              )}
-            </View>
-          </View>
+          )}
+        </View>
+      }
+    >
+      <Enter index={0}>
+        <Card>
+          <CardTitle icon="person-outline" title={t('mobile.account.details')} />
+          <MenuRow icon="mail-outline" title={t('account.email')} subtitle={session?.user.email ?? ''} />
+          <Divider />
+          <MenuRow icon="call-outline" title={t('account.phone')} subtitle={profile?.phone ? formatEthiopianPhone(profile.phone) : t('mobile.account.noPhone')} />
+          <Button label={t('mobile.account.edit')} icon="create-outline" iconPosition="left" variant="secondary" size="md" onPress={() => router.push('/edit-profile')} />
+        </Card>
+      </Enter>
 
-          <View style={[styles.list, { backgroundColor: theme.backgroundElement }]}>
-            {rows.map((row, index) => (
-              <View key={row.label} style={[styles.row, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.backgroundSelected }]}>
-                <Ionicons name={row.icon} size={20} color={theme.textSecondary} />
-                <View style={styles.flex}>
-                  <Text style={[styles.rowLabel, { color: theme.textSecondary, fontFamily: type.body }]}>{row.label}</Text>
-                  <Text style={[styles.rowValue, { color: theme.text, fontFamily: type.bodyMedium }]} numberOfLines={1}>{row.value}</Text>
-                </View>
-              </View>
-            ))}
-          </View>
+      {driver && (
+        <Enter index={1}>
+          <Card>
+            <CardTitle icon="car-outline" title={t('mobile.account.registration')} />
+            <MenuRow icon="id-card-outline" title={t('driver.details.title')} onPress={() => router.push('/driver-details')} />
+            <Divider />
+            <MenuRow icon="bus-outline" title={t('driver.vehicle.title')} onPress={() => router.push('/driver-vehicle')} />
+            <Divider />
+            <MenuRow icon="document-text-outline" title={t('driver.documents.title')} onPress={() => router.push('/driver-documents')} />
+          </Card>
+        </Enter>
+      )}
 
-          <View style={styles.section}>
-            <Text style={[styles.rowLabel, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{t('account.language')}</Text>
-            <LanguageSwitcher />
-          </View>
+      <Enter index={2}>
+        <Card>
+          <CardTitle icon="settings-outline" title={t('mobile.account.settings')} />
+          <MenuRow icon="globe-outline" title={t('account.language')} right={<LanguageSwitcher />} />
+          <Divider />
+          <MenuRow icon="notifications-outline" title={t('notifications.title')} onPress={() => router.push('/notifications')} />
+          {driver && (
+            <>
+              <Divider />
+              <MenuRow icon="headset-outline" title={t('nav.customer.support')} onPress={() => router.push('/help')} />
+            </>
+          )}
+        </Card>
+      </Enter>
 
-          <View>
-            <Button
-              label={t('auth.signOut')}
-              variant="outline"
-              icon="log-out-outline"
-              iconPosition="left"
-              loading={busy}
-              onPress={async () => {
-                setBusy(true);
-                await signOut();
-              }}
-            />
-          </View>
-        </ScrollView>
-      </SafeAreaView>
-    </View>
+      <Enter index={3}>
+        <Card>
+          <MenuRow
+            icon="log-out-outline"
+            title={t('auth.signOut')}
+            danger
+            right={busy ? <Text style={{ color: theme.textSecondary, fontFamily: type.body }}>{t('mobile.loading')}</Text> : undefined}
+            onPress={async () => {
+              if (busy) return;
+              setBusy(true);
+              await signOut();
+            }}
+          />
+        </Card>
+      </Enter>
+
+      <Text style={[styles.version, { color: theme.textSecondary, fontFamily: type.body }]}>
+        {`${t('app.name')} ${Constants.expoConfig?.version ?? ''} · ${t('welcome.devNotice')}`}
+      </Text>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  content: { padding: 20, gap: 18, paddingBottom: 40 },
-  title: { fontSize: 40, lineHeight: 46, letterSpacing: -1 },
-  card: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 24, padding: 18 },
-  avatar: { width: 56, height: 56, borderRadius: 28, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center' },
-  initials: { color: Brand.navy, fontSize: 20 },
-  flex: { flex: 1, gap: 4 },
-  name: { fontSize: 18 },
-  badge: { alignSelf: 'flex-start', backgroundColor: Brand.navy, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
-  badgeText: { color: Brand.cream, fontSize: 12 },
-  list: { borderRadius: 24, paddingHorizontal: 18 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14 },
-  rowLabel: { fontSize: 13 },
-  rowValue: { fontSize: 16 },
-  section: { gap: 10 },
+  profile: { alignItems: 'center', gap: 10, marginTop: -6 },
+  avatar: {
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 4,
+    borderColor: 'rgba(255,255,255,0.35)',
+  },
+  initials: { color: Palette.brand700, fontSize: 28 },
+  name: { color: '#FFFFFF', fontSize: 22, letterSpacing: -0.3, maxWidth: '90%' },
+  version: { fontSize: 12, textAlign: 'center', marginTop: 4 },
+  center: { alignSelf: 'center' },
 });

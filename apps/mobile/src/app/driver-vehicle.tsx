@@ -2,13 +2,15 @@ import { fieldErrors, vehicleSchema } from '@freight/shared';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { AuthLayout } from '@/components/auth-layout';
+import { Screen } from '@/components/curved-header';
+import { SkeletonList } from '@/components/ui';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
+import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -109,12 +111,12 @@ export default function DriverVehicleScreen() {
   }
 
   return (
-    <AuthLayout title={t('driver.vehicle.title')}>
-      {!loaded && !formError && <ActivityIndicator color={theme.accent} />}
+    <Screen back title={t('driver.vehicle.title')}>
+      {!loaded && !formError && <SkeletonList count={2} />}
       {formError && <FormMessage tone="error">{t(formError)}</FormMessage>}
       {locked && <FormMessage tone="info">{t('driver.details.locked')}</FormMessage>}
       {loaded && (
-        <View pointerEvents={locked ? 'none' : 'auto'} style={[styles.form, locked && styles.locked]}>
+        <View pointerEvents={locked ? 'none' : 'auto'} style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme), locked && styles.locked]}>
           <ChoiceChips
             label={t('driver.vehicle.category')}
             options={categories.map((code) => ({ value: code, label: t(`vehicleCategory.${code}`) }))}
@@ -200,11 +202,12 @@ export default function DriverVehicleScreen() {
           {!locked && <Button label={t('driver.details.save')} icon="checkmark" loading={busy} onPress={save} />}
         </View>
       )}
-    </AuthLayout>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  formCard: { borderWidth: 1, borderRadius: 18, padding: 16 },
   form: { gap: 18 },
   locked: { opacity: 0.6 },
   row: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },

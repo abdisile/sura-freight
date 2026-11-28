@@ -6,7 +6,7 @@ import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 import { formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { useMinuteClock } from '@/components/job-card';
-import { Brand } from '@/constants/theme';
+import { Brand, cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { getSupabase } from '@/lib/supabase';
@@ -48,7 +48,7 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
   };
 
   return (
-    <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+    <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       <View style={styles.row}>
         <Ionicons name="navigate" size={18} color={Brand.coral} />
         <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t('tracking.customerTitle')}</Text>
@@ -78,7 +78,7 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 24, padding: 16, gap: 8 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { fontSize: 17, flex: 1 },
   small: { fontSize: 13, lineHeight: 18 },

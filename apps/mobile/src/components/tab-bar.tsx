@@ -17,42 +17,39 @@ export type TabIcon = { idle: keyof typeof Ionicons.glyphMap; active: keyof type
  * soft shadow; the active tab gets a green pill behind a filled icon that springs in, and a bold green
  * label. 3–5 destinations, always-visible labels, 52pt+ touch targets, safe-area padding.
  */
-export function TabBar({
-  state,
-  descriptors,
-  emitter,
-  navigateToTab,
-  icons,
-}: BottomTabBarProps & { icons: Record<string, TabIcon> }) {
+export function TabBar({ state, descriptors, emitter, navigateToTab, icons }: BottomTabBarProps & { icons: Record<string, TabIcon> }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.bar, { backgroundColor: theme.surface, paddingBottom: Math.max(insets.bottom, 10) }, cardShadow(theme), styles.lift]}>
-      {state.routes.map((route, index) => {
-        const focused = state.index === index;
-        const options = descriptors[route.key]?.options;
-        const label = typeof options?.title === 'string' ? options.title : route.name;
+    // The page colour behind the bar, so its rounded corners never show the navigator's black.
+    <View style={{ backgroundColor: theme.background }}>
+      <View style={[styles.bar, { backgroundColor: theme.surface, paddingBottom: Math.max(insets.bottom, 10) }, { ...cardShadow(theme), shadowOffset: { width: 0, height: -6 }, elevation: 12 }]}>
+        {state.routes.map((route, index) => {
+          const focused = state.index === index;
+          const options = descriptors[route.key]?.options;
+          const label = typeof options?.title === 'string' ? options.title : route.name;
 
-        const onPress = () => {
-          const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-          if (!focused && !event.defaultPrevented) {
-            tapFeedback();
-            navigateToTab(route.key);
-          }
-        };
+          const onPress = () => {
+            const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+            if (!focused && !event.defaultPrevented) {
+              tapFeedback();
+              navigateToTab(route.key);
+            }
+          };
 
-        return (
-          <TabItem
-            key={route.key}
-            label={label}
-            icon={icons[route.name]}
-            focused={focused}
-            onPress={onPress}
-            onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
-          />
-        );
-      })}
+          return (
+            <TabItem
+              key={route.key}
+              label={label}
+              icon={icons[route.name]}
+              focused={focused}
+              onPress={onPress}
+              onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
+            />
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -102,7 +99,6 @@ function TabItem({
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', paddingTop: 10, paddingHorizontal: 6, borderTopLeftRadius: 24, borderTopRightRadius: 24 },
-  lift: { shadowOffset: { width: 0, height: -6 }, elevation: 12 },
   item: { flex: 1, alignItems: 'center', gap: 4, minHeight: 52 },
   iconWrap: { width: 60, height: 32, alignItems: 'center', justifyContent: 'center' },
   pill: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: 16 },

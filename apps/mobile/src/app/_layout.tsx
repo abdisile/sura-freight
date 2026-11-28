@@ -81,6 +81,9 @@ function RootNavigator({ background }: { background: string }) {
   const role = profile?.role;
   // Keep the splash up until we know which area to open.
   const ready = status !== 'loading' && (status !== 'signedIn' || !!profile || profileError);
+  // Once signed in, the welcome and sign-in screens (still lower in the history) send people to
+  // their own home, not to whichever screen the router would fall back to.
+  const home = role === 'driver' ? '/driver' : role === 'admin' ? '/admin-on-web' : '/customer';
 
   return (
     <>
@@ -95,7 +98,7 @@ function RootNavigator({ background }: { background: string }) {
             animation: Platform.OS === 'android' ? 'slide_from_right' : 'default',
           }}
         >
-          <Stack.Protected guard={!signedIn}>
+          <Stack.Protected guard={!signedIn} redirectTo={home}>
             <Stack.Screen name="index" options={{ animation: 'fade' }} />
             <Stack.Screen name="sign-in" />
             <Stack.Screen name="sign-up" />
@@ -115,6 +118,8 @@ function RootNavigator({ background }: { background: string }) {
           </Stack.Protected>
           <Stack.Protected guard={signedIn && (role === 'customer' || role === 'driver')}>
             <Stack.Screen name="notifications" />
+            <Stack.Screen name="help" />
+            <Stack.Screen name="edit-profile" />
           </Stack.Protected>
           <Stack.Protected guard={signedIn && role === 'admin'}>
             <Stack.Screen name="admin-on-web" options={{ animation: 'fade' }} />

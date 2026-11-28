@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { StatusChip } from '@/components/ui';
 
 /** Customer-friendly status label, coloured by who acts next (docs/DESIGN.md status groups). */
-export function BookingStatusChip({ status }: { status: BookingStatus }) {
+export function BookingStatusChip({ status, onDark = false }: { status: BookingStatus; onDark?: boolean }) {
   const { t } = useTranslation();
-  return <StatusChip status={status} label={t(`booking.status.${status}`)} />;
+  return <StatusChip status={status} label={t(`booking.status.${status}`)} onDark={onDark} />;
 }
 
 /** How far along the booking is, 0..1 (for progress bars). */

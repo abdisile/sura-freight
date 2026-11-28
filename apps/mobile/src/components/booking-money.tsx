@@ -11,7 +11,7 @@ import { ChoiceChips } from '@/components/choice-chips';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
-import { Brand } from '@/constants/theme';
+import { Brand, cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useLiveRefresh } from '@/lib/realtime';
@@ -41,7 +41,7 @@ export function BookingMoney({ shipmentId, status, reference }: { shipmentId: st
   if (!money || !['quoted', 'awaiting_payment', 'payment_review', ...PAID].includes(status)) return null;
   const { quote, payments } = money;
   const latest = payments[0];
-  const card = [styles.card, { backgroundColor: theme.backgroundElement }];
+  const card = [styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)];
 
   if (status === 'quoted' && quote) {
     return (
@@ -175,7 +175,7 @@ function PaymentForm({ shipmentId, reference, quote, accounts, rejected }: { shi
   return (
     <View style={styles.block}>
       {rejected && <FormMessage tone="error">{t('money.rejected', { reason: rejected.rejection_reason ?? '' })}</FormMessage>}
-      <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+      <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
         <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t('money.howToPay')}</Text>
         <View style={styles.between}>
           <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('money.amount')}</Text>
@@ -200,7 +200,7 @@ function PaymentForm({ shipmentId, reference, quote, accounts, rejected }: { shi
         ))}
       </View>
 
-      <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+      <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
         <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t('money.iPaid')}</Text>
         <ChoiceChips
           label={t('money.method')}
@@ -253,7 +253,7 @@ function PaymentForm({ shipmentId, reference, quote, accounts, rejected }: { shi
 
 const styles = StyleSheet.create({
   block: { gap: 14 },
-  card: { borderRadius: 24, padding: 16, gap: 10 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
   title: { fontSize: 17 },
   total: { fontSize: 34, letterSpacing: -0.5 },
   body: { fontSize: 15, lineHeight: 21 },

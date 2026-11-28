@@ -3,9 +3,10 @@ import { bidSchema, fieldErrors, formatSantim, todayIso } from '@freight/shared'
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { AuthLayout } from '@/components/auth-layout';
+import { Screen } from '@/components/curved-header';
+import { SkeletonList } from '@/components/ui';
 import { formatDay } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
@@ -13,7 +14,7 @@ import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { useDeadlineLabel, useMinuteClock } from '@/components/job-card';
 import { TextField } from '@/components/text-field';
-import { Brand } from '@/constants/theme';
+import { Brand, cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { loadJob, placeBid, type Job, type MyBid, type OwnVehicle } from '@/lib/jobs-api';
@@ -85,13 +86,13 @@ export default function JobDetailScreen() {
   }
 
   return (
-    <AuthLayout title={job ? `${job.pickup_city} → ${job.delivery_city}` : t('jobs.title')} subtitle={job?.job_code}>
+    <Screen back title={job ? `${job.pickup_city} → ${job.delivery_city}` : t('jobs.title')} subtitle={job?.job_code}>
       {failed && <FormMessage tone="error">{t('errors.network')}</FormMessage>}
-      {!data && !failed && <ActivityIndicator color={theme.accent} />}
+      {!data && !failed && <SkeletonList count={2} />}
       {data && !job && <FormMessage tone="info">{t('jobs.gone')}</FormMessage>}
       {job && (
         <View style={styles.block}>
-          <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+          <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
             <Text style={[styles.body, { color: theme.text, fontFamily: type.bodyMedium }]}>{job.goods_summary}</Text>
             <Row icon="pricetags-outline" label={t('request.goods.category')} value={t(`cargo.${job.cargo_category}`)} />
             <Row icon="barbell-outline" label={t('request.goods.weight')} value={`${Number(job.weight_kg).toLocaleString()} kg`} />
@@ -109,7 +110,7 @@ export default function JobDetailScreen() {
           </View>
 
           {data.bid ? (
-            <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+            <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
               <View style={styles.between}>
                 <Text style={[styles.cardTitle, { color: theme.text, fontFamily: type.bodyBold }]}>{t('jobs.yourBid')}</Text>
                 <View style={[styles.chip, { backgroundColor: data.bid.status === 'selected' ? Brand.coral : theme.backgroundSelected }]}>
@@ -126,7 +127,7 @@ export default function JobDetailScreen() {
               <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t(`jobs.bidStatusBody.${data.bid.status}`)}</Text>
             </View>
           ) : open ? (
-            <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+            <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
               <Text style={[styles.cardTitle, { color: theme.text, fontFamily: type.bodyBold }]}>{t('jobs.placeBid')}</Text>
               <TextField
                 label={t('jobs.price')}
@@ -166,7 +167,7 @@ export default function JobDetailScreen() {
           )}
         </View>
       )}
-    </AuthLayout>
+    </Screen>
   );
 }
 
@@ -184,7 +185,7 @@ function Row({ icon, label, value }: { icon: keyof typeof Ionicons.glyphMap; lab
 
 const styles = StyleSheet.create({
   block: { gap: 14 },
-  card: { borderRadius: 24, padding: 16, gap: 10 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
   cardTitle: { fontSize: 17 },
   body: { fontSize: 16, lineHeight: 22 },
   small: { fontSize: 13, lineHeight: 18 },

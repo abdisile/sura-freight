@@ -26,7 +26,7 @@ import { ChoiceChips } from '@/components/choice-chips';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
-import { Brand } from '@/constants/theme';
+import { Brand, cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { loadFormOptions, submitShipment, type FormOptions } from '@/lib/shipments-api';
@@ -185,12 +185,12 @@ export default function NewRequestScreen() {
         </View>
         <Text style={[styles.title, styles.center, { color: theme.text, fontFamily: type.display }]}>{t('request.done.title')}</Text>
         <Text style={[styles.body, styles.center, { color: theme.textSecondary, fontFamily: type.body }]}>{t('request.done.body')}</Text>
-        <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+        <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
           <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('request.done.reference')}</Text>
           <Text selectable style={[styles.reference, { color: theme.text, fontFamily: type.bodyBold }]}>{result.reference}</Text>
         </View>
         {result.uploads.length > 0 && (
-          <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+          <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
             {result.uploads.map((u, i) => (
               <View key={i} style={styles.uploadRow}>
                 <Ionicons
@@ -403,7 +403,7 @@ export default function NewRequestScreen() {
 
       {step === 4 && parsed.goods && parsed.pickup && parsed.delivery && parsed.schedule && (
         <View style={styles.form}>
-          <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+          <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
             <Text style={[styles.cardTitle, { color: theme.text, fontFamily: type.bodyBold }]}>{t('request.receipt')}</Text>
             <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('request.receiptHint')}</Text>
             {receipt ? (
@@ -599,7 +599,7 @@ function Summary({
     },
   ];
   return (
-    <View style={[styles.card, { backgroundColor: theme.backgroundElement }]}>
+    <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       {sections.map((section, i) => (
         <View key={section.step} style={[styles.summaryBlock, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.backgroundSelected }]}>
           <View style={styles.uploadRow}>
@@ -636,7 +636,7 @@ const styles = StyleSheet.create({
   photos: { gap: 10 },
   thumb: { width: 84, height: 84, borderRadius: 16 },
   remove: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(20,33,61,0.8)', alignItems: 'center', justifyContent: 'center' },
-  card: { borderRadius: 24, padding: 16, gap: 10 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
   cardTitle: { fontSize: 16 },
   summaryBlock: { gap: 4, paddingTop: 10 },
   confirm: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', borderWidth: 1.5, borderRadius: 16, padding: 14 },

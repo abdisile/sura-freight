@@ -2,12 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { AuthLayout } from '@/components/auth-layout';
 import { formatMoment } from '@/components/booking-status';
+import { Screen } from '@/components/curved-header';
 import { FormMessage } from '@/components/form-message';
-import { Brand } from '@/constants/theme';
+import { Card, EmptyState, Enter, PressableScale, SkeletonList } from '@/components/ui';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -56,45 +56,40 @@ export default function NotificationsScreen() {
     }
   }
 
+  const iconFor = (n: AppNotification): keyof typeof Ionicons.glyphMap =>
+    n.type.startsWith('payout') || n.type.startsWith('payment') ? 'cash-outline' : n.params.job_code ? 'briefcase-outline' : 'cube-outline';
+
   return (
-    <AuthLayout title={t('notifications.title')}>
+    <Screen back title={t('notifications.title')} subtitle={t('mobile.notifications.subtitle')}>
       {failed && <FormMessage tone="error">{t('errors.network')}</FormMessage>}
-      {!items && !failed && <ActivityIndicator color={theme.accent} />}
-      {items && items.length === 0 && (
-        <View style={[styles.empty, { backgroundColor: theme.backgroundElement }]}>
-          <Ionicons name="notifications-off-outline" size={32} color={theme.textSecondary} />
-          <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('notifications.empty')}</Text>
-        </View>
-      )}
-      {items && items.length > 0 && (
-        <View style={[styles.list, { backgroundColor: theme.backgroundElement }]}>
-          {items.map((n, i) => (
-            <Pressable
-              key={n.id}
-              accessibilityRole="button"
-              onPress={() => open(n)}
-              style={[styles.row, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.backgroundSelected }]}
-            >
-              <View style={[styles.dot, { backgroundColor: n.read_at ? 'transparent' : Brand.coral }]} />
+      {!items && !failed && <SkeletonList />}
+      {items && items.length === 0 && <EmptyState icon="notifications-off-outline" title={t('notifications.empty')} />}
+      {items?.map((n, i) => (
+        <Enter key={n.id} index={i}>
+          <PressableScale haptic={false} accessibilityLabel={text(n)} onPress={() => open(n)}>
+            <Card style={styles.row}>
+              <View style={[styles.icon, { backgroundColor: n.read_at ? theme.primaryFaint : theme.primarySoft }]}>
+                <Ionicons name={iconFor(n)} size={20} color={theme.primary} />
+                {!n.read_at && <View style={[styles.unread, { backgroundColor: theme.sun, borderColor: theme.surface }]} />}
+              </View>
               <View style={styles.flex}>
-                <Text style={[styles.body, { color: theme.text, fontFamily: n.read_at ? type.body : type.bodyMedium }]}>{text(n)}</Text>
+                <Text style={[styles.body, { color: theme.text, fontFamily: n.read_at ? type.body : type.bodyBold }]}>{text(n)}</Text>
                 <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{formatMoment(n.created_at, i18n.language)}</Text>
               </View>
               <Ionicons name="chevron-forward" size={16} color={theme.textSecondary} />
-            </Pressable>
-          ))}
-        </View>
-      )}
-    </AuthLayout>
+            </Card>
+          </PressableScale>
+        </Enter>
+      ))}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, gap: 2 },
-  list: { borderRadius: 24, paddingHorizontal: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  body: { fontSize: 15, lineHeight: 21 },
-  small: { fontSize: 13, lineHeight: 18 },
-  empty: { borderRadius: 24, padding: 24, gap: 10, alignItems: 'center' },
+  flex: { flex: 1, gap: 3 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  icon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  unread: { position: 'absolute', top: -2, right: -2, width: 12, height: 12, borderRadius: 6, borderWidth: 2 },
+  body: { fontSize: 14.5, lineHeight: 20 },
+  small: { fontSize: 12.5, lineHeight: 17 },
 });

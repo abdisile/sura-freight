@@ -1,15 +1,14 @@
-import { Ionicons } from '@expo/vector-icons';
 import { formatSantim } from '@freight/shared';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { formatDay } from '@/components/booking-status';
+import { Screen } from '@/components/curved-header';
 import { FormMessage } from '@/components/form-message';
 import { NotificationBell } from '@/components/notification-bell';
-import { Brand } from '@/constants/theme';
+import { Card, EmptyState, Enter, FactPill, PressableScale, RouteBlock, SkeletonList, StatusChip } from '@/components/ui';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -44,89 +43,56 @@ export default function MyBidsScreen() {
   useLiveRefresh(userId ? [{ table: 'bids', filter: `driver_id=eq.${userId}` }] : null, load);
 
   return (
-    <View style={[styles.flex, { backgroundColor: theme.background }]}>
-      <SafeAreaView edges={['top', 'left', 'right']} style={styles.flex}>
-        <FlatList
-          data={bids ?? []}
-          keyExtractor={(b) => b.id}
-          contentContainerStyle={styles.content}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              tintColor={theme.accent}
-              onRefresh={async () => {
-                setRefreshing(true);
-                await load();
-                setRefreshing(false);
-              }}
-            />
-          }
-          ListHeaderComponent={
-            <View style={styles.header}>
-              <View style={styles.titleRow}>
-                <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>{t('nav.driver.bids')}</Text>
-                <NotificationBell />
+    <Screen
+      title={t('nav.driver.bids')}
+      subtitle={t('mobile.driver.bidsSubtitle')}
+      right={<NotificationBell onDark />}
+      refreshing={refreshing}
+      onRefresh={async () => {
+        setRefreshing(true);
+        await load();
+        setRefreshing(false);
+      }}
+    >
+      {failed && <FormMessage tone="error">{t('errors.network')}</FormMessage>}
+      {!bids && !failed && <SkeletonList />}
+      {bids && bids.length === 0 && <EmptyState icon="pricetags-outline" title={t('jobs.noBids')} />}
+      {bids?.map((item, index) => (
+        <Enter key={item.id} index={index}>
+          <PressableScale
+            haptic={false}
+            accessibilityLabel={`${item.job?.job_code ?? ''}, ${t(`jobs.bidStatus.${item.status}`)}`}
+            onPress={() => router.push({ pathname: '/job/[id]', params: { id: item.job_post_id } })}
+          >
+            <Card style={item.status === 'selected' ? { borderColor: theme.primary, borderWidth: 2 } : undefined}>
+              <View style={styles.row}>
+                <Text style={[styles.code, { color: theme.textSecondary, fontFamily: type.bodyBold }]}>{item.job?.job_code}</Text>
+                <StatusChip status={item.status} label={t(`jobs.bidStatus.${item.status}`)} />
               </View>
-              {failed && <FormMessage tone="error">{t('errors.network')}</FormMessage>}
-              {!bids && !failed && <ActivityIndicator color={theme.accent} />}
-            </View>
-          }
-          ListEmptyComponent={
-            bids ? (
-              <View style={[styles.empty, { backgroundColor: theme.backgroundElement }]}>
-                <Ionicons name="pricetags-outline" size={36} color={theme.textSecondary} />
-                <Text style={[styles.small, styles.center, { color: theme.textSecondary, fontFamily: type.body }]}>{t('jobs.noBids')}</Text>
-              </View>
-            ) : undefined
-          }
-          renderItem={({ item }) => {
-            const strong = item.status === 'selected';
-            return (
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => router.push({ pathname: '/job/[id]', params: { id: item.job_post_id } })}
-                style={({ pressed }) => [styles.card, { backgroundColor: theme.backgroundElement, opacity: pressed ? 0.85 : 1 }]}
-              >
-                <View style={styles.row}>
-                  <Text style={[styles.code, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{item.job?.job_code}</Text>
-                  <View style={[styles.chip, { backgroundColor: strong ? Brand.coral : theme.backgroundSelected }]}>
-                    <Text style={[styles.chipText, { color: strong ? Brand.navy : theme.text, fontFamily: type.bodyMedium }]}>{t(`jobs.bidStatus.${item.status}`)}</Text>
-                  </View>
+              {item.job && <RouteBlock from={item.job.pickup_city} to={item.job.delivery_city} />}
+              <View style={styles.row}>
+                <View>
+                  <Text style={[styles.priceLabel, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>{t('mobile.driver.yourPrice')}</Text>
+                  <Text style={[styles.price, { color: theme.text, fontFamily: type.heading }]}>{formatSantim(item.price_santim)}</Text>
                 </View>
                 {item.job && (
-                  <Text style={[styles.route, { color: theme.text, fontFamily: type.bodyBold }]}>
-                    {item.job.pickup_city} → {item.job.delivery_city}
-                  </Text>
+                  <FactPill
+                    icon="calendar-outline"
+                    text={`${formatDay(item.job.collection_date, i18n.language)} · ${t(`request.windows.${item.job.collection_window}`)}`}
+                  />
                 )}
-                <Text style={[styles.price, { color: theme.text, fontFamily: type.bodyBold }]}>{formatSantim(item.price_santim)}</Text>
-                {item.job && (
-                  <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>
-                    {t('jobs.collectionOn', { date: formatDay(item.job.collection_date, i18n.language), window: t(`request.windows.${item.job.collection_window}`) })}
-                  </Text>
-                )}
-              </Pressable>
-            );
-          }}
-        />
-      </SafeAreaView>
-    </View>
+              </View>
+            </Card>
+          </PressableScale>
+        </Enter>
+      ))}
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1 },
-  content: { padding: 20, gap: 12, paddingBottom: 40 },
-  header: { gap: 12, marginBottom: 6 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontSize: 40, lineHeight: 46, letterSpacing: -1 },
-  card: { borderRadius: 24, padding: 16, gap: 6 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  code: { fontSize: 13, letterSpacing: 0.5 },
-  chip: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
-  chipText: { fontSize: 12 },
-  route: { fontSize: 17 },
-  price: { fontSize: 20 },
-  small: { fontSize: 13, lineHeight: 18 },
-  center: { textAlign: 'center' },
-  empty: { borderRadius: 24, padding: 24, gap: 12, alignItems: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  code: { fontSize: 13, letterSpacing: 0.6 },
+  priceLabel: { fontSize: 12 },
+  price: { fontSize: 20, letterSpacing: -0.3 },
 });

@@ -4,14 +4,15 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, Platform, StyleSheet, Text, View } from 'react-native';
+import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 
-import { AuthLayout } from '@/components/auth-layout';
+import { Screen } from '@/components/curved-header';
+import { SkeletonList } from '@/components/ui';
 import { formatDay, formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
-import { Brand } from '@/constants/theme';
+import { Brand, cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -126,13 +127,13 @@ export default function AssignmentScreen() {
   }
 
   const d = data?.details;
-  const card = [styles.card, { backgroundColor: theme.backgroundElement }];
+  const card = [styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)];
   const small = (color: string = theme.textSecondary) => [styles.small, { color, fontFamily: type.body }];
 
   return (
-    <AuthLayout title={d ? `${d.pickup.city} → ${d.delivery.city}` : t('assignment.title')} subtitle={d?.job_code}>
+    <Screen back title={d ? `${d.pickup.city} → ${d.delivery.city}` : t('assignment.title')} subtitle={d?.job_code}>
       {failed && <FormMessage tone="error">{t('errors.network')}</FormMessage>}
-      {!data && !failed && <ActivityIndicator color={theme.accent} />}
+      {!data && !failed && <SkeletonList count={2} />}
       {d && data && (
         <View style={styles.block}>
           {/* Progress */}
@@ -264,13 +265,13 @@ export default function AssignmentScreen() {
           </View>
         </View>
       )}
-    </AuthLayout>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   block: { gap: 14 },
-  card: { borderRadius: 24, padding: 16, gap: 8 },
+  card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
   title: { fontSize: 17 },

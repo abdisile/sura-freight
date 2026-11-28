@@ -166,10 +166,10 @@ export function StatCard({ icon, value, label, tone = 'moving', onPress }: { ico
 }
 
 /** Coloured status pill with a dot; colour by who acts next (docs/DESIGN.md). */
-export function StatusChip({ status, label, tone }: { status?: string; label: string; tone?: Tone }) {
+export function StatusChip({ status, label, tone, onDark = false }: { status?: string; label: string; tone?: Tone; onDark?: boolean }) {
   const theme = useTheme();
   const type = useTypeface();
-  const colors = toneColors(tone ?? toneOf(status ?? ''), theme);
+  const colors = onDark ? { fg: '#FFFFFF', bg: 'rgba(255,255,255,0.18)' } : toneColors(tone ?? toneOf(status ?? ''), theme);
   return (
     <View style={[styles.chip, { backgroundColor: colors.bg }]}>
       <View style={[styles.dot, { backgroundColor: colors.fg }]} />
@@ -254,6 +254,37 @@ export function MenuRow({
   );
 }
 
+/** From → to with a dot, a dashed line and a pin (bookings, jobs, deliveries). */
+export function RouteBlock({ from, to, size = 16 }: { from: string; to: string; size?: number }) {
+  const theme = useTheme();
+  const type = useTypeface();
+  return (
+    <View style={styles.route}>
+      <View style={styles.routeRail}>
+        <View style={[styles.routeDot, { borderColor: theme.primary }]} />
+        <View style={[styles.routeDash, { borderColor: theme.line }]} />
+        <Ionicons name="location" size={16} color={theme.sun} />
+      </View>
+      <View style={styles.routeCities}>
+        <Text numberOfLines={1} style={{ fontSize: size, color: theme.text, fontFamily: type.bodyBold }}>{from}</Text>
+        <Text numberOfLines={1} style={{ fontSize: size, color: theme.text, fontFamily: type.bodyBold }}>{to}</Text>
+      </View>
+    </View>
+  );
+}
+
+/** Small icon + text pill used for facts (weight, date, distance). */
+export function FactPill({ icon, text }: { icon: IconName; text: string }) {
+  const theme = useTheme();
+  const type = useTypeface();
+  return (
+    <View style={[styles.fact, { backgroundColor: theme.primaryFaint }]}>
+      <Ionicons name={icon} size={13} color={theme.primary} />
+      <Text style={{ fontSize: 12.5, color: theme.ink2, fontFamily: type.bodyMedium }}>{text}</Text>
+    </View>
+  );
+}
+
 /** Thin divider inside cards. */
 export function Divider() {
   const theme = useTheme();
@@ -335,6 +366,12 @@ const styles = StyleSheet.create({
   divider: { height: 1, marginVertical: 2 },
   skeletonList: { gap: 12 },
   skeletonCard: { gap: 10 },
+  route: { flexDirection: 'row', gap: 12, alignItems: 'stretch' },
+  routeRail: { alignItems: 'center', width: 16, paddingVertical: 3 },
+  routeDot: { width: 12, height: 12, borderRadius: 6, borderWidth: 3 },
+  routeDash: { flex: 1, borderLeftWidth: 2, borderStyle: 'dashed', marginVertical: 3, minHeight: 12 },
+  routeCities: { flex: 1, justifyContent: 'space-between', gap: 10 },
+  fact: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 9, paddingVertical: 5, borderRadius: 999 },
   progressTrack: { height: 8, borderRadius: 4, overflow: 'hidden' },
   progressFill: { height: 8, borderRadius: 4 },
 });
