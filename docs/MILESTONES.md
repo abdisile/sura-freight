@@ -252,7 +252,7 @@ Store accounts, `EXPO_TOKEN`, Apple team ID, Android keystore choice (EAS-manage
 ### Tasks
 - [x] 8.1 `[CODE]` Security review: every table and policy, every `security definer` function, grants, storage policies, Edge Function auth. Fix any findings.
 - [ ] 8.2 `[YOU]`/`[OWNER]` Confirm D-00 hosting contract and written location evidence. Confirm D-01 legal review is complete.
-- [ ] 8.3 `[CODE]` Production deployment guide (`docs/DEPLOYMENT.md`): self-hosted Supabase compose, env vars (GoTrue, Storage, secrets), TLS, migrations, functions, web hosting.
+- [x] 8.3 `[CODE]` Production deployment guide (`docs/DEPLOYMENT.md`): self-hosted Supabase compose, env vars (GoTrue, Storage, secrets), TLS, migrations, functions, web hosting.
 - [ ] 8.4 `[YOU]` + `[CODE]` Deploy to the Ethiopian host. Email confirmation must be ON there (it is off on the dev project for testing, D-05). Apply migrations. Create the first admin with MFA.
 - [ ] 8.5 `[CODE]` Backups: pg_dump + WAL archiving + storage backup. **Restore test** onto a fresh server and run the API tests against the restored copy (AT8).
 - [ ] 8.6 `[CODE]` Monitoring and alerting, runbook (`docs/RUNBOOK.md`), credential register.

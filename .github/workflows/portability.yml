@@ -70,6 +70,11 @@ jobs:
       - name: Install our Edge Functions
         run: sh deploy/supabase/functions.sh "$PROJECT_DIR"
 
+      # M8.1: the per-address limit on phone sign-in must not trust a faked X-Forwarded-For header.
+      # The runner reaches the gateway directly from a private network, hence --allow-private.
+      - name: Phone sign-in limit ignores a faked address
+        run: sh deploy/supabase/check-client-ip.sh "$PROJECT_DIR" http://localhost:8000 --allow-private
+
       - name: Applying again changes nothing
         run: |
           sh deploy/supabase/migrate.sh "$PROJECT_DIR" --dry-run 2>&1 | tee "$RUNNER_TEMP/second-push.txt"

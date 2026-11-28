@@ -12,11 +12,12 @@ The same scripts run in GitHub on every change to the database (workflow "Portab
 | `migrate.sh` | Applies `supabase/migrations` to the running install. Safe to repeat. |
 | `functions.sh` | Installs `supabase/functions/*` (e.g. phone sign-in) into the install and restarts the functions service. |
 | `check-settings.sh` | Confirms our settings are active on a running install. |
+| `check-client-ip.sh` | Confirms the phone sign-in limit sees each visitor's real address, not a faked one (docs/SECURITY_REVIEW.md). Run it through the public HTTPS address after installing. |
 | `db-url.mjs` | Prints the local database address for the scripts above (contains the password: never log it). |
 
 ## Requirements
 
-- A Linux server (Ubuntu or Debian recommended), 4 CPU / 8 GB RAM / 80 GB disk to start (sizing: docs/HOSTING_PLAN.md).
+- A Linux server (Ubuntu or Debian recommended), 4 CPU / 8 GB RAM / 80 GB disk to start (sizing and the full production guide: docs/DEPLOYMENT.md).
 - Docker Engine with the Compose plugin (`install.sh` installs it unless you pass `--skip-deps`).
 - Node.js 20+ and a clone of this repository on the server (for `migrate.sh`).
 - `curl`, `jq`, `openssl`, `git`.
@@ -74,7 +75,7 @@ Use `SUPABASE_PUBLIC_URL` and `SUPABASE_PUBLISHABLE_KEY`. The secret key (`SUPAB
 
 ```sh
 cd ~/sura-freight && git pull && npm ci
-# take a backup first (docs/HOSTING_PLAN.md)
+# take a backup first (docs/RUNBOOK.md)
 sh deploy/supabase/migrate.sh /opt/supabase-project --dry-run   # shows what would change
 sh deploy/supabase/migrate.sh /opt/supabase-project
 sh deploy/supabase/functions.sh /opt/supabase-project

@@ -19,6 +19,23 @@
 
 ## Log
 
+### 2026-11-28 — M8 task 8.3 (production deployment guide)
+- `docs/DEPLOYMENT.md`, for the person installing the server in Ethiopia. It covers:
+  - the launch gates to meet first;
+  - what runs where (only the HTTPS proxy faces the internet);
+  - server preparation (keys-only SSH, firewall, automatic security updates);
+  - the Supabase settings for production (email confirmation on, approved email provider, only real redirect addresses);
+  - two hardening steps for the proxy (remove the AI-tools endpoint, keep the dashboard private);
+  - migrations, functions and checks;
+  - the first staff account;
+  - the website image behind HTTPS;
+  - app build variables;
+  - settings to confirm;
+  - updating;
+  - a go-live checklist.
+- **Phone sign-in limit on a self-hosted server:** the function now takes the visitor's address from the proxy we run, not from the front of the header, which a caller can write (`CLIENT_IP_PROXY_HOPS`, set in `docker-compose.freight.yml`). New `deploy/supabase/check-client-ip.sh` proves a faked address is ignored. It runs in the Portability workflow, and the operator runs it through the public address after installing.
+- `deploy/supabase/README.md` pointed at a hosting plan that was never written. It now points at the new guide.
+
 ### 2026-11-28 — M8 task 8.1 (security review)
 - Full review of the database, storage, Edge Functions, sign-in settings, website headers and repository; write-up in `docs/SECURITY_REVIEW.md`. Every function was read in its deployed form by two independent reviewers, and every finding was checked against the code before fixing.
 - **Fixed (migration `20261128160000_security_review.sql`):**

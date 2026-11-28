@@ -42,6 +42,22 @@ const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const noSession = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
 const admin = createClient(url, serviceKey, noSession);
 
+/**
+ * The caller's address, for the per-address limit (M8.1). Each proxy appends the address it saw to
+ * X-Forwarded-For, and a caller can put anything at the front, so the trustworthy entry is the one
+ * added by the outermost proxy we run: CLIENT_IP_PROXY_HOPS counts the proxies after it (self-hosted
+ * with Caddy in front of the API gateway: 1). Unset, the first entry is used: Supabase cloud's gateway
+ * replaces the header, which was tested (docs/SECURITY_REVIEW.md). deploy/supabase/check-client-ip.sh
+ * checks a server.
+ */
+function clientIp(req: Request): string | null {
+  const list = (req.headers.get('x-forwarded-for') ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (!list.length) return null;
+  const hops = Deno.env.get('CLIENT_IP_PROXY_HOPS');
+  if (hops && /^\d+$/.test(hops)) return list[Math.max(0, list.length - 1 - Number(hops))];
+  return list[0];
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json(405, { code: 'method_not_allowed' });
@@ -59,8 +75,7 @@ Deno.serve(async (req) => {
     return json(400, { code: 'validation_failed' });
   }
 
-  // The first address in X-Forwarded-For is the caller, as seen by the platform's gateway.
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null;
+  const ip = clientIp(req);
 
   const { data: email, error: lookupError } = await admin.rpc('phone_sign_in_lookup', { p_phone: phone, p_ip: ip });
   if (lookupError) {
