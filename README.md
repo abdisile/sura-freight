@@ -72,6 +72,11 @@ phone in a pocket, screen off) needs a **development build** of the app (MILESTO
    Developer account or a registered device: `--platform ios`).
 5. Install the build from the link EAS prints, run `npx expo start` on this computer and open it.
 
+The development, preview and production builds have their own names ("Freight Ethiopia (Dev)",
+"(Preview)") and app identifiers (`apps/mobile/app.config.ts`), so they can sit side by side on one
+phone. The identifiers are placeholders until D-53 is decided: do not upload any build to Google Play
+or TestFlight before that, because a package name can never change after the first upload.
+
 When a driver starts a journey, Android shows a notification while the position is shared and iPhone
 shows the blue location indicator. Sharing stops by itself when the delivery is submitted; the
 database also refuses positions outside an active journey.

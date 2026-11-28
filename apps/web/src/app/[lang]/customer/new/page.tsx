@@ -5,7 +5,7 @@ import { loadFormOptions, submitShipment, type FormOptions } from '@freight/shar
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-import { Button, Card, Chips, Field, Loading, Notice, TextArea } from '@/components/app/ui';
+import { Button, Card, Chips, Field, fileInputClass, Loading, Notice, TextArea } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { useT } from '@/lib/i18n-client';
 import { uploadFile, UploadError } from '@/lib/upload';
@@ -134,7 +134,7 @@ export default function NewRequestPage() {
             </div>
             <label className="grid gap-1.5">
               <span className="text-sm font-semibold">{t('request.goods.photos', { count: photos.length, max: MAX_PHOTOS })}</span>
-              <input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhotos(Array.from(e.target.files ?? []).slice(0, MAX_PHOTOS))} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-foreground/[0.08] file:px-4 file:py-2 file:font-semibold" />
+              <input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhotos(Array.from(e.target.files ?? []).slice(0, MAX_PHOTOS))} className={fileInputClass} />
             </label>
           </Card>
 
@@ -154,7 +154,7 @@ export default function NewRequestPage() {
             <label className="grid gap-1.5">
               <span className="text-sm font-semibold">{t('request.receipt')}</span>
               <span className="text-xs text-muted">{t('request.receiptHint')}</span>
-              <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-foreground/[0.08] file:px-4 file:py-2 file:font-semibold" />
+              <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className={fileInputClass} />
             </label>
             <label className="flex items-start gap-3 rounded-2xl border border-line p-4 text-sm">
               <input type="checkbox" checked={entitled} onChange={(e) => setEntitled(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#ff6b5b]" />

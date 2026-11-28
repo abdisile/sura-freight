@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M7 — Languages and apps (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
-- **Current task:** M7: website customer/driver screens, translation export, Docker image, text audit and date formatting done; poor-connectivity pass done; next 7.5 (responsive check at tablet width). Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
+- **Current task:** M7: website customer/driver screens, translation export, Docker image, text audit and date formatting done; poor-connectivity pass and responsive check done; build config ready (7.9). The remaining M7 tasks wait on you (see summary). Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,12 @@
 ---
 
 ## Log
+
+### 2026-11-28 — M7 task 7.5 (responsive pass) and the config part of 7.9
+- **7.5** Every website area checked in a browser at phone (360 px), tablet (768 px), tablet landscape (1024 px) and desktop (1440 px) widths, looking for anything that makes the page scroll sideways: public pages, all customer and driver pages, and the staff area at 1024 and 1440 px (it is a desktop layout; wide tables scroll inside their own box). One problem found and fixed: on a 360 px phone the new-request form was 47 px too wide, because the browser's file picker ("Choose files · No file chosen") would not shrink. All five file pickers now share one style that fits the card.
+- **7.9 (config only):** `apps/mobile/app.config.ts` gives the development, preview and production builds their own names ("Freight Ethiopia (Dev)", "(Preview)") and app identifiers, so they can be installed side by side. The identifiers are placeholders (`et.freightethiopia.app`, D-53): **no build goes to Google Play or TestFlight until D-53 is confirmed**, because a package name can never change after the first upload. The Expo template icons, splash mark and favicon are replaced by the website's coral truck mark (placeholder until a logo is chosen, D-02; source `apps/mobile/assets/brand/mark.svg`). The Android test build itself needs your Expo account.
+- The website dev server left over from the previous session had lost its output and was answering 500; both dev servers were restarted.
+- Tests: 178 unit/API, 95 database checks, i18n 850 keys.
 
 ### 2026-11-28 — M7 task 7.6 (poor connectivity)
 - **Offline banner** on every website page (bottom; it never blocks a button) and every app screen (small pill at the top, leaving the back button visible). "Back online" shows for a few seconds when the connection returns, and every live screen catches up by itself. Found in testing: the first website banner covered the Send button on a phone-sized screen; fixed.

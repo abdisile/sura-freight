@@ -4,7 +4,7 @@ import { DRIVER_DOCUMENT_TYPES, todayIso, type DriverDocumentType } from '@freig
 import { canEdit, documentExpired, loadRegistration, type Registration } from '@freight/shared/api';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Field, Loading, Notice, Pill } from '@/components/app/ui';
+import { Button, Card, Field, fileInputClass, Loading, Notice, Pill } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -115,7 +115,7 @@ function DocumentCard({
       {doc?.status === 'rejected' && doc.review_note && <p className="text-sm">“{doc.review_note}”</p>}
       {editable && (
         <>
-          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-foreground/[0.08] file:px-4 file:py-2 file:font-semibold" />
+          <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className={fileInputClass} />
           <Field label={t(type === 'driving_licence' ? 'driver.documents.expiry' : 'driver.documents.expiryOptional')} type="date" min={todayIso()} value={expiry} onChange={(e) => setExpiry(e.target.value)} />
           {error && <Notice tone="error">{t(error)}</Notice>}
           <Button variant={doc ? 'ghost' : 'primary'} busy={busy} onClick={upload}>

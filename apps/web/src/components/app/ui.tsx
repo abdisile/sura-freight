@@ -14,8 +14,17 @@ export function Card({ title, children, className = '' }: { title?: ReactNode; c
   );
 }
 
+/**
+ * File pickers. w-full lets the browser's built-in "Choose files · No file chosen" control shrink
+ * with the card instead of pushing a 360 px phone screen sideways.
+ */
+export const fileInputClass =
+  'w-full min-w-0 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-foreground/[0.08] file:px-4 file:py-2 file:font-semibold';
+
+// min-w-0: inside a grid row (e.g. length, width, height) a field may shrink below the browser's
+// default input width, so three fit side by side on a 360 px phone.
 const inputClass =
-  'w-full rounded-xl border border-line bg-background px-4 py-3 text-base outline-none transition-colors focus:border-coral aria-[invalid=true]:border-coral';
+  'w-full min-w-0 rounded-xl border border-line bg-background px-4 py-3 text-base outline-none transition-colors focus:border-coral aria-[invalid=true]:border-coral';
 
 export function Field({
   label,
@@ -24,7 +33,7 @@ export function Field({
   ...input
 }: { label: string; hint?: string; error?: string | null } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid min-w-0 gap-1.5">
       <span className="text-sm font-semibold">{label}</span>
       <input {...input} aria-invalid={!!error} className={inputClass} />
       {error ? <span className="text-sm text-coral">{error}</span> : hint ? <span className="text-xs text-muted">{hint}</span> : null}
@@ -39,7 +48,7 @@ export function TextArea({
   ...input
 }: { label: string; hint?: string; error?: string | null } & React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid min-w-0 gap-1.5">
       <span className="text-sm font-semibold">{label}</span>
       <textarea rows={3} {...input} aria-invalid={!!error} className={inputClass} />
       {error ? <span className="text-sm text-coral">{error}</span> : hint ? <span className="text-xs text-muted">{hint}</span> : null}

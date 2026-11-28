@@ -1,0 +1,7 @@
+<!-- PLACEHOLDER(D-02): the same truck mark as the website header, until the brand is decided.
+     App icons in assets/images are rendered from this (see assets/brand/README.md). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
+  <circle cx="7" cy="17.5" r="1.8" fill="#14213D" stroke="none" />
+  <circle cx="17" cy="17.5" r="1.8" fill="#14213D" stroke="none" />
+</svg>

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Field, Line, Loading, Notice, TextArea } from '@/components/app/ui';
+import { Button, Card, Field, fileInputClass, Line, Loading, Notice, TextArea } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -119,7 +119,7 @@ export function AssignmentDetail() {
               <Card title={t('assignment.deliveryTitle')}>
                 <Notice tone="info">{t('web.trackingInApp')}</Notice>
                 <p className="text-sm">{t('assignment.photos', { count: data.photos })}</p>
-                <input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy === 'photo'} onChange={(e) => addPhotos(e.target.files)} className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-foreground/[0.08] file:px-4 file:py-2 file:font-semibold" />
+                <input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={busy === 'photo'} onChange={(e) => addPhotos(e.target.files)} className={fileInputClass} />
                 <Field label={t('assignment.recipient')} hint={t('assignment.recipientHint')} value={recipient} onChange={(e) => setRecipient(e.target.value)} />
                 <TextArea label={t('assignment.deliveryNote')} value={note} onChange={(e) => setNote(e.target.value)} />
                 <Button busy={busy === 'driver_submit_delivery'} onClick={() => act('driver_submit_delivery', { p_recipient_name: recipient, p_note: note || null })}>

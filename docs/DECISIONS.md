@@ -110,6 +110,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Blocks:** M7 store builds, M8.
 - **Suggested default:** Keep "Freight Ethiopia" as a placeholder. Keep the brand name in one i18n key and one config constant.
 - **Visual identity (by you, revised 2026-11-12):** palette navy `#14213D`, cream `#F4EDE0`, coral `#FF6B5B` on website and app (replaces the navy/white/hot-pink palette of 2026-11-11). Landing hero: coral light rising from the bottom centre through fine vertical lines, headline bottom-left. Fonts: Bricolage Grotesque (headlines), Fraunces italic (accents), Plus Jakarta Sans (body), Noto Ethiopic for Amharic. Coral buttons use navy text for contrast. The name, logo and domain are still open.
+- **Placeholder app icon (M7.9, 2026-11-28):** the website's coral truck mark (`apps/mobile/assets/brand/mark.svg`, `PLACEHOLDER(D-02)`) replaces the Expo template icons, splash mark and favicon until a logo is chosen.
 
 ### D-03 Website approach: Expo web (same codebase) vs separate Next.js app
 - **Source:** Your instruction. Page 2 recommends one secured backend for web and apps.
@@ -439,6 +440,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 ### D-53 App release order, store accounts, app identifiers
 - **Source:** Page 8 "Apps".
 - **Suggested default:** Android first (larger share in Ethiopia), then iPhone. Store accounts are registered to the business, not the developer. Identifiers such as `et.<brand>.app` are fixed once D-02 is decided, because they **cannot be changed** after publishing.
+- **Built with a placeholder (M7.9, 2026-11-28), awaiting approval:** `apps/mobile/app.config.ts` sets `et.freightethiopia.app` (`PLACEHOLDER(D-53)`), with `.dev` and `.preview` suffixes and "(Dev)" / "(Preview)" names so all three builds can be installed side by side. Google Play never allows a package name to change after the first upload, internal testing included, so **no store build is uploaded until this is confirmed**. Development builds installed directly on phones are fine.
 
 ### D-59 Goods receipt required? (found while building M3.11)
 - **Source:** Page 3 lists a goods receipt upload but does not say whether every request must have one.

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Chips, Field, Line, Loading, Notice, Pill } from '@/components/app/ui';
+import { Button, Card, Chips, Field, fileInputClass, Line, Loading, Notice, Pill } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay, formatMoment } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -302,7 +302,7 @@ function PaymentForm({ booking, quote, accounts, rejected, onDone }: { booking: 
                 return next;
               });
             }}
-            className="text-sm file:mr-3 file:rounded-full file:border-0 file:bg-foreground/[0.08] file:px-4 file:py-2 file:font-semibold"
+            className={fileInputClass}
           />
           {err('proof') && <span className="text-sm text-coral">{err('proof')}</span>}
         </label>
