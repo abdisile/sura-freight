@@ -1078,7 +1078,121 @@
     "uploadingFile": "Faayila {{n}} kan {{total}} olkaa’aa jira…",
     "journeyInApp": "Imala appii Freight Ethiopia bilbila kee irratti jalqabi: imala keessatti bakka konkolaataa maamilaaf qooda.",
     "trackingInApp": "Akka bakki konkolaataa qoodamuuf imala keessatti appii Freight Ethiopia bilbila kee irratti banaa dhiisi.",
-    "upload": "Olkaa’i"
+    "upload": "Olkaa’i",
+    "hello": "Akkam, {{name}}",
+    "helloAnon": "Akkam",
+    "nothingHere": "Ammaaf homtuu hin jiru.",
+    "newRequest": {
+      "subtitle": "Tarkaanfii gaggabaabaa shan. Gatii ifaa tokko siif deebisna."
+    },
+    "customerHome": {
+      "title": "Meeshaan kee itti aansee eessa deema?",
+      "body": "Tarkaanfii muraasaan geejjiba gaafadhu. Konkolaachisaa mirkanaa'e argannee hanga geejjibni xumuramutti si beeksifna.",
+      "listTitle": "Ajajawwan kee",
+      "statActive": "Ajajawwan hojii irra jiran",
+      "statNeeds": "Tarkaanfii kee barbaadu",
+      "statDone": "Geeffaman",
+      "statTotal": "Gaaffiiwwan hunda",
+      "needsTitle": "Si eegaa jiru",
+      "needsBody": "Akka itti fufaniif gatii fudhadhu ykn kaffaltii kee ergi.",
+      "filter": {
+        "all": "Hunda",
+        "active": "Hojii irra",
+        "needs": "Si barbaada",
+        "done": "Xumurame"
+      }
+    },
+    "driverHome": {
+      "findJobs": "Hojii barbaadi",
+      "continue": "Galmee itti fufi",
+      "statJobs": "Hojiiwwan siif banaman",
+      "statBids": "Gatiiwwan eegaa jiran",
+      "statActive": "Geejjiboota hojii irra jiran",
+      "statDone": "Geejjiboota xumuraman",
+      "checklist": "Galmee",
+      "progress": "Tarkaanfii {{total}} keessaa {{done}} xumurame"
+    },
+    "account": {
+      "title": "Herrega",
+      "subtitle": "Odeeffannoo kee fi odeeffannoo seensaa.",
+      "profile": "Odeeffannoo dhuunfaa",
+      "fullName": "Maqaa guutuu",
+      "businessName": "Maqaa daldalaa (filannoo)",
+      "language": "Afaan ergaaleef",
+      "phoneLocked": "Lakkoofsa bilbilaa jijjiiruuf deeggarsa quunnamaa.",
+      "save": "Jijjiirama olkaa'i",
+      "saved": "Odeeffannoon kee olkaa'ameera.",
+      "security": "Jecha darbii",
+      "securityBody": "Jecha darbii haaraa filachuuf geessituu imeelii keetti ergina.",
+      "changePassword": "Jecha darbii jijjiiri",
+      "shortcuts": "Karaa gabaabaa",
+      "signOutBody": "Meeshaa kana irratti ba'i."
+    },
+    "support": {
+      "title": "Akkamitti si gargaaruu dandeenya?",
+      "body": "Gareen keenya ajaja hunda ni bulcha. Deebii as barbaadi ykn nu quunnami.",
+      "short": "Waa'ee hojii, kaffaltii ykn herrega keetii gaaffii qabdaa? Gareen keenya si gargaaruu danda'a.",
+      "contact": "Garee keenya quunnamaa",
+      "call": "Bilbili",
+      "hours": "Sa'aatii hojii",
+      "notSet": "Lakkoofsi deeggarsaa keenya dhiyootti asitti ni barreeffama.",
+      "notSetBody": "Hanga sanaatti, odeeffannoon ajaja ykn hojii tokkoon tokkoo waan itti aanu si agarsiisa.",
+      "howTitle": "Akkamitti hojjeta",
+      "faqTitle": "Gaaffii fi deebii",
+      "safetyTitle": "Nageenya kee eeggachuu",
+      "safety": {
+        "phones": "Lakkoofsa bilbilaa maamiltootaa fi konkolaachistoota gidduutti gonkumaa hin qoodnu.",
+        "accounts": "Herrega daldalaa ajaja kee irratti mul'atu qofatti kaffali.",
+        "password": "Gareen keenya jecha darbii kee gonkumaa si hin gaafatu.",
+        "report": "Waan dogoggora fakkaatu kamiyyuu garee keenyatti himi."
+      },
+      "faq": {
+        "customer": {
+          "pay": {
+            "q": "Akkamittan kaffala?",
+            "a": "Lakkoofsa ajaja keetiin herrega ajaja kee irratti mul'atutti baankii ykn maallaqa moobaayilaan kaffali. Achii odeeffannoo kaffaltii suuraa nagahee waliin ergi. Gareen keenya kaffaltii hunda ni mirkaneessa."
+          },
+          "address": {
+            "q": "Konkolaachisaan teessoo koo sirrii yoom argata?",
+            "a": "Yeroo gatii dhiyeessan konkolaachistonni magaalota qofa argu. Bakki sirriin erga kaffaltiin kee mirkanaa'ee booda konkolaachisaa keetiif qoodama."
+          },
+          "phone": {
+            "q": "Konkolaachisaan lakkoofsa bilbila koo arguu danda'aa?",
+            "a": "Lakki. Maamiltoonnii fi konkolaachistonni lakkoofsa bilbila walii hin argan. Gareen keenya ergaa ni dabarsa."
+          },
+          "track": {
+            "q": "Meeshaa koo akkamittan hordofa?",
+            "a": "Erga imalli jalqabee booda, ajajni kee bakka konkolaataan dhumarratti jiruu fi yeroo isaa agarsiisa."
+          },
+          "price": {
+            "q": "Maaliif gatii tokko qofa argadha?",
+            "a": "Gatiin kee gatii konkolaachisaa fi kaffaltii tajaajila keenyaa of keessaa qaba, kanaaf mariin hin barbaachisu."
+          }
+        },
+        "driver": {
+          "approve": {
+            "q": "Akkamittan mirkanaa'a?",
+            "a": "Odeeffannoo kee guuti, konkolaataa kee galmeessi, sanadoota kee olkaa'i. Gareen keenya ni ilaala, herrega kees ni mirkaneessa."
+          },
+          "bid": {
+            "q": "Gatii dhiyeessuun akkamitti hojjeta?",
+            "a": "Hojiiwwan konkolaataa keetiif ta'an argitee gatii mataa keetii dhiyeessita. Konkolaachistonni biroo gatii kee hin argan."
+          },
+          "paid": {
+            "q": "Yoom kaffalama?",
+            "a": "Durgo osoo hin fudhatiin dura ni kaffalama. Hafni erga geejjibni mirkanaa'ee booda kaffalama."
+          },
+          "address": {
+            "q": "Teessoo sirrii yoom argadha?",
+            "a": "Erga filatamtee kaffaltiin maamilaa mirkanaa'ee booda, hojichi bakka sirrii fi qajeelfama ni agarsiisa."
+          },
+          "phone": {
+            "q": "Lakkoofsa bilbila maamilaa arguu nan danda'aa?",
+            "a": "Lakki. Maamila quunnamuu yoo barbaadde garee keenya quunnami."
+          }
+        }
+      }
+    }
   },
   "offline": {
     "title": "Interneetii hin qabdu",

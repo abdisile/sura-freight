@@ -2,12 +2,12 @@
 
 import { formatSantim } from '@freight/shared';
 import { journeyAction, loadAssignment, receiptPath, type AssignmentDetails, type MyAssignment } from '@freight/shared/api';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Field, fileInputClass, Line, Loading, Notice, TextArea } from '@/components/app/ui';
-import { UserShell } from '@/components/app/UserShell';
+import { Button, Card, Field, fileInputClass, Line, Loading, Notice, Stepper, TextArea } from '@/components/app/ui';
+import { PageHero, UserShell } from '@/components/app/UserShell';
+import { Icon } from '@/components/icons';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
@@ -84,28 +84,38 @@ export function AssignmentDetail() {
 
   const d = data?.details;
   return (
-    <UserShell role="driver" active="/driver/deliveries" path={`/driver/deliveries/${id}`} title={d ? `${d.pickup.city} → ${d.delivery.city}` : t('assignment.title')}>
-      <Link href={`/${lang}/driver/deliveries`} className="mb-4 inline-block text-sm text-muted hover:text-current">
-        ← {t('nav.driver.deliveries')}
-      </Link>
+    <UserShell
+      role="driver"
+      active="/driver/deliveries"
+      path={`/driver/deliveries/${id}`}
+      back={{ href: '/driver/deliveries', label: t('nav.driver.deliveries') }}
+      title={d ? undefined : t('assignment.title')}
+      hero={
+        d ? (
+          <PageHero
+            eyebrow={<span className="num">{d.job_code}</span>}
+            title={
+              <>
+                {d.pickup.city} <span className="text-sun">→</span> {d.delivery.city}
+              </>
+            }
+            body={t(`assignment.statusBody.${d.status}`) === `assignment.statusBody.${d.status}` ? t('assignment.statusBody.waiting') : t(`assignment.statusBody.${d.status}`)}
+          />
+        ) : undefined
+      }
+    >
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
       {!data && !failed && <Loading />}
       {d && data && (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
           <div className="grid content-start gap-5">
-            <Card title={d.job_code}>
-              <ol className="grid gap-2">
-                {STEPS.map((step, i) => {
-                  const done = stepIndex(d.status) >= i;
-                  return (
-                    <li key={step} className={`flex items-center gap-3 ${done ? 'font-semibold' : 'text-muted'}`}>
-                      <span className={`grid h-6 w-6 place-items-center rounded-full text-xs ${done ? 'bg-coral text-navy' : 'border border-line'}`}>{done ? '✓' : ''}</span>
-                      {t(`assignment.steps.${step}`)}
-                    </li>
-                  );
-                })}
-              </ol>
-              <p className="text-sm text-muted">{t(`assignment.statusBody.${d.status}`) === `assignment.statusBody.${d.status}` ? t('assignment.statusBody.waiting') : t(`assignment.statusBody.${d.status}`)}</p>
+            <Card title={t('assignment.title')}>
+              <Stepper
+                steps={STEPS.map((step, i) => ({
+                  label: t(`assignment.steps.${step}`),
+                  state: stepIndex(d.status) >= i ? 'done' : i === Math.floor(stepIndex(d.status)) + 1 ? 'current' : 'todo',
+                }))}
+              />
               {d.status === 'advance_paid' && (
                 <Button busy={busy === 'driver_confirm_collection'} onClick={() => act('driver_confirm_collection')}>
                   {t('assignment.confirmCollection')}
@@ -130,7 +140,9 @@ export function AssignmentDetail() {
 
             {data.money && (
               <Card title={t('deliveries.agreedPrice')}>
-                <p className="font-display text-3xl font-bold">{formatSantim(data.money.agreed_driver_price_santim)}</p>
+                <div className="bg-hero hero-circles relative overflow-hidden rounded-2xl p-5">
+                  <p className="num text-3xl font-bold text-white">{formatSantim(data.money.agreed_driver_price_santim)}</p>
+                </div>
                 {data.money.advance_santim != null && (
                   <Line
                     label={t('deliveries.advance')}
@@ -152,7 +164,10 @@ export function AssignmentDetail() {
               const place = d[kind];
               return (
                 <Card key={kind} title={t(`request.steps.${kind}`)}>
-                  <p className="font-semibold">
+                  <p className="flex items-center gap-2 font-semibold text-ink">
+                    <span className={`grid h-8 w-8 place-items-center rounded-xl ${kind === 'pickup' ? 'bg-brand-50 text-brand-600' : 'bg-sun-100 text-[#7a5a00] dark:text-sun'}`}>
+                      <Icon name="pin" size={16} />
+                    </span>
                     {place.city}, {t(`region.${place.region}`)}
                   </p>
                   {d.released ? (
@@ -160,15 +175,16 @@ export function AssignmentDetail() {
                       {place.directions && <p className="text-sm">{place.directions}</p>}
                       {place.lat != null && place.lng != null ? (
                         <>
-                          <p className="select-all text-sm tabular-nums text-muted">
+                          <p className="num select-all text-sm text-muted">
                             {place.lat}, {place.lng}
                           </p>
-                          <a href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lng}#map=15/${place.lat}/${place.lng}`} target="_blank" rel="noreferrer noopener" className="text-sm font-semibold text-coral underline-offset-2 hover:underline">
+                          <a href={`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lng}#map=15/${place.lat}/${place.lng}`} target="_blank" rel="noreferrer noopener" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-600 underline-offset-2 hover:underline">
                             {t('assignment.openMaps')}
+                            <Icon name="arrowUp" size={14} />
                           </a>
                         </>
                       ) : (
-                        <p className="text-sm text-coral">{t('assignment.noCoords')}</p>
+                        <p className="text-sm font-medium text-danger">{t('assignment.noCoords')}</p>
                       )}
                     </>
                   ) : (
@@ -190,7 +206,10 @@ export function AssignmentDetail() {
               ))}
             </Card>
             <Card title={t('assignment.contact')}>
-              <p className="text-sm">{d.support.phone ? `${d.support.phone}${d.support.hours ? ` · ${d.support.hours}` : ''}` : t('assignment.contactSoon')}</p>
+              <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Icon name="phone" size={16} className="text-brand-600" />
+                {d.support.phone ? `${d.support.phone}${d.support.hours ? ` · ${d.support.hours}` : ''}` : t('assignment.contactSoon')}
+              </p>
               <p className="text-sm text-muted">{t('assignment.contactNote')}</p>
             </Card>
           </div>

@@ -2,7 +2,6 @@
 
 import { BOOKING_STATUSES, fieldErrors, formatSantim, PAYMENT_METHODS, paymentSchema } from '@freight/shared';
 import { acceptQuote, loadBooking, loadMoney, submitPayment, type BookingDetail as Booking, type CustomerPayment, type PaymentAccount, type Quote } from '@freight/shared/api';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 

@@ -5,7 +5,8 @@ import { loadMyBids, type BidWithJob } from '@freight/shared/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Loading, Notice, Pill } from '@/components/app/ui';
+import { EmptyState, Loading, Notice, StatusChip } from '@/components/app/ui';
+import { Icon } from '@/components/icons';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -38,23 +39,30 @@ export default function DriverBidsPage() {
     <UserShell role="driver" active="/driver/bids" path="/driver/bids" title={t('nav.driver.bids')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
       {!bids && !failed && <Loading />}
-      {bids && bids.length === 0 && <p className="text-muted">{t('jobs.noBids')}</p>}
+      {bids && bids.length === 0 && <EmptyState icon="list" title={t('jobs.noBids')} />}
       {bids && bids.length > 0 && (
         <ul className="grid gap-3 md:grid-cols-2">
-          {bids.map((b) => (
-            <li key={b.id}>
-              <Link href={`/${lang}/driver/jobs/${b.job_post_id}`} className="grid gap-2 rounded-3xl border border-line bg-foreground/[0.03] p-5 transition hover:border-coral">
+          {bids.map((b, i) => (
+            <li key={b.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
+              <Link href={`/${lang}/driver/jobs/${b.job_post_id}`} className="card card-hover grid gap-3 p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm font-semibold tabular-nums text-muted">{b.job?.job_code}</span>
-                  <Pill strong={b.status === 'selected'}>{t(`jobs.bidStatus.${b.status}`)}</Pill>
+                  <span className="num text-sm font-semibold text-muted">{b.job?.job_code}</span>
+                  <StatusChip status={b.status}>{t(`jobs.bidStatus.${b.status}`)}</StatusChip>
                 </div>
                 {b.job && (
-                  <p className="font-display text-xl font-bold">
-                    {b.job.pickup_city} → {b.job.delivery_city}
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                      <Icon name="route" size={22} />
+                    </span>
+                    <p className="font-display text-lg font-semibold leading-tight text-ink">
+                      {b.job.pickup_city} <span className="text-brand-500">→</span> {b.job.delivery_city}
+                    </p>
+                  </div>
                 )}
-                <p className="text-lg font-bold">{formatSantim(b.price_santim)}</p>
-                {b.job && <p className="text-sm text-muted">{t('jobs.collectionOn', { date: formatDay(b.job.collection_date, lang), window: t(`request.windows.${b.job.collection_window}`) })}</p>}
+                <div className="flex items-end justify-between gap-3">
+                  {b.job && <p className="text-sm text-muted">{t('jobs.collectionOn', { date: formatDay(b.job.collection_date, lang), window: t(`request.windows.${b.job.collection_window}`) })}</p>}
+                  <p className="num shrink-0 text-xl font-bold text-brand-700">{formatSantim(b.price_santim)}</p>
+                </div>
               </Link>
             </li>
           ))}

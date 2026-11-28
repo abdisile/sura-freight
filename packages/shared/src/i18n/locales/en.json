@@ -1078,7 +1078,121 @@
     "uploadingFile": "Uploading file {{n}} of {{total}}…",
     "journeyInApp": "Start the journey in the Freight Ethiopia app on your phone: it shares the truck’s position with the customer during the trip.",
     "trackingInApp": "Keep the Freight Ethiopia app open on your phone during the trip so the truck’s position is shared.",
-    "upload": "Upload"
+    "upload": "Upload",
+    "hello": "Hello, {{name}}",
+    "helloAnon": "Hello",
+    "nothingHere": "Nothing here yet.",
+    "newRequest": {
+      "subtitle": "Five short steps. We reply with one clear price."
+    },
+    "customerHome": {
+      "title": "Where are your goods going next?",
+      "body": "Request transport in a few steps. We find a verified driver and keep you updated until delivery.",
+      "listTitle": "Your bookings",
+      "statActive": "Active bookings",
+      "statNeeds": "Need your action",
+      "statDone": "Delivered",
+      "statTotal": "All requests",
+      "needsTitle": "Waiting for you",
+      "needsBody": "Accept the price or send your payment to keep these moving.",
+      "filter": {
+        "all": "All",
+        "active": "Active",
+        "needs": "Needs you",
+        "done": "Completed"
+      }
+    },
+    "driverHome": {
+      "findJobs": "Find jobs",
+      "continue": "Continue registration",
+      "statJobs": "Open jobs for you",
+      "statBids": "Bids waiting",
+      "statActive": "Active deliveries",
+      "statDone": "Completed deliveries",
+      "checklist": "Registration",
+      "progress": "{{done}} of {{total}} steps done"
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Your profile and sign-in details.",
+      "profile": "Profile",
+      "fullName": "Full name",
+      "businessName": "Business name (optional)",
+      "language": "Language for messages",
+      "phoneLocked": "To change your phone number, contact support.",
+      "save": "Save changes",
+      "saved": "Your profile is saved.",
+      "security": "Password",
+      "securityBody": "We send a link to your email to choose a new password.",
+      "changePassword": "Change password",
+      "shortcuts": "Shortcuts",
+      "signOutBody": "Sign out on this device."
+    },
+    "support": {
+      "title": "How can we help?",
+      "body": "Our team handles every booking. Find answers here or contact us.",
+      "short": "Questions about a job, a payment or your account? Our team can help.",
+      "contact": "Contact our team",
+      "call": "Call",
+      "hours": "Opening hours",
+      "notSet": "Our support line will be listed here soon.",
+      "notSetBody": "Until then, the details of each booking or job show you what happens next.",
+      "howTitle": "How it works",
+      "faqTitle": "Questions and answers",
+      "safetyTitle": "Staying safe",
+      "safety": {
+        "phones": "We never share phone numbers between customers and drivers.",
+        "accounts": "Only pay into the business accounts shown on your booking.",
+        "password": "Our team will never ask for your password.",
+        "report": "Tell our team about anything that looks wrong."
+      },
+      "faq": {
+        "customer": {
+          "pay": {
+            "q": "How do I pay?",
+            "a": "Pay by bank transfer or mobile money into the account shown on your booking, using your booking reference. Then send the payment details with a photo of your receipt. Our team checks every payment."
+          },
+          "address": {
+            "q": "When does the driver get my exact address?",
+            "a": "While bidding, drivers only see the towns. The exact places are shared with your driver after your payment is verified."
+          },
+          "phone": {
+            "q": "Can the driver see my phone number?",
+            "a": "No. Customers and drivers never see each other's phone numbers. Our team passes on messages."
+          },
+          "track": {
+            "q": "How do I follow my goods?",
+            "a": "Once the journey starts, your booking shows the truck's latest position and how recent it is."
+          },
+          "price": {
+            "q": "Why do I get a single price?",
+            "a": "Your price includes the driver's price and our service fee, so there is nothing to negotiate."
+          }
+        },
+        "driver": {
+          "approve": {
+            "q": "How do I get approved?",
+            "a": "Complete your details, add your vehicle and upload your documents. Our team checks them and approves your account."
+          },
+          "bid": {
+            "q": "How does bidding work?",
+            "a": "You see jobs that fit your vehicle and bid your own price. Other drivers never see your bid."
+          },
+          "paid": {
+            "q": "When am I paid?",
+            "a": "An advance is paid before collection. The balance is paid after the delivery is confirmed."
+          },
+          "address": {
+            "q": "When do I get the exact address?",
+            "a": "After you are selected and the customer's payment is verified, the job shows the exact places and directions."
+          },
+          "phone": {
+            "q": "Can I see the customer's phone number?",
+            "a": "No. Contact our team if you need to reach the customer."
+          }
+        }
+      }
+    }
   },
   "offline": {
     "title": "You're offline",
