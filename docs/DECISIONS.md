@@ -77,6 +77,9 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 | D-57 | Production hosting for the Next.js website | Owner + You | M8 | OPEN |
 | D-58 | Order of building: apps before customer/driver website screens | You | M3–M7 | APPROVED 2026-11-12 |
 | D-59 | Is a goods receipt required for every shipment request? | Owner | M3 | APPROVED 2026-11-14: no, optional |
+| D-60 | After staff send a delivery back, must the driver add new photos? | Owner | M8 | OPEN |
+| D-61 | A driver suspended during an active job: may they finish it? | Owner | M8 | OPEN |
+| D-62 | Who may change security settings (MFA, release point, upload scanning)? | Owner | M8 | OPEN |
 
 ---
 
@@ -447,3 +450,21 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Why it matters:** If required, staff cannot publish a job without it, and customers without a receipt cannot book.
 - **Suggested default:** Optional for the customer; staff ask for it during review when the cargo needs it.
 - **APPROVED 2026-11-14:** no. The goods receipt stays optional for the customer (`shipments.goods_receipt_required = false`); staff can ask for one during review. The setting remains so this can be changed later without a release.
+
+### D-60 Fresh delivery evidence after a delivery is sent back (found in the M8.1 security review)
+- **Source:** Brief page 4 (delivery confirmation); not specified.
+- **Why it matters:** When staff send a delivery back (`delivery_review` → `in_transit`), the driver can submit again using the photos already uploaded.
+- **Suggested default:** Keep as built (earlier photos count; staff see every photo and decide). Alternative: require at least one new photo after each send-back.
+- **Built:** earlier photos count. No change until decided.
+
+### D-61 Driver suspended during an active job (found in the M8.1 security review)
+- **Source:** D-13, D-43; not specified.
+- **Why it matters:** A suspended driver can still confirm collection, start the journey and submit delivery for a job they already hold.
+- **Suggested default:** Let them finish a job already in progress (the goods may already be on the truck); staff can reassign through support. Alternative: block every driver action while suspended.
+- **Built:** they can finish. No change until decided.
+
+### D-62 Who may change security settings (found in the M8.1 security review)
+- **Source:** CLAUDE.md "Admin actions require MFA"; not specified per setting.
+- **Why it matters:** Any staff member with `manage_settings` can switch off MFA for staff, change when addresses are released (never before "paid" now), or turn off upload scanning.
+- **Suggested default:** Keep `manage_settings`, but require a second staff member to approve changes to `admin.require_mfa`, `uploads.scan_required` and `release.*`, or allow them only through a migration.
+- **Built:** `manage_settings` with MFA and an audit row; values are type-checked and the release point cannot go before "paid" (M8.1).

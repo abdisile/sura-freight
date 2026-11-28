@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M7 — Languages and apps (you asked to continue building on 2026-11-28; hands-on tests of M3–M6 still open)
-- **Current task:** M7: website customer/driver screens, translation export, Docker image, text audit and date formatting done; poor-connectivity pass and responsive check done; build config ready (7.9). The remaining M7 tasks wait on you (see summary). Waiting on you: 6.11 (development build on real phones), 7.3 (reviewers), 7.8 (store accounts); push notifications (7.7) need D-45/D-50
+- **Current milestone:** M8 — Test and launch (you asked to continue building on 2026-11-28)
+- **Current task:** M8: security review done (8.1); next 8.3 deployment guide, 8.5 backups and restore drill, 8.6 monitoring/runbook, 8.9 handover docs. Waiting on you: hosting and legal (8.2), device and user tests (8.7, 8.8), D-60–D-62
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,25 @@
 ---
 
 ## Log
+
+### 2026-11-28 — M8 task 8.1 (security review)
+- Full review of the database, storage, Edge Functions, sign-in settings, website headers and repository; write-up in `docs/SECURITY_REVIEW.md`. Every function was read in its deployed form by two independent reviewers, and every finding was checked against the code before fixing.
+- **Fixed (migration `20261128160000_security_review.sql`):**
+  - **Two medium findings:**
+    - Staff MFA could be switched off by saving the setting as text.
+    - Customers could read the internal staff note on their booking; notes now live in a staff-only table.
+  - **Fifteen low findings,** including:
+    - a payment check sent without a decision counted as "verify";
+    - duplicate transaction references could be missed;
+    - a payout key could be reused across bookings;
+    - the address-release point had no floor at "paid";
+    - goods receipts were handed out before scanning;
+    - an admin sign-up window anyone could use with the right email (the admin script now adds a one-time code);
+    - limits that two requests at once could pass.
+- **Website:** security headers added (content security policy, no framing, HSTS in production). The website and payment flows were rerun with a watcher: nothing blocked.
+- Tested on the dev project: a faked address cannot dodge the phone sign-in limit on Supabase cloud. The self-hosted proxy setup goes in the deployment guide.
+- **New open decisions:** D-60 (fresh delivery photos after a send-back), D-61 (suspended driver finishing a job), D-62 (who may change security settings).
+- **Tests:** 108 database checks (new `007_security_review.sql`), 178 unit/API tests, i18n 851 keys.
 
 ### 2026-11-28 — M7 task 7.5 (responsive pass) and the config part of 7.9
 - **7.5** Every website area checked in a browser at phone (360 px), tablet (768 px), tablet landscape (1024 px) and desktop (1440 px) widths, looking for anything that makes the page scroll sideways: public pages, all customer and driver pages, and the staff area at 1024 and 1440 px (it is a desktop layout; wide tables scroll inside their own box). One problem found and fixed: on a 360 px phone the new-request form was 47 px too wide, because the browser's file picker ("Choose files · No file chosen") would not shrink. All five file pickers now share one style that fits the card.

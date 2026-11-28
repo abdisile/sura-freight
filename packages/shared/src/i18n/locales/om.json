@@ -444,7 +444,8 @@
         "key_required": "Maaloo irra deebi’ii yaali.",
         "invalid_method": "Kaffaltiin duraa akkamitti akka kaffalame filadhu.",
         "date_future": "Yeroon kaffaltii gara fuulduraa ta’uu hin danda’u.",
-        "already_recorded": "Kaffaltiin duraa duraan galmaa’eera."
+        "already_recorded": "Kaffaltiin duraa duraan galmaa’eera.",
+        "key_reused": "Gaaffiin kun kaffaltii biraaf fayyadameera. Fuula haaromsii irra deebi'ii yaali."
       },
       "paymentsTitle": "Kaffaltiiwwan",
       "paymentsSubtitle": "Kaffaltii maamilaa herrega baankii ykn moobaayilaa wajjin mirkaneessi.",

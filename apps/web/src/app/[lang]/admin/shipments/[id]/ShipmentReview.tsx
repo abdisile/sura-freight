@@ -53,17 +53,19 @@ type Data = {
 
 async function fetchShipment(id: string): Promise<Data> {
   const supabase = createClient();
-  const [shipment, files, history, job, assignment, categories] = await Promise.all([
+  const [shipment, files, history, job, assignment, categories, staffNote] = await Promise.all([
     supabase.from('shipments').select('*').eq('id', id).single(),
     supabase.from('shipment_files').select('id, kind, bucket, storage_path, mime_type').eq('shipment_id', id).order('created_at'),
     supabase.from('shipment_status_history').select('to_status, actor_role, reason, at').eq('shipment_id', id).order('at'),
     supabase.from('job_posts').select('id, job_code, status, bid_deadline, goods_summary, required_vehicle_category').eq('shipment_id', id).maybeSingle(),
     supabase.from('assignments').select('driver_id, agreed_driver_price_santim, status').eq('shipment_id', id).eq('status', 'active').maybeSingle(),
     supabase.from('vehicle_categories').select('code').order('sort_order'),
+    // Staff-only table: customers can read every column of their own booking, so the note lives apart (M8.1).
+    supabase.from('shipment_staff_notes').select('note').eq('shipment_id', id).maybeSingle(),
   ]);
-  const error = shipment.error ?? files.error ?? history.error ?? job.error ?? assignment.error ?? categories.error;
+  const error = shipment.error ?? files.error ?? history.error ?? job.error ?? assignment.error ?? categories.error ?? staffNote.error;
   if (error) throw error;
-  const s = shipment.data as Shipment;
+  const s = { ...(shipment.data as Omit<Shipment, 'admin_note'>), admin_note: (staffNote.data?.note as string | undefined) ?? null } as Shipment;
 
   // Private files: short-lived signed links (staff may read goods photos and receipts).
   const fileRows = (files.data ?? []) as FileRow[];
@@ -157,6 +159,7 @@ export function ShipmentReview() {
       ? [
           { table: 'shipments', filter: `id=eq.${id}` },
           { table: 'shipment_files', filter: `shipment_id=eq.${id}` },
+          { table: 'shipment_staff_notes', filter: `shipment_id=eq.${id}` },
           { table: 'job_posts', filter: `shipment_id=eq.${id}` },
           ...(jobId ? [{ table: 'bids', filter: `job_post_id=eq.${jobId}` }] : []),
         ]

@@ -161,11 +161,20 @@ describe('payment (AT4)', () => {
     expect(second.error).toBeNull();
     paymentId = second.data;
     expect((await staff.client.from('payments').select('flags').eq('id', paymentId).single()).data?.flags).toEqual(['duplicate_txn_ref']);
+    // M8.1 (S-06): the earlier payment with the same reference is flagged too, so staff see it on both.
+    const earlier = await staff.client.from('payments').select('flags').eq('shipment_id', booking.shipmentId).neq('id', paymentId);
+    expect(earlier.data?.every((p) => (p.flags as string[]).includes('duplicate_txn_ref'))).toBe(true);
   });
 
   it('verifying is idempotent: the same key changes nothing, a new key cannot decide twice', async () => {
     const verify = (key: string) =>
       staff.client.rpc('admin_verify_payment', { p_payment_id: paymentId, p_decision: 'verify', p_amount_received_santim: 1_150_000, p_reason: null, p_note: null, p_idempotency_key: key });
+    // M8.1 (S-05): a missing decision is refused; it used to count as "verify".
+    const noDecision = await staff.client.rpc('admin_verify_payment', {
+      p_payment_id: paymentId, p_decision: null, p_amount_received_santim: 1_150_000, p_reason: null, p_note: null, p_idempotency_key: 'verify-0',
+    });
+    expect(noDecision.error?.hint).toBe('invalid_decision');
+    expect(await status()).toBe('payment_review');
     expect((await verify('verify-1')).data).toBe('verified');
     expect(await status()).toBe('paid');
     const historyBefore = (await staff.client.from('shipment_status_history').select('id').eq('shipment_id', booking.shipmentId)).data?.length;
@@ -187,6 +196,11 @@ describe('advance', () => {
     expect(await status()).toBe('advance_paid');
     expect((await record('adv-1')).data).toBe(first.data);
     expect((await record('adv-2')).error?.hint).toBe('already_recorded');
+    // M8.1 (S-09): the advance's key cannot be reused to "record" the settlement.
+    const settleWithAdvanceKey = await staff.client.rpc('admin_record_settlement', {
+      p_shipment_id: booking.shipmentId, p_method: 'bank_transfer', p_external_reference: 'FAKE-TRF-78', p_paid_at: new Date().toISOString(), p_idempotency_key: 'adv-1',
+    });
+    expect(settleWithAdvanceKey.error?.hint).toBe('key_reused');
     expect((await staff.client.from('payouts').select('id').eq('assignment_id', booking.assignmentId)).data).toHaveLength(1);
   });
 

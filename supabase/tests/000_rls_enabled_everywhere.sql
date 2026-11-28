@@ -2,7 +2,7 @@
 -- Every table in `public` has RLS enabled and at least one policy, and `anon` has no table privileges.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(5);
+select plan(7);
 
 select is(
   (select array_agg(c.relname::text order by c.relname)
@@ -42,10 +42,29 @@ select is(
 select is(
   (select array_agg(p.proname::text order by p.proname)
      from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where n.nspname in ('public', 'app') and p.prosecdef and p.prorettype <> 'trigger'::regtype
+    where n.nspname in ('public', 'app') and p.prosecdef
       and has_function_privilege('anon', p.oid, 'EXECUTE')),
   null,
-  'anonymous visitors cannot run any security definer function'
+  'anonymous visitors cannot run any security definer function (trigger functions included)'
+);
+
+select is(
+  (select array_agg(p.proname::text order by p.proname)
+     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname in ('public', 'app') and p.prosecdef
+      and exists (select 1 from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+                   where a.grantee = 0 and a.privilege_type = 'EXECUTE')),
+  null,
+  'no security definer function keeps the default EXECUTE grant for PUBLIC (M8.1)'
+);
+
+select is(
+  (select array_agg(p.proname::text order by p.proname)
+     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname in ('public', 'app') and p.prosecdef and p.prorettype = 'trigger'::regtype
+      and has_function_privilege('authenticated', p.oid, 'EXECUTE')),
+  null,
+  'signed-in users cannot run trigger functions directly (M8.1)'
 );
 
 select * from finish();

@@ -178,7 +178,8 @@ Conventions:
 
 ### 3.3 Shipments (customer requests) — **drivers have no access to this table at all**
 
-**shipments** — reference (unique, D-28), customer_id, status (`booking_status`, §4), goods_description, cargo_category_id, weight_kg numeric(12,2) `> 0`, length/width/height_cm integer `> 0`, quantity, handling_notes, pickup_maps_url, pickup_lat/lng numeric(9,6), pickup_directions, pickup_region, pickup_city, delivery_* (same), coords_missing bool (flag), preferred_collection_date, preferred_window, entitlement_confirmed bool (must be true), admin_note.
+**shipments** — reference (unique, D-28), customer_id, status (`booking_status`, §4), goods_description, cargo_category_id, weight_kg numeric(12,2) `> 0`, length/width/height_cm integer `> 0`, quantity, handling_notes, pickup_maps_url, pickup_lat/lng numeric(9,6), pickup_directions, pickup_region, pickup_city, delivery_* (same), coords_missing bool (flag), preferred_collection_date, preferred_window, entitlement_confirmed bool (must be true), client_key (M7.6).
+- **Staff notes** live in `shipment_staff_notes` (staff only), never on this table: a customer can read every column of their own booking, live included (M8.1, S-03). Anything staff-only must not be a column here.
 - S: customer **own rows only**; admin all. **No policy for drivers**, so they get zero rows.
 - I: customer, own, status forced to `submitted`, via RPC `customer_submit_shipment` (validates and generates the reference).
 - U: customer may edit content columns only while `submitted` (or `changes_requested` if D-21 is approved). `status` and `reference` have no client UPDATE privilege.

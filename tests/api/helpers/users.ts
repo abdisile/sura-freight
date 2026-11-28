@@ -54,8 +54,10 @@ export async function createTestUser(
   const password = randomBytes(18).toString('base64url');
   const phone = role === 'admin' ? null : fakePhone();
 
+  // Admins need the one-time claim code, exactly like scripts/create-admin.mjs (S-14).
+  const claim = role === 'admin' ? randomBytes(24).toString('hex') : undefined;
   if (role === 'admin') {
-    const { error: pendingError } = await serviceClient.from('pending_admins').upsert({ email });
+    const { error: pendingError } = await serviceClient.from('pending_admins').upsert({ email, claim });
     if (pendingError) throw new Error(`pending admin failed: ${pendingError.message}`);
   }
   const { data, error } = await serviceClient.auth.admin.createUser({
@@ -66,6 +68,7 @@ export async function createTestUser(
       role: role === 'admin' ? undefined : role,
       phone: phone ?? undefined,
       full_name: options.fullName ?? `Fake ${role}`,
+      admin_claim: claim,
     },
     // Admins are created exactly like scripts/create-admin.mjs does it: a server-only marker.
     app_metadata: role === 'admin' ? { freight_role: 'admin' } : undefined,

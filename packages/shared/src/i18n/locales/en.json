@@ -444,7 +444,8 @@
         "key_required": "Please try again.",
         "invalid_method": "Choose how the advance was paid.",
         "date_future": "The payment time cannot be in the future.",
-        "already_recorded": "The advance was already recorded."
+        "already_recorded": "The advance was already recorded.",
+        "key_reused": "This request was already used for another payout. Reload the page and try again."
       },
       "paymentsTitle": "Payments",
       "paymentsSubtitle": "Check customer payments against the bank or mobile money account.",

@@ -64,15 +64,18 @@ if (unknown.length) fail(`unknown permission(s): ${unknown.join(', ')}. Allowed:
 const supabase = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 const password = randomBytes(18).toString('base64url');
 
-// Mark the email as an admin-to-be (service role only); the sign-up trigger consumes it.
-const { error: pendingError } = await supabase.from('pending_admins').upsert({ email, created_at: new Date().toISOString() });
+// Mark the email as an admin-to-be (service role only) with a one-time code; the sign-up trigger
+// consumes it only when the new user carries the same code, so a stranger signing up with this
+// email at the same moment stays a normal account (M8.1, S-14).
+const claim = randomBytes(24).toString('hex');
+const { error: pendingError } = await supabase.from('pending_admins').upsert({ email, claim, created_at: new Date().toISOString() });
 if (pendingError) fail(`could not prepare the admin account: ${pendingError.message}`);
 
 const { data, error } = await supabase.auth.admin.createUser({
   email,
   password,
   email_confirm: true,
-  user_metadata: { full_name: name },
+  user_metadata: { full_name: name, admin_claim: claim },
   app_metadata: { freight_role: 'admin' },
 });
 if (error || !data.user) {
@@ -81,6 +84,8 @@ if (error || !data.user) {
 }
 
 const id = data.user.id;
+// The code is used up; remove it from the account's metadata.
+await supabase.auth.admin.updateUserById(id, { user_metadata: { full_name: name, admin_claim: null } });
 const { data: profile } = await supabase.from('profiles').select('role').eq('id', id).single();
 if (profile?.role !== 'admin') {
   await supabase.auth.admin.deleteUser(id);

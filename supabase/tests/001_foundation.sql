@@ -2,7 +2,7 @@
 -- All users are fake and the transaction is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(23);
+select plan(24);
 
 -- The phone rule is checked at commit; check it per statement inside this test.
 set constraints profiles_phone_required immediate;
@@ -36,16 +36,24 @@ select throws_ok(
   '23505', null, 'a phone number can belong to only one account');
 
 -- 21–23: admins come only from the service-role staff list (scripts/create-admin.mjs)
-insert into public.pending_admins (email) values ('admin.f@example.test');
+insert into public.pending_admins (email, claim) values ('admin.f@example.test', 'fake-claim-f');
 insert into auth.users (id, email, aud, role, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000f1', 'admin.f@example.test', 'authenticated', 'authenticated',
-   '{"full_name":"Fake Admin F","role":"customer"}');
+   '{"full_name":"Fake Admin F","role":"customer","admin_claim":"fake-claim-f"}');
 select is((select role::text from public.profiles where id = '00000000-0000-0000-0000-0000000000f1'), 'admin',
   'an email on the staff list becomes an admin account');
 select is((select phone from public.profiles where id = '00000000-0000-0000-0000-0000000000f1'), null,
   'admins get no phone (no phone sign-in for admins)');
 select is((select role::text from public.profiles where id = '00000000-0000-0000-0000-0000000000a1'), 'customer',
   'asking for admin in client-controlled metadata still creates a customer');
+
+-- M8.1 (S-14): an email on the staff list is not enough; the sign-up must carry the one-time code.
+insert into public.pending_admins (email, claim) values ('admin.g@example.test', 'only-the-script-knows-this');
+insert into auth.users (id, email, aud, role, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000f2', 'admin.g@example.test', 'authenticated', 'authenticated',
+   '{"full_name":"Stranger G","role":"customer","phone":"+251900000009","admin_claim":"a-guess"}');
+select is((select role::text from public.profiles where id = '00000000-0000-0000-0000-0000000000f2'), 'customer',
+  'signing up with a staff-list email but without the one-time code gives a normal account');
 
 -- Promote C to admin the way scripts/create-admin.ts will (service-side, not via the API).
 update public.profiles set role = 'admin' where id = '00000000-0000-0000-0000-0000000000c1';
