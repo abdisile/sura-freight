@@ -15,18 +15,20 @@ import {
 import * as Crypto from 'expo-crypto';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming, ZoomIn } from 'react-native-reanimated';
 
 import { formatDay } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
+import { CurvedHeader, HeaderTitle } from '@/components/curved-header';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
-import { Brand, cardShadow } from '@/constants/theme';
+import { SkeletonList } from '@/components/ui';
+import { cardShadow, Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { loadFormOptions, submitShipment, type FormOptions } from '@/lib/shipments-api';
@@ -179,10 +181,10 @@ export default function NewRequestScreen() {
   if (result) {
     const busy = result.uploads.some((u) => u.state.phase === 'uploading' || u.state.phase === 'waiting' || u.state.phase === 'checking');
     return (
-      <Screen>
-        <View style={[styles.doneIcon, { backgroundColor: Brand.coral }]}>
-          <Ionicons name="checkmark" size={40} color={Brand.navy} />
-        </View>
+      <Screen header={<HeaderTitle title={t('nav.customer.newRequest')} />}>
+        <Animated.View entering={ZoomIn.springify().reduceMotion(ReduceMotion.System)} style={[styles.doneIcon, { backgroundColor: theme.primary }, cardShadow(theme)]}>
+          <Ionicons name="checkmark" size={44} color={theme.onPrimary} />
+        </Animated.View>
         <Text style={[styles.title, styles.center, { color: theme.text, fontFamily: type.display }]}>{t('request.done.title')}</Text>
         <Text style={[styles.body, styles.center, { color: theme.textSecondary, fontFamily: type.body }]}>{t('request.done.body')}</Text>
         <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
@@ -224,14 +226,14 @@ export default function NewRequestScreen() {
 
   if (!options) {
     return (
-      <Screen>
+      <Screen header={<HeaderTitle title={t('nav.customer.newRequest')} />}>
         {optionsFailed ? (
           <>
             <FormMessage tone="error">{t('errors.network')}</FormMessage>
             <Button label={t('onboarding.retry')} icon="refresh" onPress={fetchOptions} />
           </>
         ) : (
-          <ActivityIndicator color={theme.accent} />
+          <SkeletonList count={2} />
         )}
       </Screen>
     );
@@ -241,26 +243,12 @@ export default function NewRequestScreen() {
   const err = (key: string) => errors[key];
 
   return (
-    <Screen scrollRef={scroll}>
-      <View style={styles.header}>
-        {step > 0 && (
-          <Pressable accessibilityRole="button" accessibilityLabel={t('request.back')} onPress={() => goTo(step - 1)} hitSlop={12}>
-            <Ionicons name="chevron-back" size={26} color={theme.text} />
-          </Pressable>
-        )}
-        <View style={styles.flex}>
-          <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.bodyMedium }]}>
-            {t('request.stepOf', { step: step + 1, total: STEPS.length })}
-          </Text>
-          <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>{t(`request.steps.${stepKey}`)}</Text>
-        </View>
-      </View>
-      <View style={[styles.track, { backgroundColor: theme.backgroundSelected }]}>
-        <View style={[styles.fill, { width: `${((step + 1) / STEPS.length) * 100}%` }]} />
-      </View>
-
+    <Screen
+      scrollRef={scroll}
+      header={<StepHeader step={step} title={t(`request.steps.${stepKey}`)} onBack={step > 0 ? () => goTo(step - 1) : undefined} />}
+    >
       {step === 0 && (
-        <View style={styles.form}>
+        <View style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
           <TextField
             label={t('request.goods.description')}
             hint={t('request.goods.descriptionHint')}
@@ -337,7 +325,7 @@ export default function NewRequestScreen() {
                     style={styles.remove}
                     hitSlop={8}
                   >
-                    <Ionicons name="close" size={14} color={Brand.cream} />
+                    <Ionicons name="close" size={14} color="#FFFFFF" />
                   </Pressable>
                 </View>
               ))}
@@ -370,7 +358,7 @@ export default function NewRequestScreen() {
       )}
 
       {step === 3 && (
-        <View style={styles.form}>
+        <View style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
           <DateField
             label={t('request.schedule.date')}
             value={schedule.date || null}
@@ -451,15 +439,54 @@ export default function NewRequestScreen() {
 
 // ---------------------------------------------------------------------------------------------
 
-function Screen({ children, scrollRef }: { children: React.ReactNode; scrollRef?: React.Ref<ScrollViewInstance> }) {
+/** Curved green header (step title and progress) with the step's content flowing out of it. */
+function Screen({ children, scrollRef, header }: { children: ReactNode; scrollRef?: Ref<ScrollViewInstance>; header: ReactNode }) {
   const theme = useTheme();
   return (
     <View style={[styles.flex, { backgroundColor: theme.background }]}>
-      <SafeAreaView edges={['top', 'left', 'right']} style={styles.flex}>
-        <ScrollView ref={scrollRef} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          {children}
-        </ScrollView>
-      </SafeAreaView>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <CurvedHeader>
+          {header}
+          <View style={styles.overlapSpace} />
+        </CurvedHeader>
+        <View style={styles.content}>{children}</View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const STEP_ICONS: (keyof typeof Ionicons.glyphMap)[] = ['cube-outline', 'radio-button-on-outline', 'location-outline', 'calendar-outline', 'checkmark-done-outline'];
+
+/** "Step 2 of 5", the step title, a progress bar and the five step icons, on the green header. */
+function StepHeader({ step, title, onBack }: { step: number; title: string; onBack?: () => void }) {
+  const { t } = useTranslation();
+  const type = useTypeface();
+  const width = useSharedValue((step + 1) / STEPS.length);
+  useEffect(() => {
+    width.value = withTiming((step + 1) / STEPS.length, { duration: 450 });
+  }, [step, width]);
+  const fill = useAnimatedStyle(() => ({ width: `${width.value * 100}%` }));
+  return (
+    <View style={styles.stepHeader}>
+      <View style={styles.stepTop}>
+        {onBack ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={t('request.back')} onPress={onBack} hitSlop={12} style={styles.backRound}>
+            <Ionicons name="chevron-back" size={22} color="#FFFFFF" />
+          </Pressable>
+        ) : null}
+        <Text style={[styles.stepOf, { fontFamily: type.bodyMedium }]}>{t('request.stepOf', { step: step + 1, total: STEPS.length })}</Text>
+      </View>
+      <HeaderTitle title={title} />
+      <View style={styles.headerTrack}>
+        <Animated.View style={[styles.headerFill, fill]} />
+      </View>
+      <View style={styles.stepIcons}>
+        {STEP_ICONS.map((icon, i) => (
+          <View key={icon} style={[styles.stepIcon, i <= step ? styles.stepIconOn : styles.stepIconOff]}>
+            <Ionicons name={i < step ? 'checkmark' : icon} size={16} color={i <= step ? Palette.brand700 : 'rgba(255,255,255,0.85)'} />
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -506,7 +533,7 @@ function PlaceStep({
 
   const hasCoords = value.lat !== '' && value.lng !== '';
   return (
-    <View style={styles.form}>
+    <View style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t(`request.place.${kind}Intro`)}</Text>
       <ChoiceChips
         label={t('request.place.region')}
@@ -621,21 +648,31 @@ function Summary({
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  content: { padding: 20, gap: 18, paddingBottom: 48 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  scroll: { paddingBottom: 48 },
+  content: { paddingHorizontal: 20, gap: 18, marginTop: -26 },
+  overlapSpace: { height: 26 },
+  stepHeader: { gap: 10 },
+  stepTop: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 42 },
+  backRound: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  stepOf: { color: 'rgba(255,255,255,0.85)', fontSize: 13.5 },
+  headerTrack: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.25)', overflow: 'hidden' },
+  headerFill: { height: 6, borderRadius: 3, backgroundColor: Palette.sun },
+  stepIcons: { flexDirection: 'row', justifyContent: 'space-between' },
+  stepIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  stepIconOn: { backgroundColor: '#FFFFFF' },
+  stepIconOff: { backgroundColor: 'rgba(255,255,255,0.16)' },
+  formCard: { borderWidth: 1, borderRadius: 18, padding: 16 },
   title: { fontSize: 32, lineHeight: 38, letterSpacing: -0.6 },
   center: { textAlign: 'center' },
   body: { fontSize: 15, lineHeight: 22 },
   small: { fontSize: 13, lineHeight: 18 },
   section: { fontSize: 14, marginBottom: -8 },
-  track: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  fill: { height: 6, borderRadius: 3, backgroundColor: Brand.coral },
   form: { gap: 16 },
   row: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   unit: { paddingTop: 28 },
   photos: { gap: 10 },
   thumb: { width: 84, height: 84, borderRadius: 16 },
-  remove: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(20,33,61,0.8)', alignItems: 'center', justifyContent: 'center' },
+  remove: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(6,55,27,0.8)', alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
   cardTitle: { fontSize: 16 },
   summaryBlock: { gap: 4, paddingTop: 10 },

@@ -14,7 +14,7 @@ import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { useDeadlineLabel, useMinuteClock } from '@/components/job-card';
 import { TextField } from '@/components/text-field';
-import { Brand, cardShadow } from '@/constants/theme';
+import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { loadJob, placeBid, type Job, type MyBid, type OwnVehicle } from '@/lib/jobs-api';
@@ -113,8 +113,8 @@ export default function JobDetailScreen() {
             <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
               <View style={styles.between}>
                 <Text style={[styles.cardTitle, { color: theme.text, fontFamily: type.bodyBold }]}>{t('jobs.yourBid')}</Text>
-                <View style={[styles.chip, { backgroundColor: data.bid.status === 'selected' ? Brand.coral : theme.backgroundSelected }]}>
-                  <Text style={[styles.small, { color: data.bid.status === 'selected' ? Brand.navy : theme.text, fontFamily: type.bodyMedium }]}>
+                <View style={[styles.chip, { backgroundColor: data.bid.status === 'selected' ? theme.primarySoft : theme.backgroundSelected }]}>
+                  <Text style={[styles.small, { color: data.bid.status === 'selected' ? theme.primaryText : theme.text, fontFamily: type.bodyMedium }]}>
                     {t(`jobs.bidStatus.${data.bid.status}`)}
                   </Text>
                 </View>

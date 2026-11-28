@@ -11,7 +11,7 @@ import { ChoiceChips } from '@/components/choice-chips';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
-import { Brand, cardShadow } from '@/constants/theme';
+import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useLiveRefresh } from '@/lib/realtime';
@@ -93,7 +93,7 @@ export function BookingMoney({ shipmentId, status, reference }: { shipmentId: st
     return (
       <View style={card}>
         <View style={styles.row}>
-          <Ionicons name="checkmark-circle" size={20} color={Brand.coral} />
+          <Ionicons name="checkmark-circle" size={20} color={theme.primary} />
           <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t('money.paid')}</Text>
         </View>
         <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('money.paidBody', { amount: formatSantim(quote.total_santim) })}</Text>

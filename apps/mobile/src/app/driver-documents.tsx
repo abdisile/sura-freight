@@ -10,7 +10,7 @@ import { SkeletonList } from '@/components/ui';
 import { Button } from '@/components/button';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
-import { Brand, cardShadow } from '@/constants/theme';
+import { cardShadow, Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -218,8 +218,8 @@ function DocumentCard({
   return (
     <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       <View style={styles.header}>
-        <View style={[styles.icon, { backgroundColor: good ? Brand.coral : theme.backgroundSelected }]}>
-          <Ionicons name={good ? 'checkmark' : 'document-text-outline'} size={18} color={good ? Brand.navy : theme.text} />
+        <View style={[styles.icon, { backgroundColor: good ? theme.primary : theme.primaryFaint }]}>
+          <Ionicons name={good ? 'checkmark' : 'document-text-outline'} size={18} color={good ? theme.onPrimary : theme.primary} />
         </View>
         <View style={styles.flex}>
           <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t(`driver.documents.types.${docType}`)}</Text>
@@ -230,7 +230,7 @@ function DocumentCard({
       </View>
 
       <View style={styles.statusRow}>
-        <View style={[styles.dot, { backgroundColor: good ? Brand.coral : bad ? theme.danger : theme.textSecondary }]} />
+        <View style={[styles.dot, { backgroundColor: good ? theme.primary : bad ? theme.danger : theme.textSecondary }]} />
         <Text style={[styles.status, { color: bad ? theme.danger : theme.text, fontFamily: type.bodyMedium }]}>
           {t(`driver.documents.status.${statusKey}`)}
         </Text>
@@ -307,7 +307,7 @@ const styles = StyleSheet.create({
   status: { fontSize: 14 },
   progressBlock: { gap: 8 },
   track: { height: 6, borderRadius: 3, overflow: 'hidden' },
-  fill: { height: 6, borderRadius: 3, backgroundColor: Brand.coral },
+  fill: { height: 6, borderRadius: 3, backgroundColor: Palette.brand600 },
   actions: { gap: 12, marginTop: 4 },
   buttons: { gap: 10 },
   row: { flexDirection: 'row', gap: 10 },

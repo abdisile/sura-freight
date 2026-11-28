@@ -6,7 +6,7 @@ import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 import { formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { useMinuteClock } from '@/components/job-card';
-import { Brand, cardShadow } from '@/constants/theme';
+import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { getSupabase } from '@/lib/supabase';
@@ -50,11 +50,11 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
   return (
     <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       <View style={styles.row}>
-        <Ionicons name="navigate" size={18} color={Brand.coral} />
+        <Ionicons name="navigate" size={18} color={theme.primary} />
         <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>{t('tracking.customerTitle')}</Text>
         {position && (
-          <View style={[styles.chip, { backgroundColor: stale ? theme.backgroundSelected : Brand.coral }]}>
-            <Text style={[styles.chipText, { color: stale ? theme.text : Brand.navy, fontFamily: type.bodyMedium }]}>{t(stale ? 'tracking.stale' : 'tracking.live')}</Text>
+          <View style={[styles.chip, { backgroundColor: stale ? theme.backgroundSelected : theme.primary }]}>
+            <Text style={[styles.chipText, { color: stale ? theme.text : theme.onPrimary, fontFamily: type.bodyMedium }]}>{t(stale ? 'tracking.stale' : 'tracking.live')}</Text>
           </View>
         )}
       </View>

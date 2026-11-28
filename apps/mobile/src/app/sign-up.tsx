@@ -11,7 +11,7 @@ import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
 import { RolePicker, type SignUpRole } from '@/components/role-picker';
 import { TextField } from '@/components/text-field';
-import { Brand } from '@/constants/theme';
+import { Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -175,7 +175,7 @@ function CheckEmail({ email }: { email: string }) {
     <AuthLayout title={t('auth.checkEmailTitle')}>
       <View style={styles.center}>
         <View style={styles.iconCircle}>
-          <Ionicons name="mail-open" size={40} color={Brand.navy} />
+          <Ionicons name="mail-open" size={40} color="#FFFFFF" />
         </View>
         <Text style={[styles.body, { color: theme.textSecondary, fontFamily: type.body }]}>{t('auth.checkEmailBody', { email })}</Text>
       </View>
@@ -186,6 +186,6 @@ function CheckEmail({ email }: { email: string }) {
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', gap: 20, paddingVertical: 12 },
-  iconCircle: { width: 96, height: 96, borderRadius: 32, backgroundColor: Brand.coral, alignItems: 'center', justifyContent: 'center' },
+  iconCircle: { width: 96, height: 96, borderRadius: 32, backgroundColor: Palette.brand600, alignItems: 'center', justifyContent: 'center' },
   body: { fontSize: 16, lineHeight: 24, textAlign: 'center' },
 });

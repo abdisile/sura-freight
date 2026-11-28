@@ -12,7 +12,7 @@ import { formatDay, formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
-import { Brand, cardShadow } from '@/constants/theme';
+import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
@@ -142,7 +142,7 @@ export default function AssignmentScreen() {
               const done = stepIndex(d.status) >= i;
               return (
                 <View key={step} style={styles.row}>
-                  <Ionicons name={done ? 'checkmark-circle' : 'ellipse-outline'} size={20} color={done ? Brand.coral : theme.textSecondary} />
+                  <Ionicons name={done ? 'checkmark-circle' : 'ellipse-outline'} size={20} color={done ? theme.primary : theme.textSecondary} />
                   <Text style={[styles.body, { color: done ? theme.text : theme.textSecondary, fontFamily: done ? type.bodyMedium : type.body }]}>{t(`assignment.steps.${step}`)}</Text>
                 </View>
               );
@@ -160,7 +160,7 @@ export default function AssignmentScreen() {
           {d.status === 'in_transit' && (
             <View style={card}>
               <View style={styles.row}>
-                <Ionicons name={trackingThis ? 'radio' : 'radio-outline'} size={18} color={trackingThis ? Brand.coral : theme.textSecondary} />
+                <Ionicons name={trackingThis ? 'radio' : 'radio-outline'} size={18} color={trackingThis ? theme.primary : theme.textSecondary} />
                 <Text style={[styles.title, { color: theme.text, fontFamily: type.bodyBold }]}>
                   {t(trackingThis ? 'tracking.sharing' : 'tracking.notSharing')}
                 </Text>
