@@ -13,8 +13,8 @@ import { createClient } from '@/lib/supabase/client';
 const NAV: { key: string; path?: string }[] = [
   { key: 'dashboard', path: '' },
   { key: 'drivers', path: '/drivers' },
-  { key: 'shipments' },
-  { key: 'jobs' },
+  { key: 'shipments', path: '/shipments' },
+  { key: 'jobs', path: '/shipments?status=bidding_open' },
   { key: 'payments' },
   { key: 'payouts' },
   { key: 'activity' },

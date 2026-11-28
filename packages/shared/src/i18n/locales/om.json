@@ -205,7 +205,8 @@
       "drivers": "Konkolaachiftoota madaallii eegan",
       "shipments": "Gaaffiiwwan madaallii eegan",
       "payments": "Kaffaltiiwwan mirkanaa'uu qaban",
-      "comingIn": "Sadarkaa {{milestone}} irratti dhufa"
+      "comingIn": "Sadarkaa {{milestone}} irratti dhufa",
+      "bidding": "Hojiiwwan dorgommiif banaa"
     },
     "drivers": {
       "title": "Konkolaachiftoota",
@@ -273,6 +274,95 @@
       },
       "details": "Odeeffannoo",
       "vehicle": "Konkolaataa"
+    },
+    "shipments": {
+      "title": "Geejjiboota",
+      "subtitle": "Gaaffiiwwan ilaali, hojii maxxansi, konkolaachisaa filadhu.",
+      "all": "Hunda",
+      "empty": "Homtuu hin jiru.",
+      "reference": "Lakkoofsa",
+      "customer": "Maamila",
+      "route": "Karaa",
+      "weight": "Ulfaatina",
+      "collection": "Fudhannaa",
+      "status": "Haala",
+      "bids": "Dorgommii",
+      "noCoords": "koordineetii hin qabu",
+      "size": "Hamma",
+      "noReceipt": "Nagaheen hin jiru",
+      "openReceipt": "Nagahee {{n}} bani",
+      "coordinates": "Koordineetii",
+      "nextStep": "Tarkaanfii itti aanu",
+      "startReview": "Ilaalcha jalqabi",
+      "startReviewHint": "Odeeffannoo, suuraa fi nagahee ilaali, achiis konkolaachiftootaaf hojii maxxansi.",
+      "publishHint": "Konkolaachiftoonni waan as barreessitu qofa, magaalota, ulfaatina, hamma fi guyyaa ni argu. Maamila, teessoo, koordineetii ykn suuraa gonkumaa hin argan.",
+      "goodsSummary": "Cuunfaa meeshaa konkolaachiftootaaf",
+      "goodsSummaryHint": "Maqaa, lakkoofsa bilbilaa ykn teessoo hin barreessin.",
+      "vehicleType": "Gosa konkolaataa barbaachisu",
+      "anyVehicle": "Gosa kamiyyuu",
+      "distance": "Fageenya tilmaamaa (km)",
+      "deadline": "Dorgommiin kan cufamu",
+      "sanitisedNotice": "Konkolaachiftoota raggaasifaman konkolaataa mijataa qaban qofatu hojii kana arga.",
+      "publish": "Hojii maxxansi",
+      "deadlinePassed": "Dorgommiin cufameera: ammallee konkolaachisaa filachuu dandeessa.",
+      "jobStatuses": {
+        "open": "Banaa",
+        "closed": "Cufame",
+        "awarded": "Konkolaachisaan filatame",
+        "withdrawn": "Haqame"
+      },
+      "bidsTitle": "Dorgommii ({{count}})",
+      "noBids": "Ammaaf dorgommiin hin jiru. Dorgommiin haaraan ofumaan asitti mul’ata.",
+      "driver": "Konkolaachisaa",
+      "price": "Gatii",
+      "available": "Kan jiru irraa",
+      "select": "Filadhu",
+      "confirmSelect": "Filannoo mirkaneessi",
+      "bidStatuses": {
+        "submitted": "Ergame",
+        "withdrawn": "Haqame",
+        "selected": "Filatame",
+        "not_selected": "Hin filatamne"
+      },
+      "assigned": "{{name}}f {{price}}n kenname. Itti aanu: gatii maamilaa (sadarkaa 5).",
+      "note": "Yaada keessaa",
+      "noteHint": "Hojjettoota qofatu arga.",
+      "saveNote": "Yaada olkaa’i",
+      "done": {
+        "started": "Ilaalchi jalqabeera.",
+        "published": "Hojiin maxxanfameera. Konkolaachiftoonni mijatan amma dorgomuu danda’u.",
+        "selected": "Konkolaachisaan filatameera. Konkolaachiftootaa fi maamilaaf beeksifameera.",
+        "noteSaved": "Yaadni olkaa’ameera."
+      },
+      "errors": {
+        "invalid_transition": "Gaaffiin kun tarkaanfateera. Fuulli haala ammaa agarsiisa.",
+        "summary_required": "Konkolaachiftootaaf cuunfaa meeshaa barreessi.",
+        "deadline_past": "Guyyaa xumuraa yoo xiqqaate daqiiqaa 10 booda jiru filadhu.",
+        "receipt_required": "Osoo hin maxxansin dura nagaheen meeshaa barbaachisa.",
+        "bid_not_available": "Dorgommiin kun amma filatamuu hin danda’u.",
+        "job_not_open": "Hojiin kun amma banaa miti.",
+        "driver_not_eligible": "Konkolaachisaan kun amma raggaasifamaa miti (fkn sanadni yeroon isaa darbe).",
+        "vehicle_not_eligible": "Konkolaataan kun amma hojii kanaaf hin mijatu."
+      },
+      "statuses": {
+        "submitted": "Haaraa",
+        "under_review": "Ilaalamaa jira",
+        "bidding_open": "Dorgommiin banaa",
+        "driver_selected": "Konkolaachisaan filatame",
+        "quoted": "Gatiin ergame",
+        "awaiting_payment": "Kaffaltii eeggachaa",
+        "payment_review": "Kaffaltii mirkaneessuu",
+        "paid": "Kaffalame",
+        "advance_paid": "Duraan kaffaltiin kaffalame",
+        "collected": "Fudhatame",
+        "in_transit": "Karaa irra",
+        "delivery_review": "Geessuu mirkaneessuu",
+        "delivered": "Geeffame",
+        "settled": "Xumurame"
+      },
+      "goods": "Meeshaa",
+      "description": "Ibsa",
+      "yearsDriving": "Waggaa {{n}} konkolaachise"
     }
   },
   "errors": {
@@ -308,7 +398,9 @@
     "descriptionTooShort": "Meeshaa jechoota muraasaan ibsi.",
     "urlInvalid": "Liinkii https:// jalqabu maxxansi",
     "coordsInvalid": "Latitude fi longitude lakkoofsaan galchi, fkn 9.0301 fi 38.7406.",
-    "dateTooSoon": "Guyyaa booda jiru filadhu."
+    "dateTooSoon": "Guyyaa booda jiru filadhu.",
+    "amountInvalid": "Hanga akka 18500 ykn 18,500.50 galchi.",
+    "deadlinePast": "Yeroo yoo xiqqaate daqiiqaa 10 booda jiru filadhu."
   },
   "onboarding": {
     "s1Title": "Meeshaa Itoophiyaa keessatti bakka barbaadde ergi",
@@ -611,5 +703,63 @@
       "delivered": "Meeshaan kee geeffameera.",
       "settled": "Ajajni kun xumurameera."
     }
+  },
+  "jobs": {
+    "title": "Hojii",
+    "closed": "Cufame",
+    "closesInDays": "Guyyaa {{d}} sa’aatii {{h}} keessatti cufama",
+    "closesInHours": "Sa’aatii {{h}} daqiiqaa {{m}} keessatti cufama",
+    "youBid": "Dorgomteetta",
+    "boardHint": "Hojiiwwan konkolaataa keetiif mijatan. Hojiiwwan haaraan ofumaan asitti mul’atu.",
+    "emptyTitle": "Amma hojiin hin jiru",
+    "emptyBody": "Hojiiwwan haaraan konkolaataa keetiif akkuma maxxanfamaniin asitti mul’atu.",
+    "notApprovedTitle": "Hojiiwwan erga raggaasifamtee booda mul’atu",
+    "notApprovedBody": "Galmee kee xumuriitii ilaalcha garee keenyaa eegi. Sanadoonni yeroon isaanii darbes hojii dhaabu.",
+    "gone": "Hojiin kun amma hin jiru.",
+    "vehicleNeeded": "Konkolaataa barbaachisu",
+    "collection": "Fudhannaa",
+    "deadline": "Dorgommii",
+    "exactLater": "Teessoon sirrii fi kallattiin erga maamilli kaffalee booda konkolaachisaa filatameef kennama.",
+    "yourBid": "Dorgommii kee",
+    "bidStatus": {
+      "submitted": "Eeggachaa",
+      "withdrawn": "Haqame",
+      "selected": "Filatame",
+      "not_selected": "Hin filatamne"
+    },
+    "bidStatusBody": {
+      "submitted": "Gareen keenya erga dorgommiin cufamee booda konkolaachisaa filata. Siif ni beeksifama.",
+      "withdrawn": "Dorgommii kana haqxeetta.",
+      "selected": "Filatamteetta. Tarkaanfiiwwan itti aanan siif ni mirkaneessina.",
+      "not_selected": "Yeroo kana konkolaachisaan biraa filatame."
+    },
+    "availableFrom": "{{date}} irraa jira",
+    "placeBid": "Dorgommii galchi",
+    "price": "Gatii kee (ETB)",
+    "priceHint": "Waliigala hojii kanaaf barbaaddu, fkn 18500",
+    "noFittingVehicle": "Konkolaataan kee raggaasifame kamiyyuu hojii kanaaf hin mijatu.",
+    "vehicle": "Konkolaataa",
+    "availableFromLabel": "Guyyaa jalqabaa fudhachuu dandeessu",
+    "note": "Yaada (filannoo)",
+    "noteHint": "Fkn muuxannoo karaa kanaa",
+    "sendBid": "Dorgommii ergi",
+    "bidPrivate": "Konkolaachiftoonni biroo fi maamilli dorgommii kee arguu hin danda’an.",
+    "closedNoBid": "Dorgommiin hojii kanaaf cufameera.",
+    "noBids": "Dorgommiiwwan kee asitti mul’atu.",
+    "collectionOn": "Fudhannaa {{date}}, {{window}}",
+    "errors": {
+      "alreadyBid": "Hojii kana irratti dorgomteetta.",
+      "cannotBid": "Hojii kana irratti dorgomuu hin dandeessu (cufamee ta’uu danda’a, ykn konkolaataan ykn sanadoonni kee hin ga’an)."
+    }
+  },
+  "notifications": {
+    "title": "Beeksisa",
+    "unread": "Beeksisa hin dubbifamne {{count}}",
+    "empty": "Ammaaf beeksisni hin jiru."
+  },
+  "notify": {
+    "shipmentStatus": "{{reference}}: {{statusLabel}}",
+    "bidSelected": "Dorgommiin kee {{job_code}} irratti filatameera.",
+    "bidNotSelected": "Dorgommiin kee {{job_code}} irratti yeroo kana hin filatamne."
   }
 }

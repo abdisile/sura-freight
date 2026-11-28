@@ -205,7 +205,8 @@
       "drivers": "ግምገማ የሚጠብቁ አሽከርካሪዎች",
       "shipments": "ግምገማ የሚጠብቁ ጥያቄዎች",
       "payments": "የሚረጋገጡ ክፍያዎች",
-      "comingIn": "በደረጃ {{milestone}} ይመጣል"
+      "comingIn": "በደረጃ {{milestone}} ይመጣል",
+      "bidding": "ለጨረታ ክፍት ስራዎች"
     },
     "drivers": {
       "title": "አሽከርካሪዎች",
@@ -273,6 +274,95 @@
       },
       "details": "ዝርዝሮች",
       "vehicle": "ተሽከርካሪ"
+    },
+    "shipments": {
+      "title": "ጭነቶች",
+      "subtitle": "ጥያቄዎችን ይገምግሙ፣ ስራ ያውጡ፣ ሾፌር ይምረጡ።",
+      "all": "ሁሉም",
+      "empty": "ምንም የለም።",
+      "reference": "ማጣቀሻ",
+      "customer": "ደንበኛ",
+      "route": "መስመር",
+      "weight": "ክብደት",
+      "collection": "መጫኛ",
+      "status": "ሁኔታ",
+      "bids": "ጨረታዎች",
+      "noCoords": "መጋጠሚያ የለም",
+      "size": "መጠን",
+      "noReceipt": "ደረሰኝ የለም",
+      "openReceipt": "ደረሰኝ {{n}} ክፈት",
+      "coordinates": "መጋጠሚያዎች",
+      "nextStep": "ቀጣይ ደረጃ",
+      "startReview": "ግምገማ ጀምር",
+      "startReviewHint": "ዝርዝሩን፣ ፎቶዎቹን እና ደረሰኙን ይፈትሹ፣ ከዚያ ለሾፌሮች ስራ ያውጡ።",
+      "publishHint": "ሾፌሮች እዚህ የሚጽፉትን እና ከተሞቹን፣ ክብደቱን፣ መጠኑን እና ቀኑን ብቻ ያያሉ። ደንበኛውን፣ አድራሻውን፣ መጋጠሚያዎቹን ወይም ፎቶዎቹን በፍጹም አያዩም።",
+      "goodsSummary": "ለሾፌሮች የዕቃ ማጠቃለያ",
+      "goodsSummaryHint": "ስም፣ ስልክ ቁጥር ወይም አድራሻ አይጻፉ።",
+      "vehicleType": "የሚያስፈልገው ተሽከርካሪ",
+      "anyVehicle": "ማንኛውም",
+      "distance": "ግምታዊ ርቀት (ኪ.ሜ)",
+      "deadline": "ጨረታ የሚዘጋበት",
+      "sanitisedNotice": "ተስማሚ ተሽከርካሪ ያላቸው የጸደቁ ሾፌሮች ብቻ ይህን ስራ ያያሉ።",
+      "publish": "ስራ አውጣ",
+      "deadlinePassed": "ጨረታው ተዘግቷል፤ አሁንም ሾፌር መምረጥ ይችላሉ።",
+      "jobStatuses": {
+        "open": "ክፍት",
+        "closed": "ተዘግቷል",
+        "awarded": "ሾፌር ተመርጧል",
+        "withdrawn": "ተሰርዟል"
+      },
+      "bidsTitle": "ጨረታዎች ({{count}})",
+      "noBids": "እስካሁን ጨረታ የለም። አዲስ ጨረታዎች በራሳቸው እዚህ ይታያሉ።",
+      "driver": "ሾፌር",
+      "price": "ዋጋ",
+      "available": "ከ... ጀምሮ ዝግጁ",
+      "select": "ምረጥ",
+      "confirmSelect": "ምርጫውን አረጋግጥ",
+      "bidStatuses": {
+        "submitted": "ቀርቧል",
+        "withdrawn": "ተሰርዟል",
+        "selected": "ተመርጧል",
+        "not_selected": "አልተመረጠም"
+      },
+      "assigned": "ለ{{name}} በ{{price}} ተሰጥቷል። ቀጣይ፦ የደንበኛ ዋጋ (ደረጃ 5)።",
+      "note": "የውስጥ ማስታወሻ",
+      "noteHint": "ሠራተኞች ብቻ ያዩታል።",
+      "saveNote": "ማስታወሻ አስቀምጥ",
+      "done": {
+        "started": "ግምገማ ተጀምሯል።",
+        "published": "ስራው ወጥቷል። ተስማሚ ሾፌሮች አሁን መወዳደር ይችላሉ።",
+        "selected": "ሾፌር ተመርጧል። ሾፌሮች እና ደንበኛው ተነግሯቸዋል።",
+        "noteSaved": "ማስታወሻ ተቀምጧል።"
+      },
+      "errors": {
+        "invalid_transition": "ይህ ጥያቄ ወደ ሌላ ደረጃ ተሸጋግሯል። ገጹ የአሁኑን ሁኔታ ያሳያል።",
+        "summary_required": "ለሾፌሮች የዕቃ ማጠቃለያ ይጻፉ።",
+        "deadline_past": "ቢያንስ ከአሁን 10 ደቂቃ በኋላ ያለ የመዝጊያ ጊዜ ይምረጡ።",
+        "receipt_required": "ከማውጣት በፊት የዕቃ ደረሰኝ ያስፈልጋል።",
+        "bid_not_available": "ይህ ጨረታ ከአሁን በኋላ ሊመረጥ አይችልም።",
+        "job_not_open": "ይህ ስራ ከአሁን በኋላ ክፍት አይደለም።",
+        "driver_not_eligible": "ይህ ሾፌር ከአሁን በኋላ የጸደቀ አይደለም (ለምሳሌ ሰነድ ጊዜው አልፏል)።",
+        "vehicle_not_eligible": "ይህ ተሽከርካሪ ከአሁን በኋላ ለስራው ተስማሚ አይደለም።"
+      },
+      "statuses": {
+        "submitted": "አዲስ",
+        "under_review": "በግምገማ ላይ",
+        "bidding_open": "ጨረታ ክፍት",
+        "driver_selected": "ሾፌር ተመርጧል",
+        "quoted": "ዋጋ ተልኳል",
+        "awaiting_payment": "ክፍያ በመጠበቅ ላይ",
+        "payment_review": "የሚረጋገጥ ክፍያ",
+        "paid": "ተከፍሏል",
+        "advance_paid": "ቅድመ ክፍያ ተከፍሏል",
+        "collected": "ተጭኗል",
+        "in_transit": "በጉዞ ላይ",
+        "delivery_review": "የሚረጋገጥ ማድረስ",
+        "delivered": "ደርሷል",
+        "settled": "ተጠናቋል"
+      },
+      "goods": "ዕቃ",
+      "description": "መግለጫ",
+      "yearsDriving": "{{n}} ዓመት የመንዳት ልምድ"
     }
   },
   "errors": {
@@ -308,7 +398,9 @@
     "descriptionTooShort": "ዕቃውን በጥቂት ቃላት ይግለጹ።",
     "urlInvalid": "በhttps:// የሚጀምር ሊንክ ይለጥፉ",
     "coordsInvalid": "ላቲትዩድ እና ሎንጊትዩድ በቁጥር ያስገቡ፣ ለምሳሌ 9.0301 እና 38.7406።",
-    "dateTooSoon": "ቆየት ያለ ቀን ይምረጡ።"
+    "dateTooSoon": "ቆየት ያለ ቀን ይምረጡ።",
+    "amountInvalid": "እንደ 18500 ወይም 18,500.50 ያለ መጠን ያስገቡ።",
+    "deadlinePast": "ቢያንስ ከአሁን 10 ደቂቃ በኋላ ያለ ጊዜ ይምረጡ።"
   },
   "onboarding": {
     "s1Title": "ዕቃዎን በመላው ኢትዮጵያ ይላኩ",
@@ -611,5 +703,63 @@
       "delivered": "ዕቃዎ ደርሷል።",
       "settled": "ይህ ትዕዛዝ ተጠናቋል።"
     }
+  },
+  "jobs": {
+    "title": "ስራ",
+    "closed": "ተዘግቷል",
+    "closesInDays": "በ{{d}} ቀን {{h}} ሰዓት ይዘጋል",
+    "closesInHours": "በ{{h}} ሰዓት {{m}} ደቂቃ ይዘጋል",
+    "youBid": "ተወዳድረዋል",
+    "boardHint": "ለተሽከርካሪዎ የሚስማሙ ስራዎች። አዲስ ስራዎች በራሳቸው እዚህ ይታያሉ።",
+    "emptyTitle": "አሁን ስራ የለም",
+    "emptyBody": "ለተሽከርካሪዎ አዲስ ስራዎች እንደወጡ እዚህ ይታያሉ።",
+    "notApprovedTitle": "ስራዎች ከጸደቁ በኋላ ይታያሉ",
+    "notApprovedBody": "ምዝገባዎን ያጠናቅቁ እና የቡድናችንን ግምገማ ይጠብቁ። ጊዜያቸው ያለፈ ሰነዶችም ስራዎችን ያቆማሉ።",
+    "gone": "ይህ ስራ ከአሁን በኋላ የለም።",
+    "vehicleNeeded": "የሚያስፈልገው ተሽከርካሪ",
+    "collection": "መጫኛ",
+    "deadline": "ጨረታ",
+    "exactLater": "ትክክለኛ አድራሻዎች እና አቅጣጫዎች ደንበኛው ከከፈለ በኋላ ለተመረጠው ሾፌር ይሰጣሉ።",
+    "yourBid": "የእርስዎ ጨረታ",
+    "bidStatus": {
+      "submitted": "በመጠበቅ ላይ",
+      "withdrawn": "ተሰርዟል",
+      "selected": "ተመርጠዋል",
+      "not_selected": "አልተመረጡም"
+    },
+    "bidStatusBody": {
+      "submitted": "ጨረታው ከተዘጋ በኋላ ቡድናችን ሾፌር ይመርጣል። ይነገርዎታል።",
+      "withdrawn": "ይህን ጨረታ ሰርዘዋል።",
+      "selected": "ተመርጠዋል። ቀጣይ ደረጃዎችን ከእርስዎ ጋር እናረጋግጣለን።",
+      "not_selected": "በዚህ ጊዜ ሌላ ሾፌር ተመርጧል።"
+    },
+    "availableFrom": "ከ{{date}} ጀምሮ ዝግጁ",
+    "placeBid": "ጨረታ ያቅርቡ",
+    "price": "የእርስዎ ዋጋ (ብር)",
+    "priceHint": "ለዚህ ስራ የሚፈልጉት ጠቅላላ ዋጋ፣ ለምሳሌ 18500",
+    "noFittingVehicle": "ከጸደቁ ተሽከርካሪዎችዎ አንዱም ለዚህ ስራ አይስማማም።",
+    "vehicle": "ተሽከርካሪ",
+    "availableFromLabel": "መጫን የሚችሉበት የመጀመሪያ ቀን",
+    "note": "ማስታወሻ (አማራጭ)",
+    "noteHint": "ለምሳሌ በዚህ መስመር ያለዎት ልምድ",
+    "sendBid": "ጨረታ ላክ",
+    "bidPrivate": "ሌሎች ሾፌሮች እና ደንበኛው ጨረታዎን ማየት አይችሉም።",
+    "closedNoBid": "ለዚህ ስራ ጨረታው ተዘግቷል።",
+    "noBids": "ጨረታዎችዎ እዚህ ይታያሉ።",
+    "collectionOn": "መጫኛ {{date}}፣ {{window}}",
+    "errors": {
+      "alreadyBid": "በዚህ ስራ ላይ አስቀድመው ተወዳድረዋል።",
+      "cannotBid": "በዚህ ስራ ላይ መወዳደር አይችሉም (ተዘግቶ ሊሆን ይችላል፣ ወይም ተሽከርካሪዎ ወይም ሰነዶችዎ አያሟሉም)።"
+    }
+  },
+  "notifications": {
+    "title": "ማሳወቂያዎች",
+    "unread": "{{count}} ያልተነበቡ ማሳወቂያዎች",
+    "empty": "እስካሁን ማሳወቂያ የለም።"
+  },
+  "notify": {
+    "shipmentStatus": "{{reference}}፦ {{statusLabel}}",
+    "bidSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ ተመርጧል።",
+    "bidNotSelected": "በ{{job_code}} ላይ ያቀረቡት ጨረታ በዚህ ጊዜ አልተመረጠም።"
   }
 }

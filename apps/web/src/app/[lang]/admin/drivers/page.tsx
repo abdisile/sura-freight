@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
+import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
 
 const FILTERS = ['pending', 'changes_requested', 'approved', 'suspended', 'rejected', 'draft'] as const;
@@ -28,6 +29,11 @@ export default function AdminDriversPage() {
   const [filter, setFilter] = useState<Filter>('pending');
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
+  // Bumped by live updates: new submissions and decisions by other staff appear without reloading.
+  const [version, setVersion] = useState(0);
+  useLiveRefresh(session.status === 'ready' ? [{ table: 'driver_profiles' }, { table: 'vehicles' }] : null, () =>
+    setVersion((v) => v + 1),
+  );
 
   useEffect(() => {
     if (session.status !== 'ready') return;
@@ -68,7 +74,7 @@ export default function AdminDriversPage() {
     return () => {
       active = false;
     };
-  }, [session.status, filter, t]);
+  }, [session.status, filter, t, version]);
 
   const formatDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : `${lang}-ET`, { dateStyle: 'medium' }) : '—');
 

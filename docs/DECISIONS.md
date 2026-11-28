@@ -249,25 +249,30 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Suggested default:** A job is visible to an approved driver who has at least one approved vehicle in the job's required category (or any category if none is set) with `capacity_kg >= job weight`. The same check applies when bidding and when an admin selects a driver.
 - **Meanwhile:** `config: matching.mode = "category_and_capacity"`.
 
+- **Built (M4) with the suggested default, awaiting approval:** `matching.mode = "category_and_capacity"` in job visibility, bid insert and driver selection.
 ### D-23 Bids include vehicle and availability (Recommended)
 - **Source:** Page 4 step 4.
 - **Suggested default:** Approve. A bid stores the vehicle and the earliest available date/time.
 
+- **Built (M4) as recommended, awaiting approval:** a bid stores the vehicle and the earliest available date.
 ### D-24 Bid deadline and bid validity
 - **Source:** Page 5, page 8 "Operations".
 - **Suggested default:** The admin sets a deadline per job, prefilled with 24 hours. A bid stays valid until the job is awarded or closed.
 - **Meanwhile:** `config: bids.default_deadline_hours = 24`.
 
+- **Built (M4) with the suggested default, awaiting approval:** staff set the deadline per job (prefilled 24 h, at least 10 min ahead); bids stay valid until the job is awarded.
 ### D-25 Can a driver withdraw or revise a bid?
 - **Source:** Page 5.
 - **Suggested default:** Before the deadline, a driver may withdraw, and may revise by withdrawing and re-bidding. Every version is kept for audit. Nothing can change after the deadline.
 - **Meanwhile:** `config: bids.allow_withdraw = false`, `bids.allow_revise = false` until decided. That is the safer default: no changes at all.
 
+- **Built (M4) switched off:** `driver_withdraw_bid` exists but refuses while `bids.allow_withdraw = false`.
 ### D-26 Goods photos visible to bidding drivers?
 - **Source:** Not stated. Page 2 says to show only what is needed for a bid.
 - **Suggested default:** Hidden. The admin writes a sanitised goods summary. Optionally, admins can copy selected photos to the job after checking that no identifying details are visible.
 - **Meanwhile:** `config: jobs.allow_photos = false`.
 
+- **Built (M4) as suggested:** drivers never see photos; staff write the goods summary.
 ### D-27 Staff roles and permissions
 - **Source:** Page 8 "Operations: staff roles", page 6 ("least-privilege roles").
 - **Suggested default:** One `admin` role plus permission flags: `review_shipments`, `manage_jobs`, `verify_documents` (identity and health documents), `verify_payments`, `record_payouts`, `manage_staff`, `manage_settings`. The first admin gets all of them.

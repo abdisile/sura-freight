@@ -110,7 +110,7 @@ D-00 (plan only, not the build), D-03, D-52.
 - [x] 3.13 `[CODE]` Customer request form part 2: pickup and delivery (maps link, use my location, lat/lng; pin picker placeholder per D-17), directions/landmarks, coords-missing flag, preferred date/window (D-18), handling notes, goods receipt, entitlement confirmation, review and submit.
 - [x] 3.14 `[CODE]` Customer booking list + booking detail (status and timeline only) + support screen placeholder (D-46).
 - [x] 3.15 `[CODE]` API security tests for M3 (see Done when). Run the portability check on self-hosted Docker.
-- [ ] 3.16 `[YOU]` Hands-on test on web and one phone using the steps in the milestone summary.
+- [ ] 3.16 `[YOU]` Hands-on test on web and one phone using the steps in the milestone summary. (You asked to continue on 2026-11-28; the hands-on test is still open and can be done together with M4's.)
 
 ### Done when
 - **AT1 (partial):** a customer cannot read another customer's shipment, files or profile through the API.
@@ -132,16 +132,16 @@ See "Env values for M3" in the session summary and `.env.example`: `EXPO_PUBLIC_
 **Goal:** reviewed requests, a sanitised driver job board, private bids, and manual driver selection.
 
 ### Tasks
-- [ ] 4.1 `[CODE]` Migration: `allowed_transitions` (seeded), `shipment_status_history`, `app.transition_shipment()`; pgTAP test of the full (from, to) matrix.
-- [ ] 4.2 `[CODE]` Admin web: shipment queue + review screen (files, coords-missing flag, start review, admin note; corrections per D-21).
-- [ ] 4.3 `[CODE]` Migration: `job_posts` + eligibility function (D-22) + RLS. `admin_publish_job` RPC copies only sanitised fields.
-- [ ] 4.4 `[CODE]` Admin web: publish-job form (prefilled area-level fields, goods summary, required category, deadline per D-24).
-- [ ] 4.5 `[CODE]` Driver: job list + job detail screens.
-- [ ] 4.6 `[CODE]` Migration: `bids` + insert policy (approved driver, open job, before deadline, own approved vehicle with capacity) + column grants. Withdraw/revise RPC behind D-25. Tests.
-- [ ] 4.7 `[CODE]` Driver: bid form + "My bids" history.
-- [ ] 4.8 `[CODE]` Admin web: bid comparison (price, vehicle capacity, experience, availability) + `admin_select_driver` RPC → `assignments`, other bids `not_selected`, job `awarded`, status `driver_selected`.
-- [ ] 4.9 `[CODE]` In-app notifications table + list screen (driver: bid selected / not selected; customer: status changes). Payloads contain no personal data.
-- [ ] 4.10 `[CODE]` API security test suite for jobs and bids. Portability check.
+- [x] 4.1 `[CODE]` Migration: `allowed_transitions` (seeded), `shipment_status_history`, `app.transition_shipment()`; pgTAP test of the full (from, to) matrix.
+- [x] 4.2 `[CODE]` Admin web: shipment queue + review screen (files, coords-missing flag, start review, admin note; corrections per D-21).
+- [x] 4.3 `[CODE]` Migration: `job_posts` + eligibility function (D-22) + RLS. `admin_publish_job` RPC copies only sanitised fields.
+- [x] 4.4 `[CODE]` Admin web: publish-job form (prefilled area-level fields, goods summary, required category, deadline per D-24).
+- [x] 4.5 `[CODE]` Driver: job list + job detail screens.
+- [x] 4.6 `[CODE]` Migration: `bids` + insert policy (approved driver, open job, before deadline, own approved vehicle with capacity) + column grants. Withdraw/revise RPC behind D-25. Tests.
+- [x] 4.7 `[CODE]` Driver: bid form + "My bids" history.
+- [x] 4.8 `[CODE]` Admin web: bid comparison (price, vehicle capacity, experience, availability) + `admin_select_driver` RPC → `assignments`, other bids `not_selected`, job `awarded`, status `driver_selected`.
+- [x] 4.9 `[CODE]` In-app notifications table + list screen (driver: bid selected / not selected; customer: status changes). Payloads contain no personal data.
+- [x] 4.10 `[CODE]` API security test suite for jobs and bids. Portability check.
 
 ### Done when
 - **AT1:** a customer signed in through the API gets zero rows from `job_posts`, `bids` and `assignments`, and gets nothing from another customer's shipment.

@@ -11,6 +11,7 @@ import { FormMessage } from '@/components/form-message';
 import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
+import { useLiveRefresh } from '@/lib/realtime';
 import { loadBooking, type BookingDetail } from '@/lib/shipments-api';
 
 /** Customer booking detail: status and timeline only (no prices or driver until later milestones). */
@@ -35,6 +36,17 @@ export default function BookingDetailScreen() {
     useCallback(() => {
       load();
     }, [load]),
+  );
+
+  // The status and timeline update as soon as staff move the booking on.
+  useLiveRefresh(
+    id
+      ? [
+          { table: 'shipments', filter: `id=eq.${id}` },
+          { table: 'shipment_files', filter: `shipment_id=eq.${id}` },
+        ]
+      : null,
+    load,
   );
 
   const text = (style: object, color: string = theme.text) => [style, { color, fontFamily: type.body }];

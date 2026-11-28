@@ -13,6 +13,7 @@ import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
+import { useLiveRefresh } from '@/lib/realtime';
 import {
   canEdit,
   documentExpired,
@@ -69,6 +70,17 @@ export default function DriverDocumentsScreen() {
     useCallback(() => {
       load();
     }, [load]),
+  );
+
+  // Accepted / not accepted decisions by staff appear immediately.
+  useLiveRefresh(
+    userId
+      ? [
+          { table: 'driver_documents', filter: `driver_id=eq.${userId}` },
+          { table: 'driver_profiles', filter: `user_id=eq.${userId}` },
+        ]
+      : null,
+    load,
   );
 
   const track = useCallback(

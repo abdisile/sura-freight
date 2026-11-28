@@ -7,11 +7,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
+import { NotificationBell } from '@/components/notification-bell';
 import { Brand } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 import { canEdit, detailsComplete, documentsComplete, loadRegistration, submitForReview, type Registration } from '@/lib/driver-api';
+import { useLiveRefresh } from '@/lib/realtime';
 
 /** Driver "Status" tab: approval status and the registration checklist. */
 export default function DriverStatusScreen() {
@@ -42,6 +44,18 @@ export default function DriverStatusScreen() {
     useCallback(() => {
       load();
     }, [load]),
+  );
+
+  // Staff decisions (approval, documents, vehicle) appear here the moment they are made.
+  useLiveRefresh(
+    userId
+      ? [
+          { table: 'driver_profiles', filter: `user_id=eq.${userId}` },
+          { table: 'driver_documents', filter: `driver_id=eq.${userId}` },
+          { table: 'vehicles', filter: `driver_id=eq.${userId}` },
+        ]
+      : null,
+    load,
   );
 
   if (!data) {
@@ -105,7 +119,10 @@ export default function DriverStatusScreen() {
             />
           }
         >
-          <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>{t('nav.driver.status')}</Text>
+          <View style={styles.titleRow}>
+            <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>{t('nav.driver.status')}</Text>
+            <NotificationBell />
+          </View>
 
           <View style={[styles.statusCard, { backgroundColor: theme.backgroundElement }]}>
             <View style={styles.statusRow}>
@@ -165,6 +182,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   padded: { padding: 20, gap: 16, alignSelf: 'stretch' },
   content: { padding: 20, gap: 18, paddingBottom: 40 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontSize: 40, lineHeight: 46, letterSpacing: -1 },
   statusCard: { borderRadius: 24, padding: 18, gap: 10 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

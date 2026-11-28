@@ -7,9 +7,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { FormMessage } from '@/components/form-message';
+import { NotificationBell } from '@/components/notification-bell';
 import { BookingStatusChip, formatDay } from '@/components/booking-status';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
+import { useAuth } from '@/lib/auth';
+import { useLiveRefresh } from '@/lib/realtime';
 import { loadBookings, type BookingSummary } from '@/lib/shipments-api';
 import { resumePendingUploads } from '@/lib/upload';
 
@@ -21,6 +24,8 @@ export default function CustomerBookingsScreen() {
   const [bookings, setBookings] = useState<BookingSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const { session } = useAuth();
+  const userId = session?.user.id;
 
   const load = useCallback(async () => {
     try {
@@ -36,6 +41,9 @@ export default function CustomerBookingsScreen() {
       load();
     }, [load]),
   );
+
+  // Status changes made by staff appear immediately.
+  useLiveRefresh(userId ? [{ table: 'shipments', filter: `customer_id=eq.${userId}` }] : null, load);
 
   // Photos or receipts left unfinished (e.g. the app closed while offline) continue in the background.
   useEffect(() => {
@@ -62,7 +70,10 @@ export default function CustomerBookingsScreen() {
           }
           ListHeaderComponent={
             <View style={styles.headerBlock}>
-              <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>{t('nav.customer.bookings')}</Text>
+              <View style={styles.titleRow}>
+                <Text style={[styles.title, { color: theme.text, fontFamily: type.display }]}>{t('nav.customer.bookings')}</Text>
+                <NotificationBell />
+              </View>
               {failed && <FormMessage tone="error">{t('errors.network')}</FormMessage>}
               {!bookings && !failed && <ActivityIndicator color={theme.accent} />}
             </View>
@@ -107,6 +118,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: 20, gap: 12, paddingBottom: 40 },
   headerBlock: { gap: 14, marginBottom: 6 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontSize: 40, lineHeight: 46, letterSpacing: -1 },
   card: { borderRadius: 24, padding: 16, gap: 8 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },

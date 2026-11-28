@@ -247,6 +247,12 @@ Drivers get exact details only through RPC `driver_assignment_details(assignment
 **location_updates** — bigserial id, assignment_id, shipment_id, driver_id, lat, lng, accuracy_m, speed, recorded_at (device), received_at (server default now()).
 - I: driver, with `WITH CHECK`: own active assignment **and** shipment status in (`collected`, `in_transit`). Rejected after delivery or cancellation, so sharing stops server-side even if the app keeps sending.
 - S: customer of that shipment **only while** status is `collected | in_transit | delivery_review`; admin all; driver own. Customers read via RPC `shipment_latest_location(shipment_id)`, which returns lat, lng, recorded_at and `is_stale` (age > `tracking.stale_after_s`) and no driver identity. Realtime subscriptions respect the same RLS.
+
+### 3.8 Live updates (Realtime)
+- Tables are added to the `supabase_realtime` publication **in migrations** (`app.publish_realtime(...)`), never in the dashboard. Currently: driver_profiles, vehicles, driver_documents, shipments, shipment_files, job_posts, bids, assignments, notifications.
+- Realtime "Postgres changes" checks the same RLS as the API before sending a change, so a user only hears about rows they may read.
+- Clients treat a change as a **signal only** and re-read through the normal API (`useLiveRefresh` in `apps/mobile/src/lib/realtime.ts` and `apps/web/src/lib/realtime.ts`). They also re-read when the connection comes back and when the app or tab returns to the foreground, so a dropped connection never leaves a stale screen.
+- Tables with columns some readers must not see (e.g. payment verification notes, M5) must not rely on the change payload: keep the signal-only pattern or exclude them from the publication.
 - Retention is set per D-44 and purged by a scheduled SQL function (pg_cron, which works when self-hosting).
 
 ### 3.7 Notifications and support

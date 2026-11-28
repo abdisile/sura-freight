@@ -205,7 +205,8 @@
       "drivers": "Drivers waiting for review",
       "shipments": "Requests waiting for review",
       "payments": "Payments to verify",
-      "comingIn": "Arrives in milestone {{milestone}}"
+      "comingIn": "Arrives in milestone {{milestone}}",
+      "bidding": "Jobs open for bids"
     },
     "drivers": {
       "title": "Drivers",
@@ -273,6 +274,95 @@
       },
       "details": "Details",
       "vehicle": "Vehicle"
+    },
+    "shipments": {
+      "title": "Shipments",
+      "subtitle": "Review requests, publish jobs and choose drivers.",
+      "all": "All",
+      "empty": "Nothing here.",
+      "reference": "Reference",
+      "customer": "Customer",
+      "route": "Route",
+      "weight": "Weight",
+      "collection": "Collection",
+      "status": "Status",
+      "bids": "Bids",
+      "noCoords": "no coordinates",
+      "size": "Size",
+      "noReceipt": "No receipt",
+      "openReceipt": "Open receipt {{n}}",
+      "coordinates": "Coordinates",
+      "nextStep": "Next step",
+      "startReview": "Start review",
+      "startReviewHint": "Check the details, photos and receipt, then publish a job for drivers.",
+      "publishHint": "Drivers see only what you write here plus the towns, weight, size and date. Never the customer, address, coordinates or photos.",
+      "goodsSummary": "Goods summary for drivers",
+      "goodsSummaryHint": "No names, phone numbers or addresses.",
+      "vehicleType": "Vehicle type needed",
+      "anyVehicle": "Any type",
+      "distance": "Approx. distance (km)",
+      "deadline": "Bids close at",
+      "sanitisedNotice": "Only approved drivers with a suitable vehicle will see this job.",
+      "publish": "Publish job",
+      "deadlinePassed": "Bidding has closed: you can still select a driver.",
+      "jobStatuses": {
+        "open": "Open",
+        "closed": "Closed",
+        "awarded": "Driver selected",
+        "withdrawn": "Withdrawn"
+      },
+      "bidsTitle": "Bids ({{count}})",
+      "noBids": "No bids yet. New bids appear here automatically.",
+      "driver": "Driver",
+      "price": "Price",
+      "available": "Available from",
+      "select": "Select",
+      "confirmSelect": "Confirm selection",
+      "bidStatuses": {
+        "submitted": "Submitted",
+        "withdrawn": "Withdrawn",
+        "selected": "Selected",
+        "not_selected": "Not selected"
+      },
+      "assigned": "Assigned to {{name}} for {{price}}. Next: the customer quote (milestone 5).",
+      "note": "Internal note",
+      "noteHint": "Only staff see this.",
+      "saveNote": "Save note",
+      "done": {
+        "started": "Review started.",
+        "published": "Job published. Matching drivers can now bid.",
+        "selected": "Driver selected. Drivers and the customer have been notified.",
+        "noteSaved": "Note saved."
+      },
+      "errors": {
+        "invalid_transition": "This request has moved on. The page shows its current status.",
+        "summary_required": "Write a goods summary for drivers.",
+        "deadline_past": "Choose a deadline at least 10 minutes from now.",
+        "receipt_required": "A goods receipt is required before publishing.",
+        "bid_not_available": "This bid can no longer be selected.",
+        "job_not_open": "This job is no longer open.",
+        "driver_not_eligible": "This driver is no longer approved (for example, a document expired).",
+        "vehicle_not_eligible": "This vehicle no longer fits the job."
+      },
+      "statuses": {
+        "submitted": "New",
+        "under_review": "Under review",
+        "bidding_open": "Bidding open",
+        "driver_selected": "Driver selected",
+        "quoted": "Quoted",
+        "awaiting_payment": "Awaiting payment",
+        "payment_review": "Payment to verify",
+        "paid": "Paid",
+        "advance_paid": "Advance paid",
+        "collected": "Collected",
+        "in_transit": "In transit",
+        "delivery_review": "Delivery to confirm",
+        "delivered": "Delivered",
+        "settled": "Settled"
+      },
+      "goods": "Goods",
+      "description": "Description",
+      "yearsDriving": "{{n}} years driving"
     }
   },
   "errors": {
@@ -308,7 +398,9 @@
     "descriptionTooShort": "Describe the goods in a few words.",
     "urlInvalid": "Paste a web link starting with https://",
     "coordsInvalid": "Enter latitude and longitude as numbers, e.g. 9.0301 and 38.7406.",
-    "dateTooSoon": "Choose a later date."
+    "dateTooSoon": "Choose a later date.",
+    "amountInvalid": "Enter an amount like 18500 or 18,500.50.",
+    "deadlinePast": "Choose a time at least 10 minutes from now."
   },
   "onboarding": {
     "s1Title": "Send goods anywhere in Ethiopia",
@@ -611,5 +703,63 @@
       "delivered": "Your goods have been delivered.",
       "settled": "This booking is complete."
     }
+  },
+  "jobs": {
+    "title": "Job",
+    "closed": "Closed",
+    "closesInDays": "Closes in {{d}} d {{h}} h",
+    "closesInHours": "Closes in {{h}} h {{m}} min",
+    "youBid": "You bid",
+    "boardHint": "Jobs that fit your vehicle. New jobs appear here automatically.",
+    "emptyTitle": "No jobs right now",
+    "emptyBody": "New jobs for your vehicle appear here as soon as they are published.",
+    "notApprovedTitle": "Jobs appear once you are approved",
+    "notApprovedBody": "Finish your registration and wait for our team’s review. Expired documents also pause jobs.",
+    "gone": "This job is no longer available.",
+    "vehicleNeeded": "Vehicle needed",
+    "collection": "Collection",
+    "deadline": "Bidding",
+    "exactLater": "Exact addresses and directions are shared with the selected driver once the customer has paid.",
+    "yourBid": "Your bid",
+    "bidStatus": {
+      "submitted": "Waiting",
+      "withdrawn": "Withdrawn",
+      "selected": "Selected",
+      "not_selected": "Not selected"
+    },
+    "bidStatusBody": {
+      "submitted": "Our team will choose a driver after bidding closes. You will be notified.",
+      "withdrawn": "You withdrew this bid.",
+      "selected": "You were selected. We will confirm the next steps with you.",
+      "not_selected": "Another driver was selected this time."
+    },
+    "availableFrom": "Available from {{date}}",
+    "placeBid": "Place a bid",
+    "price": "Your price (ETB)",
+    "priceHint": "The total you want for this job, e.g. 18500",
+    "noFittingVehicle": "None of your approved vehicles fits this job.",
+    "vehicle": "Vehicle",
+    "availableFromLabel": "Earliest date you can collect",
+    "note": "Note (optional)",
+    "noteHint": "E.g. experience with this route",
+    "sendBid": "Send bid",
+    "bidPrivate": "Other drivers and the customer cannot see your bid.",
+    "closedNoBid": "Bidding has closed for this job.",
+    "noBids": "Your bids appear here.",
+    "collectionOn": "Collection {{date}}, {{window}}",
+    "errors": {
+      "alreadyBid": "You have already bid on this job.",
+      "cannotBid": "You can’t bid on this job (it may have closed, or your vehicle or documents do not qualify)."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "unread": "{{count}} unread notifications",
+    "empty": "No notifications yet."
+  },
+  "notify": {
+    "shipmentStatus": "{{reference}}: {{statusLabel}}",
+    "bidSelected": "Your bid on {{job_code}} was selected.",
+    "bidNotSelected": "Your bid on {{job_code}} was not selected this time."
   }
 }

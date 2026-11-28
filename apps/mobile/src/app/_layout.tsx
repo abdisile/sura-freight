@@ -106,6 +106,10 @@ function RootNavigator({ background }: { background: string }) {
             <Stack.Screen name="driver-details" />
             <Stack.Screen name="driver-vehicle" />
             <Stack.Screen name="driver-documents" />
+            <Stack.Screen name="job/[id]" />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn && (role === 'customer' || role === 'driver')}>
+            <Stack.Screen name="notifications" />
           </Stack.Protected>
           <Stack.Protected guard={signedIn && role === 'admin'}>
             <Stack.Screen name="admin-on-web" options={{ animation: 'fade' }} />

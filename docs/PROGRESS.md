@@ -1,8 +1,8 @@
 # Progress log
 
 ## Status
-- **Current milestone:** M3 — Accounts and forms (approved 2026-11-12; mobile app first, D-58)
-- **Current task:** 3.16 — your hands-on test of milestone 3 (steps in the M3 summary)
+- **Current milestone:** M4 — Jobs and bids (you asked to continue on 2026-11-28; M3's hands-on test 3.16 is still open)
+- **Current task:** M4 done in code; waiting for your hands-on test of M3 + M4 and approval before M5 (finance)
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -10,6 +10,7 @@
 - **Launch gates:** D-00 (Ethiopian production hosting; demo uses Supabase cloud + Vercel with fake data) and D-01 (legal review).
 
 ## Known limitations
+- The free Supabase dev project pauses after about a week without use. Restore it in the dashboard (Project → Restore), or I restore it through the management API (done on 2026-11-28).
 - Hermes bytecode compilation fails locally on this Windows machine (`spawn UNKNOWN` launching `hermesc.exe`). The JS bundle builds with `--no-bytecode`; EAS cloud builds are unaffected. Recheck when doing local native builds.
 - Mobile session storage is AsyncStorage for now; task 3.1 moves it to encrypted storage before real sign-in.
 - Afaan Oromo and Amharic strings are machine-drafted and all marked for fluent-speaker review (D-48).
@@ -17,6 +18,19 @@
 ---
 
 ## Log
+
+### 2026-11-28 — Live updates and milestone 4 (jobs and bids)
+- The Supabase dev project had been paused by the free plan; restored it.
+- **Live updates everywhere (Realtime):** driver status, documents, customer bookings and booking detail, job board, bids, notifications, staff dashboard counts, drivers list and review, shipments queue and review. Changes are only a signal; screens re-read through the normal API, also after a dropped connection and when the app returns. Realtime applies RLS, so nobody hears about rows they may not read.
+- **4.1** `app.transition_shipment()` (allowed_transitions per actor and permission; history, audit and a customer notification on every change). pgTAP matrix: every (from, to, role) — exactly the 15 listed changes after "submitted" work.
+- **4.2 / 4.4 / 4.8 Staff website → Shipments:** queue by status (live), review page with customer, goods, photos and receipt (short-lived links), places with "coordinates missing", timeline, internal note; Start review; Publish job (staff-written goods summary, vehicle type, distance, deadline prefilled +24 h); bids table (cheapest first, driver, phone, years driving, vehicle, availability, note) with Select → Confirm.
+- **4.3 / 4.6** `job_posts` (area level only: towns, weight, size, date; never customer, address, coordinates, directions, photos or receipts), D-22 matching, D-13 expired documents hide jobs and block bids, `bids` (insert policy: approved driver, own fitting vehicle, open job before deadline; one per job; status not client-writable), withdraw behind D-25 (off), `assignments`, `admin_publish_job`, `admin_select_driver`.
+- **4.5 / 4.7 Driver app:** Jobs board (live, countdown, "You bid"), job detail with bid form (price in birr → integer santim, vehicle, earliest date, note), My bids with outcome (live).
+- **4.9** Notifications (reference / job code / status only) with a bell and unread count on Bookings, Status, Jobs and My bids; tapping opens the booking or My bids.
+- **4.10** API tests (jobs.test.ts, 15): customer gets nothing from jobs/bids/assignments; driver A cannot read B's bid; unapproved, wrong-vehicle, expired-licence and after-deadline bids refused; job_posts has no identifying columns; selection, notifications, timeline. Shared money module (integer santim, no floats) with unit tests.
+- **Live end-to-end check** with four browsers at once (staff website, two drivers, a customer): start review, publish, bids and selection all appeared on the other screens without reloading.
+- Interim defaults used (recorded in DECISIONS): D-22, D-23, D-24 as suggested; D-25 off; D-26 hidden photos; D-21 not built.
+- Tests: 130 unit/API, 86 database checks.
 
 ### 2026-11-14 — Decisions
 - D-59 approved: the goods receipt stays optional (as built).

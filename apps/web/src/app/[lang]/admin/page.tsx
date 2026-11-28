@@ -1,51 +1,65 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { AdminShell } from '@/components/admin/AdminShell';
 import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
+import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
 
-// Overview cards. Queues without a milestone yet show "—".
-const CARDS = [
-  { key: 'drivers', milestone: 3, href: '/drivers' },
-  { key: 'shipments', milestone: 4 },
-  { key: 'payments', milestone: 5 },
-] as const;
+type Counts = { drivers: number | null; shipments: number | null; bidding: number | null };
 
-/** Staff dashboard. Opens only for an admin with a verified authenticator code (aal2). */
+async function fetchCounts(): Promise<Counts> {
+  const supabase = createClient();
+  const count = async (table: string, column: string, value: string) =>
+    (await supabase.from(table).select(column, { count: 'exact', head: true }).eq(column, value)).count ?? null;
+  const [drivers, shipments, bidding] = await Promise.all([
+    count('driver_profiles', 'approval_status', 'pending'),
+    count('shipments', 'status', 'submitted'),
+    count('shipments', 'status', 'bidding_open'),
+  ]);
+  return { drivers, shipments, bidding };
+}
+
+/** Staff dashboard. Opens only for an admin with a verified authenticator code (aal2). Counts update live. */
 export default function AdminDashboardPage() {
   const { lang, t } = useT();
   const session = useAdminSession();
-  const [pendingDrivers, setPendingDrivers] = useState<number | null>(null);
+  const ready = session.status === 'ready';
+  const [counts, setCounts] = useState<Counts>({ drivers: null, shipments: null, bidding: null });
 
+  const load = useCallback(() => {
+    fetchCounts().then(setCounts, () => {});
+  }, []);
   useEffect(() => {
-    if (session.status !== 'ready') return;
-    createClient()
-      .from('driver_profiles')
-      .select('user_id', { count: 'exact', head: true })
-      .eq('approval_status', 'pending')
-      .then(({ count }) => setPendingDrivers(count ?? null));
-  }, [session.status]);
+    if (ready) fetchCounts().then(setCounts, () => {});
+  }, [ready]);
+  useLiveRefresh(ready ? [{ table: 'driver_profiles' }, { table: 'shipments' }] : null, load);
 
-  const name = session.status === 'ready' ? session.name : '';
-  const email = session.status === 'ready' ? session.email : '';
+  const cards = [
+    { key: 'drivers', value: counts.drivers, href: '/drivers' },
+    { key: 'shipments', value: counts.shipments, href: '/shipments' },
+    { key: 'bidding', value: counts.bidding, href: '/shipments?status=bidding_open' },
+    { key: 'payments', value: null, milestone: 5 },
+  ];
+
+  const name = ready ? session.name : '';
+  const email = ready ? session.email : '';
 
   return (
     <AdminShell active="dashboard" title={t('admin.welcome', { name })} subtitle={t('admin.signedInAs', { email })} path="">
-      <section className="grid gap-4 sm:grid-cols-3">
-        {CARDS.map((card) => {
-          const value = card.key === 'drivers' ? pendingDrivers : null;
+      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map((card) => {
           const body = (
             <>
               <p className="text-sm text-muted">{t(`admin.cards.${card.key}`)}</p>
-              <p className="mt-3 font-display text-3xl font-bold">{value ?? '—'}</p>
-              {!('href' in card) && <p className="mt-2 text-xs text-muted">{t('admin.cards.comingIn', { milestone: card.milestone })}</p>}
+              <p className="mt-3 font-display text-3xl font-bold tabular-nums">{card.value ?? '—'}</p>
+              {card.milestone && <p className="mt-2 text-xs text-muted">{t('admin.cards.comingIn', { milestone: card.milestone })}</p>}
             </>
           );
-          return 'href' in card ? (
+          return card.href ? (
             <Link key={card.key} href={`/${lang}/admin${card.href}`} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 hover:bg-white/[0.08]">
               {body}
             </Link>

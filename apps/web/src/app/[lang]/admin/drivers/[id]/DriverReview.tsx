@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
+import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
 import { SUPABASE_URL } from '@/lib/supabase/env';
 
@@ -80,6 +81,27 @@ export function DriverReview() {
     setLoadFailed(false);
   }, []);
   const load = useCallback(() => fetchReview(id).then(apply), [id, apply]);
+
+  // Live: new uploads, the driver's edits and other staff decisions appear without reloading.
+  // Unsaved checklist ticks are kept.
+  useLiveRefresh(
+    session.status === 'ready'
+      ? [
+          { table: 'driver_profiles', filter: `user_id=eq.${id}` },
+          { table: 'driver_documents', filter: `driver_id=eq.${id}` },
+          { table: 'vehicles', filter: `driver_id=eq.${id}` },
+        ]
+      : null,
+    () => {
+      fetchReview(id).then(
+        (next) => {
+          setData(next);
+          setLoadFailed(false);
+        },
+        () => {},
+      );
+    },
+  );
 
   useEffect(() => {
     if (session.status !== 'ready') return;
