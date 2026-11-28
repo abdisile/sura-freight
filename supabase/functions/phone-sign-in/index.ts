@@ -43,12 +43,12 @@ const noSession = { auth: { persistSession: false, autoRefreshToken: false, dete
 const admin = createClient(url, serviceKey, noSession);
 
 /**
- * The caller's address, for the per-address limit (M8.1). Each proxy appends the address it saw to
- * X-Forwarded-For, and a caller can put anything at the front, so the trustworthy entry is the one
- * added by the outermost proxy we run: CLIENT_IP_PROXY_HOPS counts the proxies after it (self-hosted
- * with Caddy in front of the API gateway: 1). Unset, the first entry is used: Supabase cloud's gateway
- * replaces the header, which was tested (docs/SECURITY_REVIEW.md). deploy/supabase/check-client-ip.sh
- * checks a server.
+ * The caller's address, for the per-address limit (M8.1). A caller can write anything at the front of
+ * X-Forwarded-For; the self-hosted API gateway appends the address of whoever connected to it, so the
+ * trustworthy entry is counted from the end: CLIENT_IP_PROXY_HOPS = the number of our own proxies in
+ * front of the gateway (Caddy: 1, which records the real visitor; nothing in front: 0). Unset, the
+ * first entry is used: Supabase cloud's gateway replaces the header, which was tested
+ * (docs/SECURITY_REVIEW.md). deploy/supabase/check-client-ip.sh checks a server.
  */
 function clientIp(req: Request): string | null {
   const list = (req.headers.get('x-forwarded-for') ?? '').split(',').map((s) => s.trim()).filter(Boolean);

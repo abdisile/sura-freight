@@ -92,7 +92,7 @@ Run the last command **from a computer outside the server's network** (or pass i
 - **"faked address was used":** anyone can dodge the limit.
 - **"private address":** every visitor shares the proxy's address, and 20 failed attempts by anyone would block phone sign-in for all.
 
-Fix the proxy chain or `CLIENT_IP_PROXY_HOPS` (number of proxies after the one that saw the visitor; 1 for Caddy → gateway) before going live.
+Fix the proxy chain or `CLIENT_IP_PROXY_HOPS` before going live. It is the number of our own proxies in front of the API gateway: 1 with Caddy, the default. Never put the gateway on the internet without Caddy.
 
 The nightly location clean-up (`purge-old-locations`, pg_cron) is installed by the migrations. It deletes nothing until `tracking.retention_days` is set (D-44, after legal confirmation).
 

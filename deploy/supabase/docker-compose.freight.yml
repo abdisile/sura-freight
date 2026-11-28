@@ -56,10 +56,12 @@ services:
   functions:
     environment:
       # Phone sign-in limits failed attempts per address (D-05). Callers can write anything at the
-      # front of X-Forwarded-For; the API gateway appends the address of the proxy in front of it
-      # (Caddy), and Caddy records the real visitor. So the visitor is one entry before the end.
+      # front of X-Forwarded-For; the API gateway appends the address of whoever connected to it.
+      # With Caddy in front (production), Caddy records the real visitor and the gateway appends
+      # Caddy's address, so the visitor is one entry before the end: 1. With nothing in front of the
+      # gateway (CI only) it is the last entry: set CLIENT_IP_PROXY_HOPS=0 in .env.
       # Checked by check-client-ip.sh (and in the Portability workflow). docs/DEPLOYMENT.md.
-      CLIENT_IP_PROXY_HOPS: "1"
+      CLIENT_IP_PROXY_HOPS: "${CLIENT_IP_PROXY_HOPS:-1}"
 
   supavisor:
     # The pooler raises its open-files limit to 100000 at start-up (RLIMIT_NOFILE) and exits if the

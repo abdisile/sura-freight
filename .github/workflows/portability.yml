@@ -51,6 +51,8 @@ jobs:
       - name: Start the stack
         working-directory: ${{ env.PROJECT_DIR }}
         run: |
+          # Nothing sits in front of the gateway here (production has Caddy): see docker-compose.freight.yml.
+          echo "CLIENT_IP_PROXY_HOPS=0" >> .env
           sh run.sh config
           sh run.sh start
           sh run.sh status
