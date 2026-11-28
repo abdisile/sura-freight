@@ -32,7 +32,7 @@ export function SplitAuth({
   const { lang, t } = useT();
   return (
     <main className="flex min-h-screen flex-1 flex-col bg-canvas lg:flex-row">
-      <aside className="bg-hero hero-circles relative overflow-hidden px-6 pb-16 pt-6 lg:flex lg:w-[46%] lg:flex-col lg:rounded-r-[3rem] lg:px-12 lg:pb-12 lg:pt-10">
+      <aside className="bg-hero hero-circles relative overflow-hidden rounded-b-[2rem] px-6 pb-16 pt-6 lg:flex lg:w-[46%] lg:flex-col lg:rounded-b-none lg:rounded-r-[3rem] lg:px-12 lg:pb-12 lg:pt-10">
         <div className="hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden />
         <div className="relative flex items-center justify-between gap-3">
           <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-lg font-bold text-white">

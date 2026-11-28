@@ -174,6 +174,32 @@
     "categories": {
       "title": "What we move",
       "body": "Pick the type of goods when you request transport. Hazardous materials and live animals are not carried."
+    },
+    "showcase": {
+      "eyebrow": "The app",
+      "note": "Real screenshots from the app, with example data.",
+      "row1": {
+        "title": "Book and follow your freight from your phone",
+        "body": "The Android and iPhone app has everything customers need, in English, Afaan Oromoo and Amharic.",
+        "f1": "Request transport in a few steps, with photos of your goods",
+        "f2": "One clear price, accepted with a tap",
+        "f3": "Pay by bank transfer or mobile money with your booking reference",
+        "f4": "Every step of your booking in one place"
+      },
+      "row2": {
+        "title": "Every journey in view",
+        "body": "Drivers run their work from the road, and customers see where their goods are.",
+        "f1": "Drivers see jobs that fit their vehicle and bid privately",
+        "f2": "Exact places are shared only after the payment is verified",
+        "f3": "The truck's position during the trip, with how recent it is",
+        "f4": "Delivery photos and the recipient's name close the job"
+      },
+      "alt": {
+        "home": "Home screen of the app",
+        "booking": "Booking details in the app",
+        "tracking": "Live tracking in the app",
+        "jobs": "Driver job board in the app"
+      }
     }
   },
   "account": {

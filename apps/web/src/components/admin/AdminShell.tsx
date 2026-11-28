@@ -104,7 +104,7 @@ export function AdminShell({
       href={`/${lang}/admin${item.path}`}
       aria-current={item.key === active ? 'page' : undefined}
       className={`flex items-center gap-3 whitespace-nowrap rounded-xl text-sm font-semibold transition ${compact ? 'px-3.5 py-2' : 'px-3 py-2.5'} ${
-        item.key === active ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(14_138_65/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
+        item.key === active ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
       }`}
     >
       <Icon name={item.icon} size={compact ? 17 : 19} />

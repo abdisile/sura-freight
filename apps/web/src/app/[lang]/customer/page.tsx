@@ -88,7 +88,7 @@ export default function CustomerBookingsPage() {
       {needs.length > 0 && (
         <section className="animate-rise mt-6 overflow-hidden rounded-2xl border border-sun/50 bg-sun-100">
           <div className="flex items-center gap-3 px-5 pt-5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sun text-[#0f1a14]">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sun text-[#451a03]">
               <Icon name="sparkle" size={20} />
             </span>
             <div>
@@ -195,14 +195,14 @@ function HeroTruck() {
       <div className="absolute inset-x-0 bottom-3 h-2 rounded-full bg-black/15 blur-sm" />
       <svg viewBox="0 0 220 120" className="absolute inset-0 h-full w-full animate-float">
         <rect x="8" y="22" width="122" height="66" rx="10" fill="#fff" />
-        <rect x="20" y="34" width="44" height="10" rx="5" fill="#ddf6e6" />
-        <rect x="20" y="52" width="70" height="8" rx="4" fill="#ddf6e6" />
-        <path d="M130 44h42l26 26v18h-68z" fill="#f5b70a" />
-        <path d="M142 52h26l16 16h-42z" fill="#fff4cc" />
-        <circle cx="44" cy="92" r="14" fill="#06371b" />
-        <circle cx="44" cy="92" r="6" fill="#bdeccd" />
-        <circle cx="166" cy="92" r="14" fill="#06371b" />
-        <circle cx="166" cy="92" r="6" fill="#bdeccd" />
+        <rect x="20" y="34" width="44" height="10" rx="5" className="fill-brand-100" />
+        <rect x="20" y="52" width="70" height="8" rx="4" className="fill-brand-100" />
+        <path d="M130 44h42l26 26v18h-68z" className="fill-sun" />
+        <path d="M142 52h26l16 16h-42z" className="fill-sun-100" />
+        <circle cx="44" cy="92" r="14" className="fill-brand-900" />
+        <circle cx="44" cy="92" r="6" className="fill-brand-200" />
+        <circle cx="166" cy="92" r="14" className="fill-brand-900" />
+        <circle cx="166" cy="92" r="6" className="fill-brand-200" />
       </svg>
     </div>
   );

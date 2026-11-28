@@ -109,7 +109,7 @@ export function UserShell({
     >
       <Icon name="bell" size={19} />
       {unread > 0 && (
-        <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sun px-1 text-center text-xs font-bold text-[#0f1a14] ring-2 ring-surface">{unread > 9 ? '9+' : unread}</span>
+        <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sun px-1 text-center text-xs font-bold text-[#451a03] ring-2 ring-surface">{unread > 9 ? '9+' : unread}</span>
       )}
     </Link>
   );
@@ -130,7 +130,7 @@ export function UserShell({
               href={`/${lang}${item.path}`}
               aria-current={isActive(item.path) ? 'page' : undefined}
               className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-                isActive(item.path) ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(14_138_65/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
+                isActive(item.path) ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
               }`}
             >
               <Icon name={item.icon} size={19} />
@@ -190,7 +190,12 @@ export function UserShell({
               {actions}
             </div>
           )}
-          {children}
+          {hero && !title ? (
+            // The first block overlaps the hero's rounded bottom edge (docs/DESIGN.md).
+            <div className="relative z-10 -mt-10 px-2 sm:px-4 [&>*:first-child]:mt-0">{children}</div>
+          ) : (
+            children
+          )}
         </main>
       </div>
 
@@ -209,7 +214,7 @@ export function UserShell({
                     href={`/${lang}${item.path}`}
                     aria-label={t(item.key)}
                     aria-current={isActive(item.path) ? 'page' : undefined}
-                    className="grid h-14 w-14 place-items-center rounded-full bg-hero text-white shadow-[0_12px_24px_-8px_rgb(14_138_65/0.9)] ring-4 ring-surface transition active:scale-95"
+                    className="grid h-14 w-14 place-items-center rounded-full bg-hero text-white shadow-[0_12px_24px_-8px_rgb(var(--glow)/0.9)] ring-4 ring-surface transition active:scale-95"
                   >
                     <Icon name="plus" size={26} strokeWidth={2.5} />
                   </Link>
@@ -242,11 +247,12 @@ export function useSignedInRole(): 'customer' | 'driver' | null {
 }
 
 /**
- * Curved green welcome header (docs/DESIGN.md): gradient, faint circles, a soft wave at the bottom.
+ * Coloured welcome header (docs/DESIGN.md): brand gradient, faint circles, large rounded bottom
+ * corners; the page's first block overlaps its bottom edge (see UserShell).
  */
 export function PageHero({ eyebrow, title, body, children, aside }: { eyebrow?: ReactNode; title: ReactNode; body?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
   return (
-    <section className="bg-hero hero-circles animate-rise relative overflow-hidden rounded-[1.75rem] px-6 pb-12 pt-7 shadow-lift sm:px-9 sm:pt-9">
+    <section className="bg-hero hero-circles animate-rise relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] px-6 pb-16 pt-7 shadow-lift sm:px-9 sm:pb-20 sm:pt-9">
       <div className="hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden />
       <div className="relative flex flex-wrap items-center justify-between gap-6">
         <div className="min-w-0 max-w-xl">
@@ -257,10 +263,6 @@ export function PageHero({ eyebrow, title, body, children, aside }: { eyebrow?: 
         </div>
         {aside && <div className="relative hidden sm:block">{aside}</div>}
       </div>
-      <svg aria-hidden viewBox="0 0 1200 80" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-14 w-full text-white">
-        <path d="M0 80V40C200 4 400 4 600 30s400 40 600 4v46z" fill="currentColor" opacity="0.08" />
-        <path d="M0 80V56c260-34 470-30 640-8s380 24 560-6v38z" fill="currentColor" opacity="0.12" />
-      </svg>
     </section>
   );
 }

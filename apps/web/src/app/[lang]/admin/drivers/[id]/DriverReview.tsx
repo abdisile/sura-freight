@@ -332,7 +332,7 @@ export function DriverReview() {
                       type="checkbox"
                       checked={!!checks[item]}
                       onChange={(e) => setChecks((prev) => ({ ...prev, [item]: e.target.checked }))}
-                      className="h-4 w-4 accent-[#0e8a41]"
+                      className="h-4 w-4 accent-brand-600"
                     />
                     {t(`admin.checklist.${item}`)}
                   </label>

@@ -94,7 +94,7 @@ export default function AdminStaffPage() {
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-2 font-display font-semibold text-ink">
                     {m.name}
-                    {m.id === me && <span className="rounded-full bg-sun-100 px-2 py-0.5 text-xs font-semibold text-[#7a5a00] dark:text-sun">{t('admin.staff.you')}</span>}
+                    {m.id === me && <span className="rounded-full bg-sun-100 px-2 py-0.5 text-xs font-semibold text-sun-ink">{t('admin.staff.you')}</span>}
                   </p>
                   <p className="text-xs text-muted">{t('role.admin')}</p>
                 </div>
@@ -116,7 +116,7 @@ export default function AdminStaffPage() {
                           setPending(isPending ? null : { userId: m.id, permission: p, granted: !has });
                         }}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition active:scale-95 ${
-                          has ? 'bg-brand-600 text-white shadow-[0_6px_14px_-8px_rgb(14_138_65/0.8)]' : 'border border-line bg-surface text-muted hover:border-brand-500 hover:text-brand-600'
+                          has ? 'bg-brand-600 text-white shadow-[0_6px_14px_-8px_rgb(var(--glow)/0.8)]' : 'border border-line bg-surface text-muted hover:border-brand-500 hover:text-brand-600'
                         } ${isPending ? 'ring-4 ring-sun/40' : ''}`}
                       >
                         <Icon name={has ? 'check' : 'plus'} size={14} strokeWidth={3} />

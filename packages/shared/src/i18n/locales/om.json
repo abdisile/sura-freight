@@ -174,6 +174,32 @@
     "categories": {
       "title": "Waan nuti geejjibnu",
       "body": "Yeroo geejjiba gaafattu gosa meeshaa filadhu. Meeshaaleen balaafamoo fi beeyladni lubbuun jiran hin geejjibaman."
+    },
+    "showcase": {
+      "eyebrow": "Appii",
+      "note": "Suuraalee appii dhugaa, odeeffannoo fakkeenyaa waliin.",
+      "row1": {
+        "title": "Bilbila keetiin meeshaa kee ajajii hordofi",
+        "body": "Appiin Android fi iPhone waan maamiltoonni barbaadan hunda Afaan Ingiliffaa, Afaan Oromoo fi Afaan Amaaraatiin qaba.",
+        "f1": "Tarkaanfii muraasaan, suuraa meeshaa kee waliin geejjiba gaafadhu",
+        "f2": "Gatii ifaa tokko, tuquun fudhatama",
+        "f3": "Lakkoofsa ajaja keetiin baankiin ykn maallaqa moobaayilaan kaffali",
+        "f4": "Tarkaanfiin ajaja keetii hundi bakka tokkotti"
+      },
+      "row2": {
+        "title": "Imala hunda ilaali",
+        "body": "Konkolaachistonni karaa irraa hojii isaanii hojjetu, maamiltoonnis meeshaan isaanii eessa akka jiru argu.",
+        "f1": "Konkolaachistonni hojii konkolaataa isaaniitiif ta'u arganii dhoksaan gatii dhiyeessu",
+        "f2": "Bakki sirriin erga kaffaltiin mirkanaa'ee booda qofa qoodama",
+        "f3": "Yeroo imalaa bakka konkolaataan jiru, yeroo isaa waliin",
+        "f4": "Suuraaleen geejjibaa fi maqaan fudhataa hojii xumuru"
+      },
+      "alt": {
+        "home": "Fuula jalqabaa appii",
+        "booking": "Odeeffannoo ajajaa appii keessatti",
+        "tracking": "Hordoffii yeroo qabatamaa appii keessatti",
+        "jobs": "Gabatee hojii konkolaachisaa appii keessatti"
+      }
     }
   },
   "account": {

@@ -283,7 +283,7 @@ export default function AdminDashboardPage() {
               const n = data?.queues[key];
               return (
                 <Link key={key} href={`/${lang}/admin${href}`} className="group flex items-center gap-3 rounded-2xl border border-line p-4 transition hover:border-brand-500 hover:bg-brand-50/50">
-                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${n ? 'bg-sun-100 text-[#7a5a00] dark:text-sun' : 'bg-brand-50 text-brand-600'}`}>
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${n ? 'bg-sun-100 text-sun-ink' : 'bg-brand-50 text-brand-600'}`}>
                     <Icon name={icon} size={20} />
                   </span>
                   <span className="min-w-0 flex-1">

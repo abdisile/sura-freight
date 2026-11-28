@@ -209,12 +209,11 @@ function ProgressRing({ done, total, label }: { done: number; total: number; lab
           cy="55"
           r={r}
           fill="none"
-          stroke="#f5b70a"
           strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c - (c * done) / Math.max(total, 1)}
-          className="transition-[stroke-dashoffset] duration-1000"
+          className="stroke-sun transition-[stroke-dashoffset] duration-1000"
         />
       </svg>
       <span className="num text-2xl font-bold text-white">

@@ -165,7 +165,7 @@ export function AssignmentDetail() {
               return (
                 <Card key={kind} title={t(`request.steps.${kind}`)}>
                   <p className="flex items-center gap-2 font-semibold text-ink">
-                    <span className={`grid h-8 w-8 place-items-center rounded-xl ${kind === 'pickup' ? 'bg-brand-50 text-brand-600' : 'bg-sun-100 text-[#7a5a00] dark:text-sun'}`}>
+                    <span className={`grid h-8 w-8 place-items-center rounded-xl ${kind === 'pickup' ? 'bg-brand-50 text-brand-600' : 'bg-sun-100 text-sun-ink'}`}>
                       <Icon name="pin" size={16} />
                     </span>
                     {place.city}, {t(`region.${place.region}`)}

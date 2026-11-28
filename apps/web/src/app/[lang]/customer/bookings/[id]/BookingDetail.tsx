@@ -129,7 +129,7 @@ export function BookingDetail() {
                   {booking.pickup_directions && <p className="text-sm text-muted">{booking.pickup_directions}</p>}
                 </li>
                 <li className="relative">
-                  <span aria-hidden className="absolute -left-7 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-sun text-[#0f1a14] ring-4 ring-sun-100">
+                  <span aria-hidden className="absolute -left-7 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-sun text-[#451a03] ring-4 ring-sun-100">
                     <Icon name="pin" size={11} strokeWidth={3} />
                   </span>
                   <p className="font-semibold text-ink">
@@ -180,7 +180,7 @@ function Tracking({ shipmentId, lastLocationAt }: { shipmentId: string; lastLoca
       title={<TitleWithIcon icon="pin">{t('tracking.customerTitle')}</TitleWithIcon>}
       action={
         position ? (
-          <StatusChip status={position.is_stale ? 'pending' : 'in_transit'} live={!position.is_stale}>
+          <StatusChip status={position.is_stale ? 'pending' : 'approved'} live={!position.is_stale}>
             {t(position.is_stale ? 'tracking.stale' : 'tracking.live')}
           </StatusChip>
         ) : undefined

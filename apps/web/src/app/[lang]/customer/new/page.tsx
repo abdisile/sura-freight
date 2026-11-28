@@ -157,7 +157,7 @@ export default function NewRequestPage() {
               <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className={fileInputClass} />
             </label>
             <label className="flex items-start gap-3 rounded-2xl border border-line bg-canvas p-4 text-sm text-ink-2">
-              <input type="checkbox" checked={entitled} onChange={(e) => setEntitled(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#0e8a41]" />
+              <input type="checkbox" checked={entitled} onChange={(e) => setEntitled(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand-600" />
               {t('request.entitlement')}
             </label>
             {message && <Notice tone="error">{t(message)}</Notice>}

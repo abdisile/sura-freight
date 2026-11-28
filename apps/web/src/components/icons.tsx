@@ -76,12 +76,12 @@ export function Icon({ name, size = 20, strokeWidth = 2, ...rest }: { name: Icon
   );
 }
 
-/** The brand mark: white truck on a green tile (PLACEHOLDER(D-02) until the logo is chosen). */
-export function BrandMark({ size = 36, tone = 'green' }: { size?: number; tone?: 'green' | 'white' }) {
+/** The brand mark: white truck on a brand-blue tile (PLACEHOLDER(D-02) until the logo is chosen). */
+export function BrandMark({ size = 36, tone = 'brand' }: { size?: number; tone?: 'brand' | 'white' }) {
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center rounded-xl ${tone === 'green' ? 'bg-hero text-white shadow-[0_6px_16px_-6px_rgb(14_138_65/0.8)]' : 'bg-white text-brand-700'}`}
+      className={`grid shrink-0 place-items-center rounded-xl ${tone === 'brand' ? 'bg-hero text-white shadow-[0_6px_16px_-6px_rgb(var(--glow)/0.8)]' : 'bg-white text-brand-700'}`}
       style={{ width: size, height: size }}
     >
       <Icon name="truck" size={Math.round(size * 0.58)} strokeWidth={2.2} />

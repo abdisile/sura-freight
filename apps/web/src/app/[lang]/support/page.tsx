@@ -87,7 +87,7 @@ export default function SupportPage() {
               </div>
             ) : (
               <div className="flex gap-3 rounded-2xl border border-dashed border-line bg-canvas p-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sun-100 text-[#7a5a00] dark:text-sun">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sun-100 text-sun-ink">
                   <Icon name="hourglass" size={20} />
                 </span>
                 <div>

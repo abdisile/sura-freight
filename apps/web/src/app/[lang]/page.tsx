@@ -50,7 +50,7 @@ export default async function LandingPage() {
       </StickyHeader>
 
       {/* ── Hero: green field with a curved bottom and two example phones ─── */}
-      <section className="bg-hero hero-circles relative overflow-hidden pb-28 pt-28 sm:pt-32 lg:pb-40">
+      <section className="bg-hero hero-circles relative overflow-hidden rounded-b-[2rem] pb-28 pt-28 sm:rounded-b-[3rem] sm:pt-32 lg:pb-40">
         <div className="hero-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden />
         <div className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] animate-drift rounded-full bg-brand-400/30 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -right-32 bottom-0 h-[30rem] w-[30rem] animate-drift rounded-full bg-sun/20 blur-3xl [animation-delay:-6s]" aria-hidden />
@@ -100,13 +100,10 @@ export default async function LandingPage() {
           </div>
         </div>
 
-        <svg aria-hidden viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-16 w-full text-canvas sm:h-24">
-          <path d="M0 120V60C240 10 480 0 720 40s480 70 720 10v70z" fill="currentColor" />
-        </svg>
       </section>
 
       {/* ── What we move ──────────────────────────────────────────────────── */}
-      <section className="relative mx-auto -mt-6 w-full max-w-7xl px-5 sm:px-8">
+      <section className="relative z-10 mx-auto -mt-16 w-full max-w-7xl px-5 sm:px-8">
         <Reveal className="card px-5 py-7 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-xl">
@@ -156,7 +153,7 @@ export default async function LandingPage() {
           ).map(([s, icon], i) => (
             <Reveal as="li" key={s} delay={i * 110} className="card card-hover relative p-6">
               <div className="flex items-center justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-hero text-white shadow-[0_10px_24px_-10px_rgb(14_138_65/0.9)]">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-hero text-white shadow-[0_10px_24px_-10px_rgb(var(--glow)/0.9)]">
                   <Icon name={icon} size={26} />
                 </span>
                 <span className="num text-4xl font-bold text-brand-100">{`0${i + 1}`}</span>
@@ -167,6 +164,32 @@ export default async function LandingPage() {
           ))}
         </ol>
         </div>
+      </section>
+
+      {/* ── The app: real screenshots (example data), no store badges until D-53 ─ */}
+      <section className="mx-auto w-full max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
+        <Showcase
+          eyebrow={t('landing.showcase.eyebrow')}
+          title={t('landing.showcase.row1.title')}
+          body={t('landing.showcase.row1.body')}
+          features={(['f1', 'f2', 'f3', 'f4'] as const).map((f, i) => ({ icon: (['package', 'card', 'wallet', 'list'] as IconName[])[i], text: t(`landing.showcase.row1.${f}`) }))}
+          shots={[
+            { src: '/marketing/app-home.png', alt: t('landing.showcase.alt.home') },
+            { src: '/marketing/app-booking.png', alt: t('landing.showcase.alt.booking') },
+          ]}
+          note={t('landing.showcase.note')}
+        />
+        <Showcase
+          reverse
+          eyebrow={t('landing.showcase.eyebrow')}
+          title={t('landing.showcase.row2.title')}
+          body={t('landing.showcase.row2.body')}
+          features={(['f1', 'f2', 'f3', 'f4'] as const).map((f, i) => ({ icon: (['search', 'lock', 'pin', 'camera'] as IconName[])[i], text: t(`landing.showcase.row2.${f}`) }))}
+          shots={[
+            { src: '/marketing/app-tracking.png', alt: t('landing.showcase.alt.tracking') },
+            { src: '/marketing/app-jobs.png', alt: t('landing.showcase.alt.jobs') },
+          ]}
+        />
       </section>
 
       {/* ── Customers and drivers ─────────────────────────────────────────── */}
@@ -286,11 +309,11 @@ function Phone({ children, label }: { children: ReactNode; label: string }) {
   return (
     <figure
       aria-label={label}
-      className="relative w-[15.5rem] rounded-[2.6rem] border-[7px] border-[#0b2a18] bg-[#0b2a18] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.55)] sm:w-[16.5rem]"
+      className="relative w-[15.5rem] rounded-[2.6rem] border-[7px] border-[#0f172a] bg-[#0f172a] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.55)] sm:w-[16.5rem]"
     >
-      <span aria-hidden className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-[#0b2a18]" />
+      <span aria-hidden className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-[#0f172a]" />
       <div className="overflow-hidden rounded-[2.1rem] bg-canvas">{children}</div>
-      <figcaption className="absolute -top-3 left-4 rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-[#0f1a14]">{label}</figcaption>
+      <figcaption className="absolute -top-3 left-4 rounded-full bg-sun px-2.5 py-0.5 text-xs font-bold text-[#451a03]">{label}</figcaption>
     </figure>
   );
 }
@@ -310,7 +333,7 @@ function HomePhone({ t }: { t: T }) {
         </div>
         <div className="mt-3 flex items-center justify-between gap-2 rounded-2xl bg-white/12 p-3 ring-1 ring-white/15">
           <p className="font-display text-[13px] font-bold leading-tight">{t('landing.mock.sendTitle')}</p>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sun text-[#0f1a14]">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sun text-[#451a03]">
             <Icon name="truck" size={20} />
           </span>
         </div>
@@ -404,5 +427,68 @@ function TrackPhone({ t }: { t: T }) {
         </div>
       </div>
     </Phone>
+  );
+}
+
+/** Headline and features beside two phones showing real app screenshots (example data only). */
+function Showcase({
+  eyebrow,
+  title,
+  body,
+  features,
+  shots,
+  note,
+  reverse,
+}: {
+  eyebrow: string;
+  title: string;
+  body: string;
+  features: { icon: IconName; text: string }[];
+  shots: [{ src: string; alt: string }, { src: string; alt: string }];
+  note?: string;
+  reverse?: boolean;
+}) {
+  return (
+    <div className={`grid items-center gap-12 py-10 lg:grid-cols-2 lg:gap-16 ${reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+      <Reveal>
+        <p className="text-sm font-bold uppercase tracking-widest text-brand-600">{eyebrow}</p>
+        <h2 className="mt-2 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">{title}</h2>
+        <p className="mt-4 text-lg text-muted">{body}</p>
+        <ul className="mt-7 grid gap-3">
+          {features.map((f, i) => (
+            <Reveal as="li" key={i} delay={i * 80} className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3 shadow-soft">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                <Icon name={f.icon} size={19} />
+              </span>
+              <span className="font-medium text-ink-2">{f.text}</span>
+            </Reveal>
+          ))}
+        </ul>
+        {note && <p className="mt-5 text-xs text-muted">{note}</p>}
+      </Reveal>
+      <Reveal delay={120} className="relative flex justify-center">
+        <div aria-hidden className="absolute inset-x-6 top-10 bottom-0 rounded-[3rem] bg-hero opacity-90 sm:inset-x-14" />
+        <div aria-hidden className="hero-dots absolute inset-x-6 top-10 bottom-0 rounded-[3rem] opacity-40 sm:inset-x-14" />
+        <div className="relative flex items-start gap-4 pb-8 sm:gap-6">
+          <div className="animate-float">
+            <ShotPhone {...shots[0]} />
+          </div>
+          <div className="mt-12 animate-float-slow">
+            <ShotPhone {...shots[1]} />
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+/** A CSS phone frame around a real screenshot. */
+function ShotPhone({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="relative w-[9.5rem] rounded-[2rem] border-[6px] border-[#0f172a] bg-[#0f172a] shadow-[0_30px_70px_-25px_rgb(0_0_0/0.6)] sm:w-[14rem] sm:rounded-[2.4rem] sm:border-[7px]">
+      <span aria-hidden className="absolute left-1/2 top-1.5 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-[#0f172a] sm:top-2 sm:h-5 sm:w-20" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- a static screenshot in public/; no optimiser needed */}
+      <img src={src} alt={alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[1.6rem] bg-canvas object-cover object-top sm:rounded-[1.95rem]" />
+    </div>
   );
 }

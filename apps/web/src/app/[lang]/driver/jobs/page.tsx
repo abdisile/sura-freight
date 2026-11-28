@@ -60,7 +60,7 @@ export default function DriverJobsPage() {
                   {state.bidJobIds.has(job.id) ? (
                     <StatusChip status="selected">{t('jobs.youBid')}</StatusChip>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-100 px-2.5 py-1 text-xs font-semibold text-[#7a5a00] dark:text-sun">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-100 px-2.5 py-1 text-xs font-semibold text-sun-ink">
                       <Icon name="clock" size={13} />
                       {deadline(job.bid_deadline)}
                     </span>

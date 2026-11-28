@@ -122,7 +122,7 @@ export function Chips({
               aria-pressed={selected}
               onClick={() => onChange(multiple ? (selected ? value.filter((v) => v !== o.value) : [...value, o.value]) : selected ? [] : [o.value])}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 ${
-                selected ? 'bg-brand-600 text-white shadow-[0_6px_14px_-6px_rgb(14_138_65/0.7)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
+                selected ? 'bg-brand-600 text-white shadow-[0_6px_14px_-6px_rgb(var(--glow)/0.7)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
               }`}
             >
               {o.label}
@@ -137,11 +137,11 @@ export function Chips({
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'sun';
 const variantClass: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(14_138_65/0.8)] hover:bg-brand-700',
+  primary: 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.8)] hover:bg-brand-700',
   secondary: 'bg-ink text-canvas hover:opacity-90',
   ghost: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   danger: 'border border-danger/40 bg-danger-100 text-danger hover:border-danger',
-  sun: 'bg-sun text-[#0f1a14] hover:brightness-105',
+  sun: 'bg-sun text-[#451a03] hover:brightness-105',
 };
 
 /** Button look for links (a link must not wrap a <button>). */
@@ -227,17 +227,18 @@ export function toneFor(status: string): Tone {
   return 'idle';
 }
 
+// Waiting = amber, moving = blue, done = green, problem = red, not started = slate (docs/DESIGN.md).
 const toneClass: Record<Tone, string> = {
-  wait: 'bg-sun-100 text-[#7a5a00] dark:text-sun',
+  wait: 'bg-sun-100 text-sun-ink',
   move: 'bg-brand-50 text-brand-600',
-  done: 'bg-brand-100 text-brand-800 dark:text-brand-400',
+  done: 'bg-success-100 text-success-ink',
   problem: 'bg-danger-100 text-danger',
-  idle: 'bg-line/60 text-muted',
+  idle: 'bg-line/70 text-muted',
 };
 const dotClass: Record<Tone, string> = {
   wait: 'bg-sun',
   move: 'bg-brand-500',
-  done: 'bg-brand-700',
+  done: 'bg-success',
   problem: 'bg-danger',
   idle: 'bg-muted',
 };
@@ -321,7 +322,7 @@ export function StatCard({
 }) {
   const chip = {
     brand: 'bg-brand-50 text-brand-600',
-    sun: 'bg-sun-100 text-[#8a6500] dark:text-sun',
+    sun: 'bg-sun-100 text-sun-ink',
     danger: 'bg-danger-100 text-danger',
     ink: 'bg-line/60 text-ink-2',
   }[tone];
@@ -361,7 +362,7 @@ export function IconTile({ icon, label, href, badge, delay = 0 }: { icon: IconNa
       <span className="relative grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white">
         <Icon name={icon} size={26} />
         {!!badge && (
-          <span className="absolute -right-1.5 -top-1.5 min-w-5 rounded-full bg-sun px-1.5 text-center text-xs font-bold text-[#0f1a14]">{badge > 9 ? '9+' : badge}</span>
+          <span className="absolute -right-1.5 -top-1.5 min-w-5 rounded-full bg-sun px-1.5 text-center text-xs font-bold text-[#451a03]">{badge > 9 ? '9+' : badge}</span>
         )}
       </span>
       <span className="text-sm font-semibold text-ink">{label}</span>
@@ -394,11 +395,11 @@ export function Stepper({ steps }: { steps: { label: string; detail?: ReactNode;
           <span
             aria-hidden
             className={`relative z-10 mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full ${
-              s.state === 'done' ? 'bg-brand-600 text-white' : s.state === 'current' ? 'bg-sun text-[#0f1a14] ring-4 ring-sun/25' : 'border-2 border-line bg-surface'
+              s.state === 'done' ? 'bg-brand-600 text-white' : s.state === 'current' ? 'bg-sun text-[#451a03] ring-4 ring-sun/25' : 'border-2 border-line bg-surface'
             }`}
           >
             {s.state === 'done' && <Icon name="check" size={14} strokeWidth={3} />}
-            {s.state === 'current' && <span className="h-2 w-2 rounded-full bg-[#0f1a14]" />}
+            {s.state === 'current' && <span className="h-2 w-2 rounded-full bg-[#451a03]" />}
           </span>
           <div className="min-w-0">
             <p className={`text-sm font-semibold ${s.state === 'todo' ? 'text-muted' : 'text-ink'}`}>{s.label}</p>
