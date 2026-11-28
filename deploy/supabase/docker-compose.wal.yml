@@ -1,0 +1,23 @@
+# Continuous WAL archiving for point-in-time recovery (M8.5, D-63, docs/RUNBOOK.md section 7).
+#
+# Optional: enable with deploy/supabase/enable-wal-archive.sh, which creates the archive folder with
+# the right owner and adds this file to COMPOSE_FILE. Postgres then copies every finished WAL segment
+# (at least every 5 minutes) to volumes/db/wal-archive; backup.sh adds a nightly physical base backup.
+# Together they allow restoring to any moment, not only to last night.
+#
+# The command repeats the pinned Supabase release's own db command (SUPABASE_VERSION) and adds the
+# archive settings; check it when upgrading Supabase.
+
+services:
+  db:
+    command:
+      [
+        "postgres",
+        "-c", "config_file=/etc/postgresql/postgresql.conf",
+        "-c", "log_min_messages=fatal",
+        "-c", "archive_mode=on",
+        "-c", "archive_command=test ! -f /var/lib/postgresql/wal-archive/%f && cp %p /var/lib/postgresql/wal-archive/%f",
+        "-c", "archive_timeout=300"
+      ]
+    volumes:
+      - ./volumes/db/wal-archive:/var/lib/postgresql/wal-archive:Z

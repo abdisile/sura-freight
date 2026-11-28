@@ -41,6 +41,32 @@ in_db pg_dump -h localhost -U supabase_admin -d postgres -Fc --data-only \
 # 2. Files, read inside the Storage container (they belong to it on the host).
 (cd "$DIR" && docker compose exec -T storage tar -czf - -C /var/lib/storage .) > "$OUT/files.tar.gz"
 
+# 2b. With WAL archiving on (enable-wal-archive.sh, D-63): a physical base backup too, the starting
+#     point for point-in-time recovery. Low-level backup API, because the image allows no replication
+#     connections: start, copy the data folder, stop (which returns the label file the copy needs).
+#     A physical copy keeps this install's database passwords, so restoring it needs this install's
+#     .env as well: it is saved alongside, but only encrypted (BACKUP_AGE_RECIPIENT).
+if [ "$(sql "show archive_mode")" = "on" ]; then
+    in_db sh -c '
+        set -e
+        rm -f /tmp/freight-base.tar.gz /tmp/freight-backup_label
+        psql -h localhost -U supabase_admin -d postgres -v ON_ERROR_STOP=1 -q -tA <<SQL
+select pg_backup_start(label => '"'"'freight-nightly'"'"', fast => true);
+\! tar -czf /tmp/freight-base.tar.gz -C /var/lib/postgresql/data --exclude=./pg_wal --exclude=./postmaster.pid --exclude=./postmaster.opts .
+\o /tmp/freight-backup_label
+select labelfile from pg_backup_stop(wait_for_archive => true);
+\o
+SQL'
+    in_db cat /tmp/freight-base.tar.gz > "$OUT/base.tar.gz"
+    in_db cat /tmp/freight-backup_label > "$OUT/backup_label"
+    in_db rm -f /tmp/freight-base.tar.gz /tmp/freight-backup_label
+    if [ -n "${BACKUP_AGE_RECIPIENT:-}" ]; then
+        age -r "$BACKUP_AGE_RECIPIENT" -o "$OUT/env.age" "$DIR/.env"
+    else
+        echo "NOTE: set BACKUP_AGE_RECIPIENT so the install's .env is kept (encrypted) for a physical restore." >&2
+    fi
+fi
+
 # 3. Manifest.
 {
     echo "backup_time_utc=$STAMP"
@@ -54,16 +80,23 @@ in_db pg_dump -h localhost -U supabase_admin -d postgres -Fc --data-only \
 
 # 4. Optional encryption.
 if [ -n "${BACKUP_AGE_RECIPIENT:-}" ]; then
-    for f in data.dump files.tar.gz; do
+    for f in data.dump files.tar.gz $( [ -f "$OUT/base.tar.gz" ] && echo base.tar.gz ); do
         age -r "$BACKUP_AGE_RECIPIENT" -o "$OUT/$f.age" "$OUT/$f"
         rm -f "$OUT/$f"
     done
 fi
 
-(cd "$OUT" && for f in data.dump* files.tar.gz*; do sha256sum "$f"; done) | sed 's/^/sha256 /' >> "$OUT/manifest.txt"
+(cd "$OUT" && for f in data.dump* files.tar.gz* base.tar.gz* backup_label env.age; do [ -f "$f" ] && sha256sum "$f"; done) | sed 's/^/sha256 /' >> "$OUT/manifest.txt"
 
 # 5. Keep the newest $KEEP backups.
 ls -1d "$ROOT"/*/ 2>/dev/null | sort | head -n -"$KEEP" | while read -r old; do rm -rf "$old"; done
+
+# 6. Archived WAL older than the oldest kept base backup is no longer needed.
+oldest_label=$(ls -1 "$ROOT"/*/backup_label 2>/dev/null | sort | head -n1)
+if [ -n "$oldest_label" ]; then
+    first_wal=$(sed -n 's/^START WAL LOCATION: .*(file \([0-9A-F]*\)).*/\1/p' "$oldest_label")
+    [ -n "$first_wal" ] && in_db pg_archivecleanup /var/lib/postgresql/wal-archive "$first_wal"
+fi
 
 size=$(du -sh "$OUT" | cut -f1)
 echo "Backup written: $OUT ($size)"

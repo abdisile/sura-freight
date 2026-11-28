@@ -80,6 +80,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 | D-60 | After staff send a delivery back, must the driver add new photos? | Owner | M8 | OPEN |
 | D-61 | A driver suspended during an active job: may they finish it? | Owner | M8 | OPEN |
 | D-62 | Who may change security settings (MFA, release point, upload scanning)? | Owner | M8 | OPEN |
+| D-63 | How much data may be lost in a disaster (recovery point)? | Owner | M8 | OPEN |
 
 ---
 
@@ -468,3 +469,9 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Why it matters:** Any staff member with `manage_settings` can switch off MFA for staff, change when addresses are released (never before "paid" now), or turn off upload scanning.
 - **Suggested default:** Keep `manage_settings`, but require a second staff member to approve changes to `admin.require_mfa`, `uploads.scan_required` and `release.*`, or allow them only through a migration.
 - **Built:** `manage_settings` with MFA and an audit row; values are type-checked and the release point cannot go before "paid" (M8.1).
+
+### D-63 How much data may be lost in a disaster (found while building M8.5)
+- **Source:** Brief page 8 (hosting, backups); not specified.
+- **Why it matters:** With nightly backups only, up to a day of bookings, payments and uploads can be lost if the server is destroyed. Continuous WAL archiving cuts that to about 5 minutes, but needs more disk and an off-server copy every few minutes.
+- **Suggested default:** Nightly backups plus continuous WAL archiving from go-live, copied off the server (in Ethiopia) every 5 minutes. The restore drill runs weekly.
+- **Built:** nightly backups (`backup.sh`, drilled weekly in CI). WAL archiving is ready but off until decided (`enable-wal-archive.sh`; CI checks it archives and takes a valid base backup).

@@ -72,6 +72,10 @@ jobs:
       - name: Install our Edge Functions
         run: sh deploy/supabase/functions.sh "$PROJECT_DIR"
 
+      # M8.6: the operator's health check sees a healthy install as healthy.
+      - name: Health check
+        run: sh deploy/supabase/health-check.sh "$PROJECT_DIR"
+
       # M8.1: the per-address limit on phone sign-in must not trust a faked X-Forwarded-For header.
       # The runner reaches the gateway directly from a private network, hence --allow-private.
       - name: Phone sign-in limit ignores a faked address

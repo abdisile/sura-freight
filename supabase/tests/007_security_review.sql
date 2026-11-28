@@ -27,7 +27,7 @@ select hasnt_column('public', 'shipments', 'admin_note', 'the booking row has no
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000a701","role":"authenticated","aal":"aal2"}', true);
 select public.admin_set_shipment_note((select id from ship), 'Fake internal note: call the customer back');
 set local role authenticated;
-select is((select count(*)::int from public.shipment_staff_notes), 1, 'staff read the note');
+select is((select count(*)::int from public.shipment_staff_notes where shipment_id = (select id from ship)), 1, 'staff read the note');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000c701","role":"authenticated"}', true);
 select is((select count(*)::int from public.shipment_staff_notes), 0, 'the customer cannot read the staff note');
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000d701","role":"authenticated"}', true);

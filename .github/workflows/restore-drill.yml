@@ -48,6 +48,9 @@ jobs:
           sh deploy/supabase/migrate.sh "$A"
           sh deploy/supabase/functions.sh "$A"
 
+      - name: Continuous WAL archiving on A (point-in-time recovery, D-63)
+        run: sh deploy/supabase/enable-wal-archive.sh "$A"
+
       - name: Fake data on A
         run: |
           key() { grep "^$1=" "$A/.env" | head -n1 | cut -d= -f2-; }
@@ -61,6 +64,13 @@ jobs:
           sh deploy/supabase/backup.sh "$A" "$RUNNER_TEMP/backups"
           ls -l "$RUNNER_TEMP"/backups/*/
           ! ls "$RUNNER_TEMP"/backups/*/data.dump 2>/dev/null   # only the encrypted copy is kept
+          # With WAL archiving on: a physical base backup (encrypted), its label, and the install's .env (encrypted only)
+          dir=$(ls -1d "$RUNNER_TEMP"/backups/*/ | tail -n1)
+          test -f "$dir/base.tar.gz.age" && test -f "$dir/backup_label" && test -f "$dir/env.age"
+          ! ls "$dir/base.tar.gz" 2>/dev/null
+          age -d -i "$RUNNER_TEMP/backup-key.txt" "$dir/base.tar.gz.age" | tar -tzf - | grep -qx './PG_VERSION'
+          grep -q '^START WAL LOCATION' "$dir/backup_label"
+          echo "physical base backup ok: $(grep '^START WAL LOCATION' "$dir/backup_label")"
 
       - name: A is gone (disaster)
         run: (cd "$A" && docker compose down -v --remove-orphans)
@@ -83,6 +93,9 @@ jobs:
           key() { grep "^$1=" "$B/.env" | head -n1 | cut -d= -f2-; }
           SUPABASE_URL=http://localhost:8000 SUPABASE_ANON_KEY="$(key ANON_KEY)" SUPABASE_SERVICE_ROLE_KEY="$(key SERVICE_ROLE_KEY)" \
             node deploy/supabase/drill.mjs verify "$RUNNER_TEMP/drill-state.json"
+
+      - name: Health check on the restored copy (with the backup folder)
+        run: sh deploy/supabase/health-check.sh "$B" --backups "$RUNNER_TEMP/backups"
 
       - name: Database tests on the restored copy
         run: SUPABASE_DB_URL="$(node deploy/supabase/db-url.mjs "$B")" node scripts/run-sql-tests.mjs
