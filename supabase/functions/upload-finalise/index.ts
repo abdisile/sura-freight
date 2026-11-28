@@ -13,7 +13,8 @@
 //   PLACEHOLDER(D-12): the self-hosted ClamAV scanner that moves them on is added before launch.
 //
 // Request:  POST { bucket: "driver-documents", path, docType, expiryDate? }
-//           POST { bucket: "shipment-photos" | "goods-receipts" | "payment-proofs", path }   (Authorization: Bearer <user token>)
+//           POST { bucket: "shipment-photos" | "goods-receipts" | "payment-proofs" | "delivery-evidence", path }
+//           (Authorization: Bearer <user token>)
 // Response: 200 { id, status }
 //           400 { code: "validation_failed" | "unsupported_bucket" | "expired" | "expiry_required" | "too_large" | "too_many_files" }
 //           401 { code: "not_signed_in" }   403 { code: "not_allowed" | "wrong_folder" }
@@ -104,7 +105,8 @@ Deno.serve(async (req) => {
 
   const shipmentFile = bucket === 'shipment-photos' || bucket === 'goods-receipts';
   const paymentProof = bucket === 'payment-proofs';
-  if (bucket !== 'driver-documents' && !shipmentFile && !paymentProof) return json(400, { code: 'unsupported_bucket' });
+  const deliveryEvidence = bucket === 'delivery-evidence';
+  if (bucket !== 'driver-documents' && !shipmentFile && !paymentProof && !deliveryEvidence) return json(400, { code: 'unsupported_bucket' });
   if (!path || path.length > 300 || path.includes('..')) return json(400, { code: 'validation_failed' });
   if (bucket === 'driver-documents') {
     if (!DOC_TYPES.has(docType) || (expiryDate && !ISO_DATE.test(expiryDate))) return json(400, { code: 'validation_failed' });
@@ -115,7 +117,9 @@ Deno.serve(async (req) => {
   if (!head) return json(404, { code: 'file_missing' });
   const detected = detectMimeType(head);
 
-  const { data, error } = paymentProof
+  const { data, error } = deliveryEvidence
+    ? await admin.rpc('finalise_delivery_evidence', { p_driver_id: user.id, p_storage_path: path, p_detected_mime: detected })
+    : paymentProof
     ? await admin.rpc('finalise_payment_proof', { p_customer_id: user.id, p_storage_path: path, p_detected_mime: detected })
     : shipmentFile
     ? await admin.rpc('finalise_shipment_file', {

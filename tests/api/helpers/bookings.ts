@@ -9,6 +9,8 @@ export async function bookingWithDriver(opts: {
   driver: TestUser;
   vehicleId: string;
   priceSantim: number;
+  /** Runs while the request is still "submitted" (e.g. to add a goods receipt). */
+  onSubmitted?: (shipmentId: string) => Promise<void>;
 }): Promise<{ shipmentId: string; reference: string; assignmentId: string }> {
   const must = <T>(r: { data: T; error: { message: string } | null }, what: string): T => {
     if (r.error) throw new Error(`${what}: ${r.error.message}`);
@@ -21,6 +23,10 @@ export async function bookingWithDriver(opts: {
         cargo_category: 'machinery_parts',
         weight_kg: 3000,
         quantity: 12,
+        pickup_lat: 11.5936,
+        pickup_lng: 37.3908,
+        pickup_directions: 'Fake: next to the fake garage, green gate',
+        handling_notes: 'Fake: keep dry',
         pickup_region: 'amhara',
         pickup_city: 'Bahir Dar',
         delivery_region: 'addis_ababa',
@@ -32,6 +38,7 @@ export async function bookingWithDriver(opts: {
     }),
     'submit',
   )[0] as { id: string; reference: string };
+  if (opts.onSubmitted) await opts.onSubmitted(created.id);
   must(await opts.staff.client.rpc('admin_start_review', { p_shipment_id: created.id }), 'start review');
   const jobId = must(await opts.staff.client.rpc('admin_publish_job', { p_shipment_id: created.id, p: { goods_summary: '12 boxes of machinery parts' } }), 'publish');
   const bid = must(

@@ -4,7 +4,10 @@
 // it allows the owner or staff with verify_documents (MFA-verified), and writes an access-log row
 // every time. Only then is a signed URL made, valid for storage.signed_url_ttl_s seconds (120).
 //
-// Request:  POST { documentId, purpose? }   (Authorization: Bearer <user token>)
+// Request:  POST { documentId, purpose? }   a driver document
+//           POST { fileId, purpose? }       a goods photo or receipt (owner, staff, or the assigned
+//                                            driver for receipts after payment is verified, D-39)
+//           (Authorization: Bearer <user token>)
 // Response: 200 { path, mimeType, expiresIn }   path = /storage/v1/object/sign/...?token=...; the client
 //           puts its own Supabase URL in front (inside a self-hosted stack the function only knows the
 //           internal address, e.g. http://kong:8000, which no browser can reach).
@@ -40,19 +43,23 @@ Deno.serve(async (req) => {
   if (!token) return json(401, { code: 'not_signed_in' });
 
   let documentId = '';
+  let fileId = '';
   let purpose: string | null = null;
   try {
     const body = await req.json();
     documentId = typeof body?.documentId === 'string' ? body.documentId : '';
+    fileId = typeof body?.fileId === 'string' ? body.fileId : '';
     purpose = typeof body?.purpose === 'string' ? body.purpose.slice(0, 200) : null;
   } catch {
     return json(400, { code: 'validation_failed' });
   }
-  if (!UUID.test(documentId)) return json(400, { code: 'validation_failed' });
+  if (!UUID.test(documentId) && !UUID.test(fileId)) return json(400, { code: 'validation_failed' });
 
   // Runs as the caller, so the database decides (owner, or verify_documents + MFA) and logs it.
   const asCaller = createClient(url, anonKey, { ...noSession, global: { headers: { Authorization: `Bearer ${token}` } } });
-  const { data, error } = await asCaller.rpc('issue_document_access', { p_document_id: documentId, p_purpose: purpose });
+  const { data, error } = UUID.test(fileId)
+    ? await asCaller.rpc('issue_shipment_file_access', { p_file_id: fileId, p_purpose: purpose })
+    : await asCaller.rpc('issue_document_access', { p_document_id: documentId, p_purpose: purpose });
   if (error) {
     if (error.code === 'PGRST301' || error.message?.includes('JWT')) return json(401, { code: 'not_signed_in' });
     if (error.hint === 'pending_scan') return json(400, { code: 'pending_scan' });
