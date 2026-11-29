@@ -36,7 +36,7 @@ export function SplitAuth({
         <div className="hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden />
         <div className="relative flex items-center justify-between gap-3">
           <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-lg font-bold text-white">
-            <BrandMark size={38} tone="white" />
+            <BrandMark size={38} variant="onBlue" />
             {t('app.name')}
           </Link>
           <div className="lg:hidden">

@@ -119,7 +119,7 @@ export function UserShell({
     <div className="flex min-h-screen flex-1 bg-wash">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface/80 px-4 py-5 backdrop-blur lg:flex">
-        <Link href={`/${lang}${homeFor(role)}`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
+        <Link href={`/${lang}`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
           <BrandMark size={38} />
           <span className="leading-tight">{t('app.name')}</span>
         </Link>
@@ -158,7 +158,7 @@ export function UserShell({
         {/* Top bar */}
         <header className="sticky top-0 z-30 border-b border-line/70 bg-surface/80 backdrop-blur-xl">
           <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-            <Link href={`/${lang}${homeFor(role)}`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
+            <Link href={`/${lang}`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
               <BrandMark size={34} />
               <span className="hidden sm:inline">{t('app.name')}</span>
             </Link>

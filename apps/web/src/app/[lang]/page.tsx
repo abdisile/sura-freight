@@ -47,7 +47,7 @@ export default async function LandingPage() {
       <StickyHeader>
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-            <BrandMark size={38} tone="white" />
+            <BrandMark size={38} variant="onBlue" />
             <span className="hidden whitespace-nowrap sm:inline">{t('app.name')}</span>
           </Link>
           <nav className="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label={t('landing.nav.how')}>

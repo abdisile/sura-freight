@@ -1,0 +1,17 @@
+<!-- Freight Ethiopia mark "Route F" (PLACEHOLDER(D-02)): same as apps/mobile/assets/brand/mark.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="fe-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1640B8"/>
+      <stop offset="0.55" stop-color="#1F5BF0"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#fe-tile)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16.3 31.2V19.6a5.2 5.2 0 0 1 5.2-5.2h5.6"/>
+    <path d="M16.3 24.8h8"/>
+  </g>
+  <path d="M27 9.8 34.4 14.4 27 19z" fill="#FBBF24" stroke="#FBBF24" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="16.3" cy="36" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

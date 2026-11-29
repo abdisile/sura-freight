@@ -116,7 +116,7 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen flex-1 bg-wash">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-surface/85 px-4 py-5 backdrop-blur lg:flex">
-        <Link href={`/${lang}/admin`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
+        <Link href={`/${lang}`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
           <BrandMark size={38} />
           <span className="leading-tight">
             {t('app.name')}
@@ -158,7 +158,7 @@ export function AdminShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-line/70 bg-surface/85 backdrop-blur-xl">
           <div className="flex items-center gap-3 px-4 py-3 sm:px-8">
-            <Link href={`/${lang}/admin`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
+            <Link href={`/${lang}`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
               <BrandMark size={34} />
             </Link>
             <p className="hidden text-sm text-muted lg:block">{t('admin.signedInAs', { email: session.email })}</p>
