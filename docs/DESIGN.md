@@ -34,6 +34,8 @@ Blue as the brand, a warm amber as the accent, green only for "done", red only f
 
 The app's exact values live in `apps/mobile/src/constants/theme.ts`; the website's in its CSS tokens.
 
+**Website only: aqua as a third colour (your request, 2026-11-29).** Used for gradients (blue → aqua), glows behind the phones, highlighted words and chart bars, lightly on role pages. Text in aqua uses `#0E7490` (5.4:1 on white). Status colours keep their meanings.
+
 **Gradients:**
 - **Header:** `#1640B8 → #1F5BF0 → #3B7BFF`, top-left to bottom-right.
 - **Deep** (splash, welcome and sign-in): `#0A1B4D → #0F2A75 → #1640B8`.
@@ -47,7 +49,8 @@ The app's exact values live in `apps/mobile/src/constants/theme.ts`; the website
 
 | Role | Font | Weights |
 | --- | --- | --- |
-| Headings, numbers in stat cards, buttons | **Poppins** | 600, 700, 800 |
+| Headings, numbers in stat cards, buttons | **Poppins** (app), **Sora** (website) | 600, 700, 800 |
+| Highlighted words in website headlines | **Instrument Serif** italic | 400 |
 | Body, labels, inputs | **Plus Jakarta Sans** | 400, 500, 600, 700 |
 | Amharic (all roles) | **Noto Sans Ethiopic** | 400, 600, 700/800 |
 

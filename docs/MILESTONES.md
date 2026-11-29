@@ -279,7 +279,7 @@ Production server access, domain and DNS, SMTP/SMS credentials (if chosen), prod
 - [x] 9.1 `[CODE]` App design foundation: palette, fonts (Poppins, Plus Jakarta Sans, Noto Sans Ethiopic), cards, icon tiles, stat cards, tab bar, animated splash.
 - [x] 9.2 `[CODE]` App screens for every role in the new design (welcome, sign-in/up, customer home, request form, booking detail, support, account, driver status, jobs, bids, deliveries, documents).
 - [x] 9.3 `[CODE]` Switch to the blue theme from your second reference: rounded header blocks, blue icons, Jobs as the drivers' first tab, milestone tracker on bookings.
-- [ ] 9.4 `[CODE]` Website redesign for every role (landing with app screenshots, customer, driver and staff dashboards, staff analytics, settings and staff pages). Built on branch `redesign-web`; to merge after review.
+- [x] 9.4 `[CODE]` Website redesign for every role (landing with app screenshots, customer, driver and staff dashboards, staff analytics, settings and staff pages). Built on branch `redesign-web`; to merge after review.
 - [ ] 9.5 `[YOU]` Look at the app on your phone and the website, and approve the redesign.
 
 ### Done when

@@ -2,7 +2,7 @@
 
 ## Status
 - **Current milestone:** M9 — Redesign (your request). M8 code tasks are done; M8 waits on you (8.2, 8.4, 8.7, 8.8, 8.10, decisions D-60–D-63 and the launch gates)
-- **Current task:** 9.4 website redesign (branch `redesign-web`, to merge after review), then your approval (9.5)
+- **Current task:** 9.5 your look at the app (Android test build on Expo) and the website, then approval
 - **Dev database:** Supabase cloud project `surafreight` (AWS eu-west-1), fake data only. Migrations are applied with `npm run db:push`.
 
 ## Blocked / waiting on you
@@ -18,6 +18,23 @@
 ---
 
 ## Log
+
+### 2026-11-29 — M9 task 9.4 (website redesign merged) and the Android test build
+- **Website** (merged from `redesign-web`):
+  - White, light-only pages; every customer, driver, account, support and staff page uses the app's blue rounded header with the first card overlapping it.
+  - The booking page has the same four-step tracker as the app.
+  - New staff analytics dashboard (real data), and Settings and Staff pages. The Staff page uses migration `20261128180000_staff_permissions.sql`, with pgTAP and API tests.
+  - Sign-in, sign-up and forgot-password pages match the app, with the same logo.
+  - One globe language menu replaces the three names in the headers.
+- **Fancier landing page** (your request):
+  - Fonts: Sora headings, with Instrument Serif italic for a highlighted phrase.
+  - Aqua as a third colour, used for gradients and glows.
+  - Animations: a moving hero gradient, word-by-word headline, a truck driving along a route drawn on scroll, tilting phones with real app screenshots, a filling "how it works" line, a marquee, and a scroll progress bar.
+  - Counters show real product facts only. With reduced motion, the page is static.
+- **Android test app:** built on Expo (EAS, project `@ketoranworku/freight-ethiopia`, preview profile, APK). The public Supabase URL and anon key are stored as Expo environment variables. Expo holds the signing key.
+- **Checks:**
+  - Pass: typecheck, lint, translations (1156 keys), production build, and pgTAP (119/119).
+  - API tests: 162 pass. `jobs.test.ts` fails on the dev project only because the fake marketing jobs are left open for your testing; it passes on CI's clean database. Delete the marketing world after testing.
 
 ### 2026-11-28 — M9 task 9.3 follow-up (white, driver Home)
 - The app is light only now: white pages whatever the phone setting. Your phone's dark mode was making it black and grey.
