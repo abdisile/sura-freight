@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import { HeroBack, PageHero, UnderHero } from '@/components/app/PageHero';
+import { SignOutButton } from '@/components/app/SignOutButton';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
@@ -131,7 +133,7 @@ export function UserShell({
               href={`/${lang}${item.path}`}
               aria-current={isActive(item.path) ? 'page' : undefined}
               className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-                isActive(item.path) ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
+                isActive(item.path) ? 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
               }`}
             >
               <Icon name={item.icon} size={19} />
@@ -147,10 +149,10 @@ export function UserShell({
               <p className="truncate text-xs text-muted">{t(`role.${role}`)}</p>
             </div>
           </div>
-          <button type="button" onClick={signOut} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2 transition hover:bg-danger-100 hover:text-danger">
+          <SignOutButton onSignOut={signOut} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2 transition hover:bg-danger-100 hover:text-danger">
             <Icon name="logout" size={19} />
             {t('auth.signOut')}
-          </button>
+          </SignOutButton>
         </div>
       </aside>
 
@@ -163,6 +165,7 @@ export function UserShell({
               <span className="hidden sm:inline">{t('app.name')}</span>
             </Link>
             <div className="ml-auto flex items-center gap-2">
+              <ThemeMenu />
               <LanguageSwitcher current={lang} path={path} label={t('language.label')} />
               {bell}
             </div>

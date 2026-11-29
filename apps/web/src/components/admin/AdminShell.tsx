@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 import { PageHero, UnderHero } from '@/components/app/PageHero';
+import { SignOutButton } from '@/components/app/SignOutButton';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { adminPathFor, recheckAdminSession, useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { createClient } from '@/lib/supabase/client';
@@ -71,7 +73,6 @@ export function AdminShell({
   const { lang, t } = useT();
   const router = useRouter();
   const session = useAdminSession();
-  const [signingOut, setSigningOut] = useState(false);
   const permissions = useStaffPermissions(session.status === 'ready');
 
   useEffect(() => {
@@ -91,11 +92,9 @@ export function AdminShell({
   }
 
   const signOut = async () => {
-    setSigningOut(true);
     await createClient().auth.signOut({ scope: 'local' });
     forgetStaffPermissions();
     recheckAdminSession();
-    setSigningOut(false);
     router.replace(`/${lang}/admin/sign-in`);
   };
   const visible = (item: NavItem) => !item.needs || (permissions ?? []).includes(item.needs);
@@ -105,7 +104,7 @@ export function AdminShell({
       href={`/${lang}/admin${item.path}`}
       aria-current={item.key === active ? 'page' : undefined}
       className={`flex items-center gap-3 whitespace-nowrap rounded-xl text-sm font-semibold transition ${compact ? 'px-3.5 py-2' : 'px-3 py-2.5'} ${
-        item.key === active ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
+        item.key === active ? 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
       }`}
     >
       <Icon name={item.icon} size={compact ? 17 : 19} />
@@ -143,15 +142,13 @@ export function AdminShell({
               <p className="truncate text-xs text-muted">{session.email}</p>
             </div>
           </div>
-          <button
-            type="button"
-            disabled={signingOut}
-            onClick={signOut}
+          <SignOutButton
+            onSignOut={signOut}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2 transition hover:bg-danger-100 hover:text-danger disabled:opacity-60"
           >
             <Icon name="logout" size={19} />
             {t('auth.signOut')}
-          </button>
+          </SignOutButton>
         </div>
       </aside>
 
@@ -163,16 +160,17 @@ export function AdminShell({
             </Link>
             <p className="hidden text-sm text-muted lg:block">{t('admin.signedInAs', { email: session.email })}</p>
             <div className="ml-auto flex items-center gap-2">
+              <ThemeMenu />
               <LanguageSwitcher current={lang} path={`/admin${path}`} label={t('language.label')} />
-              <button
-                type="button"
-                disabled={signingOut}
-                onClick={signOut}
-                aria-label={t('auth.signOut')}
-                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink-2 transition hover:border-danger hover:text-danger lg:hidden"
-              >
-                <Icon name="logout" size={18} />
-              </button>
+              <span className="lg:hidden">
+                <SignOutButton
+                  onSignOut={signOut}
+                  label={t('auth.signOut')}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink-2 transition hover:border-danger hover:text-danger"
+                >
+                  <Icon name="logout" size={18} />
+                </SignOutButton>
+              </span>
             </div>
           </div>
           <nav aria-label={t('admin.dashboard')} className="flex gap-1.5 overflow-x-auto px-4 pb-3 lg:hidden">

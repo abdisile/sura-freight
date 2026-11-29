@@ -670,7 +670,9 @@
         "not_staff": "This account is not a staff account.",
         "invalid_value": "Something is missing. Try again."
       }
-    }
+    },
+    "staffOnly": "This sign-in is for staff accounts only.",
+    "staffMonitored": "Access to this area is monitored. Sign-ins and staff actions are recorded."
   },
   "errors": {
     "required": "This field is required.",
@@ -1252,7 +1254,9 @@
       "securityBody": "We send a link to your email to choose a new password.",
       "changePassword": "Change password",
       "shortcuts": "Shortcuts",
-      "signOutBody": "Sign out on this device."
+      "signOutBody": "Sign out on this device.",
+      "appearance": "Appearance",
+      "appearanceBody": "Choose how the website looks on this device."
     },
     "support": {
       "title": "How can we help?",
@@ -1328,6 +1332,18 @@
       },
       "showSteps": "Show all steps",
       "hideSteps": "Hide steps"
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "signOut": {
+      "title": "Sign out?",
+      "body": "You'll need to sign in again to see your bookings and jobs.",
+      "cancel": "Cancel",
+      "confirm": "Sign out"
     }
   },
   "offline": {

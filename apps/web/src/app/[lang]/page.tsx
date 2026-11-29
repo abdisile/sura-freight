@@ -149,7 +149,7 @@ export default async function LandingPage() {
           <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {CARGO.map((c, i) => (
               <Reveal as="li" key={c.key} delay={i * 60} className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-5 text-center transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-lift">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
                   <Icon name={c.icon} size={26} />
                 </span>
                 <span className="text-sm font-semibold leading-tight text-ink">{t(`cargo.${c.key}`)}</span>
@@ -167,7 +167,7 @@ export default async function LandingPage() {
             ] as [string, number, IconName][]
           ).map(([k, n, icon], i) => (
             <Reveal as="li" key={k} delay={i * 90} className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-primary group-hover:text-white">
                 <Icon name={icon} size={22} />
               </span>
               <span className="min-w-0">
@@ -244,7 +244,7 @@ export default async function LandingPage() {
       <section className="mx-auto grid w-full max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-2">
         <Reveal className="card scroll-mt-24 overflow-hidden" as="article">
           <div id="customers" className="p-7 sm:p-9">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-600 text-white">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-primary text-white">
               <Icon name="package" size={26} />
             </span>
             <h2 className="mt-5 font-display text-2xl font-bold text-ink sm:text-3xl">{t('landing.customers.title')}</h2>
@@ -287,7 +287,7 @@ export default async function LandingPage() {
             ] as [string, IconName][]
           ).map(([k, icon], i) => (
             <Reveal key={k} delay={i * 90} className="card card-hover group p-6">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:rotate-6 group-hover:bg-brand-600 group-hover:text-white">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:rotate-6 group-hover:bg-primary group-hover:text-white">
                 <Icon name={icon} size={24} />
               </span>
               <h3 className="mt-5 font-display text-lg font-semibold text-ink">{t(`landing.trust.${k}.title`)}</h3>
@@ -460,14 +460,14 @@ function TrackPhone({ t }: { t: T }) {
             <circle cx="24" cy="88" r="5" className="fill-brand-700" />
             <circle cx="200" cy="18" r="6" className="fill-sun" />
           </svg>
-          <span className="absolute left-[46%] top-[24%] grid h-7 w-7 place-items-center rounded-full bg-brand-600 text-white ring-4 ring-white">
+          <span className="absolute left-[46%] top-[24%] grid h-7 w-7 place-items-center rounded-full bg-primary text-white ring-4 ring-white">
             <Icon name="truck" size={13} />
           </span>
         </div>
         <ol className="mt-3 grid gap-2">
           {steps.map(([label, done], i) => (
             <li key={i} className="flex items-center gap-2 text-[10px] font-semibold">
-              <span className={`grid h-4 w-4 place-items-center rounded-full ${done ? 'bg-brand-600 text-white' : 'border-2 border-line bg-surface'}`}>
+              <span className={`grid h-4 w-4 place-items-center rounded-full ${done ? 'bg-primary text-white' : 'border-2 border-line bg-surface'}`}>
                 {done && <Icon name="check" size={9} strokeWidth={3.5} />}
               </span>
               <span className={done ? 'text-ink' : 'text-muted'}>{label}</span>
@@ -510,7 +510,7 @@ function Showcase({
         <ul className="mt-7 grid gap-3">
           {features.map((f, i) => (
             <Reveal as="li" key={i} delay={i * 80} className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3 shadow-soft transition duration-300 hover:translate-x-1 hover:border-brand-500/50 hover:shadow-lift">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-primary group-hover:text-white">
                 <Icon name={f.icon} size={19} />
               </span>
               <span className="font-medium text-ink-2">{f.text}</span>

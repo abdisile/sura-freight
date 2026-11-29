@@ -670,7 +670,9 @@
         "not_staff": "Herregni kun herrega hojjettootaa miti.",
         "invalid_value": "Wanti tokko dhabameera. Irra deebi'ii yaali."
       }
-    }
+    },
+    "staffOnly": "Seensi kun herrega hojjettootaa qofaaf.",
+    "staffMonitored": "Seensi kutaa kanaa ni hordofama. Seensonnii fi gochaaleen hojjettootaa ni galmaa'u."
   },
   "errors": {
     "required": "Bakki kun barbaachisaadha.",
@@ -1252,7 +1254,9 @@
       "securityBody": "Jecha darbii haaraa filachuuf geessituu imeelii keetti ergina.",
       "changePassword": "Jecha darbii jijjiiri",
       "shortcuts": "Karaa gabaabaa",
-      "signOutBody": "Meeshaa kana irratti ba'i."
+      "signOutBody": "Meeshaa kana irratti ba'i.",
+      "appearance": "Bifa",
+      "appearanceBody": "Weebsaayitiin meeshaa kana irratti akkamitti akka mul'atu filadhu."
     },
     "support": {
       "title": "Akkamitti si gargaaruu dandeenya?",
@@ -1328,6 +1332,18 @@
       },
       "showSteps": "Tarkaanfiiwwan hunda agarsiisi",
       "hideSteps": "Tarkaanfiiwwan dhoksi"
+    },
+    "theme": {
+      "label": "Bifa",
+      "light": "Ifaa",
+      "dark": "Dukkana",
+      "system": "Akka meeshaa"
+    },
+    "signOut": {
+      "title": "Ba'uu?",
+      "body": "Ajajawwanii fi hojiiwwan kee arguuf ammas seenuu qabda.",
+      "cancel": "Haqi",
+      "confirm": "Ba'i"
     }
   },
   "offline": {

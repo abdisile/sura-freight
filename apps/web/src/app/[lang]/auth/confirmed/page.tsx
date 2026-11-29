@@ -44,7 +44,7 @@ export default function EmailConfirmedPage() {
       subtitle={t(failed ? 'auth.confirmFailedBody' : 'auth.confirmedBody')}
       path="/auth/confirmed"
     >
-      <div aria-hidden className={`mx-auto grid h-20 w-20 place-items-center rounded-3xl ${failed ? 'bg-danger-100 text-danger' : 'bg-brand-600 text-white'}`}>
+      <div aria-hidden className={`mx-auto grid h-20 w-20 place-items-center rounded-3xl ${failed ? 'bg-danger-100 text-danger' : 'bg-primary text-white'}`}>
         <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
           {failed ? <path d="M12 8v5M12 16.5v.5M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z" /> : <path d="M5 12.5l4.5 4.5L19 7.5" />}
         </svg>

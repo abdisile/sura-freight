@@ -3,6 +3,8 @@ import { Instrument_Serif, Noto_Sans_Ethiopic, Plus_Jakarta_Sans, Sora } from 'n
 import { notFound } from 'next/navigation';
 import { BRAND_NAME, isLanguage, LANGUAGES } from '@freight/shared';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { SITE_URL } from '@/lib/supabase/env';
+import { THEME_SCRIPT } from '@/lib/theme-script';
 import '../globals.css';
 
 // next/font downloads these at build time and serves them from our own domain,
@@ -15,6 +17,8 @@ const body = Plus_Jakarta_Sans({ variable: '--font-body-latin', subsets: ['latin
 const notoSansEthiopic = Noto_Sans_Ethiopic({ variable: '--font-noto-sans-ethiopic', subsets: ['ethiopic'] });
 
 export const metadata: Metadata = {
+  // Absolute links in metadata (NEXT_PUBLIC_SITE_URL on Vercel; localhost in development).
+  metadataBase: new URL(SITE_URL || 'http://localhost:3000'),
   title: BRAND_NAME,
   description: 'Operator-managed freight booking across Ethiopia.',
   robots: { index: false, follow: false }, // development/demo: keep out of search engines
@@ -35,7 +39,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
 
   const fonts = [display, accent, body, notoSansEthiopic].map((f) => f.variable).join(' ');
   return (
-    <html lang={lang} className={`${fonts} h-full antialiased`}>
+    // The theme script sets data-theme and color-scheme on <html> before React hydrates it.
+    <html lang={lang} className={`${fonts} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Light / Dark / System, applied before the first paint so dark never flashes white. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {/* Without JavaScript the scroll-reveal never runs, so show everything. */}
         <noscript>

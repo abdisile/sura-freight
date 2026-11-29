@@ -69,7 +69,7 @@ export default function AdminPaymentsPage() {
               setRows(null);
               setShowAll(all);
             }}
-            className={`rounded-full px-4 py-1.5 text-sm ${showAll === all ? 'bg-brand-600 font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
+            className={`rounded-full px-4 py-1.5 text-sm ${showAll === all ? 'bg-primary font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
           >
             {t(all ? 'admin.shipments.all' : 'admin.money.toVerify')}
           </button>

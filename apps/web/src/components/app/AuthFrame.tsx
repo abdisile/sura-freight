@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { useT } from '@/lib/i18n-client';
 
 export type AuthPanel = { title: ReactNode; body: ReactNode; points: { icon: IconName; text: ReactNode }[] };
@@ -39,7 +40,8 @@ export function SplitAuth({
             <BrandMark size={38} variant="onBlue" />
             {t('app.name')}
           </Link>
-          <div className="lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <ThemeMenu tone="onBlue" />
             <LanguageSwitcher current={lang} path={switcherPath} label={t('language.label')} tone="onBlue" />
           </div>
         </div>
@@ -49,7 +51,7 @@ export function SplitAuth({
           <ul className="mt-8 hidden gap-3 lg:grid">
             {panel.points.map((p, i) => (
               <li key={i} className="animate-rise flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur" style={{ animationDelay: `${150 + i * 80}ms` }}>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-700">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-[#1640b8]">
                   <Icon name={p.icon} size={18} />
                 </span>
                 {p.text}
@@ -64,7 +66,8 @@ export function SplitAuth({
       </aside>
 
       <div className="relative -mt-10 flex flex-1 flex-col px-4 pb-8 sm:px-6 lg:mt-0 lg:justify-center lg:px-12">
-        <div className="mx-auto hidden w-full max-w-md justify-end lg:flex">
+        <div className="mx-auto hidden w-full max-w-md justify-end gap-2 lg:flex">
+          <ThemeMenu />
           <LanguageSwitcher current={lang} path={switcherPath} label={t('language.label')} />
         </div>
         <section className="card animate-rise mx-auto w-full max-w-md p-6 sm:p-9 lg:mt-8">

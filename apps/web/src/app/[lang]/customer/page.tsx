@@ -128,7 +128,7 @@ export default function CustomerBookingsPage() {
               aria-selected={filter === f}
               onClick={() => setFilter(f)}
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
-                filter === f ? 'bg-brand-600 text-white shadow-[0_8px_18px_-8px_rgb(var(--glow)/0.8)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
+                filter === f ? 'bg-primary text-white shadow-[0_8px_18px_-8px_rgb(var(--glow)/0.8)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
               }`}
             >
               {t(`web.customerHome.filter.${f}`)}

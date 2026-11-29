@@ -151,7 +151,7 @@ export default function DriverStatusPage() {
                 {steps.map((step, i) => (
                   <li key={step.key} className="animate-rise" style={{ animationDelay: `${i * 70}ms` }}>
                     <Link href={`/${lang}${step.href}`} className="flex items-center gap-3 rounded-2xl border border-line p-3.5 transition hover:border-brand-500 hover:bg-brand-50/50 sm:gap-4 sm:p-4">
-                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 ${step.done ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-600'}`}>
+                      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12 ${step.done ? 'bg-primary text-white' : 'bg-brand-50 text-brand-600'}`}>
                         <Icon name={step.done ? 'check' : step.icon} size={22} strokeWidth={step.done ? 3 : 2} />
                       </span>
                       <span className="grid min-w-0 flex-1 gap-0.5">

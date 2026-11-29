@@ -224,7 +224,7 @@ export default function AdminDashboardPage() {
               <p className="text-sm text-white/80">{t('admin.analytics.chart.subtitle')}</p>
             </div>
             {data && (
-              <span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-brand-700">
+              <span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-[#1640b8]">
                 <span className="num">
                   <CountUp value={data.weeks.reduce((a, w) => a + w.count, 0)} />
                 </span>{' '}

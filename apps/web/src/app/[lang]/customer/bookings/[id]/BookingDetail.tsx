@@ -74,7 +74,7 @@ export function BookingDetail() {
             }
             body={t(`booking.statusBody.${booking.status}`)}
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1640b8]">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
@@ -136,7 +136,7 @@ export function BookingDetail() {
               <ol className="relative grid gap-4 pl-7">
                 <li className="relative">
                   <span aria-hidden className="absolute -left-[19px] top-6 h-[calc(100%-0.5rem)] border-l-2 border-dashed border-brand-200" />
-                  <span aria-hidden className="absolute -left-7 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-brand-600 ring-4 ring-brand-50">
+                  <span aria-hidden className="absolute -left-7 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-primary ring-4 ring-brand-50">
                     <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   </span>
                   <p className="font-semibold text-ink">
@@ -193,10 +193,10 @@ function Milestones({ status }: { status: BookingStatus }) {
         return (
           <li key={m.key} aria-current={isCurrent ? 'step' : undefined} className="flex flex-col items-center gap-2 text-center">
             <span className="flex w-full items-center">
-              <span className={`h-[3px] flex-1 rounded-full transition-colors duration-700 ${i === 0 ? 'opacity-0' : done ? 'bg-brand-600' : 'bg-line'}`} />
+              <span className={`h-[3px] flex-1 rounded-full transition-colors duration-700 ${i === 0 ? 'opacity-0' : done ? 'bg-primary' : 'bg-line'}`} />
               <span
                 className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 transition-colors duration-500 ${
-                  done ? 'border-brand-600 bg-brand-600 text-white shadow-[0_8px_18px_-8px_rgb(var(--glow)/0.9)]' : 'border-line bg-surface text-muted'
+                  done ? 'border-brand-600 bg-primary text-white shadow-[0_8px_18px_-8px_rgb(var(--glow)/0.9)]' : 'border-line bg-surface text-muted'
                 }`}
               >
                 {isCurrent ? (
@@ -208,7 +208,7 @@ function Milestones({ status }: { status: BookingStatus }) {
                   <Icon name={done ? 'check' : m.icon} size={18} strokeWidth={done ? 3 : 2} />
                 )}
               </span>
-              <span className={`h-[3px] flex-1 rounded-full transition-colors duration-700 ${i === MILESTONES.length - 1 ? 'opacity-0' : reached[i + 1] ? 'bg-brand-600' : 'bg-line'}`} />
+              <span className={`h-[3px] flex-1 rounded-full transition-colors duration-700 ${i === MILESTONES.length - 1 ? 'opacity-0' : reached[i + 1] ? 'bg-primary' : 'bg-line'}`} />
             </span>
             <span className={`text-xs leading-tight sm:text-sm ${done ? 'font-semibold text-ink' : 'text-muted'}`}>{t(`web.booking.milestones.${m.key}`)}</span>
           </li>
@@ -256,7 +256,7 @@ function Tracking({ shipmentId, lastLocationAt }: { shipmentId: string; lastLoca
               <path d="M0 78h300M0 34h300M90 0v110M210 0v110" stroke="currentColor" className="text-brand-100" strokeWidth="8" />
               <path d="M20 92C80 88 100 30 160 38s90 22 120-18" fill="none" stroke="currentColor" className="animate-dash text-brand-500" strokeWidth="3" strokeDasharray="6 7" strokeLinecap="round" />
             </svg>
-            <span className="absolute left-1/2 top-1/3 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-brand-600 text-white ring-4 ring-white">
+            <span className="absolute left-1/2 top-1/3 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full bg-primary text-white ring-4 ring-white">
               {!position.is_stale && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-brand-500/40" />}
               <Icon name="truck" size={17} />
             </span>
