@@ -124,18 +124,18 @@ export function useAdminSession(): AdminState {
   );
 }
 
-/** The page each state belongs on, relative to /[lang]/admin. */
+/** The page each state belongs on, relative to /[lang]. */
 export function adminPathFor(state: AdminState): string | null {
   switch (state.status) {
     case 'signedOut':
     case 'notAdmin':
-      return '/sign-in';
+      return '/staff/sign-in';
     case 'needsSetup':
-      return '/setup-mfa';
+      return '/admin/setup-mfa';
     case 'needsVerify':
-      return '/verify';
+      return '/admin/verify';
     case 'ready':
-      return '';
+      return '/admin';
     default:
       return null;
   }

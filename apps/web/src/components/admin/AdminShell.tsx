@@ -77,7 +77,7 @@ export function AdminShell({
 
   useEffect(() => {
     if (session.status !== 'loading' && session.status !== 'ready') {
-      router.replace(`/${lang}/admin${adminPathFor(session) ?? ''}`);
+      router.replace(`/${lang}${adminPathFor(session) ?? '/admin'}`);
     }
   }, [session, lang, router]);
 
@@ -95,7 +95,7 @@ export function AdminShell({
     await createClient().auth.signOut({ scope: 'local' });
     forgetStaffPermissions();
     recheckAdminSession();
-    router.replace(`/${lang}/admin/sign-in`);
+    router.replace(`/${lang}/staff/sign-in`);
   };
   const visible = (item: NavItem) => !item.needs || (permissions ?? []).includes(item.needs);
   const link = (item: NavItem, compact = false) => (

@@ -24,7 +24,7 @@ export default function AdminSetupMfaPage() {
   useEffect(() => {
     if (session.status === 'loading') return;
     if (session.status !== 'needsSetup') {
-      router.replace(`/${lang}/admin${adminPathFor(session) ?? ''}`);
+      router.replace(`/${lang}${adminPathFor(session) ?? '/admin'}`);
       return;
     }
     if (started.current) return;
@@ -67,7 +67,7 @@ export default function AdminSetupMfaPage() {
   }
 
   return (
-    <AdminAuthShell title={t('admin.setupTitle')} subtitle={t('admin.setupBody')} path="/setup-mfa">
+    <AdminAuthShell title={t('admin.setupTitle')} subtitle={t('admin.setupBody')} path="/admin/setup-mfa">
       {error && <Notice tone="error">{error}</Notice>}
       {enrolment && (
         <form method="post" onSubmit={submit} className="space-y-5">

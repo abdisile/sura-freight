@@ -7,7 +7,7 @@ import { inputClass } from '@/components/app/ui';
 import { Icon } from '@/components/icons';
 import { useT } from '@/lib/i18n-client';
 
-/** Staff sign-in and two-step pages: the split layout with a staff panel. */
+/** Staff sign-in and two-step pages: the split layout with a staff panel. `path` follows /[lang]. */
 export function AdminAuthShell({ title, subtitle, path, children }: { title: string; subtitle?: string; path: string; children: ReactNode }) {
   const { t } = useT();
   return (
@@ -23,7 +23,7 @@ export function AdminAuthShell({ title, subtitle, path, children }: { title: str
       }}
       title={title}
       subtitle={subtitle}
-      switcherPath={`/admin${path}`}
+      switcherPath={path}
     >
       {children}
     </SplitAuth>

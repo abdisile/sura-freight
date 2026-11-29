@@ -19,7 +19,7 @@ export default function AdminVerifyPage() {
 
   useEffect(() => {
     if (session.status !== 'loading' && session.status !== 'needsVerify') {
-      router.replace(`/${lang}/admin${adminPathFor(session) ?? ''}`);
+      router.replace(`/${lang}${adminPathFor(session) ?? '/admin'}`);
     }
   }, [session, lang, router]);
 
@@ -44,7 +44,7 @@ export default function AdminVerifyPage() {
   }
 
   return (
-    <AdminAuthShell title={t('admin.verifyTitle')} subtitle={t('admin.verifyBody')} path="/verify">
+    <AdminAuthShell title={t('admin.verifyTitle')} subtitle={t('admin.verifyBody')} path="/admin/verify">
       <form method="post" onSubmit={submit} className="space-y-5">
         {error && <Notice tone="error">{error}</Notice>}
         <Field
