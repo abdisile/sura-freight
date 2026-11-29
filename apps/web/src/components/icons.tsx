@@ -77,14 +77,25 @@ export function Icon({ name, size = 20, strokeWidth = 2, ...rest }: { name: Icon
 }
 
 /** The brand mark: white truck on a brand-blue tile (PLACEHOLDER(D-02) until the logo is chosen). */
+/**
+ * The app's mark (apps/mobile/src/components/brand-mark.tsx, PLACEHOLDER(D-02) until a logo is chosen):
+ * a rounded tile with the same truck drawing. `white` is the white tile with a blue truck, used on
+ * blue; `brand` is the blue tile with a white truck, used on white.
+ */
 export function BrandMark({ size = 36, tone = 'brand' }: { size?: number; tone?: 'brand' | 'white' }) {
+  const onBlue = tone === 'white';
+  const glyph = onBlue ? 'var(--brand-600)' : '#ffffff';
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center rounded-xl ${tone === 'brand' ? 'bg-hero text-white shadow-[0_6px_16px_-6px_rgb(var(--glow)/0.8)]' : 'bg-white text-brand-700'}`}
-      style={{ width: size, height: size }}
+      className={`grid shrink-0 place-items-center shadow-[0_8px_16px_-6px_rgb(0_0_0/0.22)] ${onBlue ? 'bg-white' : 'bg-brand-600'}`}
+      style={{ width: size, height: size, borderRadius: size * 0.3 }}
     >
-      <Icon name="truck" size={Math.round(size * 0.58)} strokeWidth={2.2} />
+      <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24" fill="none">
+        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" stroke={glyph} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx={7} cy={17.5} r={1.8} fill={glyph} />
+        <circle cx={17} cy={17.5} r={1.8} fill={glyph} />
+      </svg>
     </span>
   );
 }

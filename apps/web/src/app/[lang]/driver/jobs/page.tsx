@@ -76,11 +76,11 @@ export default function DriverJobsPage() {
                 </div>
                 <p className="text-sm text-ink-2">{job.goods_summary}</p>
                 <div className="flex flex-wrap gap-2 text-xs font-semibold text-ink-2">
-                  <span className="rounded-full bg-canvas px-2.5 py-1">{Number(job.weight_kg).toLocaleString()} kg</span>
-                  <span className="rounded-full bg-canvas px-2.5 py-1">
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{Number(job.weight_kg).toLocaleString()} kg</span>
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">
                     {formatDay(job.collection_date, lang)} · {t(`request.windows.${job.collection_window}`)}
                   </span>
-                  {job.approx_distance_km ? <span className="rounded-full bg-canvas px-2.5 py-1">~{job.approx_distance_km} km</span> : null}
+                  {job.approx_distance_km ? <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">~{job.approx_distance_km} km</span> : null}
                 </div>
               </Link>
             </li>

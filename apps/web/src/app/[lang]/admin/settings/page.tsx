@@ -235,7 +235,7 @@ function AccountEditor({ account, onSaved }: { account?: Account; onSaved: () =>
   }
 
   return (
-    <div className="grid gap-3 rounded-2xl border border-brand-500/40 bg-brand-50/40 p-4">
+    <div className="grid gap-3 rounded-2xl border border-brand-500/40 bg-surface p-4 shadow-soft">
       <Chips label={t('money.method')} options={PAYMENT_METHODS.map((m) => ({ value: m, label: t(`money.methods.${m}`) }))} value={form.method ? [form.method] : []} onChange={(v) => setForm({ ...form, method: v[0] ?? '' })} />
       <Field label={t('admin.settings.accounts.provider')} value={form.provider} onChange={(e) => setForm({ ...form, provider: e.target.value })} />
       <div className="grid gap-3 sm:grid-cols-2">

@@ -118,7 +118,7 @@ export default function SupportPage() {
           <Card title={t('web.support.faqTitle')}>
             <div className="grid gap-2">
               {FAQ[role].map((k, i) => (
-                <details key={k} className="group rounded-2xl border border-line bg-surface open:border-brand-500/40 open:bg-brand-50/40" open={i === 0}>
+                <details key={k} className="group rounded-2xl border border-line bg-surface open:border-brand-500/40" open={i === 0}>
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                     {t(`web.support.faq.${role}.${k}.q`)}
                     <Icon name="chevronDown" size={18} className="shrink-0 text-muted transition-transform duration-300 group-open:rotate-180" />
@@ -132,7 +132,7 @@ export default function SupportPage() {
           <Card title={t('web.support.howTitle')}>
             <ol className="grid gap-3 sm:grid-cols-2">
               {how.map((step, i) => (
-                <li key={i} className="flex gap-3 rounded-2xl bg-canvas p-4">
+                <li key={i} className="flex gap-3 rounded-2xl border border-line bg-surface p-4">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-hero text-white">
                     <Icon name={step.icon} size={18} />
                   </span>

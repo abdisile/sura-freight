@@ -61,7 +61,7 @@ export default function NotificationsPage() {
           {items.map((n, i) => (
             <li key={n.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 10) * 40}ms` }}>
               <button type="button" onClick={() => open(n)} className="flex w-full items-center gap-4 px-5 py-4 text-left transition hover:bg-brand-50/60">
-                <span className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${n.read_at ? 'bg-canvas text-muted' : 'bg-brand-50 text-brand-600'}`}>
+                <span className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${n.read_at ? 'border border-line bg-surface text-muted' : 'bg-brand-50 text-brand-600'}`}>
                   <Icon name={iconFor(n)} size={20} />
                   {!n.read_at && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-sun ring-2 ring-surface" />}
                 </span>

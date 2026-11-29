@@ -175,7 +175,7 @@ export function Notice({ tone, children }: { tone: 'error' | 'success' | 'info';
     tone === 'error'
       ? 'border-danger/40 bg-danger-100 text-danger'
       : tone === 'success'
-        ? 'border-brand-500/30 bg-brand-50 text-brand-700'
+        ? 'border-success/30 bg-success-100 text-success-ink'
         : 'border-line bg-surface text-ink-2';
   const icon: IconName = tone === 'error' ? 'x' : tone === 'success' ? 'checkCircle' : 'help';
   return (
@@ -362,7 +362,7 @@ export function IconTile({ icon, label, href, badge, delay = 0 }: { icon: IconNa
           <span className="absolute -right-1.5 -top-1.5 min-w-5 rounded-full bg-sun px-1.5 text-center text-xs font-bold text-[#451a03]">{badge > 9 ? '9+' : badge}</span>
         )}
       </span>
-      <span className="max-w-full break-words text-xs font-semibold leading-tight text-ink sm:text-sm">{label}</span>
+      <span className="max-w-full text-[11px] font-semibold leading-tight text-ink min-[400px]:text-xs sm:text-sm">{label}</span>
     </Link>
   );
 }

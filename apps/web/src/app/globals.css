@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 /* Design system (docs/DESIGN.md, revised 2026-11-28 to blue at your request): blue as the brand,
-   amber for "needs action", green for done, red for problems. Light and dark follow the device theme. */
+   amber for "needs action", green for done, red for problems. Light only, like the app: white pages,
+   white cards with a thin border and a soft blue shadow; pale blue only for icon tiles and pills. */
 :root {
+  color-scheme: light;
   --brand-900: #0a1b4d;
   --brand-800: #0f2a75;
   --brand-700: #1640b8;
@@ -25,44 +27,18 @@
   --muted: #64748b;
   --line: #e2e8f0;
   --surface: #ffffff;
-  --canvas: #f4f7fc;
+  --canvas: #ffffff;
 
   /* RGB of the primary, for coloured shadows: rgb(var(--glow) / 0.5). */
   --glow: 31 91 240;
   --hero: linear-gradient(135deg, #1640b8 0%, #1f5bf0 55%, #3b7bff 100%);
-  --wash: linear-gradient(180deg, #e8efff 0%, #f4f7fc 40%);
-  --shadow-soft: 0 10px 30px rgb(15 42 117 / 0.07);
-  --shadow-lift: 0 18px 44px -12px rgb(31 91 240 / 0.25);
+  --wash: #ffffff;
+  --shadow-soft: 0 10px 28px -8px rgb(31 91 240 / 0.12), 0 2px 6px rgb(31 91 240 / 0.04);
+  --shadow-lift: 0 20px 44px -14px rgb(31 91 240 / 0.28);
 
   /* Motion tokens: one easing family for the whole site. */
   --motion-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --brand-600: #5b8cff;
-    --brand-100: #1a2a52;
-    --brand-50: #141f3d;
-    --sun: #fbbf24;
-    --sun-100: #3a2a0c;
-    --sun-ink: #fde68a;
-    --success: #34d399;
-    --success-100: #0f3324;
-    --success-ink: #6ee7b7;
-    --danger: #ff6b70;
-    --danger-100: #3a1719;
-    --ink: #e8eefa;
-    --ink-2: #c4cee0;
-    --muted: #94a3b8;
-    --line: #23304a;
-    --surface: #121a2c;
-    --canvas: #0a0f1c;
-    --glow: 91 140 255;
-    --wash: linear-gradient(180deg, #111a33 0%, #0a0f1c 40%);
-    --shadow-soft: 0 10px 30px rgb(0 0 0 / 0.35);
-    --shadow-lift: 0 18px 44px -12px rgb(0 0 0 / 0.55);
-  }
 }
 
 @theme inline {
@@ -192,7 +168,7 @@ h1, h2, h3 {
   border-color: color-mix(in srgb, var(--brand-500) 35%, var(--line));
 }
 
-/* Two faint circles on green headers (decoration only). */
+/* Two faint circles on blue headers (decoration only). */
 .hero-circles { position: relative; isolation: isolate; overflow: hidden; }
 .hero-circles::before,
 .hero-circles::after {
@@ -287,7 +263,7 @@ h1, h2, h3 {
 .btn-light { background: #fff; color: #1640b8; }
 .btn-light:hover { box-shadow: 0 16px 34px -14px rgb(0 0 0 / 0.35); }
 
-/* Outline on green backgrounds. */
+/* Outline on blue backgrounds. */
 .btn-glass {
   border: 1px solid rgb(255 255 255 / 0.45);
   color: #fff;
@@ -309,6 +285,41 @@ h1, h2, h3 {
 /* Numbers in stat cards and money. */
 .num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
 
+/* Language menu and other small pop-overs. */
+.lang-menu { transform-origin: top right; animation: pop 0.18s var(--motion-out) both; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Landing motion (components/landing/Motion.tsx) ─────────────────── */
+.tilt {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px));
+  transition: transform 0.6s var(--motion-out);
+  will-change: transform;
+}
+.route-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--motion-out); }
+.route-line.is-on .route-draw { stroke-dashoffset: 0; }
+.route-dash { opacity: 0; transition: opacity 0.6s ease 1.4s; }
+.route-line.is-on .route-dash { opacity: 0.9; animation: road-dash 1.2s linear infinite; }
+@keyframes road-dash { to { stroke-dashoffset: -24; } }
+.route-truck { opacity: 0; transition: opacity 0.4s ease; }
+.route-line.is-on .route-truck { opacity: 1; }
+.route-pulse { transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.2s var(--motion-out) infinite; }
+
+/* Scroll-driven entrance where the browser supports it (decoration only; content is never hidden). */
+@supports (animation-timeline: view()) {
+  .scroll-float { animation: scroll-float linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  @keyframes scroll-float {
+    from { translate: 0 40px; }
+    to { translate: 0 -40px; }
+  }
+}
+
+/* Steps that light up one after another once their list is visible. */
+.step-seq .step-dot { transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--motion-spring); transition-delay: calc(var(--i) * 420ms + 300ms); }
+.step-seq[data-visible="true"] .step-dot { background: var(--hero); color: #fff; box-shadow: 0 10px 24px -10px rgb(var(--glow) / 0.9); transform: scale(1.04); }
+
 /* ── Respect people who turn animations off ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -318,4 +329,8 @@ h1, h2, h3 {
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .tilt { transform: none !important; }
+  .route-draw { stroke-dashoffset: 0; }
+  .route-truck { opacity: 1; }
+  .scroll-float { animation: none; }
 }

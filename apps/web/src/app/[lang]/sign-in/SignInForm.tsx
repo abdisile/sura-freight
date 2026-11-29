@@ -75,7 +75,7 @@ export function SignInForm() {
         </>
       }
     >
-      <div role="tablist" className="grid grid-cols-2 rounded-full bg-canvas p-1 ring-1 ring-line">
+      <div role="tablist" className="grid grid-cols-2 rounded-full bg-brand-50 p-1 ring-1 ring-brand-100">
         {(['email', 'phone'] as const).map((m) => (
           <button
             key={m}

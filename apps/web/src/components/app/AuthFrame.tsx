@@ -40,13 +40,13 @@ export function SplitAuth({
             {t('app.name')}
           </Link>
           <div className="lg:hidden">
-            <LanguageSwitcher current={lang} path={switcherPath} label={t('language.label')} tone="onGreen" variant="menu" />
+            <LanguageSwitcher current={lang} path={switcherPath} label={t('language.label')} tone="onBlue" />
           </div>
         </div>
-        <div className="relative mt-8 hidden max-w-md lg:mt-auto lg:block">
-          <h2 className="font-display text-4xl font-bold leading-tight text-white">{panel.title}</h2>
-          <p className="mt-4 text-white/85">{panel.body}</p>
-          <ul className="mt-8 grid gap-3">
+        <div className="relative mt-6 max-w-md lg:mt-auto">
+          <h2 className="animate-rise font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">{panel.title}</h2>
+          <p className="mt-2 text-sm text-white/85 sm:text-base lg:mt-4">{panel.body}</p>
+          <ul className="mt-8 hidden gap-3 lg:grid">
             {panel.points.map((p, i) => (
               <li key={i} className="animate-rise flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur" style={{ animationDelay: `${150 + i * 80}ms` }}>
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white text-brand-700">

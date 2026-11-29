@@ -427,7 +427,7 @@ function Item({ label, value, warn }: { label: string; value: string | null | un
 }
 
 function StatusChip({ label, tone }: { label: string; tone: DocStatus }) {
-  const style = tone === 'approved' ? 'bg-brand-600 text-white' : tone === 'rejected' ? 'border border-danger/50 text-danger' : 'bg-brand-50';
+  const style = tone === 'approved' ? 'bg-success-100 text-success-ink' : tone === 'rejected' ? 'border border-danger/50 text-danger' : 'bg-brand-50';
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style}`}>{label}</span>;
 }
 
