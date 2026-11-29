@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { BrandMark, Icon, type IconName } from '@/components/icons';
-import { CountOnView, RouteLine, Tilt } from '@/components/landing/Motion';
+import { CountOnView, Magnetic, RouteLine, ScrollProgress, StepTrack, Tilt } from '@/components/landing/Motion';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Reveal } from '@/components/Reveal';
 import { StickyHeader } from '@/components/StickyHeader';
@@ -34,12 +34,16 @@ const STEPS: [string, IconName][] = [
   ['s4', 'route'],
 ];
 
+// Regions for the marquee (names come from the translations).
+const REGIONS = ['addis_ababa', 'oromia', 'amhara', 'sidama', 'dire_dawa', 'tigray', 'somali', 'afar', 'harari', 'central_ethiopia', 'south_ethiopia', 'south_west_ethiopia', 'gambela', 'benishangul_gumuz'];
+
 export default async function LandingPage() {
   const [lang, t] = await Promise.all([getLanguage(), getT()]);
   const signUp = (role: 'customer' | 'driver') => `/${lang}/sign-up?role=${role}`;
 
   return (
     <div className="flex flex-1 flex-col overflow-x-clip bg-canvas">
+      <ScrollProgress />
       <StickyHeader>
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
@@ -63,8 +67,11 @@ export default async function LandingPage() {
       {/* ── Hero: blue field with a curved bottom and two example phones ─── */}
       <section className="bg-hero hero-circles relative overflow-hidden rounded-b-[2rem] pb-28 pt-28 sm:rounded-b-[3rem] sm:pt-32 lg:pb-40">
         <div className="hero-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden />
-        <div className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] animate-drift rounded-full bg-brand-400/30 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-[30rem] w-[30rem] animate-drift rounded-full bg-sun/20 blur-3xl [animation-delay:-6s]" aria-hidden />
+        <div className="mesh" aria-hidden>
+          <span />
+          <span />
+          <span />
+        </div>
 
         <div className="relative mx-auto grid w-full max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
           <div>
@@ -76,20 +83,25 @@ export default async function LandingPage() {
               {t('landing.hero.badge')}
             </p>
             <h1 className="mt-6 max-w-2xl animate-rise font-display text-[2.6rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl" style={rise(160)}>
-              {t('landing.hero.title1')} <span className="text-sun">{t('landing.hero.title2')}</span>
+              <Words text={t('landing.hero.title1')} />{' '}
+              <Words text={t('landing.hero.title2')} from={t('landing.hero.title1').split(' ').length} className="accent-word text-[1.08em]" wordClassName="text-gradient-light pr-[0.08em]" />
             </h1>
             <p className="mt-6 max-w-lg animate-rise text-base leading-relaxed text-white/85 sm:text-lg" style={rise(260)}>
               {t('landing.hero.subtitle')}
             </p>
             <div className="mt-8 flex animate-rise flex-wrap items-center gap-3" style={rise(360)}>
-              <Link href={signUp('customer')} className="btn btn-sun">
-                {t('landing.hero.ctaPrimary')}
-                <Icon name="arrowRight" size={18} className="btn-arrow" />
-              </Link>
-              <Link href={signUp('driver')} className="btn btn-glass">
-                <Icon name="truck" size={18} />
-                {t('landing.hero.ctaSecondary')}
-              </Link>
+              <Magnetic>
+                <Link href={signUp('customer')} className="btn btn-sun">
+                  {t('landing.hero.ctaPrimary')}
+                  <Icon name="arrowRight" size={18} className="btn-arrow" />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link href={signUp('driver')} className="btn btn-glass">
+                  <Icon name="truck" size={18} />
+                  {t('landing.hero.ctaSecondary')}
+                </Link>
+              </Magnetic>
             </div>
             <p className="mt-5 flex animate-rise items-center gap-2 text-sm text-white/75" style={rise(440)}>
               <Icon name="shield" size={16} />
@@ -169,31 +181,37 @@ export default async function LandingPage() {
         </ul>
       </section>
 
+      {/* ── Marquee: what we carry and where (names only, no claims) ───────── */}
+      <section aria-label={t('landing.categories.title')} className="mt-14 grid gap-3">
+        <Marquee items={CARGO.map((c) => ({ icon: c.icon, text: t(`cargo.${c.key}`) }))} />
+        <Marquee reverse items={REGIONS.map((r) => ({ icon: 'pin' as IconName, text: t(`region.${r}`) }))} />
+      </section>
+
       {/* ── How it works ──────────────────────────────────────────────────── */}
       <section id="how" className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
         <Reveal className="max-w-2xl">
-          <h2 className="font-display text-3xl font-bold text-ink sm:text-5xl">{t('landing.how.title')}</h2>
+          <h2 className="text-gradient font-display text-3xl font-bold sm:text-5xl">{t('landing.how.title')}</h2>
           <p className="mt-3 text-lg text-muted">{t('landing.how.subtitle')}</p>
         </Reveal>
         <div className="mt-10 sm:mt-12">
           <RouteLine labels={[t('landing.route.from'), t('landing.route.to')]} />
         </div>
-        <Reveal className="step-seq mt-6" as="div">
-          <ol className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <StepTrack count={STEPS.length}>
+          <ol className="relative mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([s, icon], i) => (
-              <li key={s} className="card card-hover group relative p-6" style={{ '--i': i } as CSSProperties}>
+              <Reveal as="li" key={s} delay={i * 120} className="card card-hover group relative p-6">
                 <div className="flex items-center justify-between">
-                  <span className="step-dot grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                  <span data-step={i + 0.5} className="step-dot grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
                     <Icon name={icon} size={26} />
                   </span>
                   <span className="num text-4xl font-bold text-brand-100 transition-colors duration-300 group-hover:text-brand-200">{`0${i + 1}`}</span>
                 </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-ink">{t(`landing.how.${s}.title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t(`landing.how.${s}.body`)}</p>
-              </li>
+              </Reveal>
             ))}
           </ol>
-        </Reveal>
+        </StepTrack>
       </section>
 
       {/* ── The app: real screenshots (example data), no store badges until D-53 ─ */}
@@ -257,7 +275,7 @@ export default async function LandingPage() {
       {/* ── Trust ─────────────────────────────────────────────────────────── */}
       <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-bold text-ink sm:text-5xl">{t('landing.trust.title')}</h2>
+          <h2 className="text-gradient font-display text-3xl font-bold sm:text-5xl">{t('landing.trust.title')}</h2>
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {(
@@ -281,7 +299,12 @@ export default async function LandingPage() {
 
       {/* ── Final call to action ──────────────────────────────────────────── */}
       <section className="mx-auto w-full max-w-7xl px-5 pb-20 sm:px-8">
-        <Reveal className="bg-hero hero-circles relative overflow-hidden rounded-[2rem] px-7 py-12 text-center shadow-lift sm:px-12 sm:py-16">
+        <Reveal className="bg-hero-aqua hero-circles relative overflow-hidden rounded-[2rem] px-7 py-12 text-center shadow-lift sm:px-12 sm:py-16">
+          <div className="mesh opacity-60" aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
           <div className="hero-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="font-display text-3xl font-bold text-white sm:text-5xl">{t('landing.final.title')}</h2>
@@ -497,7 +520,8 @@ function Showcase({
         {note && <p className="mt-5 text-xs text-muted">{note}</p>}
       </Reveal>
       <Reveal delay={120} className="relative flex justify-center">
-        <div aria-hidden className="absolute inset-x-6 top-10 bottom-0 rounded-[3rem] bg-hero opacity-90 sm:inset-x-14" />
+        <div aria-hidden className="glow-aqua absolute -inset-6 sm:-inset-10" />
+        <div aria-hidden className="bg-hero-aqua absolute inset-x-6 top-10 bottom-0 rounded-[3rem] opacity-95 sm:inset-x-14" />
         <div aria-hidden className="hero-dots absolute inset-x-6 top-10 bottom-0 rounded-[3rem] opacity-40 sm:inset-x-14" />
         <Tilt className="relative flex items-start gap-4 pb-8 sm:gap-6">
           <div className="scroll-float">
@@ -523,6 +547,44 @@ function ShotPhone({ src, alt }: { src: string; alt: string }) {
       <span aria-hidden className="absolute left-1/2 top-1.5 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-[#0f172a] sm:top-2 sm:h-5 sm:w-20" />
       {/* eslint-disable-next-line @next/next/no-img-element -- a static screenshot in public/; no optimiser needed */}
       <img src={src} alt={alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[1.6rem] bg-canvas object-cover object-top sm:rounded-[1.95rem]" />
+    </div>
+  );
+}
+
+/** Splits a headline into words that rise one after another (`from` continues the count). */
+function Words({ text, from = 0, className = '', wordClassName = '' }: { text: string; from?: number; className?: string; wordClassName?: string }) {
+  const words = text.split(' ');
+  return (
+    <span className={className}>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span className={`word ${wordClassName}`} style={{ '--w': from + i } as CSSProperties}>
+            {w}
+          </span>
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** One endless row of pills; the copy is hidden from screen readers. */
+function Marquee({ items, reverse }: { items: { icon: IconName; text: string }[]; reverse?: boolean }) {
+  const row = (hidden: boolean) =>
+    items.map((it, i) => (
+      <li key={`${hidden ? 'b' : 'a'}${i}`} aria-hidden={hidden || undefined} className={`${hidden ? 'dup ' : ''}flex shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink-2 shadow-soft`}>
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-50 text-brand-600">
+          <Icon name={it.icon} size={15} />
+        </span>
+        {it.text}
+      </li>
+    ));
+  return (
+    <div className="marquee py-1">
+      <ul className={`marquee-track ${reverse ? 'reverse' : ''}`}>
+        {row(false)}
+        {row(true)}
+      </ul>
     </div>
   );
 }

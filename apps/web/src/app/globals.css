@@ -28,6 +28,13 @@
   --line: #e2e8f0;
   --surface: #ffffff;
   --canvas: #ffffff;
+  --aqua-50: #ecfeff;
+  --aqua-100: #cffafe;
+  --aqua-300: #67e8f9;
+  --aqua-400: #22d3ee;
+  --aqua-500: #06b6d4;
+  --aqua-600: #0891b2;
+  --aqua-700: #0e7490;
 
   /* RGB of the primary, for coloured shadows: rgb(var(--glow) / 0.5). */
   --glow: 31 91 240;
@@ -65,6 +72,13 @@
   --color-line: var(--line);
   --color-surface: var(--surface);
   --color-canvas: var(--canvas);
+  --color-aqua-50: var(--aqua-50);
+  --color-aqua-100: var(--aqua-100);
+  --color-aqua-300: var(--aqua-300);
+  --color-aqua-400: var(--aqua-400);
+  --color-aqua-500: var(--aqua-500);
+  --color-aqua-600: var(--aqua-600);
+  --color-aqua-700: var(--aqua-700);
   /* Older names still used by a few classes. */
   --color-background: var(--canvas);
   --color-foreground: var(--ink);
@@ -73,6 +87,7 @@
      Amharic falls through to Noto Sans Ethiopic in both stacks. */
   --font-sans: var(--font-body-latin), var(--font-noto-sans-ethiopic), system-ui, sans-serif;
   --font-display: var(--font-display-latin), var(--font-noto-sans-ethiopic), system-ui, sans-serif;
+  --font-accent: var(--font-accent-latin), var(--font-noto-sans-ethiopic), Georgia, serif;
 
   --ease-out-expo: var(--motion-out);
   --ease-spring: var(--motion-spring);
@@ -292,22 +307,76 @@ h1, h2, h3 {
   to { opacity: 1; transform: none; }
 }
 
+/* ── Accent type and colour ─────────────────────────────────────────── */
+/* One or two highlighted words in a headline, in Instrument Serif italic. Ethiopic has no italic, so
+   Amharic keeps the upright display face. */
+.accent-word { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
+:lang(am) .accent-word { font-family: var(--font-display); font-style: normal; font-weight: 700; }
+/* Gradient text: blue → aqua on white (both ends ≥ 5:1), white → pale aqua on blue. */
+.text-gradient {
+  background: linear-gradient(100deg, var(--brand-700) 10%, var(--brand-600) 45%, var(--aqua-700) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-light {
+  background: linear-gradient(100deg, #ffffff 0%, #cffafe 55%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Soft blue → aqua glow (behind phones, on header blocks). */
+.glow-aqua { background: radial-gradient(closest-side, rgb(6 182 212 / 0.45), rgb(31 91 240 / 0.18) 60%, transparent); filter: blur(10px); }
+.bg-hero-aqua { background: linear-gradient(135deg, #1640b8 0%, #1f5bf0 50%, #0891b2 100%); color: #fff; }
+
 /* ── Landing motion (components/landing/Motion.tsx) ─────────────────── */
+/* Moving gradient mesh in the hero: three blurred blobs drifting slowly (transform only). */
+.mesh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mesh span { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: 0.55; will-change: transform; }
+.mesh span:nth-child(1) { width: 38rem; height: 38rem; left: -12rem; top: 10%; background: #3b7bff; animation: mesh-a 22s ease-in-out infinite alternate; }
+.mesh span:nth-child(2) { width: 30rem; height: 30rem; right: -8rem; top: -6rem; background: #06b6d4; opacity: 0.45; animation: mesh-b 26s ease-in-out infinite alternate; }
+.mesh span:nth-child(3) { width: 24rem; height: 24rem; right: 20%; bottom: -10rem; background: #22d3ee; opacity: 0.3; animation: mesh-c 18s ease-in-out infinite alternate; }
+@keyframes mesh-a { to { transform: translate3d(18%, 12%, 0) scale(1.15); } }
+@keyframes mesh-b { to { transform: translate3d(-20%, 18%, 0) scale(0.9); } }
+@keyframes mesh-c { to { transform: translate3d(-30%, -14%, 0) scale(1.2); } }
+
+/* Headline words rising one after another. */
+.word { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px); animation: word-in 0.8s var(--motion-out) forwards; animation-delay: calc(var(--w) * 70ms + 120ms); }
+@keyframes word-in { to { opacity: 1; transform: none; filter: none; } }
+
 .tilt {
   transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px));
   transition: transform 0.6s var(--motion-out);
   will-change: transform;
 }
-.route-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--motion-out); }
-.route-line.is-on .route-draw { stroke-dashoffset: 0; }
-.route-dash { opacity: 0; transition: opacity 0.6s ease 1.4s; }
-.route-line.is-on .route-dash { opacity: 0.9; animation: road-dash 1.2s linear infinite; }
+
+/* Road drawn by scroll (stroke-dashoffset set from script). */
+.route-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.15s linear; }
+.route-dash { opacity: 0.85; animation: road-dash 1.2s linear infinite; }
 @keyframes road-dash { to { stroke-dashoffset: -24; } }
-.route-truck { opacity: 0; transition: opacity 0.4s ease; }
-.route-line.is-on .route-truck { opacity: 1; }
+.route-truck { transition: transform 0.15s linear; }
 .route-pulse { transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.2s var(--motion-out) infinite; }
 
-/* Scroll-driven entrance where the browser supports it (decoration only; content is never hidden). */
+/* "How it works": a line behind the steps fills with scroll; each step lights up when reached. */
+.step-track-line { position: absolute; left: 1.75rem; right: 1.75rem; top: 2.25rem; height: 3px; border-radius: 9999px; background: var(--brand-100); display: none; }
+.step-track-line::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--brand-600), var(--aqua-500)); transform-origin: left; transform: scaleX(var(--fill, 0)); transition: transform 0.15s linear; }
+@media (min-width: 1024px) { .step-track-line { display: block; } }
+.step-dot { transition: background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--motion-spring); }
+.step-dot[data-reached="true"] { background: var(--hero); color: #fff; box-shadow: 0 10px 24px -10px rgb(var(--glow) / 0.9); transform: scale(1.06); }
+
+/* Marquee of cargo types and regions (duplicated row, moves left; pauses on hover). */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; gap: 0.75rem; animation: marquee 40s linear infinite; }
+.marquee-track.reverse { animation-direction: reverse; animation-duration: 48s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Reading progress along the very top. */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--brand-600), var(--aqua-500), var(--sun)); }
+
+.magnetic { transition: transform 0.35s var(--motion-out); }
+
+/* Scroll-driven drift where the browser supports it (decoration only; content is never hidden). */
 @supports (animation-timeline: view()) {
   .scroll-float { animation: scroll-float linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   @keyframes scroll-float {
@@ -316,9 +385,8 @@ h1, h2, h3 {
   }
 }
 
-/* Steps that light up one after another once their list is visible. */
-.step-seq .step-dot { transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--motion-spring); transition-delay: calc(var(--i) * 420ms + 300ms); }
-.step-seq[data-visible="true"] .step-dot { background: var(--hero); color: #fff; box-shadow: 0 10px 24px -10px rgb(var(--glow) / 0.9); transform: scale(1.04); }
+/* Content entering on a role page (soft, short). */
+.page-enter { animation: rise 0.5s var(--motion-out) both; animation-delay: 60ms; }
 
 /* ── Respect people who turn animations off ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -331,6 +399,10 @@ h1, h2, h3 {
   .reveal { opacity: 1; transform: none; }
   .tilt { transform: none !important; }
   .route-draw { stroke-dashoffset: 0; }
-  .route-truck { opacity: 1; }
-  .scroll-float { animation: none; }
+  .scroll-float, .mesh span, .marquee-track { animation: none; }
+  .marquee-track { flex-wrap: wrap; width: auto; justify-content: center; }
+  .marquee-track .dup { display: none; }
+  .marquee { mask-image: none; }
+  .word { opacity: 1; transform: none; filter: none; animation: none; }
+  .scroll-progress { display: none; }
 }

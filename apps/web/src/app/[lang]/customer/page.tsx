@@ -82,7 +82,7 @@ export default function CustomerBookingsPage() {
         <StatCard icon="truck" label={t('web.customerHome.statActive')} value={count((b) => !DONE.includes(b.status))} />
         <StatCard icon="hourglass" tone="sun" label={t('web.customerHome.statNeeds')} value={count((b) => NEEDS_YOU.includes(b.status))} delay={60} />
         <StatCard icon="checkCircle" label={t('web.customerHome.statDone')} value={count((b) => DONE.includes(b.status))} delay={120} />
-        <StatCard icon="package" tone="ink" label={t('web.customerHome.statTotal')} value={bookings ? bookings.length : null} delay={180} />
+        <StatCard icon="package" tone="aqua" label={t('web.customerHome.statTotal')} value={bookings ? bookings.length : null} delay={180} />
       </div>
 
       {needs.length > 0 && (
@@ -128,7 +128,7 @@ export default function CustomerBookingsPage() {
               aria-selected={filter === f}
               onClick={() => setFilter(f)}
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
-                filter === f ? 'bg-ink text-canvas' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
+                filter === f ? 'bg-brand-600 text-white shadow-[0_8px_18px_-8px_rgb(var(--glow)/0.8)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
               }`}
             >
               {t(`web.customerHome.filter.${f}`)}
@@ -153,7 +153,7 @@ export default function CustomerBookingsPage() {
         )}
         {bookings && bookings.length > 0 && shown.length === 0 && <EmptyState icon="list" title={t('web.nothingHere')} />}
         {shown.length > 0 && (
-          <ul className="grid gap-3 md:grid-cols-2">
+          <ul key={filter} className="animate-rise grid gap-3 md:grid-cols-2">
             {shown.map((b, i) => (
               <li key={b.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
                 <Link href={`/${lang}/customer/bookings/${b.id}`} className="card card-hover grid gap-3 p-5">
@@ -172,7 +172,7 @@ export default function CustomerBookingsPage() {
                     </p>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-brand-50" aria-hidden>
-                    <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-[width] duration-700" style={{ width: `${progress(b.status)}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-aqua-500 transition-[width] duration-700" style={{ width: `${progress(b.status)}%` }} />
                   </div>
                   <p className="flex items-center gap-1.5 text-sm text-muted">
                     <Icon name="clock" size={15} />

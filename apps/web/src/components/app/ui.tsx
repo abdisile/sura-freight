@@ -138,7 +138,7 @@ export function Chips({
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'sun';
 const variantClass: Record<Variant, string> = {
   primary: 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.8)] hover:bg-brand-700',
-  secondary: 'bg-ink text-canvas hover:opacity-90',
+  secondary: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   ghost: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   danger: 'border border-danger/40 bg-danger-100 text-danger hover:border-danger',
   sun: 'bg-sun text-[#451a03] hover:brightness-105',
@@ -313,7 +313,7 @@ export function StatCard({
   trend?: ReactNode;
   hint?: ReactNode;
   href?: string;
-  tone?: 'brand' | 'sun' | 'danger' | 'ink';
+  tone?: 'brand' | 'sun' | 'danger' | 'ink' | 'aqua';
   delay?: number;
   className?: string;
 }) {
@@ -322,6 +322,7 @@ export function StatCard({
     sun: 'bg-sun-100 text-sun-ink',
     danger: 'bg-danger-100 text-danger',
     ink: 'bg-line/60 text-ink-2',
+    aqua: 'bg-aqua-50 text-aqua-700',
   }[tone];
   const body = (
     <>

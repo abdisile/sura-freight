@@ -143,7 +143,7 @@ export default function DriverStatusPage() {
             <Card title={t('web.driverHome.checklist')} action={<StatusChip status={status}>{t(`driver.status.${status}`)}</StatusChip>}>
               <div className="flex items-center gap-3">
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-brand-50" aria-hidden>
-                  <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-[width] duration-700" style={{ width: `${(doneSteps / steps.length) * 100}%` }} />
+                  <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-aqua-500 transition-[width] duration-700" style={{ width: `${(doneSteps / steps.length) * 100}%` }} />
                 </div>
                 <span className="num text-sm font-semibold text-muted">{t('web.driverHome.progress', { done: doneSteps, total: steps.length })}</span>
               </div>

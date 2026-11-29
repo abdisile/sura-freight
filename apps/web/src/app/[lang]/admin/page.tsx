@@ -198,6 +198,7 @@ export default function AdminDashboardPage() {
         <StatCard icon="card" tone="sun" label={t('admin.analytics.kpi.payments')} value={v(data?.paymentsWaiting)} href={`/${lang}/admin/payments`} delay={120} />
         <StatCard
           icon="wallet"
+          tone="aqua"
           label={t('admin.analytics.kpi.fees')}
           value={v(data?.feesThisMonth)}
           format={(n) => formatSantim(n)}
@@ -261,7 +262,7 @@ export default function AdminDashboardPage() {
                     <span className="num font-semibold text-ink">{data ? n : '—'}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-brand-50">
-                    <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-[width] duration-700" style={{ width: `${stageTotal ? (n / stageTotal) * 100 : 0}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-aqua-500 transition-[width] duration-700" style={{ width: `${stageTotal ? (n / stageTotal) * 100 : 0}%` }} />
                   </div>
                 </li>
               );

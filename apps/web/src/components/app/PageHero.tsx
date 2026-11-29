@@ -30,6 +30,8 @@ export function PageHero({
   return (
     <section className="bg-hero hero-circles animate-rise relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] px-6 pb-16 pt-6 shadow-lift sm:px-9 sm:pb-20 sm:pt-8">
       <div className="hero-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden />
+      {/* A soft aqua glow (the third colour, used sparingly on role pages). */}
+      <div className="pointer-events-none absolute -bottom-28 -right-16 h-72 w-72 rounded-full bg-aqua-400/35 blur-3xl" aria-hidden />
       {back && (
         <Link
           href={back.href}
@@ -61,8 +63,8 @@ export function PageHero({
 export function UnderHero({ children, sheet = false }: { children: ReactNode; sheet?: boolean }) {
   if (sheet) {
     return (
-      <div className="relative z-10 -mt-10 rounded-[1.75rem] border border-line bg-surface p-4 shadow-soft sm:mx-4 sm:p-6 [&>*:first-child]:mt-0">{children}</div>
+      <div className="page-enter relative z-10 -mt-10 rounded-[1.75rem] border border-line bg-surface p-4 shadow-soft sm:mx-4 sm:p-6 [&>*:first-child]:mt-0">{children}</div>
     );
   }
-  return <div className="relative z-10 -mt-10 px-2 sm:px-4 [&>*:first-child]:mt-0">{children}</div>;
+  return <div className="page-enter relative z-10 -mt-10 px-2 sm:px-4 [&>*:first-child]:mt-0">{children}</div>;
 }
