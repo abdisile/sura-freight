@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import { HeroBack, PageHero, UnderHero } from '@/components/app/PageHero';
+import { UnreadContext } from '@/components/app/shell-context';
 import { SignOutButton } from '@/components/app/SignOutButton';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
@@ -48,6 +49,7 @@ export function UserShell({
   actions,
   hero,
   back,
+  bellInHero = false,
   children,
 }: {
   role?: 'customer' | 'driver';
@@ -60,6 +62,8 @@ export function UserShell({
   hero?: ReactNode;
   /** Back link (path after /[lang]). */
   back?: { href: string; label: string };
+  /** The page's header has its own bell (home pages), so the top bar leaves it out. */
+  bellInHero?: boolean;
   children: ReactNode;
 }) {
   const { lang, t } = useT();
@@ -167,21 +171,23 @@ export function UserShell({
             <div className="ml-auto flex items-center gap-2">
               <ThemeMenu />
               <LanguageSwitcher current={lang} path={path} label={t('language.label')} />
-              {bell}
+              {!bellInHero && bell}
             </div>
           </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 sm:pt-7 lg:pb-12">
           {/* Every page opens with the blue header; its first block overlaps the rounded edge. */}
-          <HeroBack.Provider value={back ? { href: `/${lang}${back.href}`, label: back.label } : null}>
-            {hero ?? (
-              <PageHero title={title ?? ''} body={subtitle}>
-                {actions}
-              </PageHero>
-            )}
-          </HeroBack.Provider>
-          <UnderHero>{children}</UnderHero>
+          <UnreadContext.Provider value={unread}>
+            <HeroBack.Provider value={back ? { href: `/${lang}${back.href}`, label: back.label } : null}>
+              {hero ?? (
+                <PageHero title={title ?? ''} body={subtitle}>
+                  {actions}
+                </PageHero>
+              )}
+            </HeroBack.Provider>
+            <UnderHero>{children}</UnderHero>
+          </UnreadContext.Provider>
         </main>
       </div>
 
