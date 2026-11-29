@@ -1,7 +1,9 @@
+import { LANGUAGES } from '@freight/shared';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { BrandMark, Icon, type IconName } from '@/components/icons';
+import { CountOnView, RouteLine, Tilt } from '@/components/landing/Motion';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { Reveal } from '@/components/Reveal';
 import { StickyHeader } from '@/components/StickyHeader';
@@ -23,6 +25,15 @@ const CARGO: { key: string; icon: IconName }[] = [
   { key: 'machinery_parts', icon: 'settings' },
 ];
 
+// Vehicle sizes offered, and the steps from request to delivery (shown and counted on the page).
+const VEHICLES = ['small_van', 'medium_truck', 'lorry'] as const;
+const STEPS: [string, IconName][] = [
+  ['s1', 'pin'],
+  ['s2', 'users'],
+  ['s3', 'card'],
+  ['s4', 'route'],
+];
+
 export default async function LandingPage() {
   const [lang, t] = await Promise.all([getLanguage(), getT()]);
   const signUp = (role: 'customer' | 'driver') => `/${lang}/sign-up?role=${role}`;
@@ -32,7 +43,7 @@ export default async function LandingPage() {
       <StickyHeader>
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
-            <BrandMark size={38} />
+            <BrandMark size={38} tone="white" />
             <span className="hidden whitespace-nowrap sm:inline">{t('app.name')}</span>
           </Link>
           <nav className="hidden items-center gap-1 text-sm font-semibold md:flex" aria-label={t('landing.nav.how')}>
@@ -41,7 +52,7 @@ export default async function LandingPage() {
             <a href="#drivers" className="rounded-full px-4 py-2 opacity-85 transition hover:bg-current/10 hover:opacity-100">{t('landing.nav.drivers')}</a>
           </nav>
           <div className="flex items-center gap-2">
-            <LanguageSwitcher current={lang} label={t('language.label')} variant="menu" />
+            <LanguageSwitcher current={lang} label={t('language.label')} />
             <Link href={`/${lang}/sign-in`} className="btn btn-light whitespace-nowrap px-4 py-2 text-sm ring-1 ring-black/5 sm:px-5 sm:py-2.5">
               {t('auth.signIn')}
             </Link>
@@ -49,7 +60,7 @@ export default async function LandingPage() {
         </div>
       </StickyHeader>
 
-      {/* ── Hero: green field with a curved bottom and two example phones ─── */}
+      {/* ── Hero: blue field with a curved bottom and two example phones ─── */}
       <section className="bg-hero hero-circles relative overflow-hidden rounded-b-[2rem] pb-28 pt-28 sm:rounded-b-[3rem] sm:pt-32 lg:pb-40">
         <div className="hero-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden />
         <div className="pointer-events-none absolute -left-40 top-1/3 h-[34rem] w-[34rem] animate-drift rounded-full bg-brand-400/30 blur-3xl" aria-hidden />
@@ -88,14 +99,18 @@ export default async function LandingPage() {
 
           <div className="relative mx-auto flex w-full max-w-[34rem] justify-center gap-5 sm:gap-6">
             <div className="animate-rise" style={rise(300)}>
-              <div className="animate-float">
-                <HomePhone t={t} />
-              </div>
+              <Tilt>
+                <div className="animate-float">
+                  <HomePhone t={t} />
+                </div>
+              </Tilt>
             </div>
             <div className="mt-14 hidden animate-rise sm:block" style={rise(480)}>
-              <div className="animate-float-slow">
-                <TrackPhone t={t} />
-              </div>
+              <Tilt strength={8}>
+                <div className="animate-float-slow">
+                  <TrackPhone t={t} />
+                </div>
+              </Tilt>
             </div>
           </div>
         </div>
@@ -111,7 +126,7 @@ export default async function LandingPage() {
               <p className="mt-2 text-muted">{t('landing.categories.body')}</p>
             </div>
             <ul className="flex flex-wrap gap-2 text-sm font-semibold">
-              {['small_van', 'medium_truck', 'lorry'].map((v) => (
+              {VEHICLES.map((v) => (
                 <li key={v} className="flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-brand-700">
                   <Icon name="truck" size={15} />
                   {t(`vehicleCategory.${v}`)}
@@ -121,8 +136,8 @@ export default async function LandingPage() {
           </div>
           <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {CARGO.map((c, i) => (
-              <Reveal as="li" key={c.key} delay={i * 60} className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-canvas px-3 py-5 text-center transition hover:-translate-y-1 hover:border-brand-500 hover:bg-surface hover:shadow-lift">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+              <Reveal as="li" key={c.key} delay={i * 60} className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-5 text-center transition duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-lift">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
                   <Icon name={c.icon} size={26} />
                 </span>
                 <span className="text-sm font-semibold leading-tight text-ink">{t(`cargo.${c.key}`)}</span>
@@ -130,6 +145,28 @@ export default async function LandingPage() {
             ))}
           </ul>
         </Reveal>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {(
+            [
+              ['languages', LANGUAGES.length, 'globe'],
+              ['cargo', CARGO.length, 'box'],
+              ['vehicles', VEHICLES.length, 'truck'],
+              ['steps', STEPS.length, 'route'],
+            ] as [string, number, IconName][]
+          ).map(([k, n, icon], i) => (
+            <Reveal as="li" key={k} delay={i * 90} className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-5">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
+                <Icon name={icon} size={22} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-3xl font-bold leading-none text-ink">
+                  <CountOnView value={n} />
+                </span>
+                <span className="mt-1 block text-sm font-medium leading-tight text-muted">{t(`landing.facts.${k}`)}</span>
+              </span>
+            </Reveal>
+          ))}
+        </ul>
       </section>
 
       {/* ── How it works ──────────────────────────────────────────────────── */}
@@ -138,32 +175,25 @@ export default async function LandingPage() {
           <h2 className="font-display text-3xl font-bold text-ink sm:text-5xl">{t('landing.how.title')}</h2>
           <p className="mt-3 text-lg text-muted">{t('landing.how.subtitle')}</p>
         </Reveal>
-        <div className="relative mt-12">
-        <svg aria-hidden className="pointer-events-none absolute left-0 right-0 top-12 hidden h-4 w-full text-brand-200 lg:block" preserveAspectRatio="none" viewBox="0 0 100 4">
-          <line x1="6" y1="2" x2="94" y2="2" stroke="currentColor" strokeWidth="0.6" strokeDasharray="1.2 1.6" className="animate-dash" />
-        </svg>
-        <ol className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {(
-            [
-              ['s1', 'pin'],
-              ['s2', 'users'],
-              ['s3', 'card'],
-              ['s4', 'route'],
-            ] as [string, IconName][]
-          ).map(([s, icon], i) => (
-            <Reveal as="li" key={s} delay={i * 110} className="card card-hover relative p-6">
-              <div className="flex items-center justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-hero text-white shadow-[0_10px_24px_-10px_rgb(var(--glow)/0.9)]">
-                  <Icon name={icon} size={26} />
-                </span>
-                <span className="num text-4xl font-bold text-brand-100">{`0${i + 1}`}</span>
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold text-ink">{t(`landing.how.${s}.title`)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{t(`landing.how.${s}.body`)}</p>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="mt-10 sm:mt-12">
+          <RouteLine labels={[t('landing.route.from'), t('landing.route.to')]} />
         </div>
+        <Reveal className="step-seq mt-6" as="div">
+          <ol className="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(([s, icon], i) => (
+              <li key={s} className="card card-hover group relative p-6" style={{ '--i': i } as CSSProperties}>
+                <div className="flex items-center justify-between">
+                  <span className="step-dot grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                    <Icon name={icon} size={26} />
+                  </span>
+                  <span className="num text-4xl font-bold text-brand-100 transition-colors duration-300 group-hover:text-brand-200">{`0${i + 1}`}</span>
+                </div>
+                <h3 className="mt-5 font-display text-lg font-semibold text-ink">{t(`landing.how.${s}.title`)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{t(`landing.how.${s}.body`)}</p>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </section>
 
       {/* ── The app: real screenshots (example data), no store badges until D-53 ─ */}
@@ -195,7 +225,7 @@ export default async function LandingPage() {
       {/* ── Customers and drivers ─────────────────────────────────────────── */}
       <section className="mx-auto grid w-full max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-2">
         <Reveal className="card scroll-mt-24 overflow-hidden" as="article">
-          <div id="customers" className="bg-wash p-7 sm:p-9">
+          <div id="customers" className="p-7 sm:p-9">
             <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-600 text-white">
               <Icon name="package" size={26} />
             </span>
@@ -215,7 +245,7 @@ export default async function LandingPage() {
             </span>
             <h2 className="mt-5 font-display text-2xl font-bold text-white sm:text-3xl">{t('landing.drivers.title')}</h2>
             <p className="mt-2 text-white/85">{t('landing.drivers.body')}</p>
-            <PointList onGreen items={['p1', 'p2', 'p3', 'p4'].map((p) => t(`landing.drivers.${p}`))} />
+            <PointList onBlue items={['p1', 'p2', 'p3', 'p4'].map((p) => t(`landing.drivers.${p}`))} />
             <Link href={signUp('driver')} className="btn btn-sun mt-8">
               {t('landing.drivers.cta')}
               <Icon name="arrowRight" size={18} className="btn-arrow" />
@@ -238,8 +268,8 @@ export default async function LandingPage() {
               ['languages', 'globe'],
             ] as [string, IconName][]
           ).map(([k, icon], i) => (
-            <Reveal key={k} delay={i * 90} className="card card-hover p-6">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+            <Reveal key={k} delay={i * 90} className="card card-hover group p-6">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:rotate-6 group-hover:bg-brand-600 group-hover:text-white">
                 <Icon name={icon} size={24} />
               </span>
               <h3 className="mt-5 font-display text-lg font-semibold text-ink">{t(`landing.trust.${k}.title`)}</h3>
@@ -278,7 +308,7 @@ export default async function LandingPage() {
               <p className="text-sm text-muted">{t('app.tagline')}</p>
             </div>
           </div>
-          <LanguageSwitcher current={lang} label={t('language.label')} />
+          <LanguageSwitcher current={lang} label={t('language.label')} variant="inline" />
           <div className="text-sm text-muted">
             <p>{t('landing.footer.rights')}</p>
             <p className="mt-1 text-xs">{t('welcome.devNotice')}</p>
@@ -289,12 +319,12 @@ export default async function LandingPage() {
   );
 }
 
-function PointList({ items, onGreen }: { items: string[]; onGreen?: boolean }) {
+function PointList({ items, onBlue }: { items: string[]; onBlue?: boolean }) {
   return (
     <ul className="mt-6 grid gap-3">
       {items.map((p) => (
-        <li key={p} className={`flex items-center gap-3 font-medium ${onGreen ? 'text-white' : 'text-ink-2'}`}>
-          <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${onGreen ? 'bg-white/20 text-white' : 'bg-brand-100 text-brand-700'}`}>
+        <li key={p} className={`flex items-center gap-3 font-medium ${onBlue ? 'text-white' : 'text-ink-2'}`}>
+          <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${onBlue ? 'bg-white/20 text-white' : 'bg-brand-50 text-brand-700'}`}>
             <Icon name="check" size={15} strokeWidth={3} />
           </span>
           {p}
@@ -456,8 +486,8 @@ function Showcase({
         <p className="mt-4 text-lg text-muted">{body}</p>
         <ul className="mt-7 grid gap-3">
           {features.map((f, i) => (
-            <Reveal as="li" key={i} delay={i * 80} className="flex items-center gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3 shadow-soft">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+            <Reveal as="li" key={i} delay={i * 80} className="group flex items-center gap-3.5 rounded-2xl border border-line bg-surface px-4 py-3 shadow-soft transition duration-300 hover:translate-x-1 hover:border-brand-500/50 hover:shadow-lift">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
                 <Icon name={f.icon} size={19} />
               </span>
               <span className="font-medium text-ink-2">{f.text}</span>
@@ -469,14 +499,18 @@ function Showcase({
       <Reveal delay={120} className="relative flex justify-center">
         <div aria-hidden className="absolute inset-x-6 top-10 bottom-0 rounded-[3rem] bg-hero opacity-90 sm:inset-x-14" />
         <div aria-hidden className="hero-dots absolute inset-x-6 top-10 bottom-0 rounded-[3rem] opacity-40 sm:inset-x-14" />
-        <div className="relative flex items-start gap-4 pb-8 sm:gap-6">
-          <div className="animate-float">
-            <ShotPhone {...shots[0]} />
+        <Tilt className="relative flex items-start gap-4 pb-8 sm:gap-6">
+          <div className="scroll-float">
+            <div className="animate-float">
+              <ShotPhone {...shots[0]} />
+            </div>
           </div>
-          <div className="mt-12 animate-float-slow">
-            <ShotPhone {...shots[1]} />
+          <div className="mt-12">
+            <div className="animate-float-slow">
+              <ShotPhone {...shots[1]} />
+            </div>
           </div>
-        </div>
+        </Tilt>
       </Reveal>
     </div>
   );
