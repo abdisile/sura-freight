@@ -34,3 +34,37 @@ function snapshot() {
 export function useNow(): number {
   return useSyncExternalStore(subscribe, snapshot, () => 0);
 }
+
+// A second clock for live countdowns (bid deadlines). One shared interval for the whole page,
+// started by the first countdown that appears and stopped when the last one goes.
+let nowSeconds = 0;
+const secondListeners = new Set<() => void>();
+let secondTimer: ReturnType<typeof setInterval> | undefined;
+
+function subscribeSeconds(listener: () => void) {
+  secondListeners.add(listener);
+  if (!secondTimer) {
+    nowSeconds = Date.now();
+    secondTimer = setInterval(() => {
+      nowSeconds = Date.now();
+      secondListeners.forEach((l) => l());
+    }, 1000);
+  }
+  return () => {
+    secondListeners.delete(listener);
+    if (!secondListeners.size && secondTimer) {
+      clearInterval(secondTimer);
+      secondTimer = undefined;
+    }
+  };
+}
+
+function snapshotSeconds() {
+  if (!nowSeconds) nowSeconds = Date.now();
+  return nowSeconds;
+}
+
+/** Milliseconds since 1970, updated every second from one shared timer; 0 on the server. */
+export function useNowEverySecond(): number {
+  return useSyncExternalStore(subscribeSeconds, snapshotSeconds, () => 0);
+}

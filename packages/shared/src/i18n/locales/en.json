@@ -1344,6 +1344,36 @@
       "body": "You'll need to sign in again to see your bookings and jobs.",
       "cancel": "Cancel",
       "confirm": "Sign out"
+    },
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "home": {
+      "summary": "Summary",
+      "quickActions": "Quick actions",
+      "customerHeadline": "Book transport in a few steps.",
+      "customerSearch": "Where are you sending goods?",
+      "approvedDriver": "Approved driver",
+      "driverHeadline": "Find your next job.",
+      "driverSearch": "Search jobs by city or goods",
+      "latestJobs": "Latest jobs",
+      "seeAll": "See all"
+    },
+    "jobs": {
+      "search": "Search by city or goods",
+      "sortLabel": "Sort jobs",
+      "sort": {
+        "soon": "Closing soon",
+        "newest": "Newest",
+        "heaviest": "Heaviest"
+      },
+      "count": "Open jobs: {{count}}",
+      "noMatch": "No jobs match your search.",
+      "loadMore": "Load more ({{shown}} of {{total}})",
+      "closesIn": "Closes in {{time}}",
+      "closesAt": "Bidding closes {{time}}"
     }
   },
   "offline": {

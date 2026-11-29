@@ -1344,6 +1344,36 @@
       "body": "የቦታ ማስያዣዎችዎን እና ስራዎችዎን ለማየት እንደገና መግባት ያስፈልግዎታል።",
       "cancel": "ይቅር",
       "confirm": "ውጣ"
+    },
+    "greeting": {
+      "morning": "እንደምን አደሩ",
+      "afternoon": "እንደምን ዋሉ",
+      "evening": "እንደምን አመሹ"
+    },
+    "home": {
+      "summary": "ማጠቃለያ",
+      "quickActions": "ፈጣን ተግባራት",
+      "customerHeadline": "በጥቂት ደረጃዎች ትራንስፖርት ያስይዙ።",
+      "customerSearch": "እቃ ወዴት ይልካሉ?",
+      "approvedDriver": "የተፈቀደለት አሽከርካሪ",
+      "driverHeadline": "ቀጣዩን ስራዎን ያግኙ።",
+      "driverSearch": "ስራዎችን በከተማ ወይም በእቃ ይፈልጉ",
+      "latestJobs": "የቅርብ ጊዜ ስራዎች",
+      "seeAll": "ሁሉንም ይመልከቱ"
+    },
+    "jobs": {
+      "search": "በከተማ ወይም በእቃ ይፈልጉ",
+      "sortLabel": "ስራዎችን ደርድር",
+      "sort": {
+        "soon": "በቅርቡ የሚዘጉ",
+        "newest": "አዲስ",
+        "heaviest": "ከባድ"
+      },
+      "count": "ክፍት ስራዎች፦ {{count}}",
+      "noMatch": "ከፍለጋዎ ጋር የሚዛመድ ስራ የለም።",
+      "loadMore": "ተጨማሪ ጫን ({{shown}} ከ{{total}})",
+      "closesIn": "በ{{time}} ውስጥ ይዘጋል",
+      "closesAt": "ጨረታው {{time}} ይዘጋል"
     }
   },
   "offline": {

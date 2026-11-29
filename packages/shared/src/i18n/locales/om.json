@@ -1344,6 +1344,36 @@
       "body": "Ajajawwanii fi hojiiwwan kee arguuf ammas seenuu qabda.",
       "cancel": "Haqi",
       "confirm": "Ba'i"
+    },
+    "greeting": {
+      "morning": "Akkam bulte",
+      "afternoon": "Akkam ooltan",
+      "evening": "Akkam galgalte"
+    },
+    "home": {
+      "summary": "Cuunfaa",
+      "quickActions": "Gochaalee saffisaa",
+      "customerHeadline": "Tarkaanfii muraasaan geejjiba ajaji.",
+      "customerSearch": "Meeshaa eessatti ergita?",
+      "approvedDriver": "Konkolaachisaa mirkanaa'e",
+      "driverHeadline": "Hojii kee itti aanu barbaadi.",
+      "driverSearch": "Hojii magaalaa ykn meeshaan barbaadi",
+      "latestJobs": "Hojiiwwan haaraa",
+      "seeAll": "Hunda ilaali"
+    },
+    "jobs": {
+      "search": "Magaalaa ykn meeshaan barbaadi",
+      "sortLabel": "Hojiiwwan tartiibessi",
+      "sort": {
+        "soon": "Dafee cufamu",
+        "newest": "Haaraa",
+        "heaviest": "Ulfaataa"
+      },
+      "count": "Hojiiwwan banaa: {{count}}",
+      "noMatch": "Hojiin barbaacha kee wajjin walsimu hin jiru.",
+      "loadMore": "Dabalataan fidi ({{shown}} {{total}} keessaa)",
+      "closesIn": "Kan cufamu {{time}} keessatti",
+      "closesAt": "Gatii dhiyeessuun {{time}} cufama"
     }
   },
   "offline": {
