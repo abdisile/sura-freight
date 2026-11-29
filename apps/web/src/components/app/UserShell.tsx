@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
+import { HeroBack, PageHero, UnderHero } from '@/components/app/PageHero';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -53,7 +54,7 @@ export function UserShell({
   title?: ReactNode;
   subtitle?: ReactNode;
   actions?: ReactNode;
-  /** A curved green header (PageHero) shown above the content. */
+  /** A custom blue header (PageHero). Without it, `title` and `subtitle` make one. */
   hero?: ReactNode;
   /** Back link (path after /[lang]). */
   back?: { href: string; label: string };
@@ -139,7 +140,7 @@ export function UserShell({
           ))}
         </nav>
         <div className="mt-auto grid grid-cols-1 gap-3">
-          <div className="flex items-center gap-3 rounded-2xl bg-canvas p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
             <Avatar name={session.name || session.email} size={38} />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-ink">{session.name || session.email}</p>
@@ -162,40 +163,22 @@ export function UserShell({
               <span className="hidden sm:inline">{t('app.name')}</span>
             </Link>
             <div className="ml-auto flex items-center gap-2">
-              <div className="hidden md:block">
-                <LanguageSwitcher current={lang} path={path} label={t('language.label')} />
-              </div>
-              <div className="md:hidden">
-                <LanguageSwitcher current={lang} path={path} label={t('language.label')} variant="menu" />
-              </div>
+              <LanguageSwitcher current={lang} path={path} label={t('language.label')} />
               {bell}
             </div>
           </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 sm:pt-7 lg:pb-12">
-          {back && (
-            <Link href={`/${lang}${back.href}`} className="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition hover:text-brand-600">
-              <Icon name="arrowLeft" size={16} />
-              {back.label}
-            </Link>
-          )}
-          {hero}
-          {(title || actions) && (
-            <div className={`mb-6 flex flex-wrap items-end justify-between gap-3 ${hero ? 'mt-6' : ''}`}>
-              <div className="min-w-0">
-                {title && <h1 className="animate-rise font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>}
-                {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-              </div>
-              {actions}
-            </div>
-          )}
-          {hero && !title ? (
-            // The first block overlaps the hero's rounded bottom edge (docs/DESIGN.md).
-            <div className="relative z-10 -mt-10 px-2 sm:px-4 [&>*:first-child]:mt-0">{children}</div>
-          ) : (
-            children
-          )}
+          {/* Every page opens with the blue header; its first block overlaps the rounded edge. */}
+          <HeroBack.Provider value={back ? { href: `/${lang}${back.href}`, label: back.label } : null}>
+            {hero ?? (
+              <PageHero title={title ?? ''} body={subtitle}>
+                {actions}
+              </PageHero>
+            )}
+          </HeroBack.Provider>
+          <UnderHero>{children}</UnderHero>
         </main>
       </div>
 
@@ -246,23 +229,4 @@ export function useSignedInRole(): 'customer' | 'driver' | null {
   return session.status === 'ready' && session.role !== 'admin' ? session.role : null;
 }
 
-/**
- * Coloured welcome header (docs/DESIGN.md): brand gradient, faint circles, large rounded bottom
- * corners; the page's first block overlaps its bottom edge (see UserShell).
- */
-export function PageHero({ eyebrow, title, body, children, aside }: { eyebrow?: ReactNode; title: ReactNode; body?: ReactNode; children?: ReactNode; aside?: ReactNode }) {
-  return (
-    <section className="bg-hero hero-circles animate-rise relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] px-6 pb-16 pt-7 shadow-lift sm:px-9 sm:pb-20 sm:pt-9">
-      <div className="hero-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden />
-      <div className="relative flex flex-wrap items-center justify-between gap-6">
-        <div className="min-w-0 max-w-xl">
-          {eyebrow && <p className="text-sm font-semibold text-white/80">{eyebrow}</p>}
-          <h1 className="mt-1 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">{title}</h1>
-          {body && <p className="mt-2 text-sm text-white/85 sm:text-base">{body}</p>}
-          {children && <div className="mt-5 flex flex-wrap gap-3">{children}</div>}
-        </div>
-        {aside && <div className="relative hidden sm:block">{aside}</div>}
-      </div>
-    </section>
-  );
-}
+export { PageHero } from '@/components/app/PageHero';

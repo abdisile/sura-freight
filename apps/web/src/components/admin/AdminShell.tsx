@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 
+import { PageHero, UnderHero } from '@/components/app/PageHero';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
@@ -135,7 +136,7 @@ export function AdminShell({
           })}
         </nav>
         <div className="mt-auto grid grid-cols-1 gap-3 pt-6">
-          <div className="flex items-center gap-3 rounded-2xl bg-canvas p-3">
+          <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
             <Avatar name={session.name || session.email} size={38} />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-ink">{session.name || session.email}</p>
@@ -162,12 +163,7 @@ export function AdminShell({
             </Link>
             <p className="hidden text-sm text-muted lg:block">{t('admin.signedInAs', { email: session.email })}</p>
             <div className="ml-auto flex items-center gap-2">
-              <div className="hidden md:block">
-                <LanguageSwitcher current={lang} path={`/admin${path}`} label={t('language.label')} />
-              </div>
-              <div className="md:hidden">
-                <LanguageSwitcher current={lang} path={`/admin${path}`} label={t('language.label')} variant="menu" />
-              </div>
+              <LanguageSwitcher current={lang} path={`/admin${path}`} label={t('language.label')} />
               <button
                 type="button"
                 disabled={signingOut}
@@ -184,15 +180,11 @@ export function AdminShell({
           </nav>
         </header>
 
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="min-w-0">
-              <h1 className="animate-rise font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>
-              {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-            </div>
+        <main className="min-w-0 flex-1 px-4 pb-10 pt-5 sm:px-8 sm:pt-7">
+          <PageHero title={title} body={subtitle}>
             {actions}
-          </div>
-          <div className="mt-6">{children}</div>
+          </PageHero>
+          <UnderHero sheet>{children}</UnderHero>
         </main>
       </div>
     </div>

@@ -200,6 +200,16 @@
         "tracking": "Live tracking in the app",
         "jobs": "Driver job board in the app"
       }
+    },
+    "facts": {
+      "languages": "Languages",
+      "cargo": "Types of goods we carry",
+      "vehicles": "Vehicle sizes",
+      "steps": "Steps from request to delivery"
+    },
+    "route": {
+      "from": "Pickup",
+      "to": "Delivery"
     }
   },
   "account": {
@@ -1308,6 +1318,16 @@
           }
         }
       }
+    },
+    "booking": {
+      "milestones": {
+        "booked": "Booked",
+        "paid": "Paid",
+        "onTheWay": "On the way",
+        "delivered": "Delivered"
+      },
+      "showSteps": "Show all steps",
+      "hideSteps": "Hide steps"
     }
   },
   "offline": {

@@ -1,6 +1,6 @@
 'use client';
 
-import { BOOKING_STATUSES, fieldErrors, formatSantim, PAYMENT_METHODS, paymentSchema } from '@freight/shared';
+import { BOOKING_STATUSES, fieldErrors, formatSantim, PAYMENT_METHODS, paymentSchema, type BookingStatus } from '@freight/shared';
 import { acceptQuote, loadBooking, loadMoney, submitPayment, type BookingDetail as Booking, type CustomerPayment, type PaymentAccount, type Quote } from '@freight/shared/api';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
@@ -27,6 +27,7 @@ export function BookingDetail() {
   const [booking, setBooking] = useState<Booking | null>(null);
   const [money, setMoney] = useState<Money | null>(null);
   const [failed, setFailed] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const load = useCallback(() => {
     Promise.all([loadBooking(id), loadMoney(id)]).then(
@@ -95,17 +96,32 @@ export function BookingDetail() {
       {booking && money && (
         <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className="grid content-start gap-5">
+            <Card title={<TitleWithIcon icon="activity">{t('booking.statusTitle')}</TitleWithIcon>} action={<StatusChip status={booking.status}>{t(`booking.status.${booking.status}`)}</StatusChip>}>
+              <Milestones status={booking.status} />
+              <button
+                type="button"
+                aria-expanded={showAll}
+                aria-controls="booking-steps"
+                onClick={() => setShowAll((v) => !v)}
+                className="mx-auto mt-1 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 active:scale-95"
+              >
+                {t(showAll ? 'web.booking.hideSteps' : 'web.booking.showSteps')}
+                <Icon name="chevronDown" size={16} className={`transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} />
+              </button>
+              {showAll && (
+                <div id="booking-steps" className="animate-rise border-t border-line pt-4">
+                  <Stepper
+                    steps={steps.map((s, i) => ({
+                      label: t(`booking.status.${s}`),
+                      detail: reached.has(s) ? formatMoment(reached.get(s)!, lang) : undefined,
+                      state: i < current ? 'done' : i === current ? 'current' : 'todo',
+                    }))}
+                  />
+                </div>
+              )}
+            </Card>
             {TRACKED.includes(booking.status) && <Tracking shipmentId={id} lastLocationAt={booking.last_location_at} />}
             <MoneyCard booking={booking} money={money} onChanged={load} />
-            <Card title={<TitleWithIcon icon="activity">{t('booking.statusTitle')}</TitleWithIcon>} action={<StatusChip status={booking.status}>{t(`booking.status.${booking.status}`)}</StatusChip>}>
-              <Stepper
-                steps={steps.map((s, i) => ({
-                  label: t(`booking.status.${s}`),
-                  detail: reached.has(s) ? formatMoment(reached.get(s)!, lang) : undefined,
-                  state: i < current ? 'done' : i === current ? 'current' : 'todo',
-                }))}
-              />
-            </Card>
           </div>
           <div className="grid content-start gap-5">
             <Card title={<TitleWithIcon icon="package">{t('request.steps.goods')}</TitleWithIcon>}>
@@ -155,6 +171,53 @@ export function BookingDetail() {
 }
 
 /** A card title with a small icon chip. */
+const MILESTONES: { key: 'booked' | 'paid' | 'onTheWay' | 'delivered'; icon: IconName; from: BookingStatus }[] = [
+  { key: 'booked', icon: 'file', from: 'submitted' },
+  { key: 'paid', icon: 'card', from: 'paid' },
+  { key: 'onTheWay', icon: 'truck', from: 'collected' },
+  { key: 'delivered', icon: 'checkCircle', from: 'delivered' },
+];
+
+/** Four milestones at a glance, as in the app: booked, paid, on the way, delivered. The current one pulses. */
+function Milestones({ status }: { status: BookingStatus }) {
+  const { t } = useT();
+  const at = BOOKING_STATUSES.indexOf(status);
+  const reached = MILESTONES.map((m) => at >= BOOKING_STATUSES.indexOf(m.from));
+  const current = reached.lastIndexOf(true);
+  const finished = status === 'delivered' || status === 'settled';
+  return (
+    <ol className="grid grid-cols-4 pt-1" aria-label={t('booking.statusTitle')}>
+      {MILESTONES.map((m, i) => {
+        const done = reached[i];
+        const isCurrent = i === current && !finished;
+        return (
+          <li key={m.key} aria-current={isCurrent ? 'step' : undefined} className="flex flex-col items-center gap-2 text-center">
+            <span className="flex w-full items-center">
+              <span className={`h-[3px] flex-1 rounded-full transition-colors duration-700 ${i === 0 ? 'opacity-0' : done ? 'bg-brand-600' : 'bg-line'}`} />
+              <span
+                className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 transition-colors duration-500 ${
+                  done ? 'border-brand-600 bg-brand-600 text-white shadow-[0_8px_18px_-8px_rgb(var(--glow)/0.9)]' : 'border-line bg-surface text-muted'
+                }`}
+              >
+                {isCurrent ? (
+                  <>
+                    <span className="absolute inset-0 animate-pulse-ring rounded-full bg-brand-500/50" aria-hidden />
+                    <span className="relative h-3 w-3 rounded-full bg-white" aria-hidden />
+                  </>
+                ) : (
+                  <Icon name={done ? 'check' : m.icon} size={18} strokeWidth={done ? 3 : 2} />
+                )}
+              </span>
+              <span className={`h-[3px] flex-1 rounded-full transition-colors duration-700 ${i === MILESTONES.length - 1 ? 'opacity-0' : reached[i + 1] ? 'bg-brand-600' : 'bg-line'}`} />
+            </span>
+            <span className={`text-xs leading-tight sm:text-sm ${done ? 'font-semibold text-ink' : 'text-muted'}`}>{t(`web.booking.milestones.${m.key}`)}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export function TitleWithIcon({ icon, children }: { icon: IconName; children: React.ReactNode }) {
   return (
     <span className="flex items-center gap-2.5">
@@ -325,7 +388,7 @@ function PaymentForm({ booking, quote, accounts, rejected, onDone }: { booking: 
       {rejected && <Notice tone="error">{t('money.rejected', { reason: rejected.rejection_reason ?? '' })}</Notice>}
       <Card title={<TitleWithIcon icon="wallet">{t('money.howToPay')}</TitleWithIcon>}>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-brand-50 p-4">
+          <div className="rounded-2xl border border-line bg-surface p-4">
             <p className="text-xs font-semibold text-muted">{t('money.amount')}</p>
             <p className="num mt-1 text-2xl font-bold text-brand-700">{formatSantim(quote.total_santim)}</p>
           </div>

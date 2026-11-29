@@ -200,6 +200,16 @@
         "tracking": "Hordoffii yeroo qabatamaa appii keessatti",
         "jobs": "Gabatee hojii konkolaachisaa appii keessatti"
       }
+    },
+    "facts": {
+      "languages": "Afaanota",
+      "cargo": "Gosoota meeshaa nuti geejjibnu",
+      "vehicles": "Hammeenya konkolaataa",
+      "steps": "Tarkaanfiilee gaaffii irraa hanga geejjibaatti"
+    },
+    "route": {
+      "from": "Bakka fuudhaa",
+      "to": "Bakka geessaa"
     }
   },
   "account": {
@@ -1308,6 +1318,16 @@
           }
         }
       }
+    },
+    "booking": {
+      "milestones": {
+        "booked": "Galmeeffame",
+        "paid": "Kaffalame",
+        "onTheWay": "Karaa irra",
+        "delivered": "Ga'eera"
+      },
+      "showSteps": "Tarkaanfiiwwan hunda agarsiisi",
+      "hideSteps": "Tarkaanfiiwwan dhoksi"
     }
   },
   "offline": {
