@@ -2,12 +2,12 @@
 
 import { bidSchema, fieldErrors, formatSantim, todayIso } from '@freight/shared';
 import { loadJob, placeBid, type Job, type MyBid, type OwnVehicle } from '@freight/shared/api';
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Chips, Field, Line, Loading, Notice, Pill, TextArea } from '@/components/app/ui';
-import { UserShell } from '@/components/app/UserShell';
+import { Button, Card, Chips, Field, Line, Loading, Notice, StatusChip, TextArea } from '@/components/app/ui';
+import { PageHero, UserShell } from '@/components/app/UserShell';
+import { Icon } from '@/components/icons';
 import { formatDay } from '@/lib/format';
 import { useNow } from '@/lib/clock';
 import { useT } from '@/lib/i18n-client';
@@ -54,16 +54,41 @@ export function JobDetail() {
   const err = (k: string) => (errors[k] ? t(errors[k]) : null);
 
   return (
-    <UserShell role="driver" active="/driver/jobs" path={`/driver/jobs/${id}`} title={job ? `${job.pickup_city} → ${job.delivery_city}` : t('jobs.title')}>
-      <Link href={`/${lang}/driver/jobs`} className="mb-4 inline-block text-sm text-muted hover:text-current">
-        ← {t('nav.driver.jobs')}
-      </Link>
+    <UserShell
+      role="driver"
+      active="/driver/jobs"
+      path={`/driver/jobs/${id}`}
+      back={{ href: '/driver/jobs', label: t('nav.driver.jobs') }}
+      hero={
+        job ? (
+          <PageHero
+            eyebrow={<span className="num">{job.job_code}</span>}
+            title={
+              <>
+                {job.pickup_city} <span className="text-sun">→</span> {job.delivery_city}
+              </>
+            }
+            body={job.goods_summary}
+          >
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold text-white">
+              <Icon name="clock" size={15} />
+              {formatDay(job.collection_date, lang)} · {t(`request.windows.${job.collection_window}`)}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold text-white">
+              <Icon name="package" size={15} />
+              {Number(job.weight_kg).toLocaleString()} kg
+            </span>
+          </PageHero>
+        ) : undefined
+      }
+      title={job ? undefined : t('jobs.title')}
+    >
       {!data && !message && <Loading />}
       {data && !job && <Notice tone="info">{t('jobs.gone')}</Notice>}
       {job && data && (
-        <div className="grid gap-5 lg:grid-cols-2">
-          <Card title={job.job_code}>
-            <p className="font-semibold">{job.goods_summary}</p>
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+          <Card title={t('jobs.title')}>
+            <p className="font-medium text-ink">{job.goods_summary}</p>
             <Line label={t('request.goods.category')} value={t(`cargo.${job.cargo_category}`)} />
             <Line label={t('request.goods.weight')} value={`${Number(job.weight_kg).toLocaleString()} kg`} />
             <Line label={t('request.goods.quantity')} value={String(job.quantity)} />
@@ -75,8 +100,10 @@ export function JobDetail() {
             <p className="text-sm text-muted">{t('jobs.exactLater')}</p>
           </Card>
           {data.bid ? (
-            <Card title={<span className="flex items-center justify-between gap-3">{t('jobs.yourBid')} <Pill strong={data.bid.status === 'selected'}>{t(`jobs.bidStatus.${data.bid.status}`)}</Pill></span>}>
-              <p className="font-display text-3xl font-bold">{formatSantim(data.bid.price_santim)}</p>
+            <Card title={t('jobs.yourBid')} action={<StatusChip status={data.bid.status}>{t(`jobs.bidStatus.${data.bid.status}`)}</StatusChip>}>
+              <div className="bg-hero hero-circles relative overflow-hidden rounded-2xl p-5">
+                <p className="num text-3xl font-bold text-white">{formatSantim(data.bid.price_santim)}</p>
+              </div>
               <p className="text-sm text-muted">{t('jobs.availableFrom', { date: formatDay(data.bid.available_from, lang) })}</p>
               {data.bid.note && <p className="text-sm">“{data.bid.note}”</p>}
               <p className="text-sm text-muted">{t(`jobs.bidStatusBody.${data.bid.status}`)}</p>

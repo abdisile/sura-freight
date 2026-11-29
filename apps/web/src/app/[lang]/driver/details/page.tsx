@@ -83,10 +83,12 @@ export default function DriverDetailsPage() {
   const set = (k: keyof Form) => (v: string | string[]) => setForm((f) => (f ? { ...f, [k]: v } : f));
 
   return (
-    <UserShell role="driver" active="/driver" path="/driver/details" title={t('driver.details.title')}>
+    <UserShell role="driver" active="/driver" path="/driver/details" back={{ href: '/driver', label: t('nav.driver.status') }} title={t('driver.details.title')}>
       {!form && !message && <Loading />}
-      {message && <Notice tone="error">{t(message)}</Notice>}
-      {locked && <Notice tone="info">{t('driver.details.locked')}</Notice>}
+      <div className="mb-5 grid gap-3 empty:hidden">
+        {message && <Notice tone="error">{t(message)}</Notice>}
+        {locked && <Notice tone="info">{t('driver.details.locked')}</Notice>}
+      </div>
       {form && data && (
         <fieldset disabled={locked} className="grid gap-5 lg:grid-cols-2">
           <Card>

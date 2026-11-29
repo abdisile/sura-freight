@@ -5,7 +5,8 @@ import { loadDriverStanding, loadJobBoard, type Job } from '@freight/shared/api'
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Loading, Notice, Pill } from '@/components/app/ui';
+import { EmptyState, Loading, Notice, StatusChip } from '@/components/app/ui';
+import { Icon } from '@/components/icons';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useNow } from '@/lib/clock';
@@ -44,35 +45,47 @@ export default function DriverJobsPage() {
   };
 
   return (
-    <UserShell role="driver" active="/driver/jobs" path="/driver/jobs" title={t('nav.driver.jobs')}>
+    <UserShell role="driver" active="/driver/jobs" path="/driver/jobs" title={t('nav.driver.jobs')} subtitle={state?.approved && jobs.length > 0 ? t('jobs.boardHint') : undefined}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
       {!state && !failed && <Loading />}
-      {state && !state.approved && <Notice tone="info">{`${t('jobs.notApprovedTitle')}. ${t('jobs.notApprovedBody')}`}</Notice>}
-      {state && state.approved && jobs.length === 0 && <Notice tone="info">{`${t('jobs.emptyTitle')}. ${t('jobs.emptyBody')}`}</Notice>}
+      {state && !state.approved && <EmptyState icon="shield" title={t('jobs.notApprovedTitle')} body={t('jobs.notApprovedBody')} />}
+      {state && state.approved && jobs.length === 0 && <EmptyState icon="search" title={t('jobs.emptyTitle')} body={t('jobs.emptyBody')} />}
       {state && state.approved && jobs.length > 0 && (
-        <>
-          <p className="mb-4 text-muted">{t('jobs.boardHint')}</p>
-          <ul className="grid gap-3 md:grid-cols-2">
-            {jobs.map((job) => (
-              <li key={job.id}>
-                <Link href={`/${lang}/driver/jobs/${job.id}`} className="grid gap-2 rounded-3xl border border-line bg-foreground/[0.03] p-5 transition hover:border-coral">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold tabular-nums text-muted">{job.job_code}</span>
-                    {state.bidJobIds.has(job.id) ? <Pill strong>{t('jobs.youBid')}</Pill> : <span className="text-sm font-semibold text-coral">{deadline(job.bid_deadline)}</span>}
-                  </div>
-                  <p className="font-display text-xl font-bold">
-                    {job.pickup_city} → {job.delivery_city}
+        <ul className="grid gap-3 md:grid-cols-2">
+          {jobs.map((job, i) => (
+            <li key={job.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
+              <Link href={`/${lang}/driver/jobs/${job.id}`} className="card card-hover grid gap-3 p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="num text-sm font-semibold text-muted">{job.job_code}</span>
+                  {state.bidJobIds.has(job.id) ? (
+                    <StatusChip status="pending">{t('jobs.youBid')}</StatusChip>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-100 px-2.5 py-1 text-xs font-semibold text-sun-ink">
+                      <Icon name="clock" size={13} />
+                      {deadline(job.bid_deadline)}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                    <Icon name="route" size={22} />
+                  </span>
+                  <p className="font-display text-lg font-semibold leading-tight text-ink">
+                    {job.pickup_city} <span className="text-brand-500">→</span> {job.delivery_city}
                   </p>
-                  <p className="text-sm">{job.goods_summary}</p>
-                  <p className="text-sm text-muted">
-                    {Number(job.weight_kg).toLocaleString()} kg · {formatDay(job.collection_date, lang)} · {t(`request.windows.${job.collection_window}`)}
-                    {job.approx_distance_km ? ` · ~${job.approx_distance_km} km` : ''}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
+                </div>
+                <p className="text-sm text-ink-2">{job.goods_summary}</p>
+                <div className="flex flex-wrap gap-2 text-xs font-semibold text-ink-2">
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">{Number(job.weight_kg).toLocaleString()} kg</span>
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">
+                    {formatDay(job.collection_date, lang)} · {t(`request.windows.${job.collection_window}`)}
+                  </span>
+                  {job.approx_distance_km ? <span className="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">~{job.approx_distance_km} km</span> : null}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
     </UserShell>
   );

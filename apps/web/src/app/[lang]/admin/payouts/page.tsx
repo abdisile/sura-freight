@@ -63,15 +63,15 @@ export default function AdminPayoutsPage() {
 
   return (
     <AdminShell active="payouts" title={t('admin.money.payoutsTitle')} subtitle={t('admin.money.payoutsSubtitle')} path="/payouts">
-      {failed && <p role="alert" className="text-sm text-coral">{t('errors.network')}</p>}
+      {failed && <p role="alert" className="text-sm text-danger">{t('errors.network')}</p>}
       {!rows && !failed && <p className="text-sm text-muted">…</p>}
       {rows && rows.length === 0 && <p className="text-sm text-muted">{t('admin.money.noPayouts')}</p>}
       {rows && rows.length > 0 && (
         <>
           <p className="text-sm text-muted">{t('admin.money.payoutsTotal', { total: formatSantim(total), count: rows.length })}</p>
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-white/[0.04] text-muted">
+              <thead className="bg-canvas text-muted">
                 <tr>
                   <th className="px-4 py-3 font-medium">{t('admin.money.paidAt')}</th>
                   <th className="px-4 py-3 font-medium">{t('admin.shipments.reference')}</th>
@@ -83,7 +83,7 @@ export default function AdminPayoutsPage() {
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.id} className="border-t border-white/10">
+                  <tr key={r.id} className="border-t border-line">
                     <td className="px-4 py-3">{formatMoment(r.paid_at, lang)}</td>
                     <td className="px-4 py-3 font-semibold tabular-nums">
                       <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="underline-offset-2 hover:underline">

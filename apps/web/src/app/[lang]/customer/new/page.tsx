@@ -85,7 +85,7 @@ export default function NewRequestPage() {
     const e = errors[kind] ?? {};
     const err = (k: string) => (e[k] ? t(e[k]) : null);
     return (
-      <Card title={t(`request.steps.${kind}`)}>
+      <Card title={<StepTitle n={kind === 'pickup' ? 2 : 3}>{t(`request.steps.${kind}`)}</StepTitle>}>
         <p className="text-sm text-muted">{t(`request.place.${kind}Intro`)}</p>
         <Chips label={t('request.place.region')} options={(options?.regions ?? []).map((r) => ({ value: r, label: t(`region.${r}`) }))} value={value.region ? [value.region] : []} onChange={(v) => setValue({ ...value, region: v[0] ?? '' })} error={err('region')} />
         <Field label={t('request.place.city')} value={value.city} onChange={(ev) => setValue({ ...value, city: ev.target.value })} error={err('city')} />
@@ -114,11 +114,11 @@ export default function NewRequestPage() {
   const g = errors.goods ?? {};
   const s = errors.schedule ?? {};
   return (
-    <UserShell role="customer" active="/customer/new" path="/customer/new" title={t('nav.customer.newRequest')}>
+    <UserShell role="customer" active="/customer/new" path="/customer/new" title={t('nav.customer.newRequest')} subtitle={t('web.newRequest.subtitle')}>
       {!options && !message && <Loading />}
       {options && (
         <div className="grid gap-5 lg:grid-cols-2">
-          <Card title={t('request.steps.goods')}>
+          <Card title={<StepTitle n={1}>{t('request.steps.goods')}</StepTitle>}>
             <TextArea label={t('request.goods.description')} hint={t('request.goods.descriptionHint')} value={goods.description} onChange={(e) => setGoods({ ...goods, description: e.target.value })} error={g.description && t(g.description)} />
             <Chips label={t('request.goods.category')} options={options.categories.map((c) => ({ value: c, label: t(`cargo.${c}`) }))} value={goods.cargoCategory ? [goods.cargoCategory] : []} onChange={(v) => setGoods({ ...goods, cargoCategory: v[0] ?? '' })} error={g.cargoCategory && t(g.cargoCategory)} />
             <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
@@ -126,14 +126,14 @@ export default function NewRequestPage() {
               <Chips options={[{ value: 'kg', label: t('driver.vehicle.unitKg') }, { value: 't', label: t('driver.vehicle.unitTonnes') }]} value={[goods.weightUnit]} onChange={(v) => v[0] && setGoods({ ...goods, weightUnit: v[0] as 'kg' | 't' })} />
             </div>
             <Field label={t('request.goods.quantity')} hint={t('request.goods.quantityHint')} inputMode="numeric" value={goods.quantity} onChange={(e) => setGoods({ ...goods, quantity: e.target.value })} error={g.quantity && t(g.quantity)} />
-            <p className="text-sm font-semibold">{t('request.goods.size')}</p>
+            <p className="text-sm font-semibold text-ink-2">{t('request.goods.size')}</p>
             <div className="grid grid-cols-3 gap-3">
               {(['length', 'width', 'height'] as const).map((d) => (
                 <Field key={d} label={t(`driver.vehicle.${d}`)} inputMode="numeric" value={goods[d]} onChange={(e) => setGoods({ ...goods, [d]: e.target.value })} error={g[d] && t(g[d])} />
               ))}
             </div>
             <label className="grid gap-1.5">
-              <span className="text-sm font-semibold">{t('request.goods.photos', { count: photos.length, max: MAX_PHOTOS })}</span>
+              <span className="text-sm font-semibold text-ink-2">{t('request.goods.photos', { count: photos.length, max: MAX_PHOTOS })}</span>
               <input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhotos(Array.from(e.target.files ?? []).slice(0, MAX_PHOTOS))} className={fileInputClass} />
             </label>
           </Card>
@@ -143,21 +143,21 @@ export default function NewRequestPage() {
             {place('delivery', delivery, setDelivery)}
           </div>
 
-          <Card title={t('request.steps.schedule')}>
+          <Card title={<StepTitle n={4}>{t('request.steps.schedule')}</StepTitle>}>
             <Field label={t('request.schedule.date')} hint={t('request.schedule.dateHint', { hours: options.minLeadHours })} type="date" min={earliestCollectionDate(options.minLeadHours)} value={schedule.date} onChange={(e) => setSchedule({ ...schedule, date: e.target.value })} error={s.date && t(s.date)} />
             <Chips label={t('request.schedule.window')} options={PREFERRED_WINDOWS.map((w) => ({ value: w, label: t(`request.windows.${w}`) }))} value={schedule.window ? [schedule.window] : []} onChange={(v) => setSchedule({ ...schedule, window: v[0] ?? '' })} error={s.window && t(s.window)} />
             <TextArea label={t('request.schedule.handling')} hint={t('request.schedule.handlingHint')} value={schedule.handlingNotes} onChange={(e) => setSchedule({ ...schedule, handlingNotes: e.target.value })} />
             <p className="text-sm text-muted">{t('request.schedule.noGuarantee')}</p>
           </Card>
 
-          <Card title={t('request.steps.review')}>
+          <Card title={<StepTitle n={5}>{t('request.steps.review')}</StepTitle>}>
             <label className="grid gap-1.5">
-              <span className="text-sm font-semibold">{t('request.receipt')}</span>
+              <span className="text-sm font-semibold text-ink-2">{t('request.receipt')}</span>
               <span className="text-xs text-muted">{t('request.receiptHint')}</span>
               <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(e) => setReceipt(e.target.files?.[0] ?? null)} className={fileInputClass} />
             </label>
-            <label className="flex items-start gap-3 rounded-2xl border border-line p-4 text-sm">
-              <input type="checkbox" checked={entitled} onChange={(e) => setEntitled(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#ff6b5b]" />
+            <label className="flex items-start gap-3 rounded-2xl border border-line bg-canvas p-4 text-sm text-ink-2">
+              <input type="checkbox" checked={entitled} onChange={(e) => setEntitled(e.target.checked)} className="mt-0.5 h-4 w-4 accent-brand-600" />
               {t('request.entitlement')}
             </label>
             {message && <Notice tone="error">{t(message)}</Notice>}
@@ -170,5 +170,15 @@ export default function NewRequestPage() {
       )}
       {!options && message && <Notice tone="error">{t(message)}</Notice>}
     </UserShell>
+  );
+}
+
+/** A numbered step badge in front of a card title. */
+function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className="num grid h-8 w-8 place-items-center rounded-full bg-hero text-sm font-bold text-white">{n}</span>
+      {children}
+    </span>
   );
 }

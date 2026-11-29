@@ -5,7 +5,8 @@ import { loadMyAssignments, type MyAssignment } from '@freight/shared/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Line, Loading, Notice, Pill } from '@/components/app/ui';
+import { EmptyState, Line, Loading, Notice, StatusChip } from '@/components/app/ui';
+import { Icon } from '@/components/icons';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -38,24 +39,32 @@ export default function DriverDeliveriesPage() {
     <UserShell role="driver" active="/driver/deliveries" path="/driver/deliveries" title={t('nav.driver.deliveries')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
       {!items && !failed && <Loading />}
-      {items && items.length === 0 && <p className="text-muted">{t('deliveries.empty')}</p>}
+      {items && items.length === 0 && <EmptyState icon="truck" title={t('deliveries.empty')} />}
       {items && items.length > 0 && (
         <ul className="grid gap-3 md:grid-cols-2">
-          {items.map((a) => {
+          {items.map((a, i) => {
             const advancePaid = !!a.money?.advance_paid_at;
             const step = a.bookingStatus;
+            const moving = step && advancePaid && !['paid', 'advance_paid'].includes(step);
             return (
-              <li key={a.id}>
-                <Link href={`/${lang}/driver/deliveries/${a.id}`} className="grid gap-2 rounded-3xl border border-line bg-foreground/[0.03] p-5 transition hover:border-coral">
+              <li key={a.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
+                <Link href={`/${lang}/driver/deliveries/${a.id}`} className="card card-hover grid gap-3 p-5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold tabular-nums text-muted">{a.job?.job_code}</span>
-                    <Pill strong={advancePaid}>{step && advancePaid && !['paid', 'advance_paid'].includes(step) ? t(`assignment.chips.${step}`) : t(advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment')}</Pill>
+                    <span className="num text-sm font-semibold text-muted">{a.job?.job_code}</span>
+                    <StatusChip status={moving ? step! : advancePaid ? 'advance_paid' : 'awaiting_payment'} live={step === 'in_transit'}>
+                      {moving ? t(`assignment.chips.${step}`) : t(advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment')}
+                    </StatusChip>
                   </div>
                   {a.job && (
                     <>
-                      <p className="font-display text-xl font-bold">
-                        {a.job.pickup_city} → {a.job.delivery_city}
-                      </p>
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                          <Icon name="truck" size={22} />
+                        </span>
+                        <p className="font-display text-lg font-semibold leading-tight text-ink">
+                          {a.job.pickup_city} <span className="text-brand-500">→</span> {a.job.delivery_city}
+                        </p>
+                      </div>
                       <p className="text-sm text-muted">{t('jobs.collectionOn', { date: formatDay(a.job.collection_date, lang), window: t(`request.windows.${a.job.collection_window}`) })}</p>
                     </>
                   )}

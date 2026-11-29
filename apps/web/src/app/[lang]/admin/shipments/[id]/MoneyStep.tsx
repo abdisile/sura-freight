@@ -165,13 +165,13 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
               <p className="py-2 font-semibold tabular-nums">{formatSantim(driverPrice)}</p>
             </Labelled>
             <Labelled label={t('admin.money.fee')}>
-              <input inputMode="decimal" value={feeText} onChange={(e) => setFee(e.target.value)} placeholder="1500" className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm tabular-nums" />
+              <input inputMode="decimal" value={feeText} onChange={(e) => setFee(e.target.value)} placeholder="1500" className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 tabular-nums" />
             </Labelled>
             <Labelled label={t('admin.money.advance')}>
-              <input inputMode="decimal" value={advanceText} onChange={(e) => setAdvance(e.target.value)} placeholder="0" className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm tabular-nums" />
+              <input inputMode="decimal" value={advanceText} onChange={(e) => setAdvance(e.target.value)} placeholder="0" className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 tabular-nums" />
             </Labelled>
           </div>
-          <div className="grid gap-2 rounded-xl bg-white/[0.04] p-3 text-sm sm:grid-cols-2">
+          <div className="grid gap-2 rounded-xl bg-surface p-3 text-sm sm:grid-cols-2">
             <p>
               <span className="text-muted">{t('admin.money.customerTotal')}: </span>
               <strong className="tabular-nums">{quoteValid ? formatSantim(driverPrice + (feeSantim as number)) : '—'}</strong>
@@ -212,7 +212,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
           {pending.flags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {pending.flags.map((f) => (
-                <span key={f} className="rounded-full border border-coral px-2.5 py-0.5 text-xs font-semibold text-coral">
+                <span key={f} className="rounded-full border border-danger/50 px-2.5 py-0.5 text-xs font-semibold text-danger">
                   {t(`admin.money.flags.${f}`)}
                 </span>
               ))}
@@ -223,7 +223,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
               <iframe title={t('admin.money.proof')} src={pending.proofUrl} className="h-[420px] w-full rounded-xl bg-white" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element -- short-lived private link
-              <img src={pending.proofUrl} alt={t('admin.money.proof')} className="max-h-[420px] w-full rounded-xl border border-white/10 object-contain" />
+              <img src={pending.proofUrl} alt={t('admin.money.proof')} className="max-h-[420px] w-full rounded-xl border border-line object-contain" />
             ))}
           <div className="grid gap-3 sm:grid-cols-2">
             <Labelled label={t('admin.money.received')}>
@@ -231,15 +231,15 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
                 inputMode="decimal"
                 value={received ?? birr(pending.amount_received_santim ?? pending.amount_claimed_santim)}
                 onChange={(e) => setReceived(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm tabular-nums"
+                className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 tabular-nums"
               />
             </Labelled>
             <Labelled label={t('admin.money.internalNote')}>
-              <input value={note} onChange={(e) => setNote(e.target.value)} className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm" />
+              <input value={note} onChange={(e) => setNote(e.target.value)} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
             </Labelled>
           </div>
           <Labelled label={t('admin.money.rejectReason')}>
-            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t('admin.money.rejectReasonHint')} className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm placeholder:text-muted" />
+            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t('admin.money.rejectReasonHint')} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 placeholder:text-muted" />
           </Labelled>
           <div className="flex flex-wrap gap-2">
             <Primary
@@ -275,7 +275,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
                   'admin.money.done.rejected',
                 )
               }
-              className="rounded-full border border-white/20 px-5 py-2 text-sm font-semibold hover:bg-white/10 disabled:opacity-50"
+              className="rounded-full border border-line px-5 py-2 text-sm font-semibold hover:bg-brand-50 disabled:opacity-50"
             >
               {t('admin.money.reject')}
             </button>
@@ -294,7 +294,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
                 value={data.finance.advance_santim === 0 ? 'none' : method}
                 disabled={data.finance.advance_santim === 0}
                 onChange={(e) => setMethod(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-navy p-2.5 text-sm"
+                className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
               >
                 {(data.finance.advance_santim === 0 ? ['none'] : ['bank_transfer', 'mobile_money', 'cash']).map((m) => (
                   <option key={m} value={m}>
@@ -304,10 +304,10 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
               </select>
             </Labelled>
             <Labelled label={t('admin.money.externalRef')}>
-              <input value={externalRef} onChange={(e) => setExternalRef(e.target.value)} className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm" />
+              <input value={externalRef} onChange={(e) => setExternalRef(e.target.value)} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
             </Labelled>
             <Labelled label={t('admin.money.paidAt')}>
-              <input type="datetime-local" value={paidAt} onChange={(e) => setPaidAt(e.target.value)} className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm [color-scheme:dark]" />
+              <input type="datetime-local" value={paidAt} onChange={(e) => setPaidAt(e.target.value)} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
             </Labelled>
           </div>
           <div>
@@ -335,7 +335,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
       )}
 
       {advancePayout && (
-        <p className="rounded-xl border border-coral/40 bg-coral/10 p-3 text-sm">
+        <p className="rounded-xl border border-danger/40 bg-danger-100 p-3 text-sm">
           {t('admin.money.advanceRecorded', {
             amount: formatSantim(advancePayout.amount_santim),
             method: t(`admin.money.methods.${advancePayout.method}`),
@@ -360,7 +360,7 @@ export function MoneyStep({ shipmentId, status, reference, driverPrice }: { ship
       )}
 
       {message && (message.tone === 'success' || message.status === status) && (
-        <p role={message.tone === 'error' ? 'alert' : 'status'} className={`text-sm ${message.tone === 'error' ? 'text-coral' : ''}`}>
+        <p role={message.tone === 'error' ? 'alert' : 'status'} className={`text-sm ${message.tone === 'error' ? 'text-danger' : ''}`}>
           {message.text}
         </p>
       )}
@@ -379,7 +379,7 @@ function Labelled({ label, children }: { label: string; children: React.ReactNod
 
 function Line({ label, value }: { label: string; value: string }) {
   return (
-    <p className="flex justify-between gap-4 border-t border-white/5 py-1.5 first:border-t-0">
+    <p className="flex justify-between gap-4 border-t border-line py-1.5 first:border-t-0">
       <span className="text-muted">{label}</span>
       <span className="text-right font-medium tabular-nums">{value}</span>
     </p>
@@ -388,7 +388,7 @@ function Line({ label, value }: { label: string; value: string }) {
 
 function Primary({ children, onClick, busy, submit }: { children: React.ReactNode; onClick?: () => void; busy?: boolean; submit?: boolean }) {
   return (
-    <button type={submit ? 'submit' : 'button'} onClick={onClick} disabled={busy} className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-navy disabled:opacity-50">
+    <button type={submit ? 'submit' : 'button'} onClick={onClick} disabled={busy} className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50">
       {busy ? '…' : children}
     </button>
   );

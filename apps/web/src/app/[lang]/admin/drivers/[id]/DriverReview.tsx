@@ -196,7 +196,7 @@ export function DriverReview() {
         ← {t('admin.drivers.title')}
       </Link>
 
-      {loadFailed && <p role="alert" className="mt-6 text-sm text-coral">{t('errors.network')}</p>}
+      {loadFailed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
       {!data && !loadFailed && <p className="mt-6 text-sm text-muted" aria-busy="true">…</p>}
 
       {data && (
@@ -256,7 +256,7 @@ export function DriverReview() {
                   const latest = latestIds.has(doc.id);
                   const expired = !!doc.expiry_date && doc.expiry_date <= today();
                   return (
-                    <li key={doc.id} className={`rounded-xl border border-white/10 p-3 ${latest ? '' : 'opacity-60'}`}>
+                    <li key={doc.id} className={`rounded-xl border border-line p-3 ${latest ? '' : 'opacity-60'}`}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <p className="font-semibold">
@@ -267,7 +267,7 @@ export function DriverReview() {
                             {formatDate(doc.created_at)} · {doc.mime_type === 'application/pdf' ? 'PDF' : t('admin.review.photo')} ·{' '}
                             {Math.max(1, Math.round(doc.size_bytes / 1024))} KB
                             {doc.expiry_date && (
-                              <span className={expired ? 'text-coral' : ''}> · {t('driver.documents.expires', { date: formatDate(doc.expiry_date) })}</span>
+                              <span className={expired ? 'text-danger' : ''}> · {t('driver.documents.expires', { date: formatDate(doc.expiry_date) })}</span>
                             )}
                           </p>
                         </div>
@@ -288,7 +288,7 @@ export function DriverReview() {
                               placeholder={t('admin.review.rejectReason')}
                               value={docNotes[doc.id] ?? ''}
                               onChange={(e) => setDocNotes((prev) => ({ ...prev, [doc.id]: e.target.value }))}
-                              className="min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-3 py-1.5 text-sm placeholder:text-muted"
+                              className="min-w-0 flex-1 rounded-full border border-line bg-transparent px-3 py-1.5 text-sm placeholder:text-muted"
                             />
                             <SmallButton onClick={() => reviewDocument(doc, 'rejected')} disabled={!!busy || doc.status === 'rejected'}>
                               {t('admin.review.rejectDocument')}
@@ -297,7 +297,7 @@ export function DriverReview() {
                         )}
                       </div>
                       {viewer?.docId === doc.id && (
-                        <div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-black/30">
+                        <div className="mt-3 overflow-hidden rounded-xl border border-line bg-canvas">
                           {viewer.mime === 'application/pdf' ? (
                             <iframe title={t(`driver.documents.types.${doc.doc_type}`)} src={viewer.url} className="h-[480px] w-full bg-white" />
                           ) : (
@@ -332,7 +332,7 @@ export function DriverReview() {
                       type="checkbox"
                       checked={!!checks[item]}
                       onChange={(e) => setChecks((prev) => ({ ...prev, [item]: e.target.checked }))}
-                      className="h-4 w-4 accent-[#ff6b5b]"
+                      className="h-4 w-4 accent-brand-600"
                     />
                     {t(`admin.checklist.${item}`)}
                   </label>
@@ -349,7 +349,7 @@ export function DriverReview() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={t('admin.review.notePlaceholder')}
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-transparent p-3 text-sm placeholder:text-muted"
+                    className="mt-2 w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 placeholder:text-muted"
                   />
                   <div className="mt-3 flex flex-wrap gap-2">
                     {ACTIONS[status!].map((action) => (
@@ -359,7 +359,7 @@ export function DriverReview() {
                         disabled={!!busy}
                         onClick={() => decide(action)}
                         className={`rounded-full px-5 py-2 text-sm font-semibold disabled:opacity-50 ${
-                          action === 'approve' ? 'bg-coral text-navy' : 'border border-white/20 hover:bg-white/10'
+                          action === 'approve' ? 'bg-brand-600 text-white' : 'border border-line hover:bg-brand-50'
                         }`}
                       >
                         {busy === action ? '…' : t(`admin.review.actions.${action}`)}
@@ -371,7 +371,7 @@ export function DriverReview() {
                 <p className="mt-4 text-sm text-muted">{t('admin.review.noActions')}</p>
               )}
               {message && (
-                <p role={message.tone === 'error' ? 'alert' : 'status'} className={`mt-4 text-sm ${message.tone === 'error' ? 'text-coral' : ''}`}>
+                <p role={message.tone === 'error' ? 'alert' : 'status'} className={`mt-4 text-sm ${message.tone === 'error' ? 'text-danger' : ''}`}>
                   {message.text}
                 </p>
               )}
@@ -410,7 +410,7 @@ async function fetchReview(id: string): Promise<Data> {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+    <section className="card animate-rise p-5">
       <h2 className="mb-4 font-display text-lg font-bold">{title}</h2>
       {children}
     </section>
@@ -419,15 +419,15 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 
 function Item({ label, value, warn }: { label: string; value: string | null | undefined; warn?: boolean }) {
   return (
-    <div className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-3 border-t border-white/5 py-2 text-sm first:border-t-0">
+    <div className="grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-3 border-t border-line py-2 text-sm first:border-t-0">
       <span className="text-muted">{label}</span>
-      <span className={`break-words ${warn ? 'text-coral' : ''}`}>{value || '—'}</span>
+      <span className={`break-words ${warn ? 'text-danger' : ''}`}>{value || '—'}</span>
     </div>
   );
 }
 
 function StatusChip({ label, tone }: { label: string; tone: DocStatus }) {
-  const style = tone === 'approved' ? 'bg-coral text-navy' : tone === 'rejected' ? 'border border-coral text-coral' : 'bg-white/10';
+  const style = tone === 'approved' ? 'bg-success-100 text-success-ink' : tone === 'rejected' ? 'border border-danger/50 text-danger' : 'bg-brand-50';
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${style}`}>{label}</span>;
 }
 
@@ -437,7 +437,7 @@ function SmallButton({ children, onClick, disabled, accent }: { children: React.
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`rounded-full px-3 py-1.5 text-sm font-semibold disabled:opacity-40 ${accent ? 'bg-coral text-navy' : 'border border-white/20 hover:bg-white/10'}`}
+      className={`rounded-full px-3 py-1.5 text-sm font-semibold disabled:opacity-40 ${accent ? 'bg-brand-600 text-white' : 'border border-line hover:bg-brand-50'}`}
     >
       {children}
     </button>

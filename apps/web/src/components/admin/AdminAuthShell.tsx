@@ -1,47 +1,40 @@
 'use client';
 
-import Link from 'next/link';
 import { useSyncExternalStore, type ReactNode } from 'react';
 
+import { SplitAuth } from '@/components/app/AuthFrame';
+import { inputClass } from '@/components/app/ui';
+import { Icon } from '@/components/icons';
 import { useT } from '@/lib/i18n-client';
-import { LanguageSwitcher } from '../LanguageSwitcher';
 
-/** Centered card on navy used by the staff sign-in and two-step pages. */
+/** Staff sign-in and two-step pages: the split layout with a staff panel. */
 export function AdminAuthShell({ title, subtitle, path, children }: { title: string; subtitle?: string; path: string; children: ReactNode }) {
-  const { lang, t } = useT();
+  const { t } = useT();
   return (
-    <main className="theme-night flex min-h-screen flex-1 flex-col px-4 py-6 sm:px-6">
-      <header className="mx-auto flex w-full max-w-5xl items-center justify-between">
-        <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-lg font-bold">
-          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-coral text-navy">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
-            </svg>
-          </span>
-          {t('app.name')}
-        </Link>
-        <LanguageSwitcher current={lang} path={`/admin${path}`} label={t('language.label')} tone="onNavy" />
-      </header>
-      <section className="mx-auto mt-16 w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.04] p-7 sm:p-9">
-        <h1 className="font-display text-3xl font-bold tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
-        <div className="mt-7 space-y-5">{children}</div>
-      </section>
-    </main>
+    <SplitAuth
+      panel={{
+        title: t('admin.authPanel.title'),
+        body: t('admin.authPanel.body'),
+        points: [
+          { icon: 'key', text: t('admin.authPanel.mfa') },
+          { icon: 'activity', text: t('admin.authPanel.audit') },
+          { icon: 'file', text: t('admin.authPanel.documents') },
+        ],
+      }}
+      title={title}
+      subtitle={subtitle}
+      switcherPath={`/admin${path}`}
+    >
+      {children}
+    </SplitAuth>
   );
 }
 
-export function Field({
-  label,
-  ...input
-}: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+export function Field({ label, ...input }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold">{label}</span>
-      <input
-        {...input}
-        className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-base outline-none transition-colors focus:border-coral"
-      />
+      <span className="mb-1.5 block text-sm font-semibold text-ink-2">{label}</span>
+      <input {...input} className={inputClass} />
     </label>
   );
 }
@@ -50,9 +43,10 @@ export function Notice({ tone, children }: { tone: 'error' | 'info'; children: R
   return (
     <p
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`rounded-xl border px-4 py-3 text-sm ${tone === 'error' ? 'border-coral/50 bg-coral/10' : 'border-white/15 bg-white/[0.06]'}`}
+      className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium ${tone === 'error' ? 'border-danger/40 bg-danger-100 text-danger' : 'border-line bg-canvas text-ink-2'}`}
     >
-      {children}
+      <Icon name={tone === 'error' ? 'x' : 'help'} size={18} className="mt-0.5 shrink-0" />
+      <span>{children}</span>
     </p>
   );
 }
@@ -72,8 +66,8 @@ export function useHydrated() {
 export function SubmitButton({ busy, children }: { busy: boolean; children: ReactNode }) {
   const hydrated = useHydrated();
   return (
-    <button type="submit" disabled={busy || !hydrated} className="btn btn-coral w-full disabled:opacity-60">
-      {busy ? '…' : children}
+    <button type="submit" disabled={busy || !hydrated} className="btn btn-primary w-full disabled:opacity-60">
+      {busy ? <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" /> : children}
     </button>
   );
 }

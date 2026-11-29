@@ -126,7 +126,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
                   {data.latest.lat}, {data.latest.lng}
                 </span>
                 {data.latest.accuracy_m ? <span className="text-muted"> · ±{Math.round(data.latest.accuracy_m)} m</span> : null}
-                <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${stale ? 'border border-coral text-coral' : 'bg-coral text-navy'}`}>
+                <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${stale ? 'border border-danger/50 text-danger' : 'bg-brand-600 text-white'}`}>
                   {t(stale ? 'tracking.stale' : 'tracking.live')}
                 </span>
               </p>
@@ -164,7 +164,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {data.photos.map((p) =>
               p.url ? (
-                <a key={p.id} href={p.url} target="_blank" rel="noreferrer noopener" className="block overflow-hidden rounded-xl border border-white/10">
+                <a key={p.id} href={p.url} target="_blank" rel="noreferrer noopener" className="block overflow-hidden rounded-xl border border-line">
                   {/* eslint-disable-next-line @next/next/no-img-element -- short-lived private link */}
                   <img src={p.url} alt={t('admin.delivery.evidence')} className="aspect-square w-full object-cover" />
                 </a>
@@ -182,14 +182,14 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
             onChange={(e) => setReason(e.target.value)}
             placeholder={t('admin.delivery.reasonHint')}
             aria-label={t('admin.delivery.reason')}
-            className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm placeholder:text-muted"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 placeholder:text-muted"
           />
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               disabled={!!busy}
               onClick={() => run('confirm', () => supabase.rpc('confirm_delivery', { p_shipment_id: shipmentId, p_decision: 'confirm' }), 'admin.delivery.done.confirmed')}
-              className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-navy disabled:opacity-50"
+              className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
               {busy === 'confirm' ? '…' : t('admin.delivery.confirm')}
             </button>
@@ -197,7 +197,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
               type="button"
               disabled={!!busy}
               onClick={() => run('reject', () => supabase.rpc('confirm_delivery', { p_shipment_id: shipmentId, p_decision: 'reject', p_reason: reason || null }), 'admin.delivery.done.rejected')}
-              className="rounded-full border border-white/20 px-5 py-2 text-sm font-semibold hover:bg-white/10 disabled:opacity-50"
+              className="rounded-full border border-line px-5 py-2 text-sm font-semibold hover:bg-brand-50 disabled:opacity-50"
             >
               {t('admin.delivery.sendBack')}
             </button>
@@ -215,7 +215,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
                 value={data.balance === 0 ? 'none' : method}
                 disabled={data.balance === 0}
                 onChange={(e) => setMethod(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-navy p-2.5 text-sm"
+                className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
               >
                 {(data.balance === 0 ? ['none'] : ['bank_transfer', 'mobile_money', 'cash']).map((m) => (
                   <option key={m} value={m}>
@@ -226,11 +226,11 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
             </label>
             <label className="grid gap-1.5 text-sm">
               <span className="text-muted">{t('admin.money.externalRef')}</span>
-              <input value={externalRef} onChange={(e) => setExternalRef(e.target.value)} className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm" />
+              <input value={externalRef} onChange={(e) => setExternalRef(e.target.value)} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
             </label>
             <label className="grid gap-1.5 text-sm">
               <span className="text-muted">{t('admin.money.paidAt')}</span>
-              <input type="datetime-local" value={paidAt} onChange={(e) => setPaidAt(e.target.value)} className="w-full rounded-xl border border-white/15 bg-transparent p-2.5 text-sm [color-scheme:dark]" />
+              <input type="datetime-local" value={paidAt} onChange={(e) => setPaidAt(e.target.value)} className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15" />
             </label>
           </div>
           <div>
@@ -251,7 +251,7 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
                   'admin.delivery.done.settled',
                 )
               }
-              className="rounded-full bg-coral px-5 py-2 text-sm font-semibold text-navy disabled:opacity-50"
+              className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
             >
               {busy === 'settle' ? '…' : t('admin.delivery.settle')}
             </button>
@@ -260,14 +260,14 @@ export function DeliveryStep({ shipmentId, status, recipient }: { shipmentId: st
       )}
 
       {balancePayout && (
-        <p className="rounded-xl border border-coral/40 bg-coral/10 p-3 text-sm">
+        <p className="rounded-xl border border-danger/40 bg-danger-100 p-3 text-sm">
           {t('admin.delivery.settled', { amount: formatSantim(balancePayout.amount_santim), method: t(`admin.money.methods.${balancePayout.method}`), at: moment(balancePayout.paid_at) })}
           {balancePayout.external_reference ? ` · ${balancePayout.external_reference}` : ''}
         </p>
       )}
 
       {message && (
-        <p role={message.tone === 'error' ? 'alert' : 'status'} className={`text-sm ${message.tone === 'error' ? 'text-coral' : ''}`}>
+        <p role={message.tone === 'error' ? 'alert' : 'status'} className={`text-sm ${message.tone === 'error' ? 'text-danger' : ''}`}>
           {message.text}
         </p>
       )}

@@ -109,7 +109,8 @@
       "s4": {
         "title": "Track it to the door",
         "body": "Follow your goods on the map once the journey starts, until delivery is confirmed."
-      }
+      },
+      "subtitle": "Four steps from your request to the delivery at the door."
     },
     "customers": {
       "title": "For customers",
@@ -164,7 +165,51 @@
       "collected": "Collected",
       "delivered": "Delivered",
       "total": "Total price",
-      "amount": "11,500 birr"
+      "amount": "11,500 birr",
+      "hello": "Welcome back",
+      "sendTitle": "Send goods across Ethiopia",
+      "search": "What are you sending?",
+      "tracking": "Live tracking"
+    },
+    "categories": {
+      "title": "What we move",
+      "body": "Pick the type of goods when you request transport. Hazardous materials and live animals are not carried."
+    },
+    "showcase": {
+      "eyebrow": "The app",
+      "note": "Real screenshots from the app, with example data.",
+      "row1": {
+        "title": "Book and follow your freight from your phone",
+        "body": "The Android and iPhone app has everything customers need, in English, Afaan Oromoo and Amharic.",
+        "f1": "Request transport in a few steps, with photos of your goods",
+        "f2": "One clear price, accepted with a tap",
+        "f3": "Pay by bank transfer or mobile money with your booking reference",
+        "f4": "Every step of your booking in one place"
+      },
+      "row2": {
+        "title": "Every journey in view",
+        "body": "Drivers run their work from the road, and customers see where their goods are.",
+        "f1": "Drivers see jobs that fit their vehicle and bid privately",
+        "f2": "Exact places are shared only after the payment is verified",
+        "f3": "The truck's position during the trip, with how recent it is",
+        "f4": "Delivery photos and the recipient's name close the job"
+      },
+      "alt": {
+        "home": "Home screen of the app",
+        "booking": "Booking details in the app",
+        "tracking": "Live tracking in the app",
+        "jobs": "Driver job board in the app"
+      }
+    },
+    "facts": {
+      "languages": "Languages",
+      "cargo": "Types of goods we carry",
+      "vehicles": "Vehicle sizes",
+      "steps": "Steps from request to delivery"
+    },
+    "route": {
+      "from": "Pickup",
+      "to": "Delivery"
     }
   },
   "account": {
@@ -200,7 +245,8 @@
       "payments": "Payments",
       "payouts": "Payouts",
       "activity": "Activity",
-      "settings": "Settings"
+      "settings": "Settings",
+      "staff": "Staff"
     },
     "cards": {
       "drivers": "Drivers waiting for review",
@@ -521,6 +567,109 @@
         "bids": "Bids"
       },
       "actionHint": "e.g. payment"
+    },
+    "navGroups": {
+      "overview": "Overview",
+      "operations": "Operations",
+      "money": "Money",
+      "administration": "Administration"
+    },
+    "authPanel": {
+      "title": "Operations console",
+      "body": "Review drivers, publish jobs, check payments and confirm deliveries, all in one place.",
+      "mfa": "Two-step sign-in with an authenticator app",
+      "audit": "Every action is recorded with your name",
+      "documents": "Every document you open is logged"
+    },
+    "analytics": {
+      "subtitle": "Live numbers from the platform. Trends compare with the previous period.",
+      "kpi": {
+        "bookings": "Bookings this week",
+        "drivers": "Approved drivers",
+        "payments": "Payments to check",
+        "fees": "Fees earned this month",
+        "deliveries": "Deliveries this month"
+      },
+      "vsLastWeek": "vs last week",
+      "vsLastMonth": "vs last month",
+      "chart": {
+        "title": "Bookings per week",
+        "subtitle": "Last 8 weeks",
+        "total": "bookings"
+      },
+      "funnel": {
+        "title": "Where bookings are now",
+        "received": "Received",
+        "finding": "Finding a driver",
+        "quote": "Price and payment",
+        "paid": "Paid, preparing",
+        "moving": "On the way",
+        "delivered": "Delivered"
+      },
+      "queues": "Work waiting",
+      "activity": "Recent activity",
+      "viewAll": "View all"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Platform settings and payment accounts. Every change needs a reason and is recorded.",
+      "noPermission": "You need the settings permission to open this page.",
+      "general": "General",
+      "public": "Visible to customers and drivers",
+      "staffOnly": "Staff only",
+      "updated": "Updated {{date}}",
+      "notSet": "Not set yet",
+      "reason": "Reason for the change",
+      "reasonRequired": "Write a short reason for the change.",
+      "save": "Save",
+      "undo": "Undo",
+      "close": "Close",
+      "saved": "Saved.",
+      "errors": {
+        "invalid_value": "This value has the wrong type or is not allowed."
+      },
+      "accounts": {
+        "title": "Payment accounts",
+        "body": "Where customers pay. Shown on every booking that waits for payment.",
+        "fakeHint": "Development: use fake account numbers only.",
+        "add": "Add account",
+        "provider": "Bank or provider",
+        "name": "Account name",
+        "number": "Account number",
+        "instructions": "Instructions ({{language}})",
+        "shown": "Shown to customers",
+        "active": "Shown",
+        "inactive": "Hidden",
+        "invalid": "Fill in the method, provider, account name and number."
+      }
+    },
+    "staff": {
+      "title": "Staff",
+      "subtitle": "Who can do what. Every change needs a reason and is recorded.",
+      "noPermission": "You need the staff permission to open this page.",
+      "newStaff": "New staff accounts are created by the operator (scripts/create-admin.mjs) and then appear here.",
+      "you": "You",
+      "reason": "Reason for the change",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "grant": "Give {{permission}}",
+      "revoke": "Remove {{permission}}",
+      "saved": "Permission updated.",
+      "permissions": {
+        "review_shipments": "Review requests",
+        "manage_jobs": "Jobs and quotes",
+        "verify_documents": "Driver documents",
+        "verify_payments": "Verify payments",
+        "record_payouts": "Pay drivers",
+        "manage_staff": "Manage staff",
+        "manage_settings": "Settings"
+      },
+      "errors": {
+        "reason_required": "Write a short reason for the change.",
+        "self_lockout": "You cannot remove your own staff permission.",
+        "not_staff": "This account is not a staff account.",
+        "invalid_value": "Something is missing. Try again."
+      }
     }
   },
   "errors": {
@@ -1055,7 +1204,131 @@
     "uploadingFile": "Uploading file {{n}} of {{total}}…",
     "journeyInApp": "Start the journey in the Freight Ethiopia app on your phone: it shares the truck’s position with the customer during the trip.",
     "trackingInApp": "Keep the Freight Ethiopia app open on your phone during the trip so the truck’s position is shared.",
-    "upload": "Upload"
+    "upload": "Upload",
+    "hello": "Hello, {{name}}",
+    "helloAnon": "Hello",
+    "nothingHere": "Nothing here yet.",
+    "newRequest": {
+      "subtitle": "Five short steps. We reply with one clear price."
+    },
+    "customerHome": {
+      "title": "Where are your goods going next?",
+      "body": "Request transport in a few steps. We find a verified driver and keep you updated until delivery.",
+      "listTitle": "Your bookings",
+      "statActive": "Active bookings",
+      "statNeeds": "Need your action",
+      "statDone": "Delivered",
+      "statTotal": "All requests",
+      "needsTitle": "Waiting for you",
+      "needsBody": "Accept the price or send your payment to keep these moving.",
+      "filter": {
+        "all": "All",
+        "active": "Active",
+        "needs": "Needs you",
+        "done": "Completed"
+      }
+    },
+    "driverHome": {
+      "findJobs": "Find jobs",
+      "continue": "Continue registration",
+      "statJobs": "Open jobs for you",
+      "statBids": "Bids waiting",
+      "statActive": "Active deliveries",
+      "statDone": "Completed deliveries",
+      "checklist": "Registration",
+      "progress": "{{done}} of {{total}} steps done"
+    },
+    "account": {
+      "title": "Account",
+      "subtitle": "Your profile and sign-in details.",
+      "profile": "Profile",
+      "fullName": "Full name",
+      "businessName": "Business name (optional)",
+      "language": "Language for messages",
+      "phoneLocked": "To change your phone number, contact support.",
+      "save": "Save changes",
+      "saved": "Your profile is saved.",
+      "security": "Password",
+      "securityBody": "We send a link to your email to choose a new password.",
+      "changePassword": "Change password",
+      "shortcuts": "Shortcuts",
+      "signOutBody": "Sign out on this device."
+    },
+    "support": {
+      "title": "How can we help?",
+      "body": "Our team handles every booking. Find answers here or contact us.",
+      "short": "Questions about a job, a payment or your account? Our team can help.",
+      "contact": "Contact our team",
+      "call": "Call",
+      "hours": "Opening hours",
+      "notSet": "Our support line will be listed here soon.",
+      "notSetBody": "Until then, the details of each booking or job show you what happens next.",
+      "howTitle": "How it works",
+      "faqTitle": "Questions and answers",
+      "safetyTitle": "Staying safe",
+      "safety": {
+        "phones": "We never share phone numbers between customers and drivers.",
+        "accounts": "Only pay into the business accounts shown on your booking.",
+        "password": "Our team will never ask for your password.",
+        "report": "Tell our team about anything that looks wrong."
+      },
+      "faq": {
+        "customer": {
+          "pay": {
+            "q": "How do I pay?",
+            "a": "Pay by bank transfer or mobile money into the account shown on your booking, using your booking reference. Then send the payment details with a photo of your receipt. Our team checks every payment."
+          },
+          "address": {
+            "q": "When does the driver get my exact address?",
+            "a": "While bidding, drivers only see the towns. The exact places are shared with your driver after your payment is verified."
+          },
+          "phone": {
+            "q": "Can the driver see my phone number?",
+            "a": "No. Customers and drivers never see each other's phone numbers. Our team passes on messages."
+          },
+          "track": {
+            "q": "How do I follow my goods?",
+            "a": "Once the journey starts, your booking shows the truck's latest position and how recent it is."
+          },
+          "price": {
+            "q": "Why do I get a single price?",
+            "a": "Your price includes the driver's price and our service fee, so there is nothing to negotiate."
+          }
+        },
+        "driver": {
+          "approve": {
+            "q": "How do I get approved?",
+            "a": "Complete your details, add your vehicle and upload your documents. Our team checks them and approves your account."
+          },
+          "bid": {
+            "q": "How does bidding work?",
+            "a": "You see jobs that fit your vehicle and bid your own price. Other drivers never see your bid."
+          },
+          "paid": {
+            "q": "When am I paid?",
+            "a": "An advance is paid before collection. The balance is paid after the delivery is confirmed."
+          },
+          "address": {
+            "q": "When do I get the exact address?",
+            "a": "After you are selected and the customer's payment is verified, the job shows the exact places and directions."
+          },
+          "phone": {
+            "q": "Can I see the customer's phone number?",
+            "a": "No. Contact our team if you need to reach the customer."
+          }
+        }
+      }
+    },
+    "booking": {
+      "milestones": {
+        "booked": "Booked",
+        "paid": "Paid",
+        "onTheWay": "On the way",
+        "delivered": "Delivered"
+      },
+      "showSteps": "Show all steps",
+      "hideSteps": "Hide steps"
+    }
   },
   "offline": {
     "title": "You're offline",

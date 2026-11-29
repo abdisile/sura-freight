@@ -4,7 +4,7 @@ import { DRIVER_DOCUMENT_TYPES, todayIso, type DriverDocumentType } from '@freig
 import { canEdit, documentExpired, loadRegistration, type Registration } from '@freight/shared/api';
 import { useCallback, useEffect, useState } from 'react';
 
-import { Button, Card, Field, fileInputClass, Loading, Notice, Pill } from '@/components/app/ui';
+import { Button, Card, Field, fileInputClass, Loading, Notice, StatusChip } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
@@ -31,8 +31,7 @@ export default function DriverDocumentsPage() {
   const types = data ? [...data.documents.required, ...DRIVER_DOCUMENT_TYPES.filter((d) => !data.documents.required.includes(d))] : [];
 
   return (
-    <UserShell role="driver" active="/driver" path="/driver/documents" title={t('driver.documents.title')}>
-      <p className="mb-5 text-muted">{t('driver.documents.subtitle')}</p>
+    <UserShell role="driver" active="/driver" path="/driver/documents" back={{ href: '/driver', label: t('nav.driver.status') }} title={t('driver.documents.title')} subtitle={t('driver.documents.subtitle')}>
       {!data && <Loading />}
       {data && !editable && <Notice tone="info">{t('driver.details.locked')}</Notice>}
       {data && userId && (
@@ -99,7 +98,7 @@ function DocumentCard({
       title={
         <span className="flex items-center justify-between gap-3">
           {t(`driver.documents.types.${type}`)}
-          <Pill strong={status === 'approved'}>{t(`driver.documents.status.${status}`)}</Pill>
+          <StatusChip status={status}>{t(`driver.documents.status.${status}`)}</StatusChip>
         </span>
       }
     >
