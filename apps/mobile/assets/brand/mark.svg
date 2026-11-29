@@ -1,7 +1,19 @@
-<!-- PLACEHOLDER(D-02): the same truck mark as the website header, until the brand is decided.
-     App icons in assets/images are rendered from this (see assets/brand/README.md). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" />
-  <circle cx="7" cy="17.5" r="1.8" fill="#14213D" stroke="none" />
-  <circle cx="17" cy="17.5" r="1.8" fill="#14213D" stroke="none" />
+<!-- Freight Ethiopia mark, PLACEHOLDER(D-02) until the business name and logo are decided.
+     "Route F": the letter F drawn as a route, from the start ring at the foot to the amber arrow.
+     48-unit grid. Blue-to-aqua tile for white backgrounds and the app icon. See README.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="fe-tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1640B8"/>
+      <stop offset="0.55" stop-color="#1F5BF0"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#fe-tile)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16.3 31.2V19.6a5.2 5.2 0 0 1 5.2-5.2h5.6"/>
+    <path d="M16.3 24.8h8"/>
+  </g>
+  <path d="M27 9.8 34.4 14.4 27 19z" fill="#FBBF24" stroke="#FBBF24" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="16.3" cy="36" r="3.3" fill="none" stroke="#FFFFFF" stroke-width="3"/>
 </svg>
