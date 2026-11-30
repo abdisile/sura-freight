@@ -60,7 +60,6 @@ export default function MyBidsScreen() {
       {bids?.map((item, index) => (
         <Enter key={item.id} index={index}>
           <PressableScale
-            haptic={false}
             accessibilityLabel={`${item.job?.job_code ?? ''}, ${t(`jobs.bidStatus.${item.status}`)}`}
             onPress={() => router.push({ pathname: '/job/[id]', params: { id: item.job_post_id } })}
           >

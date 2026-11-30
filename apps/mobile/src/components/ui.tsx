@@ -18,7 +18,6 @@ import Animated, {
 import { cardShadow, Radius, toneColors, toneOf, type Tone } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
-import { tapFeedback } from '@/lib/haptics';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
@@ -37,15 +36,14 @@ export function Enter({ index = 0, children, style }: { index?: number; children
   );
 }
 
-/** A pressable that springs down slightly and taps the haptic engine. */
+/** A pressable that springs down slightly when pressed (no vibration: you asked for none on taps). */
 export function PressableScale({
   children,
   style,
-  haptic = true,
   onPressIn,
   onPressOut,
   ...rest
-}: Omit<PressableProps, 'style'> & { style?: StyleProp<ViewStyle>; haptic?: boolean; children: ReactNode }) {
+}: Omit<PressableProps, 'style'> & { style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const pressed = useSharedValue(0);
   const animated = useAnimatedStyle(() => ({ transform: [{ scale: withSpring(1 - pressed.value * 0.03, { damping: 18, stiffness: 320 }) }] }));
   return (
@@ -53,7 +51,6 @@ export function PressableScale({
       accessibilityRole="button"
       onPressIn={(e) => {
         pressed.value = 1;
-        if (haptic) tapFeedback();
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
@@ -246,7 +243,7 @@ export function MenuRow({
     </View>
   );
   return onPress ? (
-    <PressableScale accessibilityLabel={title} onPress={onPress} haptic={false}>
+    <PressableScale accessibilityLabel={title} onPress={onPress}>
       {content}
     </PressableScale>
   ) : (

@@ -14,7 +14,8 @@ import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
-import { canEdit, loadRegistration, saveVehicle } from '@/lib/driver-api';
+import { loadRegistration, saveVehicle } from '@/lib/driver-api';
+import { lockReason } from '@/lib/driver-lock';
 
 /** Driver's vehicle: type, brand, model, plate, capacity (kg or tonnes), cargo space, mileage. */
 export default function DriverVehicleScreen() {
@@ -25,7 +26,8 @@ export default function DriverVehicleScreen() {
   const userId = session?.user.id ?? '';
 
   const [loaded, setLoaded] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const [lockKey, setLockKey] = useState<string | null>(null);
+  const locked = !!lockKey;
   const [vehicleId, setVehicleId] = useState<string | null>(null);
   const [categories, setCategories] = useState<string[]>([]);
   const [form, setForm] = useState({
@@ -49,7 +51,7 @@ export default function DriverVehicleScreen() {
     loadRegistration(userId)
       .then(({ profile, vehicle, categories: codes }) => {
         setCategories(codes);
-        setLocked(!canEdit(profile.approval_status) || vehicle?.status === 'approved');
+        setLockKey(lockReason(profile.approval_status, vehicle?.status === 'approved'));
         if (vehicle) {
           setVehicleId(vehicle.id);
           setForm({
@@ -114,7 +116,7 @@ export default function DriverVehicleScreen() {
     <Screen back title={t('driver.vehicle.title')}>
       {!loaded && !formError && <SkeletonList count={2} />}
       {formError && <FormMessage tone="error">{t(formError)}</FormMessage>}
-      {locked && <FormMessage tone="info">{t('driver.details.locked')}</FormMessage>}
+      {lockKey && <FormMessage tone="info">{t(lockKey)}</FormMessage>}
       {loaded && (
         <View pointerEvents={locked ? 'none' : 'auto'} style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme), locked && styles.locked]}>
           <ChoiceChips

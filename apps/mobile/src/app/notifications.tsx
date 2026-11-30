@@ -66,7 +66,7 @@ export default function NotificationsScreen() {
       {items && items.length === 0 && <EmptyState icon="notifications-off-outline" title={t('notifications.empty')} />}
       {items?.map((n, i) => (
         <Enter key={n.id} index={i}>
-          <PressableScale haptic={false} accessibilityLabel={text(n)} onPress={() => open(n)}>
+          <PressableScale accessibilityLabel={text(n)} onPress={() => open(n)}>
             <Card style={styles.row}>
               <View style={[styles.icon, { backgroundColor: n.read_at ? theme.primaryFaint : theme.primarySoft }]}>
                 <Ionicons name={iconFor(n)} size={20} color={theme.primary} />

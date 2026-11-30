@@ -7,6 +7,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 
 import { Button } from '@/components/button';
+import { ConfirmDialog } from '@/components/confirm-dialog';
 import { Screen } from '@/components/curved-header';
 import { Card, CardTitle, Divider, Enter, MenuRow, StatusChip } from '@/components/ui';
 import { Palette } from '@/constants/theme';
@@ -23,6 +24,7 @@ export function AccountScreen() {
   const type = useTypeface();
   const { session, profile, signOut } = useAuth();
   const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const driver = profile?.role === 'driver';
 
   const name = profile?.full_name ?? '';
@@ -92,19 +94,26 @@ export function AccountScreen() {
 
       <Enter index={3}>
         <Card>
-          <MenuRow
-            icon="log-out-outline"
-            title={t('auth.signOut')}
-            danger
-            right={busy ? <Text style={{ color: theme.textSecondary, fontFamily: type.body }}>{t('mobile.loading')}</Text> : undefined}
-            onPress={async () => {
-              if (busy) return;
-              setBusy(true);
-              await signOut();
-            }}
-          />
+          <MenuRow icon="log-out-outline" title={t('auth.signOut')} danger onPress={() => setConfirming(true)} />
         </Card>
       </Enter>
+
+      <ConfirmDialog
+        visible={confirming}
+        icon="log-out-outline"
+        title={t('mobile.signOut.title')}
+        body={t('mobile.signOut.body')}
+        confirmLabel={t('auth.signOut')}
+        cancelLabel={t('mobile.signOut.cancel')}
+        destructive
+        busy={busy}
+        onCancel={() => setConfirming(false)}
+        onConfirm={async () => {
+          if (busy) return;
+          setBusy(true);
+          await signOut();
+        }}
+      />
 
       <Text style={[styles.version, { color: theme.textSecondary, fontFamily: type.body }]}>
         {`${t('app.name')} ${Constants.expoConfig?.version ?? ''} · ${t('welcome.devNotice')}`}

@@ -2,6 +2,15 @@
 
 **Revised again 2026-11-28 at your request:** a modern blue logistics look from the second reference you sent (a blue header block with large rounded bottom corners, the first white card overlapping its edge, icon tiles, a milestone tracker, a clean bottom tab bar). It replaces the green version from earlier the same day, which replaced the navy/cream/coral palette of 2026-11-12. The animations stay as they were. The name, logo and domain are still placeholders (D-02).
 
+## Logo (PLACEHOLDER D-02)
+
+**"Route F"** (2026-11-29, your request for a better logo): the letter F drawn as a route, from a start ring at its foot to an amber arrow at the end of the top bar, i.e. goods moving from pickup to delivery. 48-unit grid, rounded tile (radius 14).
+
+- **On white or dark backgrounds, and the app icon:** blue-to-aqua tile (`#1640B8 → #1F5BF0 → #06B6D4`), white F, amber `#FBBF24` arrow.
+- **On blue headers and the splash:** white tile, blue `#1F5BF0` F, amber `#F59E0B` arrow.
+
+Sources: `apps/mobile/assets/brand/mark.svg` and `mark-on-blue.svg` (see that folder's README for the icon sizes). The website draws the same geometry. It stays a placeholder until the business name and logo are decided.
+
 ## Brand colours
 
 Blue as the brand, a warm amber as the accent, green only for "done", red only for problems.
@@ -34,7 +43,7 @@ Blue as the brand, a warm amber as the accent, green only for "done", red only f
 
 The app's exact values live in `apps/mobile/src/constants/theme.ts`; the website's in its CSS tokens.
 
-**Website only: aqua as a third colour (your request, 2026-11-29).** Used for gradients (blue → aqua), glows behind the phones, highlighted words and chart bars, lightly on role pages. Text in aqua uses `#0E7490` (5.4:1 on white). Status colours keep their meanings.
+**Aqua as a third colour (your request, 2026-11-29).** On the website it is used for gradients (blue → aqua), glows behind the phones, highlighted words and chart bars, and lightly on role pages. In the app it is one of the four soft tints for quick actions and goods icons. Text in aqua uses `#0E7490` (5.4:1 on white). Status colours keep their meanings.
 
 **Gradients:**
 - **Header:** `#1640B8 → #1F5BF0 → #3B7BFF`, top-left to bottom-right.
@@ -64,6 +73,14 @@ Use tabular numbers for money and counts. Poppins and Plus Jakarta Sans have no 
 - **Milestone tracker** (booking detail): Booked → Paid → On the way → Delivered as four connected circles; the current one pulses. The full step-by-step history is behind "Show all steps".
 - **Icon tiles** (quick actions, like the reference's Logistics/Courier tiles): 56px square, radius 16, `brand-50` background, `brand-600` icon, label under it.
 - **Stat cards:** icon chip, a big number (Poppins 700), a label, and optionally a trend pill (`+12% this week`, green up or red down). Trends are computed from real data only.
+- **Home screens (customer and driver, the same layout):**
+  - Blue header: an avatar with initials (opens the account), a time-of-day icon with "Good evening", the first name, the bell, and a short headline.
+  - The customer gets a white search-style button, "Where are you sending goods?". The driver gets a small "Approved driver" badge, or their registration status.
+  - One summary card with three numbers side by side, then four round quick actions with soft tints (blue, amber, green, aqua).
+  - Compact list rows with a tinted icon, the route in bold, a muted second line and a status chip.
+- **Long lists** (bookings, jobs): only the rows on screen are drawn. Jobs have a search field and sort options (closing soon, collection day, heaviest).
+- **Bidding countdown:** a live hh:mm:ss chip on job rows, and large boxes on the job page. It turns red with under an hour left; at zero the job leaves the list and the bid form closes.
+- **Confirmations:** destructive actions such as signing out ask first in a small centred dialog with Cancel and a red confirm button.
 
 ## Status colours (bookings, documents, payments)
 
@@ -78,7 +95,7 @@ Use tabular numbers for money and counts. Poppins and Plus Jakarta Sans have no 
 ## Motion
 
 - **Entrance:** fade + rise 12px, 400ms, ease-out `cubic-bezier(0.22, 1, 0.36, 1)`, staggered 60ms per item.
-- **Press:** scale 0.97 with a spring. Light haptic on primary actions in the app.
+- **Press:** scale 0.97 with a spring. No vibration on taps (your request, 2026-11-29).
 - **Numbers** count up over 800ms the first time they appear.
 - **Loading** uses skeleton shapes with a soft shimmer, not spinners, except inside buttons.
 - **Splash (app):** the logo tile pops in, the truck drives across, the name fades up, then the curtain lifts into the first screen.

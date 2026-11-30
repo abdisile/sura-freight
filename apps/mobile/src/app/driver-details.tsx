@@ -15,7 +15,8 @@ import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
-import { canEdit, loadRegistration, saveDetails } from '@/lib/driver-api';
+import { loadRegistration, saveDetails } from '@/lib/driver-api';
+import { lockReason } from '@/lib/driver-lock';
 
 /** Driver details: licence, experience, regions and emergency contact (brief page 3). */
 export default function DriverDetailsScreen() {
@@ -26,7 +27,8 @@ export default function DriverDetailsScreen() {
   const userId = session?.user.id ?? '';
 
   const [loaded, setLoaded] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const [lockKey, setLockKey] = useState<string | null>(null);
+  const locked = !!lockKey;
   const [regionOptions, setRegionOptions] = useState<string[]>([]);
   const [form, setForm] = useState({
     licenceNumber: '',
@@ -47,7 +49,7 @@ export default function DriverDetailsScreen() {
     loadRegistration(userId)
       .then(({ profile, regions }) => {
         setRegionOptions(regions);
-        setLocked(!canEdit(profile.approval_status));
+        setLockKey(lockReason(profile.approval_status));
         setForm({
           licenceNumber: profile.licence_number ?? '',
           licenceExpiry: profile.licence_expiry ?? '',
@@ -108,7 +110,7 @@ export default function DriverDetailsScreen() {
     <Screen back title={t('driver.details.title')}>
       {!loaded && !formError && <SkeletonList count={2} />}
       {formError && <FormMessage tone="error">{t(formError)}</FormMessage>}
-      {locked && <FormMessage tone="info">{t('driver.details.locked')}</FormMessage>}
+      {lockKey && <FormMessage tone="info">{t(lockKey)}</FormMessage>}
       {loaded && (
         <View pointerEvents={locked ? 'none' : 'auto'} style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme), locked && styles.locked]}>
           <TextField

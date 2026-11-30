@@ -1353,7 +1353,7 @@
       "eveningPlain": "Galgala gaarii"
     },
     "customer": {
-      "headline": "Har'a meeshaan kee eessa deema?",
+      "headline": "Meeshaa Itoophiyaa keessatti bakka kamittuu geejjibsiisi",
       "heroTitle": "Meeshaalee Itoophiyaa guutuutti ergi",
       "heroBody": "Maal fi eessa akka ta'e nutti himi. Konkolaachiftoonni mirkanaa'an gatii dhiyeessu, nuti filannee si beeksifna.",
       "tileNew": "Gaaffii haaraa",
@@ -1369,7 +1369,9 @@
         "done": "Xumurame",
         "all": "Hunda"
       },
-      "noneInFilter": "Ammaaf homtuu hin jiru."
+      "noneInFilter": "Ammaaf homtuu hin jiru.",
+      "searchPrompt": "Meeshaa eessatti ergita?",
+      "yourBookings": "Ajajawwan kee"
     },
     "booking": {
       "nextStep": "Tarkaanfii itti aanu",
@@ -1485,10 +1487,37 @@
       "newJobsBody": "Hojiiwwan konkolaataa keetiif ta'an. Osoo hin cufamin gatii kee ergi.",
       "seeJobs": "Hojiiwwan ilaali",
       "latestJobs": "Hojiiwwan haaraa",
-      "seeAll": "Hunda ilaali"
+      "seeAll": "Hunda ilaali",
+      "lockedApproved": "Mirkanaa'eera, kanaaf odeeffannoon kun cufameera. Jijjiiruuf garee keenya qunnami.",
+      "lockedClosed": "Galmeen kee amma jijjiiramuu hin danda'u. Garee keenya qunnami."
     },
     "notifications": {
       "subtitle": "Odeeffannoo haaraa waa'ee ajajoota, hojiiwwan fi kaffaltii keetii."
+    },
+    "jobs": {
+      "days_one": "{{count}} g",
+      "days_other": "{{count}} g",
+      "closesInTitle": "Yeroo gatii erguuf hafe",
+      "closedTitle": "Gatii erguun cufameera",
+      "unitDays": "guyyaa",
+      "unitHours": "sa'aatii",
+      "unitMinutes": "daqiiqaa",
+      "unitSeconds": "sekondii",
+      "searchPlaceholder": "Magaalaa, meeshaa ykn koodii hojii barbaadi",
+      "clearSearch": "Barbaacha haqi",
+      "sort": {
+        "closing": "Dhiyootti cufamu",
+        "collection": "Guyyaa fe'umsaa",
+        "heaviest": "Ulfaataa"
+      },
+      "count_one": "Hojii banaa {{count}} konkolaataa keetiif",
+      "count_other": "Hojiiwwan banaa {{count}} konkolaataa keetiif",
+      "noMatches": "Hojiin barbaacha kee wajjin walsimu hin jiru"
+    },
+    "signOut": {
+      "title": "Ba'uu?",
+      "body": "Ajajawwan fi hojiiwwan kee ilaaluuf irra deebitee seenuu qabda.",
+      "cancel": "Haqi"
     }
   }
 }

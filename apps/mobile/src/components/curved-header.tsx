@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  FlatList,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -78,39 +79,58 @@ export function HeaderTitle({ title, subtitle, eyebrow }: { title: string; subti
   );
 }
 
-/**
- * A full screen with the curved header scrolling along with the content. The first child is pulled up
- * over the wave (overlap), like the cards in the reference design.
- */
-export function Screen({
-  title,
-  subtitle,
-  eyebrow,
-  back = false,
-  fallback,
-  right,
-  headerExtra,
-  children,
-  overlap = 26,
-  refreshing,
-  onRefresh,
-  contentStyle,
-  deep,
-}: {
+type ScreenTopProps = {
   title?: string;
   subtitle?: string;
   eyebrow?: string;
   back?: boolean;
   fallback?: string;
   right?: ReactNode;
+  /** Replaces the back/right row and the title (home screens draw their own greeting). */
+  header?: ReactNode;
   /** Anything under the title inside the blue area (search field, summary). */
   headerExtra?: ReactNode;
-  children: ReactNode;
   overlap?: number;
+  deep?: boolean;
+};
+
+/** The blue block at the top of a screen; the content below is pulled up over its edge by `overlap`. */
+function ScreenTop({ title, subtitle, eyebrow, back = false, fallback, right, header, headerExtra, overlap = 26, deep }: ScreenTopProps) {
+  return (
+    <CurvedHeader deep={deep}>
+      {header ?? (
+        <>
+          {back || right ? (
+            <View style={styles.topRow}>
+              {back ? <HeaderBack fallback={fallback} /> : <View />}
+              <View style={styles.right}>{right}</View>
+            </View>
+          ) : null}
+          {title ? <HeaderTitle title={title} subtitle={subtitle} eyebrow={eyebrow} /> : null}
+        </>
+      )}
+      {headerExtra}
+      <View style={{ height: overlap }} />
+    </CurvedHeader>
+  );
+}
+
+/**
+ * A full screen with the curved header scrolling along with the content. The first child is pulled up
+ * over the header's edge (overlap), like the cards in the reference design.
+ */
+export function Screen({
+  children,
+  overlap = 26,
+  refreshing,
+  onRefresh,
+  contentStyle,
+  ...top
+}: ScreenTopProps & {
+  children: ReactNode;
   refreshing?: boolean;
   onRefresh?: () => void;
   contentStyle?: StyleProp<ViewStyle>;
-  deep?: boolean;
 }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -124,19 +144,74 @@ export function Screen({
           onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor="#FFFFFF" colors={[theme.primary]} /> : undefined
         }
       >
-        <CurvedHeader deep={deep}>
-          <View style={styles.topRow}>
-            {back ? <HeaderBack fallback={fallback} /> : <View />}
-            <View style={styles.right}>{right}</View>
-          </View>
-          {title ? <HeaderTitle title={title} subtitle={subtitle} eyebrow={eyebrow} /> : null}
-          {headerExtra}
-          <View style={{ height: overlap }} />
-        </CurvedHeader>
+        <ScreenTop overlap={overlap} {...top} />
         <View style={[styles.content, { marginTop: -overlap }, contentStyle]}>{children}</View>
       </ScrollView>
     </View>
   );
+}
+
+/**
+ * The same screen for long lists: only the rows on screen are drawn (FlatList), so hundreds of items
+ * scroll smoothly. `top` is the content above the list (pulled up over the header like Screen's).
+ */
+export function ListScreen<T>({
+  data,
+  renderItem,
+  keyExtractor,
+  top: topContent,
+  empty,
+  footer,
+  overlap = 26,
+  refreshing,
+  onRefresh,
+  extraData,
+  ...top
+}: ScreenTopProps & {
+  data: readonly T[];
+  renderItem: (item: T, index: number) => ReactElement;
+  keyExtractor: (item: T) => string;
+  top?: ReactNode;
+  empty?: ReactNode;
+  footer?: ReactNode;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+  extraData?: unknown;
+}) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.flex, { backgroundColor: theme.background }]}>
+      <FlatList
+        data={data}
+        keyExtractor={keyExtractor}
+        extraData={extraData}
+        renderItem={({ item, index }) => <View style={styles.item}>{renderItem(item, index)}</View>}
+        ItemSeparatorComponent={Gap}
+        ListHeaderComponent={
+          <>
+            <ScreenTop overlap={overlap} {...top} />
+            <View style={[styles.content, styles.listTop, { marginTop: -overlap }]}>{topContent}</View>
+          </>
+        }
+        ListEmptyComponent={empty ? <View style={styles.item}>{empty}</View> : undefined}
+        ListFooterComponent={footer ? <View style={[styles.item, styles.footer]}>{footer}</View> : undefined}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        showsVerticalScrollIndicator={false}
+        initialNumToRender={8}
+        windowSize={7}
+        refreshControl={
+          onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor="#FFFFFF" colors={[theme.primary]} /> : undefined
+        }
+      />
+    </View>
+  );
+}
+
+function Gap() {
+  return <View style={styles.gap} />;
 }
 
 const styles = StyleSheet.create({
@@ -154,4 +229,8 @@ const styles = StyleSheet.create({
   title: { color: '#FFFFFF', fontSize: 28, lineHeight: 36, letterSpacing: -0.4 },
   subtitle: { color: 'rgba(255,255,255,0.86)', fontSize: 15, lineHeight: 22 },
   content: { paddingHorizontal: 20, gap: 16 },
+  listTop: { paddingBottom: 12 },
+  item: { paddingHorizontal: 20 },
+  gap: { height: 10 },
+  footer: { paddingTop: 14 },
 });

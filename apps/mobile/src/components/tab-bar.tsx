@@ -8,7 +8,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
-import { tapFeedback } from '@/lib/haptics';
 
 export type TabIcon = { idle: keyof typeof Ionicons.glyphMap; active: keyof typeof Ionicons.glyphMap };
 
@@ -33,7 +32,6 @@ export function TabBar({ state, descriptors, emitter, navigateToTab, icons }: Bo
           const onPress = () => {
             const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
             if (!focused && !event.defaultPrevented) {
-              tapFeedback();
               navigateToTab(route.key);
             }
           };

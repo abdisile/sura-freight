@@ -5,7 +5,7 @@ import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { formatMoment } from '@/components/booking-status';
 import { Button } from '@/components/button';
-import { useMinuteClock } from '@/components/job-card';
+import { useMinuteClock } from '@/lib/clock';
 import { Card, CardTitle, FactPill } from '@/components/ui';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';

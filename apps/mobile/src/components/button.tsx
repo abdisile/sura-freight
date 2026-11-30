@@ -5,14 +5,13 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 import { Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
-import { tapFeedback } from '@/lib/haptics';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
   label: string;
-  /** primary = blue call to action; secondary = soft blue; outline = white with a border; ghost = text only. */
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  /** primary = blue call to action; secondary = soft blue; outline = white with a border; ghost = text only; danger = red, for destructive confirmations. */
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'md' | 'lg';
   icon?: keyof typeof Ionicons.glyphMap;
   iconPosition?: 'left' | 'right';
@@ -23,7 +22,7 @@ export type ButtonProps = Omit<PressableProps, 'children' | 'style'> & {
 };
 
 /**
- * The app's one button (docs/DESIGN.md). Springs down on press with a light haptic tap, shows a spinner
+ * The app's one button (docs/DESIGN.md). Springs down on press (no vibration), shows a spinner
  * while loading, and keeps a 48pt+ touch target. Blue buttons use white text.
  */
 export function Button({
@@ -59,6 +58,7 @@ export function Button({
       ? { bg: 'transparent', fg: '#FFFFFF', border: 'rgba(255,255,255,0.4)' }
       : { bg: theme.surface, fg: theme.text, border: theme.line },
     ghost: { bg: 'transparent', fg: onDark ? '#FFFFFF' : theme.primaryText, border: 'transparent' },
+    danger: { bg: theme.danger, fg: '#FFFFFF', border: 'transparent' },
   }[variant];
 
   const iconNode = icon ? <Ionicons name={icon} size={size === 'lg' ? 20 : 18} color={palette.fg} /> : null;
@@ -70,7 +70,6 @@ export function Button({
       disabled={inactive}
       onPressIn={(event) => {
         pressed.value = 1;
-        tapFeedback();
         onPressIn?.(event);
       }}
       onPressOut={(event) => {

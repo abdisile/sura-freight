@@ -20,6 +20,9 @@ export const Palette = {
   success100: '#DCFCE7',
   danger: '#E5484D',
   danger100: '#FDE7E8',
+  aqua: '#06B6D4',
+  aqua700: '#0E7490',
+  aqua100: '#CFFAFE',
   ink: '#0F172A',
   ink2: '#334155',
   muted: '#64748B',
@@ -158,6 +161,15 @@ export function toneColors(tone: Tone, theme: Theme): { fg: string; bg: string }
 }
 
 export const Radius = { input: 12, card: 16, hero: 24, pill: 999 } as const;
+
+/** Soft tints for icons in quick actions and list rows (blue, amber, green, aqua: the website's third colour). */
+export type Tint = 'blue' | 'amber' | 'green' | 'aqua';
+export const Tints: Record<Tint, { bg: string; fg: string }> = {
+  blue: { bg: Palette.brand50, fg: Palette.brand600 },
+  amber: { bg: Palette.sun100, fg: '#B45309' },
+  green: { bg: Palette.success100, fg: '#15803D' },
+  aqua: { bg: Palette.aqua100, fg: Palette.aqua700 },
+};
 
 /** Soft blue-tinted card shadow (docs/DESIGN.md). */
 export const cardShadow = (theme: Theme) => ({

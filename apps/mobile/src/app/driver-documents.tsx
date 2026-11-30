@@ -14,9 +14,9 @@ import { cardShadow, Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
+import { lockReason } from '@/lib/driver-lock';
 import { useLiveRefresh } from '@/lib/realtime';
 import {
-  canEdit,
   documentExpired,
   loadDocuments,
   loadRegistration,
@@ -50,7 +50,9 @@ export default function DriverDocumentsScreen() {
   const userId = session?.user.id;
 
   const [docs, setDocs] = useState<Documents | null>(null);
-  const [editable, setEditable] = useState(false);
+  const [lockKey, setLockKey] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const editable = loaded && !lockKey;
   const [loadError, setLoadError] = useState(false);
   const [uploads, setUploads] = useState<Partial<Record<DriverDocumentType, UploadState>>>({});
   const handles = useRef<Partial<Record<DriverDocumentType, UploadHandle>>>({});
@@ -60,7 +62,8 @@ export default function DriverDocumentsScreen() {
     try {
       const registration = await loadRegistration(userId);
       setDocs(registration.documents);
-      setEditable(canEdit(registration.profile.approval_status));
+      setLockKey(lockReason(registration.profile.approval_status));
+      setLoaded(true);
       setLoadError(false);
     } catch {
       setLoadError(true);
@@ -141,7 +144,7 @@ export default function DriverDocumentsScreen() {
           <Button label={t('onboarding.retry')} icon="refresh" onPress={load} />
         </View>
       )}
-      {docs && !editable && <FormMessage tone="info">{t('driver.details.locked')}</FormMessage>}
+      {docs && lockKey && <FormMessage tone="info">{t(lockKey)}</FormMessage>}
       {docs && (
         <View style={styles.list}>
           {types.map((docType) => (

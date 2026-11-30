@@ -71,7 +71,7 @@ export default function DriverDeliveriesScreen() {
           step && step !== 'advance_paid' && step !== 'paid' && advancePaid ? t(`assignment.chips.${step}`) : t(advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment');
         return (
           <Enter key={item.id} index={index}>
-            <PressableScale haptic={false} accessibilityLabel={`${item.job?.job_code ?? ''}, ${label}`} onPress={() => router.push({ pathname: '/assignment/[id]', params: { id: item.id } })}>
+            <PressableScale accessibilityLabel={`${item.job?.job_code ?? ''}, ${label}`} onPress={() => router.push({ pathname: '/assignment/[id]', params: { id: item.id } })}>
               <Card>
                 <View style={styles.between}>
                   <Text style={[styles.code, { color: theme.textSecondary, fontFamily: face.bodyBold }]}>{item.job?.job_code}</Text>

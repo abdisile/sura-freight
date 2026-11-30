@@ -8,24 +8,26 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { Button } from '@/components/button';
 import { Screen } from '@/components/curved-header';
+import { GreetingHeader, HeaderBadge, QuickActions, SummaryCard } from '@/components/home';
 import { FormMessage } from '@/components/form-message';
 import { NotificationBell } from '@/components/notification-bell';
-import { JobCard, useMinuteClock } from '@/components/job-card';
-import { Card, CardTitle, Divider, Enter, IconTile, PressableScale, SectionTitle, SkeletonList, StatCard, StatusChip } from '@/components/ui';
+import { JobRow } from '@/components/job-card';
+import { Card, CardTitle, Divider, Enter, PressableScale, SectionTitle, SkeletonList, StatusChip } from '@/components/ui';
 import { Palette } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/lib/auth';
 import { canEdit, detailsComplete, documentsComplete, loadRegistration, submitForReview, type Registration } from '@/lib/driver-api';
-import { greetingKey } from '@/lib/greeting';
+import { useMinuteClock } from '@/lib/clock';
 import { loadJobBoard, loadMyAssignments, loadMyBids, type BidWithJob, type Job, type MyAssignment } from '@/lib/jobs-api';
 import { useLiveRefresh } from '@/lib/realtime';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 /**
- * Driver Home (first tab). Before approval: the registration steps and progress. Once approved the
- * status shrinks to a badge in the header and the screen shows work: the current job, new jobs, stats.
+ * Driver Home (first tab), laid out like the customer's: greeting header with the approval status as a
+ * badge, then before approval the registration steps; once approved the current job (or new jobs), one
+ * summary card, quick actions and the latest jobs with their live bidding countdowns.
  */
 export default function DriverHomeScreen() {
   const { t } = useTranslation();
@@ -86,7 +88,6 @@ export default function DriverHomeScreen() {
   const vehicleDone = !!data?.vehicle;
   const documentsDone = data ? documentsComplete(data.documents) : false;
   const doneCount = [detailsDone, vehicleDone, documentsDone].filter(Boolean).length;
-  const firstName = me?.full_name?.trim().split(/\s+/)[0];
 
   const steps = [
     { key: 'details', icon: 'person-outline' as const, done: detailsDone, onPress: () => router.push('/driver-details') },
@@ -116,11 +117,22 @@ export default function DriverHomeScreen() {
 
   return (
     <Screen
-      eyebrow={firstName ? t(greetingKey(), { name: firstName }) : t(`${greetingKey()}Plain`)}
-      title={t(approved ? 'mobile.driver.headlineApproved' : 'mobile.driver.headlineSetup')}
-      right={<NotificationBell onDark />}
-      headerExtra={approved ? <ApprovedBadge label={t('mobile.driver.approvedBadge')} /> : undefined}
-      overlap={40}
+      header={
+        <GreetingHeader
+          fullName={me?.full_name}
+          headline={t(approved ? 'mobile.driver.headlineApproved' : 'mobile.driver.headlineSetup')}
+          onAvatar={() => router.navigate('/driver/account')}
+          right={<NotificationBell onDark />}
+        >
+          {data && (
+            <HeaderBadge
+              icon={approved ? 'shield-checkmark' : 'time-outline'}
+              label={approved ? t('mobile.driver.approvedBadge') : `${t(`driver.status.${status}`)} · ${doneCount}/3`}
+            />
+          )}
+        </GreetingHeader>
+      }
+      overlap={34}
       refreshing={refreshing}
       onRefresh={async () => {
         setRefreshing(true);
@@ -203,23 +215,31 @@ export default function DriverHomeScreen() {
                   </Card>
                 </Enter>
               )}
-              <Enter index={1} style={styles.tiles}>
-                <IconTile icon="briefcase-outline" label={t('nav.driver.jobs')} badge={newJobs.length} onPress={() => router.navigate('/driver/jobs')} />
-                <IconTile icon="pricetag-outline" label={t('nav.driver.bids')} badge={openBids} onPress={() => router.navigate('/driver/bids')} />
-                <IconTile icon="navigate-outline" label={t('nav.driver.deliveries')} badge={active.length} onPress={() => router.navigate('/driver/deliveries')} />
-                <IconTile icon="document-text-outline" label={t('driver.documents.title')} onPress={() => router.push('/driver-documents')} />
+              <Enter index={1}>
+                <SummaryCard
+                  items={[
+                    { icon: 'pricetag-outline', value: openBids, label: t('mobile.driver.statBids'), tint: 'amber', onPress: () => router.navigate('/driver/bids') },
+                    { icon: 'navigate-outline', value: active.length, label: t('mobile.driver.statActive'), tint: 'blue', onPress: () => router.navigate('/driver/deliveries') },
+                    { icon: 'checkmark-done-outline', value: completed, label: t('mobile.driver.statDone'), tint: 'green' },
+                  ]}
+                />
               </Enter>
-              <Enter index={2} style={styles.stats}>
-                <StatCard icon="pricetag-outline" value={openBids} label={t('mobile.driver.statBids')} tone="waiting" onPress={() => router.navigate('/driver/bids')} />
-                <StatCard icon="navigate-outline" value={active.length} label={t('mobile.driver.statActive')} tone="moving" onPress={() => router.navigate('/driver/deliveries')} />
-                <StatCard icon="checkmark-done-outline" value={completed} label={t('mobile.driver.statDone')} tone="done" />
+              <Enter index={2}>
+                <QuickActions
+                  items={[
+                    { icon: 'briefcase-outline', label: t('nav.driver.jobs'), tint: 'blue', badge: newJobs.length, onPress: () => router.navigate('/driver/jobs') },
+                    { icon: 'pricetag-outline', label: t('nav.driver.bids'), tint: 'amber', badge: openBids, onPress: () => router.navigate('/driver/bids') },
+                    { icon: 'navigate-outline', label: t('nav.driver.deliveries'), tint: 'aqua', badge: active.length, onPress: () => router.navigate('/driver/deliveries') },
+                    { icon: 'document-text-outline', label: t('driver.documents.title'), tint: 'green', onPress: () => router.push('/driver-documents') },
+                  ]}
+                />
               </Enter>
               {openJobs.length > 0 && (
                 <>
                   <SectionTitle title={t('mobile.driver.latestJobs')} action={t('mobile.driver.seeAll')} onAction={() => router.navigate('/driver/jobs')} />
-                  {openJobs.slice(0, 2).map((job, index) => (
+                  {openJobs.slice(0, 3).map((job, index) => (
                     <Enter key={job.id} index={3 + index}>
-                      <JobCard job={job} bid={!!work?.bidJobIds.has(job.id)} now={now} onPress={() => router.push({ pathname: '/job/[id]', params: { id: job.id } })} />
+                      <JobRow job={job} bid={!!work?.bidJobIds.has(job.id)} onPress={() => router.push({ pathname: '/job/[id]', params: { id: job.id } })} onExpire={load} />
                     </Enter>
                   ))}
                 </>
@@ -232,7 +252,7 @@ export default function DriverHomeScreen() {
                 {steps.map((step, index) => (
                   <View key={step.key}>
                     {index > 0 && <Divider />}
-                    <PressableScale onPress={step.onPress} haptic={false} accessibilityLabel={t(`driver.steps.${step.key}`)}>
+                    <PressableScale onPress={step.onPress} accessibilityLabel={t(`driver.steps.${step.key}`)}>
                       <View style={styles.step}>
                         <View style={[styles.stepIcon, { backgroundColor: step.done ? theme.primary : theme.primaryFaint }]}>
                           <Ionicons name={step.done ? 'checkmark' : step.icon} size={18} color={step.done ? theme.onPrimary : theme.primary} />
@@ -257,17 +277,6 @@ export default function DriverHomeScreen() {
         </>
       )}
     </Screen>
-  );
-}
-
-/** Approval shown as a small badge in the blue header (replaces the big status card once approved). */
-function ApprovedBadge({ label }: { label: string }) {
-  const type = useTypeface();
-  return (
-    <View style={styles.badge}>
-      <Ionicons name="shield-checkmark" size={15} color="#FFFFFF" />
-      <Text style={[styles.badgeText, { fontFamily: type.bodyBold }]}>{label}</Text>
-    </View>
   );
 }
 
@@ -316,8 +325,6 @@ const styles = StyleSheet.create({
   body: { fontSize: 14, lineHeight: 20 },
   note: { borderRadius: 12, padding: 12, gap: 4 },
   noteLabel: { fontSize: 13 },
-  tiles: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
-  stats: { flexDirection: 'row', gap: 10 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   currentLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 13 },
   currentRoute: { color: '#FFFFFF', fontSize: 20, letterSpacing: -0.3 },
@@ -328,8 +335,6 @@ const styles = StyleSheet.create({
   stepHint: { fontSize: 12.5, lineHeight: 17 },
   ringLabel: { fontSize: 17 },
   submit: { marginTop: 14 },
-  badge: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 6, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, backgroundColor: 'rgba(255,255,255,0.18)' },
-  badgeText: { color: '#FFFFFF', fontSize: 13 },
   bigIcon: { width: 64, height: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   bigBadge: { position: 'absolute', top: -6, right: -6, minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
   bigBadgeText: { color: '#451A03', fontSize: 12 },

@@ -1353,7 +1353,7 @@
       "eveningPlain": "Good evening"
     },
     "customer": {
-      "headline": "Where are your goods going today?",
+      "headline": "Move goods anywhere in Ethiopia",
       "heroTitle": "Send goods across Ethiopia",
       "heroBody": "Tell us what and where. Approved drivers bid, we choose and keep you updated.",
       "tileNew": "New request",
@@ -1369,7 +1369,9 @@
         "done": "Completed",
         "all": "All"
       },
-      "noneInFilter": "Nothing here yet."
+      "noneInFilter": "Nothing here yet.",
+      "searchPrompt": "Where are you sending goods?",
+      "yourBookings": "Your bookings"
     },
     "booking": {
       "nextStep": "Next step",
@@ -1485,10 +1487,37 @@
       "newJobsBody": "Jobs that fit your vehicle. Send your price before they close.",
       "seeJobs": "See jobs",
       "latestJobs": "Latest jobs",
-      "seeAll": "See all"
+      "seeAll": "See all",
+      "lockedApproved": "You're approved, so these details are locked. To change them, please contact our team.",
+      "lockedClosed": "Your registration can't be changed right now. Please contact our team."
     },
     "notifications": {
       "subtitle": "Updates about your bookings, jobs and payments."
+    },
+    "jobs": {
+      "days_one": "{{count}} d",
+      "days_other": "{{count}} d",
+      "closesInTitle": "Bidding closes in",
+      "closedTitle": "Bidding has closed",
+      "unitDays": "days",
+      "unitHours": "hours",
+      "unitMinutes": "min",
+      "unitSeconds": "sec",
+      "searchPlaceholder": "Search city, goods or job code",
+      "clearSearch": "Clear search",
+      "sort": {
+        "closing": "Closing soon",
+        "collection": "Collection",
+        "heaviest": "Heaviest"
+      },
+      "count_one": "{{count}} open job for your vehicle",
+      "count_other": "{{count}} open jobs for your vehicle",
+      "noMatches": "No jobs match your search"
+    },
+    "signOut": {
+      "title": "Sign out?",
+      "body": "You'll need to sign in again to see your bookings and jobs.",
+      "cancel": "Cancel"
     }
   }
 }

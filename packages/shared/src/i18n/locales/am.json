@@ -1353,7 +1353,7 @@
       "eveningPlain": "እንደምን አመሹ"
     },
     "customer": {
-      "headline": "ዛሬ እቃዎ ወዴት ይሄዳል?",
+      "headline": "ዕቃዎን በመላው ኢትዮጵያ ያጓጉዙ",
       "heroTitle": "እቃዎችን በመላው ኢትዮጵያ ይላኩ",
       "heroBody": "ምን እና ወዴት እንደሆነ ይንገሩን። የጸደቁ አሽከርካሪዎች ዋጋ ያቀርባሉ፤ እኛ መርጠን እናሳውቅዎታለን።",
       "tileNew": "አዲስ ጥያቄ",
@@ -1369,7 +1369,9 @@
         "done": "የተጠናቀቁ",
         "all": "ሁሉም"
       },
-      "noneInFilter": "እስካሁን ምንም የለም።"
+      "noneInFilter": "እስካሁን ምንም የለም።",
+      "searchPrompt": "ዕቃ ወዴት ይልካሉ?",
+      "yourBookings": "የእርስዎ ትዕዛዞች"
     },
     "booking": {
       "nextStep": "ቀጣይ ደረጃ",
@@ -1485,10 +1487,37 @@
       "newJobsBody": "ለተሽከርካሪዎ የሚስማሙ ሥራዎች። ከመዘጋታቸው በፊት ዋጋዎን ይላኩ።",
       "seeJobs": "ሥራዎችን ይመልከቱ",
       "latestJobs": "የቅርብ ጊዜ ሥራዎች",
-      "seeAll": "ሁሉንም ይመልከቱ"
+      "seeAll": "ሁሉንም ይመልከቱ",
+      "lockedApproved": "ጸድቀዋል፣ ስለዚህ እነዚህ መረጃዎች ተቆልፈዋል። ለመቀየር ቡድናችንን ያነጋግሩ።",
+      "lockedClosed": "ምዝገባዎ አሁን ሊቀየር አይችልም። እባክዎ ቡድናችንን ያነጋግሩ።"
     },
     "notifications": {
       "subtitle": "ስለ ትዕዛዞችዎ፣ ስራዎችዎ እና ክፍያዎችዎ የሚመጡ ዝማኔዎች።"
+    },
+    "jobs": {
+      "days_one": "{{count}} ቀን",
+      "days_other": "{{count}} ቀን",
+      "closesInTitle": "ዋጋ ለማቅረብ የቀረው ጊዜ",
+      "closedTitle": "ዋጋ ማቅረብ ተዘግቷል",
+      "unitDays": "ቀን",
+      "unitHours": "ሰዓት",
+      "unitMinutes": "ደቂቃ",
+      "unitSeconds": "ሰከንድ",
+      "searchPlaceholder": "ከተማ፣ ዕቃ ወይም የሥራ ኮድ ይፈልጉ",
+      "clearSearch": "ፍለጋውን አጽዳ",
+      "sort": {
+        "closing": "በቅርቡ የሚዘጉ",
+        "collection": "የመጫኛ ቀን",
+        "heaviest": "ከባድ"
+      },
+      "count_one": "ለተሽከርካሪዎ {{count}} ክፍት ሥራ",
+      "count_other": "ለተሽከርካሪዎ {{count}} ክፍት ሥራዎች",
+      "noMatches": "ከፍለጋዎ ጋር የሚዛመድ ሥራ የለም"
+    },
+    "signOut": {
+      "title": "ይውጡ?",
+      "body": "ትዕዛዞችዎን እና ሥራዎችዎን ለማየት እንደገና መግባት ያስፈልግዎታል።",
+      "cancel": "ይቅር"
     }
   }
 }

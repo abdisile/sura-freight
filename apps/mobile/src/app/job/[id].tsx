@@ -12,11 +12,12 @@ import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
-import { useDeadlineLabel, useMinuteClock } from '@/components/job-card';
+import { BigCountdown } from '@/components/countdown';
 import { TextField } from '@/components/text-field';
 import { cardShadow } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
+import { useMinuteClock } from '@/lib/clock';
 import { loadJob, placeBid, type Job, type MyBid, type OwnVehicle } from '@/lib/jobs-api';
 import { useLiveRefresh } from '@/lib/realtime';
 
@@ -33,6 +34,8 @@ export default function JobDetailScreen() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Set by the live countdown the moment bidding closes, so the form disappears without a reload.
+  const [expired, setExpired] = useState(false);
   // Editing a field clears its error.
   const update = (key: keyof typeof form, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -57,8 +60,7 @@ export default function JobDetailScreen() {
   useLiveRefresh(id ? [{ table: 'job_posts', filter: `id=eq.${id}` }, { table: 'bids', filter: `job_post_id=eq.${id}` }] : null, load);
 
   const job = data?.job;
-  const deadline = useDeadlineLabel(job?.bid_deadline ?? new Date(0).toISOString(), now);
-  const open = !!job && job.status === 'open' && new Date(job.bid_deadline).getTime() > now;
+  const open = !!job && job.status === 'open' && !expired && new Date(job.bid_deadline).getTime() > now;
   const fitting = (data?.vehicles ?? []).filter((v) => !job || (Number(v.capacity_kg) >= Number(job.weight_kg) && (!job.required_vehicle_category || v.category_code === job.required_vehicle_category)));
   const vehicleId = form.vehicleId || (fitting.length === 1 ? fitting[0].id : '');
 
@@ -93,6 +95,7 @@ export default function JobDetailScreen() {
       {job && (
         <View style={styles.block}>
           <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
+            {job.status === 'open' && <BigCountdown deadline={job.bid_deadline} onExpire={() => setExpired(true)} />}
             <Text style={[styles.body, { color: theme.text, fontFamily: type.bodyMedium }]}>{job.goods_summary}</Text>
             <Row icon="pricetags-outline" label={t('request.goods.category')} value={t(`cargo.${job.cargo_category}`)} />
             <Row icon="barbell-outline" label={t('request.goods.weight')} value={`${Number(job.weight_kg).toLocaleString()} kg`} />
@@ -105,7 +108,6 @@ export default function JobDetailScreen() {
             <Row icon="location-outline" label={t('request.steps.delivery')} value={`${job.delivery_city}, ${t(`region.${job.delivery_region}`)}`} />
             {job.approx_distance_km ? <Row icon="navigate-outline" label={t('admin.shipments.distance')} value={`~${job.approx_distance_km} km`} /> : null}
             <Row icon="calendar-outline" label={t('jobs.collection')} value={`${formatDay(job.collection_date, i18n.language)} · ${t(`request.windows.${job.collection_window}`)}`} />
-            <Row icon="time-outline" label={t('jobs.deadline')} value={deadline} />
             <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t('jobs.exactLater')}</Text>
           </View>
 
