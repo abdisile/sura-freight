@@ -13,7 +13,8 @@ if (!/^[0-9a-f-]{36}$/.test(id ?? '')) {
   console.error('Usage: node scripts/publish-apk.mjs <eas build id>');
   process.exit(1);
 }
-const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', shell: process.platform === 'win32', ...opts });
+// npx is a script on Windows and needs a shell; gh is a real program and gets its arguments untouched.
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: 'utf8', shell: cmd === 'npx' && process.platform === 'win32', ...opts });
 
 const build = JSON.parse(run('npx', ['eas-cli@latest', 'build:view', id, '--json'], { cwd: 'apps/mobile' }));
 if (build.status !== 'FINISHED' || build.platform !== 'ANDROID' || !build.artifacts?.buildUrl?.endsWith('.apk')) {

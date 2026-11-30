@@ -20,13 +20,15 @@
       },
       "android": {
         "buildType": "apk"
-      }
+      },
+      "autoIncrement": true
     },
     "production": {
       "environment": "production",
       "env": {
         "APP_VARIANT": "production"
-      }
+      },
+      "autoIncrement": true
     }
   }
 }
