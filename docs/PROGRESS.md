@@ -19,6 +19,26 @@
 
 ## Log
 
+### 2026-11-30 — M9 round 3 (your requests of 2026-11-29)
+- **Fake data removed** from the dev project: 8 test accounts with their bookings, jobs, payment, payout, position, notifications and 23 files. Kept: your 4 accounts and request FE-2611-00045-G. The audit log keeps its history (append-only by design). Temporary screenshot data was deleted the same day.
+- **New placeholder logo "Route F"** (D-02): the letter F drawn as a route to an amber arrow. Used for the app icon, splash, in-app and website marks, and the website favicon.
+- **App:**
+  - Both homes share one layout:
+    - a greeting header with avatar, time-of-day icon and bell;
+    - the customer's "Where are you sending goods?" button, or the driver's approval badge;
+    - one summary card, four tinted quick actions, and compact rows.
+  - The jobs list draws only the rows on screen and has search and sorting. The bid deadline (D-24) counts down live and red under an hour; jobs leave the list at zero.
+  - Sign-out confirmation, and no vibration on taps.
+  - Approved drivers no longer see "being reviewed" on their details, vehicle and documents.
+- **Website (merged from `web-polish`):**
+  - The logo links to the landing page; signed-in visitors see "My dashboard" there.
+  - Light / Dark / System theme, light by default.
+  - Separate staff sign-in at `/[lang]/staff/sign-in`, followed by the authenticator step.
+  - Sign-out confirmation dialog, app-style homes, and a live job countdown with search, sort and "Load more".
+  - Landing page reworked (features, how it works, customers and drivers, trust, FAQ) with new app screenshots. Vercel settings are in `apps/web/README.md`.
+- **Android test app:** new EAS build started. `scripts/publish-apk.mjs` posts a build to a GitHub release as `Freight-Ethiopia-Preview-<version>-<build>.apk`, because EAS can't rename its downloads.
+- **Checks:** typecheck, lint, translations (1276 keys), web build, API tests (182/182) and pgTAP (119/119) all pass.
+
 ### 2026-11-29 — M9 task 9.4 (website redesign merged) and the Android test build
 - **Website** (merged from `redesign-web`):
   - White, light-only pages; every customer, driver, account, support and staff page uses the app's blue rounded header with the first card overlapping it.
