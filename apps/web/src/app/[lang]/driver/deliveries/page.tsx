@@ -5,13 +5,21 @@ import { loadMyAssignments, type MyAssignment } from '@freight/shared/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
-import { EmptyState, Line, Loading, Notice, StatusChip } from '@/components/app/ui';
-import { Icon } from '@/components/icons';
+import { DataTable, type Column } from '@/components/app/DataTable';
+import { EmptyState, Notice, StatCard, StatusChip } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { useUserSession } from '@/lib/user-session';
+
+/** The step a driver may know about, as a chip (same wording as before). */
+function chipFor(a: MyAssignment) {
+  const advancePaid = !!a.money?.advance_paid_at;
+  const step = a.bookingStatus;
+  const moving = !!step && advancePaid && !['paid', 'advance_paid'].includes(step);
+  return { status: moving ? step! : advancePaid ? 'advance_paid' : 'awaiting_payment', label: moving ? `assignment.chips.${step}` : advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment', live: step === 'in_transit' };
+}
 
 /** Driver website: jobs this driver was selected for, with their own amounts only. Live. */
 export default function DriverDeliveriesPage() {
@@ -35,46 +43,81 @@ export default function DriverDeliveriesPage() {
   }, [userId, load]);
   useLiveRefresh(userId ? [{ table: 'assignments', filter: `driver_id=eq.${userId}` }, { table: 'payouts', filter: `driver_id=eq.${userId}` }] : null, load);
 
+  const count = (status: MyAssignment['status']) => (items ? items.filter((a) => a.status === status).length : null);
+  const href = (a: MyAssignment) => `/${lang}/driver/deliveries/${a.id}`;
+
+  const columns: Column<MyAssignment>[] = [
+    {
+      key: 'route',
+      header: t('web.cols.route'),
+      mobile: 'title',
+      sortValue: (a) => (a.job ? `${a.job.pickup_city} ${a.job.delivery_city}` : null),
+      cell: (a) =>
+        a.job ? (
+          <Link href={href(a)} className="font-semibold text-ink hover:text-brand-600">
+            {a.job.pickup_city} <span className="text-brand-500">→</span> {a.job.delivery_city}
+          </Link>
+        ) : (
+          '—'
+        ),
+    },
+    { key: 'job', header: t('web.cols.job'), sortValue: (a) => a.job?.job_code, cell: (a) => <span className="num text-ink-2">{a.job?.job_code ?? '—'}</span> },
+    {
+      key: 'collection',
+      header: t('web.cols.collection'),
+      sortValue: (a) => a.job?.collection_date,
+      cell: (a) =>
+        a.job ? (
+          <span className="whitespace-nowrap text-ink-2">
+            {formatDay(a.job.collection_date, lang)} · {t(`request.windows.${a.job.collection_window}`)}
+          </span>
+        ) : (
+          '—'
+        ),
+    },
+    {
+      key: 'price',
+      header: t('web.cols.agreedPrice'),
+      align: 'right',
+      sortValue: (a) => a.money?.agreed_driver_price_santim,
+      cell: (a) =>
+        a.money ? (
+          <span className="num whitespace-nowrap font-semibold text-ink">{formatSantim(a.money.agreed_driver_price_santim)}</span>
+        ) : (
+          '—'
+        ),
+    },
+    {
+      key: 'status',
+      header: t('web.cols.status'),
+      mobile: 'badge',
+      cell: (a) => {
+        const chip = chipFor(a);
+        return (
+          <StatusChip status={chip.status} live={chip.live}>
+            {t(chip.label)}
+          </StatusChip>
+        );
+      },
+    },
+  ];
+
   return (
     <UserShell role="driver" active="/driver/deliveries" path="/driver/deliveries" title={t('nav.driver.deliveries')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
-      {!items && !failed && <Loading />}
-      {items && items.length === 0 && <EmptyState icon="truck" title={t('deliveries.empty')} />}
-      {items && items.length > 0 && (
-        <ul className="grid gap-3 md:grid-cols-2">
-          {items.map((a, i) => {
-            const advancePaid = !!a.money?.advance_paid_at;
-            const step = a.bookingStatus;
-            const moving = step && advancePaid && !['paid', 'advance_paid'].includes(step);
-            return (
-              <li key={a.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
-                <Link href={`/${lang}/driver/deliveries/${a.id}`} className="card card-hover grid gap-3 p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="num text-sm font-semibold text-muted">{a.job?.job_code}</span>
-                    <StatusChip status={moving ? step! : advancePaid ? 'advance_paid' : 'awaiting_payment'} live={step === 'in_transit'}>
-                      {moving ? t(`assignment.chips.${step}`) : t(advancePaid ? 'deliveries.readySoon' : 'deliveries.waitingPayment')}
-                    </StatusChip>
-                  </div>
-                  {a.job && (
-                    <>
-                      <div className="flex items-center gap-3">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                          <Icon name="truck" size={22} />
-                        </span>
-                        <p className="font-display text-lg font-semibold leading-tight text-ink">
-                          {a.job.pickup_city} <span className="text-brand-500">→</span> {a.job.delivery_city}
-                        </p>
-                      </div>
-                      <p className="text-sm text-muted">{t('jobs.collectionOn', { date: formatDay(a.job.collection_date, lang), window: t(`request.windows.${a.job.collection_window}`) })}</p>
-                    </>
-                  )}
-                  {a.money && <Line label={t('deliveries.agreedPrice')} value={formatSantim(a.money.agreed_driver_price_santim)} strong />}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <section aria-label={t('web.home.summary')} className="mb-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+        <StatCard icon="truck" label={t('web.driverHome.statActive')} value={count('active')} />
+        <StatCard icon="checkCircle" tone="success" label={t('web.driverHome.statDone')} value={count('completed')} delay={60} />
+      </section>
+      <DataTable
+        label={t('nav.driver.deliveries')}
+        rows={items}
+        columns={columns}
+        rowKey={(a) => a.id}
+        rowHref={href}
+        initialSort={{ key: 'collection', dir: 'desc' }}
+        empty={<EmptyState icon="truck" title={t('deliveries.empty')} />}
+      />
     </UserShell>
   );
 }

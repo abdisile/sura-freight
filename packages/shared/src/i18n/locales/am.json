@@ -1549,7 +1549,8 @@
       "job": "ስራ",
       "price": "የእርስዎ ዋጋ",
       "sent": "የተላከበት",
-      "agreedPrice": "የተስማሙበት ዋጋ"
+      "agreedPrice": "የተስማሙበት ዋጋ",
+      "published": "የታተመበት"
     }
   },
   "offline": {

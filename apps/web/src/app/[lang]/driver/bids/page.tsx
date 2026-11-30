@@ -5,21 +5,24 @@ import { loadMyBids, type BidWithJob } from '@freight/shared/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
-import { EmptyState, Loading, Notice, StatusChip } from '@/components/app/ui';
-import { Icon } from '@/components/icons';
+import { DataTable, FilterTabs, type Column } from '@/components/app/DataTable';
+import { EmptyState, Notice, StatCard, StatusChip } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { useUserSession } from '@/lib/user-session';
 
-/** Driver website: every bid with its outcome. "Selected" / "Not selected" appear live. */
+type Filter = 'all' | 'submitted' | 'selected' | 'not_selected';
+
+/** Driver website: every bid with its outcome, counted and in a sortable table. "Selected" / "Not selected" appear live. */
 export default function DriverBidsPage() {
   const { lang, t } = useT();
   const session = useUserSession();
   const userId = session.status === 'ready' && session.role === 'driver' ? session.userId : null;
   const [bids, setBids] = useState<BidWithJob[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [filter, setFilter] = useState<Filter>('all');
 
   const load = useCallback(() => {
     loadMyBids().then(
@@ -35,39 +38,66 @@ export default function DriverBidsPage() {
   }, [userId, load]);
   useLiveRefresh(userId ? [{ table: 'bids', filter: `driver_id=eq.${userId}` }] : null, load);
 
+  const count = (f: Filter) => (bids ? bids.filter((b) => f === 'all' || b.status === f).length : null);
+  const shown = bids ? bids.filter((b) => filter === 'all' || b.status === filter) : null;
+  const href = (b: BidWithJob) => `/${lang}/driver/jobs/${b.job_post_id}`;
+
+  const columns: Column<BidWithJob>[] = [
+    {
+      key: 'route',
+      header: t('web.cols.route'),
+      mobile: 'title',
+      sortValue: (b) => (b.job ? `${b.job.pickup_city} ${b.job.delivery_city}` : null),
+      cell: (b) =>
+        b.job ? (
+          <Link href={href(b)} className="font-semibold text-ink hover:text-brand-600">
+            {b.job.pickup_city} <span className="text-brand-500">→</span> {b.job.delivery_city}
+          </Link>
+        ) : (
+          '—'
+        ),
+    },
+    { key: 'job', header: t('web.cols.job'), sortValue: (b) => b.job?.job_code, cell: (b) => <span className="num text-ink-2">{b.job?.job_code ?? '—'}</span> },
+    {
+      key: 'collection',
+      header: t('web.cols.collection'),
+      sortValue: (b) => b.job?.collection_date,
+      cell: (b) => (b.job ? <span className="whitespace-nowrap text-ink-2">{formatDay(b.job.collection_date, lang)}</span> : '—'),
+    },
+    { key: 'sent', header: t('web.cols.sent'), sortValue: (b) => b.created_at, cell: (b) => <span className="whitespace-nowrap text-muted">{formatDay(b.created_at, lang)}</span> },
+    { key: 'price', header: t('web.cols.price'), align: 'right', sortValue: (b) => b.price_santim, cell: (b) => <span className="num whitespace-nowrap font-semibold text-ink">{formatSantim(b.price_santim)}</span> },
+    { key: 'status', header: t('web.cols.status'), mobile: 'badge', sortValue: (b) => b.status, cell: (b) => <StatusChip status={b.status}>{t(`jobs.bidStatus.${b.status}`)}</StatusChip> },
+  ];
+
   return (
     <UserShell role="driver" active="/driver/bids" path="/driver/bids" title={t('nav.driver.bids')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
-      {!bids && !failed && <Loading />}
-      {bids && bids.length === 0 && <EmptyState icon="list" title={t('jobs.noBids')} />}
-      {bids && bids.length > 0 && (
-        <ul className="grid gap-3 md:grid-cols-2">
-          {bids.map((b, i) => (
-            <li key={b.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}>
-              <Link href={`/${lang}/driver/jobs/${b.job_post_id}`} className="card card-hover grid gap-3 p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="num text-sm font-semibold text-muted">{b.job?.job_code}</span>
-                  <StatusChip status={b.status}>{t(`jobs.bidStatus.${b.status}`)}</StatusChip>
-                </div>
-                {b.job && (
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                      <Icon name="route" size={22} />
-                    </span>
-                    <p className="font-display text-lg font-semibold leading-tight text-ink">
-                      {b.job.pickup_city} <span className="text-brand-500">→</span> {b.job.delivery_city}
-                    </p>
-                  </div>
-                )}
-                <div className="flex items-end justify-between gap-3">
-                  {b.job && <p className="text-sm text-muted">{t('jobs.collectionOn', { date: formatDay(b.job.collection_date, lang), window: t(`request.windows.${b.job.collection_window}`) })}</p>}
-                  <p className="num shrink-0 text-xl font-bold text-brand-700">{formatSantim(b.price_santim)}</p>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      <section aria-label={t('web.home.summary')} className="mb-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <StatCard icon="hourglass" tone="sun" label={t('jobs.bidStatus.submitted')} value={count('submitted')} />
+        <StatCard icon="checkCircle" tone="success" label={t('jobs.bidStatus.selected')} value={count('selected')} delay={60} />
+        <StatCard icon="list" tone="ink" label={t('jobs.bidStatus.not_selected')} value={count('not_selected')} delay={120} />
+      </section>
+      <DataTable
+        label={t('nav.driver.bids')}
+        toolbar={
+          <FilterTabs
+            label={t('nav.driver.bids')}
+            value={filter}
+            onChange={setFilter}
+            options={(['all', 'submitted', 'selected', 'not_selected'] as Filter[]).map((f) => ({
+              key: f,
+              label: f === 'all' ? t('web.customerHome.filter.all') : t(`jobs.bidStatus.${f}`),
+              count: count(f) ?? undefined,
+            }))}
+          />
+        }
+        rows={shown}
+        columns={columns}
+        rowKey={(b) => b.id}
+        rowHref={href}
+        initialSort={{ key: 'sent', dir: 'desc' }}
+        empty={<EmptyState icon="list" title={t('jobs.noBids')} />}
+      />
     </UserShell>
   );
 }

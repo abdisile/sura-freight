@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { Countdown } from '@/components/app/Countdown';
-import { EmptyState, Loading, Notice, StatusChip } from '@/components/app/ui';
+import { DataTable, type Column, type Sort } from '@/components/app/DataTable';
+import { EmptyState, Notice, StatusChip } from '@/components/app/ui';
 import { UserShell } from '@/components/app/UserShell';
 import { Icon } from '@/components/icons';
 import { useNowEverySecond } from '@/lib/clock';
@@ -15,19 +16,17 @@ import { loadBoard, type BoardJob } from '@/lib/job-board';
 import { useLiveRefresh } from '@/lib/realtime';
 import { useUserSession } from '@/lib/user-session';
 
-type Sort = 'soon' | 'newest' | 'heaviest';
-const PAGE = 20;
-
-const SORTS: Record<Sort, (a: BoardJob, b: BoardJob) => number> = {
-  soon: (a, b) => a.bid_deadline.localeCompare(b.bid_deadline),
-  newest: (a, b) => b.published_at.localeCompare(a.published_at),
-  heaviest: (a, b) => Number(b.weight_kg) - Number(a.weight_kg),
+type QuickSort = 'soon' | 'newest' | 'heaviest';
+const QUICK: Record<QuickSort, Sort> = {
+  soon: { key: 'closes', dir: 'asc' },
+  newest: { key: 'published', dir: 'desc' },
+  heaviest: { key: 'weight', dir: 'desc' },
 };
 
 /**
- * Driver website: open jobs this driver qualifies for (the database decides), as compact rows with a
- * live countdown to the bid deadline (D-24). Search by city or goods, sort, and load 20 at a time.
- * New jobs appear live; a job leaves the list the second its deadline passes.
+ * Driver website: open jobs this driver qualifies for (the database decides), in a table with a live
+ * countdown to the bid deadline (D-24). Search by city or goods, sort (the quick buttons or the column
+ * headers), 25 rows a page. New jobs appear live; a job leaves the list the second its deadline passes.
  */
 export default function DriverJobsPage() {
   const { lang, t } = useT();
@@ -36,8 +35,7 @@ export default function DriverJobsPage() {
   const [state, setState] = useState<{ jobs: BoardJob[]; bidJobIds: Set<string>; approved: boolean } | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<Sort>('soon');
-  const [shown, setShown] = useState(PAGE);
+  const [sort, setSort] = useState<Sort>(QUICK.soon);
   const now = useNowEverySecond();
 
   const load = useCallback(() => {
@@ -69,90 +67,100 @@ export default function DriverJobsPage() {
 
   const open = (state?.jobs ?? []).filter((j) => !now || new Date(j.bid_deadline).getTime() > now);
   const needle = query.trim().toLowerCase();
-  const matching = (needle ? open.filter((j) => haystack.get(j.id)?.includes(needle)) : open).sort(SORTS[sort]);
-  const visible = matching.slice(0, shown);
+  const matching = needle ? open.filter((j) => haystack.get(j.id)?.includes(needle)) : open;
+  const href = (job: BoardJob) => `/${lang}/driver/jobs/${job.id}`;
+
+  const columns: Column<BoardJob>[] = [
+    {
+      key: 'route',
+      header: t('web.cols.route'),
+      mobile: 'title',
+      sortValue: (j) => `${j.pickup_city} ${j.delivery_city}`,
+      cell: (j) => (
+        <Link href={href(j)} className="block">
+          <span className="block font-semibold text-ink hover:text-brand-600">
+            {j.pickup_city} <span className="text-brand-500">→</span> {j.delivery_city}
+          </span>
+          <span className="num block text-xs font-normal text-muted">{j.job_code}</span>
+        </Link>
+      ),
+    },
+    { key: 'goods', header: t('web.cols.goods'), className: 'max-w-[18rem]', cell: (j) => <span className="line-clamp-2 text-ink-2">{j.goods_summary}</span> },
+    { key: 'weight', header: t('web.cols.weight'), align: 'right', sortValue: (j) => Number(j.weight_kg), cell: (j) => <span className="num whitespace-nowrap text-ink-2">{Number(j.weight_kg).toLocaleString()} kg</span> },
+    {
+      key: 'collection',
+      header: t('web.cols.collection'),
+      sortValue: (j) => j.collection_date,
+      cell: (j) => (
+        <span className="whitespace-nowrap text-ink-2">
+          {formatDay(j.collection_date, lang)} · {t(`request.windows.${j.collection_window}`)}
+        </span>
+      ),
+    },
+    { key: 'published', header: t('web.cols.published'), mobile: 'hide', sortValue: (j) => j.published_at, cell: (j) => <span className="whitespace-nowrap text-muted">{formatDay(j.published_at, lang)}</span> },
+    {
+      key: 'closes',
+      header: t('web.cols.closes'),
+      mobile: 'badge',
+      sortValue: (j) => j.bid_deadline,
+      cell: (j) => (
+        <span className="inline-flex flex-wrap items-center gap-1.5">
+          <Countdown deadline={j.bid_deadline} now={now} />
+          {state?.bidJobIds.has(j.id) && <StatusChip status="pending">{t('jobs.youBid')}</StatusChip>}
+        </span>
+      ),
+    },
+  ];
 
   return (
     <UserShell role="driver" active="/driver/jobs" path="/driver/jobs" title={t('nav.driver.jobs')} subtitle={state?.approved ? t('jobs.boardHint') : undefined}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
-      {!state && !failed && <Loading />}
-      {state && !state.approved && <EmptyState icon="shield" title={t('jobs.notApprovedTitle')} body={t('jobs.notApprovedBody')} />}
-      {state && state.approved && (
-        <div className="grid gap-4">
-          <section className="card grid gap-3 p-4 sm:p-5">
-            <label className="relative block">
-              <span className="sr-only">{t('web.jobs.search')}</span>
-              <Icon name="search" size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setShown(PAGE);
-                }}
-                placeholder={t('web.jobs.search')}
-                className="w-full rounded-2xl border border-line bg-surface py-3 pl-11 pr-4 text-[15px] text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
-              />
-            </label>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div role="group" aria-label={t('web.jobs.sortLabel')} className="flex flex-wrap gap-2">
-                {(['soon', 'newest', 'heaviest'] as Sort[]).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    aria-pressed={sort === s}
-                    onClick={() => setSort(s)}
-                    className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
-                      sort === s ? 'bg-primary text-white' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
-                    }`}
-                  >
-                    {t(`web.jobs.sort.${s}`)}
-                  </button>
-                ))}
+      {state && !state.approved ? (
+        <EmptyState icon="shield" title={t('jobs.notApprovedTitle')} body={t('jobs.notApprovedBody')} />
+      ) : (
+        <DataTable
+          label={t('nav.driver.jobs')}
+          title={state ? t('web.jobs.count', { count: matching.length }) : undefined}
+          toolbar={
+            <>
+              <label className="relative block w-full sm:w-72">
+                <span className="sr-only">{t('web.jobs.search')}</span>
+                <Icon name="search" size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t('web.jobs.search')}
+                  className="w-full rounded-xl border border-line bg-surface py-2 pl-10 pr-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
+                />
+              </label>
+              <div role="group" aria-label={t('web.jobs.sortLabel')} className="flex gap-1 rounded-xl bg-wash p-1">
+                {(Object.keys(QUICK) as QuickSort[]).map((s) => {
+                  const on = sort.key === QUICK[s].key && sort.dir === QUICK[s].dir;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setSort(QUICK[s])}
+                      className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold transition ${on ? 'bg-surface text-ink shadow-soft ring-1 ring-line' : 'text-muted hover:text-ink'}`}
+                    >
+                      {t(`web.jobs.sort.${s}`)}
+                    </button>
+                  );
+                })}
               </div>
-              <p className="text-sm text-muted" aria-live="polite">
-                {t('web.jobs.count', { count: matching.length })}
-              </p>
-            </div>
-          </section>
-
-          {open.length === 0 && <EmptyState icon="search" title={t('jobs.emptyTitle')} body={t('jobs.emptyBody')} />}
-          {open.length > 0 && matching.length === 0 && <EmptyState icon="search" title={t('web.jobs.noMatch')} />}
-          {visible.length > 0 && (
-            <ul className="card divide-y divide-line overflow-hidden">
-              {visible.map((job) => (
-                <li key={job.id}>
-                  <Link href={`/${lang}/driver/jobs/${job.id}`} className="group flex items-center gap-3 px-4 py-3.5 transition hover:bg-brand-50/60 sm:gap-4 sm:px-5">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
-                      <Icon name="route" size={20} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
-                        {job.pickup_city} <span className="text-brand-500">→</span> {job.delivery_city}
-                      </span>
-                      <span className="block truncate text-sm text-muted">
-                        {job.goods_summary} · {Number(job.weight_kg).toLocaleString()} kg · {formatDay(job.collection_date, lang)}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 flex-col items-end gap-1.5">
-                      <Countdown deadline={job.bid_deadline} now={now} />
-                      {state.bidJobIds.has(job.id) && <StatusChip status="pending">{t('jobs.youBid')}</StatusChip>}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          {matching.length > shown && (
-            <button
-              type="button"
-              onClick={() => setShown((n) => n + PAGE)}
-              className="mx-auto rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-brand-500 hover:text-brand-600"
-            >
-              {t('web.jobs.loadMore', { shown: visible.length, total: matching.length })}
-            </button>
-          )}
-        </div>
+            </>
+          }
+          rows={state ? matching : null}
+          columns={columns}
+          rowKey={(j) => j.id}
+          rowHref={href}
+          sort={sort}
+          onSortChange={setSort}
+          pageSize={25}
+          empty={open.length === 0 ? <EmptyState icon="search" title={t('jobs.emptyTitle')} body={t('jobs.emptyBody')} /> : <EmptyState icon="search" title={t('web.jobs.noMatch')} />}
+        />
       )}
     </UserShell>
   );

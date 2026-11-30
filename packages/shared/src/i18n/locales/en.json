@@ -1549,7 +1549,8 @@
       "job": "Job",
       "price": "Your price",
       "sent": "Sent",
-      "agreedPrice": "Agreed price"
+      "agreedPrice": "Agreed price",
+      "published": "Published"
     }
   },
   "offline": {
