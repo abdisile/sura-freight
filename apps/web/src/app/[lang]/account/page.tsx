@@ -5,9 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import { Avatar, Button, Card, Chips, Field, Loading, Notice } from '@/components/app/ui';
+import { SignOutButton } from '@/components/app/SignOutButton';
+import { Avatar, Button, buttonClass, Card, Chips, Field, Loading, Notice } from '@/components/app/ui';
 import { PageHero, UserShell, useSignedInRole } from '@/components/app/UserShell';
 import { Icon, type IconName } from '@/components/icons';
+import { ThemeChoice } from '@/components/ThemeMenu';
 import { useT } from '@/lib/i18n-client';
 import { createClient } from '@/lib/supabase/client';
 import { recheckUserSession, useUserSession } from '@/lib/user-session';
@@ -152,12 +154,16 @@ export default function AccountPage() {
                 ))}
               </ul>
             </Card>
+            <Card title={t('web.account.appearance')}>
+              <p className="text-sm text-muted">{t('web.account.appearanceBody')}</p>
+              <ThemeChoice />
+            </Card>
             <Card>
               <p className="text-sm text-muted">{t('web.account.signOutBody')}</p>
-              <Button variant="danger" onClick={signOut}>
+              <SignOutButton onSignOut={signOut} className={buttonClass('danger')}>
                 <Icon name="logout" size={16} />
                 {t('auth.signOut')}
-              </Button>
+              </SignOutButton>
             </Card>
           </div>
         </div>
@@ -168,7 +174,7 @@ export default function AccountPage() {
 
 function ReadOnly({ icon, label, value, hint }: { icon: IconName; label: string; value: string; hint?: string }) {
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-1.5">
+    <div className="grid min-w-0 grid-cols-1 content-start gap-1.5">
       <span className="text-sm font-semibold text-ink-2">{label}</span>
       <span className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 text-ink-2">
         <Icon name={icon} size={16} className="text-muted" />

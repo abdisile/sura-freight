@@ -52,6 +52,9 @@ const PATHS = {
   message: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
   hourglass: 'M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2',
   eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+  monitor: 'M3 4h18v12H3zM8 20h8M12 16v4',
 } as const;
 
 export type IconName = keyof typeof PATHS;
@@ -76,26 +79,47 @@ export function Icon({ name, size = 20, strokeWidth = 2, ...rest }: { name: Icon
   );
 }
 
-/** The brand mark: white truck on a brand-blue tile (PLACEHOLDER(D-02) until the logo is chosen). */
 /**
- * The app's mark (apps/mobile/src/components/brand-mark.tsx, PLACEHOLDER(D-02) until a logo is chosen):
- * a rounded tile with the same truck drawing. `white` is the white tile with a blue truck, used on
- * blue; `brand` is the blue tile with a white truck, used on white.
+ * The brand mark, "Route F" (apps/mobile/assets/brand/mark.svg, 48-unit grid): the letter F drawn as
+ * a route, from the start ring at its foot to the amber arrow. PLACEHOLDER(D-02) until the business
+ * name and logo are decided.
+ * - `default` (white or dark backgrounds): blue-to-aqua tile, white F, amber arrow.
+ * - `onBlue` (blue headers): white tile, blue F, deeper amber arrow (mark-on-blue.svg).
+ * The tile is a CSS gradient, so several marks on one page never share an SVG gradient id.
  */
-export function BrandMark({ size = 36, tone = 'brand' }: { size?: number; tone?: 'brand' | 'white' }) {
-  const onBlue = tone === 'white';
-  const glyph = onBlue ? 'var(--brand-600)' : '#ffffff';
+export function BrandMark({ size = 36, variant = 'default', className = '' }: { size?: number; variant?: 'default' | 'onBlue'; className?: string }) {
+  const onBlue = variant === 'onBlue';
+  const ink = onBlue ? '#1F5BF0' : '#FFFFFF';
+  const arrow = onBlue ? '#F59E0B' : '#FBBF24';
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center shadow-[0_8px_16px_-6px_rgb(0_0_0/0.22)] ${onBlue ? 'bg-white' : 'bg-brand-600'}`}
-      style={{ width: size, height: size, borderRadius: size * 0.3 }}
+      className={`inline-grid shrink-0 overflow-hidden shadow-[0_8px_18px_-8px_rgb(10_27_77/0.45)] ${className}`}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: (size * 14) / 48,
+        background: onBlue ? '#FFFFFF' : 'linear-gradient(135deg, #1640B8 0%, #1F5BF0 55%, #06B6D4 100%)',
+      }}
     >
-      <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24" fill="none">
-        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" stroke={glyph} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={7} cy={17.5} r={1.8} fill={glyph} />
-        <circle cx={17} cy={17.5} r={1.8} fill={glyph} />
+      <svg viewBox="0 0 48 48" width={size} height={size} fill="none">
+        <g stroke={ink} strokeWidth={4.8} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16.3 31.2V19.6a5.2 5.2 0 0 1 5.2-5.2h5.6" />
+          <path d="M16.3 24.8h8" />
+        </g>
+        <path d="M27 9.8 34.4 14.4 27 19z" fill={arrow} stroke={arrow} strokeWidth={2.6} strokeLinejoin="round" />
+        <circle cx={16.3} cy={36} r={3.3} stroke={ink} strokeWidth={3} />
       </svg>
+    </span>
+  );
+}
+
+/** Mark and name together, as in every header ("Freight Ethiopia" in Sora bold). */
+export function BrandLockup({ name, size = 38, variant = 'default', className = '' }: { name: string; size?: number; variant?: 'default' | 'onBlue'; className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <BrandMark size={size} variant={variant} />
+      <span className="font-display text-lg font-bold leading-tight tracking-tight">{name}</span>
     </span>
   );
 }

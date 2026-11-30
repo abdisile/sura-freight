@@ -5,9 +5,12 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import { HeroBack, PageHero, UnderHero } from '@/components/app/PageHero';
+import { UnreadContext } from '@/components/app/shell-context';
+import { SignOutButton } from '@/components/app/SignOutButton';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
@@ -46,6 +49,7 @@ export function UserShell({
   actions,
   hero,
   back,
+  bellInHero = false,
   children,
 }: {
   role?: 'customer' | 'driver';
@@ -58,6 +62,8 @@ export function UserShell({
   hero?: ReactNode;
   /** Back link (path after /[lang]). */
   back?: { href: string; label: string };
+  /** The page's header has its own bell (home pages), so the top bar leaves it out. */
+  bellInHero?: boolean;
   children: ReactNode;
 }) {
   const { lang, t } = useT();
@@ -119,7 +125,7 @@ export function UserShell({
     <div className="flex min-h-screen flex-1 bg-wash">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface/80 px-4 py-5 backdrop-blur lg:flex">
-        <Link href={`/${lang}${homeFor(role)}`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
+        <Link href={`/${lang}`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
           <BrandMark size={38} />
           <span className="leading-tight">{t('app.name')}</span>
         </Link>
@@ -131,7 +137,7 @@ export function UserShell({
               href={`/${lang}${item.path}`}
               aria-current={isActive(item.path) ? 'page' : undefined}
               className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-                isActive(item.path) ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
+                isActive(item.path) ? 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
               }`}
             >
               <Icon name={item.icon} size={19} />
@@ -147,10 +153,10 @@ export function UserShell({
               <p className="truncate text-xs text-muted">{t(`role.${role}`)}</p>
             </div>
           </div>
-          <button type="button" onClick={signOut} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2 transition hover:bg-danger-100 hover:text-danger">
+          <SignOutButton onSignOut={signOut} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2 transition hover:bg-danger-100 hover:text-danger">
             <Icon name="logout" size={19} />
             {t('auth.signOut')}
-          </button>
+          </SignOutButton>
         </div>
       </aside>
 
@@ -158,27 +164,30 @@ export function UserShell({
         {/* Top bar */}
         <header className="sticky top-0 z-30 border-b border-line/70 bg-surface/80 backdrop-blur-xl">
           <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-            <Link href={`/${lang}${homeFor(role)}`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
+            <Link href={`/${lang}`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
               <BrandMark size={34} />
               <span className="hidden sm:inline">{t('app.name')}</span>
             </Link>
             <div className="ml-auto flex items-center gap-2">
+              <ThemeMenu />
               <LanguageSwitcher current={lang} path={path} label={t('language.label')} />
-              {bell}
+              {!bellInHero && bell}
             </div>
           </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 sm:px-6 sm:pt-7 lg:pb-12">
           {/* Every page opens with the blue header; its first block overlaps the rounded edge. */}
-          <HeroBack.Provider value={back ? { href: `/${lang}${back.href}`, label: back.label } : null}>
-            {hero ?? (
-              <PageHero title={title ?? ''} body={subtitle}>
-                {actions}
-              </PageHero>
-            )}
-          </HeroBack.Provider>
-          <UnderHero>{children}</UnderHero>
+          <UnreadContext.Provider value={unread}>
+            <HeroBack.Provider value={back ? { href: `/${lang}${back.href}`, label: back.label } : null}>
+              {hero ?? (
+                <PageHero title={title ?? ''} body={subtitle}>
+                  {actions}
+                </PageHero>
+              )}
+            </HeroBack.Provider>
+            <UnderHero>{children}</UnderHero>
+          </UnreadContext.Provider>
         </main>
       </div>
 

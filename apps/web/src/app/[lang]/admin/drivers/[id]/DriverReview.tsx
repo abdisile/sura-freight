@@ -359,7 +359,7 @@ export function DriverReview() {
                         disabled={!!busy}
                         onClick={() => decide(action)}
                         className={`rounded-full px-5 py-2 text-sm font-semibold disabled:opacity-50 ${
-                          action === 'approve' ? 'bg-brand-600 text-white' : 'border border-line hover:bg-brand-50'
+                          action === 'approve' ? 'bg-primary text-white' : 'border border-line hover:bg-brand-50'
                         }`}
                       >
                         {busy === action ? '…' : t(`admin.review.actions.${action}`)}
@@ -437,7 +437,7 @@ function SmallButton({ children, onClick, disabled, accent }: { children: React.
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`rounded-full px-3 py-1.5 text-sm font-semibold disabled:opacity-40 ${accent ? 'bg-brand-600 text-white' : 'border border-line hover:bg-brand-50'}`}
+      className={`rounded-full px-3 py-1.5 text-sm font-semibold disabled:opacity-40 ${accent ? 'bg-primary text-white' : 'border border-line hover:bg-brand-50'}`}
     >
       {children}
     </button>

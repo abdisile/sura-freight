@@ -122,7 +122,7 @@ export function Chips({
               aria-pressed={selected}
               onClick={() => onChange(multiple ? (selected ? value.filter((v) => v !== o.value) : [...value, o.value]) : selected ? [] : [o.value])}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 ${
-                selected ? 'bg-brand-600 text-white shadow-[0_6px_14px_-6px_rgb(var(--glow)/0.7)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
+                selected ? 'bg-primary text-white shadow-[0_6px_14px_-6px_rgb(var(--glow)/0.7)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
               }`}
             >
               {o.label}
@@ -137,7 +137,7 @@ export function Chips({
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'sun';
 const variantClass: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.8)] hover:bg-brand-700',
+  primary: 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.8)] hover:bg-primary-hover',
   secondary: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   ghost: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   danger: 'border border-danger/40 bg-danger-100 text-danger hover:border-danger',
@@ -357,7 +357,7 @@ export function IconTile({ icon, label, href, badge, delay = 0 }: { icon: IconNa
       className="card card-hover animate-rise group flex min-w-0 flex-col items-center gap-2 px-1.5 py-3 text-center sm:gap-2.5 sm:px-3 sm:py-4"
       style={{ animationDelay: `${delay}ms` }}
     >
-      <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white sm:h-14 sm:w-14">
+      <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:scale-105 group-hover:bg-primary group-hover:text-white sm:h-14 sm:w-14">
         <Icon name={icon} size={26} />
         {!!badge && (
           <span className="absolute -right-1.5 -top-1.5 min-w-5 rounded-full bg-sun px-1.5 text-center text-xs font-bold text-[#451a03]">{badge > 9 ? '9+' : badge}</span>
@@ -393,7 +393,7 @@ export function Stepper({ steps }: { steps: { label: string; detail?: ReactNode;
           <span
             aria-hidden
             className={`relative z-10 mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full ${
-              s.state === 'done' ? 'bg-brand-600 text-white' : s.state === 'current' ? 'bg-sun text-[#451a03] ring-4 ring-sun/25' : 'border-2 border-line bg-surface'
+              s.state === 'done' ? 'bg-primary text-white' : s.state === 'current' ? 'bg-sun text-[#451a03] ring-4 ring-sun/25' : 'border-2 border-line bg-surface'
             }`}
           >
             {s.state === 'done' && <Icon name="check" size={14} strokeWidth={3} />}
@@ -418,7 +418,7 @@ export function Toggle({ checked, onChange, label, disabled }: { checked: boolea
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition disabled:opacity-50 ${checked ? 'bg-brand-600' : 'bg-line'}`}
+      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition disabled:opacity-50 ${checked ? 'bg-primary' : 'bg-line'}`}
     >
       <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${checked ? 'translate-x-6' : 'translate-x-1'}`} />
     </button>

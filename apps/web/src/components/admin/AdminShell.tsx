@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 import { PageHero, UnderHero } from '@/components/app/PageHero';
+import { SignOutButton } from '@/components/app/SignOutButton';
 import { Avatar } from '@/components/app/ui';
 import { BrandMark, Icon, type IconName } from '@/components/icons';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
+import { ThemeMenu } from '@/components/ThemeMenu';
 import { adminPathFor, recheckAdminSession, useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { createClient } from '@/lib/supabase/client';
@@ -71,12 +73,11 @@ export function AdminShell({
   const { lang, t } = useT();
   const router = useRouter();
   const session = useAdminSession();
-  const [signingOut, setSigningOut] = useState(false);
   const permissions = useStaffPermissions(session.status === 'ready');
 
   useEffect(() => {
     if (session.status !== 'loading' && session.status !== 'ready') {
-      router.replace(`/${lang}/admin${adminPathFor(session) ?? ''}`);
+      router.replace(`/${lang}${adminPathFor(session) ?? '/admin'}`);
     }
   }, [session, lang, router]);
 
@@ -91,12 +92,10 @@ export function AdminShell({
   }
 
   const signOut = async () => {
-    setSigningOut(true);
     await createClient().auth.signOut({ scope: 'local' });
     forgetStaffPermissions();
     recheckAdminSession();
-    setSigningOut(false);
-    router.replace(`/${lang}/admin/sign-in`);
+    router.replace(`/${lang}/staff/sign-in`);
   };
   const visible = (item: NavItem) => !item.needs || (permissions ?? []).includes(item.needs);
   const link = (item: NavItem, compact = false) => (
@@ -105,7 +104,7 @@ export function AdminShell({
       href={`/${lang}/admin${item.path}`}
       aria-current={item.key === active ? 'page' : undefined}
       className={`flex items-center gap-3 whitespace-nowrap rounded-xl text-sm font-semibold transition ${compact ? 'px-3.5 py-2' : 'px-3 py-2.5'} ${
-        item.key === active ? 'bg-brand-600 text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
+        item.key === active ? 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.9)]' : 'text-ink-2 hover:bg-brand-50 hover:text-brand-700'
       }`}
     >
       <Icon name={item.icon} size={compact ? 17 : 19} />
@@ -116,7 +115,7 @@ export function AdminShell({
   return (
     <div className="flex min-h-screen flex-1 bg-wash">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-surface/85 px-4 py-5 backdrop-blur lg:flex">
-        <Link href={`/${lang}/admin`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
+        <Link href={`/${lang}`} className="flex items-center gap-2.5 px-2 font-display text-lg font-bold text-ink">
           <BrandMark size={38} />
           <span className="leading-tight">
             {t('app.name')}
@@ -143,36 +142,35 @@ export function AdminShell({
               <p className="truncate text-xs text-muted">{session.email}</p>
             </div>
           </div>
-          <button
-            type="button"
-            disabled={signingOut}
-            onClick={signOut}
+          <SignOutButton
+            onSignOut={signOut}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-2 transition hover:bg-danger-100 hover:text-danger disabled:opacity-60"
           >
             <Icon name="logout" size={19} />
             {t('auth.signOut')}
-          </button>
+          </SignOutButton>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-line/70 bg-surface/85 backdrop-blur-xl">
           <div className="flex items-center gap-3 px-4 py-3 sm:px-8">
-            <Link href={`/${lang}/admin`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
+            <Link href={`/${lang}`} className="flex items-center gap-2 font-display font-bold text-ink lg:hidden">
               <BrandMark size={34} />
             </Link>
             <p className="hidden text-sm text-muted lg:block">{t('admin.signedInAs', { email: session.email })}</p>
             <div className="ml-auto flex items-center gap-2">
+              <ThemeMenu />
               <LanguageSwitcher current={lang} path={`/admin${path}`} label={t('language.label')} />
-              <button
-                type="button"
-                disabled={signingOut}
-                onClick={signOut}
-                aria-label={t('auth.signOut')}
-                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink-2 transition hover:border-danger hover:text-danger lg:hidden"
-              >
-                <Icon name="logout" size={18} />
-              </button>
+              <span className="lg:hidden">
+                <SignOutButton
+                  onSignOut={signOut}
+                  label={t('auth.signOut')}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink-2 transition hover:border-danger hover:text-danger"
+                >
+                  <Icon name="logout" size={18} />
+                </SignOutButton>
+              </span>
             </div>
           </div>
           <nav aria-label={t('admin.dashboard')} className="flex gap-1.5 overflow-x-auto px-4 pb-3 lg:hidden">

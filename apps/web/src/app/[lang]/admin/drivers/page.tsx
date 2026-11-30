@@ -92,7 +92,7 @@ export default function AdminDriversPage() {
               setRows(null);
               setFilter(f);
             }}
-            className={`rounded-full px-4 py-1.5 text-sm ${f === filter ? 'bg-brand-600 font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
+            className={`rounded-full px-4 py-1.5 text-sm ${f === filter ? 'bg-primary font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
           >
             {t(`admin.drivers.statuses.${f}`)}
           </button>

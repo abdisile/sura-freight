@@ -121,7 +121,7 @@ export function SignUpForm() {
                     selected ? 'border-brand-600 bg-brand-50 shadow-soft' : 'border-line bg-surface hover:border-brand-500/60'
                   }`}
                 >
-                  <span className={`grid h-10 w-10 place-items-center rounded-xl ${selected ? 'bg-brand-600 text-white' : 'bg-brand-50 text-brand-600'}`}>
+                  <span className={`grid h-10 w-10 place-items-center rounded-xl ${selected ? 'bg-primary text-white' : 'bg-brand-50 text-brand-600'}`}>
                     <Icon name={icon} size={20} />
                   </span>
                   <span className="font-display font-semibold text-ink">{t(`role.${role}`)}</span>

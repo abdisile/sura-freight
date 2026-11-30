@@ -388,7 +388,7 @@ function Line({ label, value }: { label: string; value: string }) {
 
 function Primary({ children, onClick, busy, submit }: { children: React.ReactNode; onClick?: () => void; busy?: boolean; submit?: boolean }) {
   return (
-    <button type={submit ? 'submit' : 'button'} onClick={onClick} disabled={busy} className="rounded-full bg-brand-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50">
+    <button type={submit ? 'submit' : 'button'} onClick={onClick} disabled={busy} className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white disabled:opacity-50">
       {busy ? '…' : children}
     </button>
   );

@@ -5,11 +5,12 @@ import { loadJob, placeBid, type Job, type MyBid, type OwnVehicle } from '@freig
 import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 
+import { Countdown } from '@/components/app/Countdown';
 import { Button, Card, Chips, Field, Line, Loading, Notice, StatusChip, TextArea } from '@/components/app/ui';
 import { PageHero, UserShell } from '@/components/app/UserShell';
 import { Icon } from '@/components/icons';
-import { formatDay } from '@/lib/format';
-import { useNow } from '@/lib/clock';
+import { formatDay, formatMoment } from '@/lib/format';
+import { useNowEverySecond } from '@/lib/clock';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 
@@ -34,7 +35,8 @@ export function JobDetail() {
   const job = data?.job;
   const fitting = (data?.vehicles ?? []).filter((v) => !job || (Number(v.capacity_kg) >= Number(job.weight_kg) && (!job.required_vehicle_category || v.category_code === job.required_vehicle_category)));
   const vehicleId = form.vehicleId || (fitting.length === 1 ? fitting[0].id : '');
-  const now = useNow();
+  // Ticks every second (one shared timer): the countdown and the bid form close exactly at the deadline.
+  const now = useNowEverySecond();
   const open = !!job && job.status === 'open' && new Date(job.bid_deadline).getTime() > now;
 
   async function submit() {
@@ -70,6 +72,11 @@ export function JobDetail() {
             }
             body={job.goods_summary}
           >
+            {open ? (
+              <Countdown deadline={job.bid_deadline} now={now} long />
+            ) : (
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1640b8]">{t('jobs.closed')}</span>
+            )}
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold text-white">
               <Icon name="clock" size={15} />
               {formatDay(job.collection_date, lang)} · {t(`request.windows.${job.collection_window}`)}
@@ -97,6 +104,7 @@ export function JobDetail() {
             <Line label={t('request.steps.delivery')} value={`${job.delivery_city}, ${t(`region.${job.delivery_region}`)}`} />
             {job.approx_distance_km && <Line label={t('admin.shipments.distance')} value={`~${job.approx_distance_km} km`} />}
             <Line label={t('jobs.collection')} value={`${formatDay(job.collection_date, lang)} · ${t(`request.windows.${job.collection_window}`)}`} />
+            <Line label={t('jobs.deadline')} value={formatMoment(job.bid_deadline, lang)} />
             <p className="text-sm text-muted">{t('jobs.exactLater')}</p>
           </Card>
           {data.bid ? (

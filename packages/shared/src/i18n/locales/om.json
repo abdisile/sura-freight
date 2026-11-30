@@ -81,7 +81,9 @@
     "nav": {
       "how": "Akkamitti hojjeta",
       "customers": "Maamiltootaaf",
-      "drivers": "Konkolaachiftootaaf"
+      "drivers": "Konkolaachiftootaaf",
+      "features": "Amaloota",
+      "faq": "Gaaffilee"
     },
     "hero": {
       "badge": "Geejjiba fe'umsaa operaatarri bulchu, Itoophiyaa guutuu keessatti",
@@ -110,7 +112,8 @@
         "title": "Hanga balbalaatti hordofi",
         "body": "Erga imalli jalqabee booda, hanga dhaqqabuun mirkanaa'utti meeshaa kee kaartaa irratti hordofi."
       },
-      "subtitle": "Gaaffii kee irraa hanga balbalatti geessuutti tarkaanfii afur."
+      "subtitle": "Gaaffii kee irraa hanga balbalatti geessuutti tarkaanfii afur.",
+      "heading": "Gaaffii irraa hanga geejjibaatti tarkaanfii afuriin"
     },
     "customers": {
       "title": "Maamiltootaaf",
@@ -146,14 +149,21 @@
       "languages": {
         "title": "Afaanota sadii",
         "body": "Ingiliffa, Afaan Oromoo fi Amaariffa."
-      }
+      },
+      "eyebrow": "Amanamummaa fi nageenya",
+      "lead": "Ajajni hundi garee keenya keessa darba, kanaaf qorannoon barbaachisoon namootaan godhama."
     },
     "final": {
       "title": "Waan geejjibsiiftu qabdaa?",
       "body": "Har'a gaaffii kee ergi; kan hafe nuti ni raawwanna."
     },
     "footer": {
-      "rights": "Freight Ethiopia (maqaa hojii)"
+      "rights": "Freight Ethiopia (maqaa hojii)",
+      "service": "Tajaajila",
+      "forYou": "Siif",
+      "account": "Herrega",
+      "language": "Afaan",
+      "staff": "Seensa hojjettootaa"
     },
     "mock": {
       "example": "Fakkeenya",
@@ -210,6 +220,107 @@
     "route": {
       "from": "Bakka fuudhaa",
       "to": "Bakka geessaa"
+    },
+    "header": {
+      "dashboard": "Daashboordii koo"
+    },
+    "screens": {
+      "home": {
+        "title": "Tuqaa muraasaan ajaji",
+        "body": "Fuula jalqabaa irraa gaaffii jalqabiitii ajaja hunda hordofi."
+      },
+      "booking": {
+        "title": "Tarkaanfiin hundi ni mul'ata",
+        "body": "Haala, gatii fi kaffaltii ajaja tokkoon tokkoo bakka tokkotti."
+      },
+      "tracking": {
+        "title": "Konkolaataa hordofi",
+        "body": "Bakka dhumaa fi yeroo itti galmeeffame, yeroo imalaa."
+      },
+      "jobs": {
+        "title": "Hojiiwwan konkolaachistootaaf",
+        "body": "Hojiiwwan banaa konkolaataa konkolaachisaaf ta'an, yeroo xumuraa ifaa waliin."
+      }
+    },
+    "features": {
+      "eyebrow": "Maaliif Freight Ethiopia",
+      "title": "Meeshaa amanamummaan geejjibuuf kan ijaarame",
+      "lead": "Gaaffilee, gatii, kaffaltii fi hordoffii bakka tokkotti, maamiltootaa fi konkolaachistootaaf.",
+      "price": {
+        "title": "Gatii ifaa tokko",
+        "body": "Konkolaachistonni mirkanaa'an dhoksaan gatii dhiyeessu. Gareen keenya konkolaachisaa meeshaa keetiif ta'u filatee gatii waliigalaa tokko akka fudhattuuf siif erga.",
+        "bid": "Gatii dhoksaa",
+        "yours": "Kan ati argitu",
+        "one": "Gatii waliigalaa tokko"
+      },
+      "verified": {
+        "title": "Konkolaachistoota mirkanaa'an",
+        "body": "Gareen keenya hayyama, konkolaataa fi galmeewwan konkolaachisaa tokkoon tokkoo osoo gatii hin dhiyeessin dura ni mirkaneessa.",
+        "licence": "Hayyama",
+        "vehicle": "Konkolaataa",
+        "documents": "Galmeewwan"
+      },
+      "pay": {
+        "title": "Akka barbaadde kaffali",
+        "body": "Baankii ykn maallaqa moobaayilaan, lakkoofsa ajaja keetiin. Gareen keenya kaffaltii hunda ni mirkaneessa.",
+        "bank": "Baankiin dabarsuu",
+        "mobile": "Maallaqa moobaayilaa"
+      },
+      "track": {
+        "title": "Imala hordofi",
+        "body": "Konkolaataan yeroo dhumaa eessa akka ture fi yoom akka ta'e, fuudhamuu irraa hanga geejjibaatti ilaali."
+      },
+      "privacy": {
+        "title": "Iccitiidhaaf kan qophaa'e",
+        "body": "Maamiltoonni fi konkolaachistonni lakkoofsa bilbilaa walii hin argan. Teessoon sirriin konkolaachisaa filatame qofaaf, kaffaltii booda kenname."
+      },
+      "languages": {
+        "title": "Afaan keetiin",
+        "body": "Weebsaayitii fi appii Afaan Ingiliffaa, Afaan Oromoo ykn Afaan Amaaraatiin fayyadami."
+      }
+    },
+    "audience": {
+      "eyebrow": "Eenyuuf",
+      "title": "Tajaajila tokko warra ergan fi warra konkolaachisaniif"
+    },
+    "faq": {
+      "eyebrow": "Gaaffilee",
+      "title": "Gaaffilee fi deebiiwwan",
+      "lead": "Akkaataa tajaajilli har'a itti hojjetu gabaabinaan.",
+      "items": {
+        "pay": {
+          "q": "Akkamitti kaffala?",
+          "a": "Baankiin dabarsuu ykn maallaqa moobaayilaan gara herrega daldalaa ajaja kee irratti mul'atutti, lakkoofsa ajaja keetiin. Gareen keenya osoo meeshaan kee hin fuudhamin dura kaffaltii hunda ni mirkaneessa."
+        },
+        "price": {
+          "q": "Gatiin akkamitti murtaa'a?",
+          "a": "Konkolaachistonni mirkanaa'an gaaffii kee irratti dhoksaan gatii dhiyeessu. Gareen keenya konkolaachisaa meeshaa keetiif ta'u filatee gatii waliigalaa tokko siif erga; ati osoo hin kaffalin dura ni fudhatta."
+        },
+        "address": {
+          "q": "Konkolaachisaan teessoo koo sirrii yoom argata?",
+          "a": "Konkolaachisaa ajaja keetiif filatame qofatu bakka fuudhaa fi geessaa sirrii argata, kunis kaffaltiin kee erga mirkanaa'ee booda qofa. Sana dura konkolaachistonni magaalaa fi naannoo qofa argu."
+        },
+        "phone": {
+          "q": "Konkolaachisaan lakkoofsa bilbila koo ni argaa?",
+          "a": "Lakki. Maamiltoonni fi konkolaachistonni odeeffannoo quunnamtii walii hin argan. Quunnamtiin garee keenyaan darba."
+        },
+        "goods": {
+          "q": "Maal erguu danda'a?",
+          "a": "Yeroo geejjiba gaafattu gosa meeshaa filatta: meeshaalee waliigalaa, meeshaalee ijaarsaa, oomisha qonnaa, meeshaalee manaa fi mi'oota manaa, nyaataa fi dhugaatii qophaa'e, elektirooniksii, ykn maashinii fi kutaalee isaa. Meeshaaleen balaafamoo fi beeyladni lubbuu qaban ajajamuu hin danda'an."
+        },
+        "tracking": {
+          "q": "Meeshaa koo hordofuu nan danda'aa?",
+          "a": "Eeyyee. Erga konkolaachisaan meeshaa kee fuudhee booda, ajajni kee bakka dhumaa konkolaataa fi yeroo itti galmeeffame, hanga geejjibni xumuramutti agarsiisa."
+        },
+        "drivers": {
+          "q": "Konkolaachistonni akkamitti makamu, yoom kaffalamu?",
+          "a": "Konkolaachistonni hayyama, konkolaataa fi galmeewwan isaaniitiin galmaa'u, gareen keenyas osoo gatii hin dhiyeessin dura isaan mirkaneessa. Konkolaachisaan filatame osoo meeshaa hin fuudhin dura kaffaltii duraa, erga geejjibni mirkanaa'ee booda immoo hafe argata."
+        },
+        "languages": {
+          "q": "Afaan kam fayyadamuu danda'a?",
+          "a": "Afaan Ingiliffaa, Afaan Oromoo fi Afaan Amaaraa, weebsaayitii fi appii irratti."
+        }
+      }
     }
   },
   "account": {
@@ -670,7 +781,9 @@
         "not_staff": "Herregni kun herrega hojjettootaa miti.",
         "invalid_value": "Wanti tokko dhabameera. Irra deebi'ii yaali."
       }
-    }
+    },
+    "staffOnly": "Seensi kun herrega hojjettootaa qofaaf.",
+    "staffMonitored": "Seensi kutaa kanaa ni hordofama. Seensonnii fi gochaaleen hojjettootaa ni galmaa'u."
   },
   "errors": {
     "required": "Bakki kun barbaachisaadha.",
@@ -1252,7 +1365,9 @@
       "securityBody": "Jecha darbii haaraa filachuuf geessituu imeelii keetti ergina.",
       "changePassword": "Jecha darbii jijjiiri",
       "shortcuts": "Karaa gabaabaa",
-      "signOutBody": "Meeshaa kana irratti ba'i."
+      "signOutBody": "Meeshaa kana irratti ba'i.",
+      "appearance": "Bifa",
+      "appearanceBody": "Weebsaayitiin meeshaa kana irratti akkamitti akka mul'atu filadhu."
     },
     "support": {
       "title": "Akkamitti si gargaaruu dandeenya?",
@@ -1328,6 +1443,48 @@
       },
       "showSteps": "Tarkaanfiiwwan hunda agarsiisi",
       "hideSteps": "Tarkaanfiiwwan dhoksi"
+    },
+    "theme": {
+      "label": "Bifa",
+      "light": "Ifaa",
+      "dark": "Dukkana",
+      "system": "Akka meeshaa"
+    },
+    "signOut": {
+      "title": "Ba'uu?",
+      "body": "Ajajawwanii fi hojiiwwan kee arguuf ammas seenuu qabda.",
+      "cancel": "Haqi",
+      "confirm": "Ba'i"
+    },
+    "greeting": {
+      "morning": "Akkam bulte",
+      "afternoon": "Akkam ooltan",
+      "evening": "Akkam galgalte"
+    },
+    "home": {
+      "summary": "Cuunfaa",
+      "quickActions": "Gochaalee saffisaa",
+      "customerHeadline": "Tarkaanfii muraasaan geejjiba ajaji.",
+      "customerSearch": "Meeshaa eessatti ergita?",
+      "approvedDriver": "Konkolaachisaa mirkanaa'e",
+      "driverHeadline": "Hojii kee itti aanu barbaadi.",
+      "driverSearch": "Hojii magaalaa ykn meeshaan barbaadi",
+      "latestJobs": "Hojiiwwan haaraa",
+      "seeAll": "Hunda ilaali"
+    },
+    "jobs": {
+      "search": "Magaalaa ykn meeshaan barbaadi",
+      "sortLabel": "Hojiiwwan tartiibessi",
+      "sort": {
+        "soon": "Dafee cufamu",
+        "newest": "Haaraa",
+        "heaviest": "Ulfaataa"
+      },
+      "count": "Hojiiwwan banaa: {{count}}",
+      "noMatch": "Hojiin barbaacha kee wajjin walsimu hin jiru.",
+      "loadMore": "Dabalataan fidi ({{shown}} {{total}} keessaa)",
+      "closesIn": "Kan cufamu {{time}} keessatti",
+      "closesAt": "Gatii dhiyeessuun {{time}} cufama"
     }
   },
   "offline": {
