@@ -21,9 +21,30 @@ export function LanguageSwitcher({
   current: Language;
   path?: string;
   label: string;
-  tone?: 'default' | 'onBlue';
-  variant?: 'menu' | 'inline';
+  tone?: 'default' | 'onBlue' | 'ghost';
+  variant?: 'menu' | 'inline' | 'chips';
 }) {
+  if (variant === 'chips') {
+    // Three equal segments (phone menus and drawers).
+    return (
+      <nav aria-label={label} className="grid grid-cols-3 gap-1.5 rounded-2xl bg-brand-50 p-1.5">
+        {LANGUAGES.map((code) => (
+          <Link
+            key={code}
+            href={`/${code}${path}`}
+            lang={code}
+            aria-current={code === current ? 'page' : undefined}
+            className={`rounded-xl px-2 py-2.5 text-center text-sm font-semibold transition ${
+              code === current ? 'bg-surface text-brand-600 shadow-soft' : 'text-ink-2 hover:text-brand-600'
+            }`}
+          >
+            {LANGUAGE_NAMES[code]}
+          </Link>
+        ))}
+      </nav>
+    );
+  }
+
   if (variant === 'inline') {
     return (
       <nav aria-label={label} className="flex flex-wrap gap-x-3 gap-y-1 text-sm">

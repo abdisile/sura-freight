@@ -34,7 +34,7 @@ export function MenuButton({
   /** What the button shows (icon, current value). */
   button: ReactNode;
   items: MenuItem[];
-  tone?: 'default' | 'onBlue';
+  tone?: 'default' | 'onBlue' | 'ghost';
   /** A round icon-only button (no chevron), for tight phone headers. */
   compact?: boolean;
 }) {
@@ -99,7 +99,9 @@ export function MenuButton({
         className={`flex h-10 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition active:scale-95 ${compact ? 'w-10' : 'px-3'} ${
           tone === 'onBlue'
             ? 'bg-white/15 text-white hover:bg-white/25'
-            : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
+            : tone === 'ghost'
+              ? 'text-ink-2 hover:bg-ink/7 hover:text-ink'
+              : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
         }`}
       >
         {button}
