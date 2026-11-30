@@ -19,6 +19,29 @@
 
 ## Log
 
+### 2026-11-30 — M9 website: premium landing page and dashboards (branch `web-premium`, your requests of 2026-11-30)
+- **Navigation bar fixed:** a floating, rounded glass bar inset from the edges. It stays readable over the dark hero, white sections and screenshots, in light and dark (its fill alone keeps 4.5:1). On phones, a menu sheet with the links, theme, language and sign-in. Focus stays inside it and Escape closes it.
+- **Hero:** text on the left and an animated illustration on the right: a map of Ethiopia's main routes from Addis Ababa, trucks moving along them, and four cards showing the booking steps. It is labelled "Illustration" and never "Live".
+- **The rest of the landing page:**
+  - The app screenshots have their own section under the hero.
+  - Dark "night" sections with blue, violet and aqua glows; cards that light up under the cursor; a timeline that fills as you scroll; a moving list of goods types and vehicle sizes; questions and answers; a night footer.
+  - Counters show product facts only: 3 languages, 7 goods types, 3 vehicle sizes, 4 steps.
+  - With reduced motion, everything is drawn and still.
+- **Dashboards (customer, driver, staff):**
+  - A dark sidebar, which becomes a drawer on phones.
+  - A top bar with the breadcrumb, theme, language, the bell (customers and drivers) and an account menu. Sign-out still asks first.
+  - Cards with numbers from each person's own data.
+  - Tables for every list: sorting, filters, pages of 10/25/50, cards on phones, loading shapes and empty states.
+  - The staff overview has a weekly bookings chart with a scale and a table for screen readers.
+  - Same queries and permissions as before. No new tables or migrations.
+- **New translation keys** (en/om/am) in `landing.*`, `web.*` and `admin.*`. The om/am texts are drafts for a fluent speaker to review.
+- **Checks:**
+  - Pass: typecheck, lint, translations (1333 keys) and the web build.
+  - Tests: 175 of 182 pass.
+    - `drivers.test.ts` and `staff.test.ts` lost the network on the first run and passed when run again.
+    - `jobs.test.ts` fails 7 tests: it expects no other open jobs, but JOB-00104 from your request FE-2611-00045-G is open until 1 Dec 2026, 10:00 UTC. That job was left as it is.
+  - The temporary screenshot data and one test account left by the network drop were deleted. The leftover check now finds nothing.
+
 ### 2026-11-30 — M9 round 3 (your requests of 2026-11-29)
 - **Fake data removed** from the dev project: 8 test accounts with their bookings, jobs, payment, payout, position, notifications and 23 files. Kept: your 4 accounts and request FE-2611-00045-G. The audit log keeps its history (append-only by design). Temporary screenshot data was deleted the same day.
 - **New placeholder logo "Route F"** (D-02): the letter F drawn as a route to an amber arrow. Used for the app icon, splash, in-app and website marks, and the website favicon.

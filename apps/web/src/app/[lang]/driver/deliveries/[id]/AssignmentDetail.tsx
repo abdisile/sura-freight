@@ -89,6 +89,7 @@ export function AssignmentDetail() {
       active="/driver/deliveries"
       path={`/driver/deliveries/${id}`}
       back={{ href: '/driver/deliveries', label: t('nav.driver.deliveries') }}
+      crumb={d?.job_code}
       title={d ? undefined : t('assignment.title')}
       hero={
         d ? (

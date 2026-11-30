@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { AdminShell } from '@/components/admin/AdminShell';
+import { DataTable, FilterTabs, type Column } from '@/components/app/DataTable';
+import { EmptyState, Notice, StatCard } from '@/components/app/ui';
 import { useAdminSession } from '@/lib/admin-session';
+import { formatMoment } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
-import { formatMoment } from '@/lib/format';
 
 type Row = {
   id: string;
@@ -38,7 +40,9 @@ async function fetchPayouts(): Promise<Row[]> {
   return ((data ?? []) as unknown as Omit<Row, 'driver'>[]).map((p) => ({ ...p, driver: names.get(p.driver_id) ?? '—' }));
 }
 
-/** Staff (record_payouts): ledger of advances (and, from milestone 6, balances) paid to drivers. */
+type Kind = 'all' | 'advance' | 'balance';
+
+/** Staff (record_payouts): ledger of advances and balances paid to drivers, newest first. Live. */
 export default function AdminPayoutsPage() {
   const { lang, t } = useT();
   const session = useAdminSession();
@@ -46,6 +50,7 @@ export default function AdminPayoutsPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [version, setVersion] = useState(0);
+  const [kind, setKind] = useState<Kind>('all');
   useLiveRefresh(ready ? [{ table: 'payouts' }] : null, () => setVersion((v) => v + 1));
 
   useEffect(() => {
@@ -59,51 +64,79 @@ export default function AdminPayoutsPage() {
       active = false;
     };
   }, [ready, version]);
-  const total = (rows ?? []).reduce((sum, r) => sum + r.amount_santim, 0);
+
+  const total = (k: Kind) => (rows ? rows.filter((r) => k === 'all' || r.kind === k).reduce((sum, r) => sum + r.amount_santim, 0) : null);
+  const shown = rows ? rows.filter((r) => kind === 'all' || r.kind === kind) : null;
+
+  const columns: Column<Row>[] = [
+    {
+      key: 'reference',
+      header: t('admin.shipments.reference'),
+      mobile: 'title',
+      sortValue: (r) => r.shipment?.reference,
+      cell: (r) => (
+        <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="num font-semibold text-ink hover:text-brand-600">
+          {r.shipment?.reference}
+        </Link>
+      ),
+    },
+    { key: 'paid', header: t('admin.money.paidAt'), sortValue: (r) => r.paid_at, cell: (r) => <span className="whitespace-nowrap text-ink-2">{formatMoment(r.paid_at, lang)}</span> },
+    { key: 'driver', header: t('admin.shipments.driver'), sortValue: (r) => r.driver, cell: (r) => <span className="text-ink-2">{r.driver}</span> },
+    {
+      key: 'kind',
+      header: t('admin.money.kind'),
+      mobile: 'badge',
+      sortValue: (r) => r.kind,
+      cell: (r) => (
+        <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${r.kind === 'advance' ? 'bg-brand-50 text-brand-700' : 'bg-success-100 text-success-ink'}`}>
+          {t(`admin.money.kinds.${r.kind}`)}
+        </span>
+      ),
+    },
+    {
+      key: 'method',
+      header: t('admin.money.method'),
+      cell: (r) => (
+        <span className="text-ink-2">
+          {t(`admin.money.methods.${r.method}`)}
+          {r.external_reference && <span className="block font-mono text-xs text-muted">{r.external_reference}</span>}
+        </span>
+      ),
+    },
+    { key: 'amount', header: t('admin.money.amount'), align: 'right', sortValue: (r) => r.amount_santim, cell: (r) => <span className="num whitespace-nowrap font-semibold text-ink">{formatSantim(r.amount_santim)}</span> },
+  ];
 
   return (
     <AdminShell active="payouts" title={t('admin.money.payoutsTitle')} subtitle={t('admin.money.payoutsSubtitle')} path="/payouts">
-      {failed && <p role="alert" className="text-sm text-danger">{t('errors.network')}</p>}
-      {!rows && !failed && <p className="text-sm text-muted">…</p>}
-      {rows && rows.length === 0 && <p className="text-sm text-muted">{t('admin.money.noPayouts')}</p>}
-      {rows && rows.length > 0 && (
-        <>
-          <p className="text-sm text-muted">{t('admin.money.payoutsTotal', { total: formatSantim(total), count: rows.length })}</p>
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
-            <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-canvas text-muted">
-                <tr>
-                  <th className="px-4 py-3 font-medium">{t('admin.money.paidAt')}</th>
-                  <th className="px-4 py-3 font-medium">{t('admin.shipments.reference')}</th>
-                  <th className="px-4 py-3 font-medium">{t('admin.shipments.driver')}</th>
-                  <th className="px-4 py-3 font-medium">{t('admin.money.kind')}</th>
-                  <th className="px-4 py-3 font-medium">{t('admin.money.amount')}</th>
-                  <th className="px-4 py-3 font-medium">{t('admin.money.method')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.id} className="border-t border-line">
-                    <td className="px-4 py-3">{formatMoment(r.paid_at, lang)}</td>
-                    <td className="px-4 py-3 font-semibold tabular-nums">
-                      <Link href={`/${lang}/admin/shipments/${r.shipment_id}`} className="underline-offset-2 hover:underline">
-                        {r.shipment?.reference}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3">{r.driver}</td>
-                    <td className="px-4 py-3">{t(`admin.money.kinds.${r.kind}`)}</td>
-                    <td className="px-4 py-3 tabular-nums">{formatSantim(r.amount_santim)}</td>
-                    <td className="px-4 py-3">
-                      {t(`admin.money.methods.${r.method}`)}
-                      {r.external_reference && <span className="block text-xs text-muted">{r.external_reference}</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {failed && <Notice tone="error">{t('errors.network')}</Notice>}
+      <section aria-label={t('web.home.summary')} className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <StatCard icon="wallet" tone="success" label={t('admin.lists.paidTotal')} value={total('all')} format={(n) => formatSantim(n)} />
+        <StatCard icon="card" label={t('admin.lists.advances')} value={total('advance')} format={(n) => formatSantim(n)} delay={60} />
+        <StatCard icon="checkCircle" tone="aqua" label={t('admin.lists.balances')} value={total('balance')} format={(n) => formatSantim(n)} delay={120} />
+        <StatCard icon="list" tone="ink" label={t('admin.lists.inList')} value={rows ? rows.length : null} delay={180} />
+      </section>
+      <DataTable
+        label={t('admin.money.payoutsTitle')}
+        toolbar={
+          <div className="mr-auto">
+            <FilterTabs
+              label={t('admin.money.kind')}
+              value={kind}
+              onChange={setKind}
+              options={(['all', 'advance', 'balance'] as Kind[]).map((k) => ({
+                key: k,
+                label: k === 'all' ? t('admin.shipments.all') : t(`admin.money.kinds.${k}`),
+                count: rows ? rows.filter((r) => k === 'all' || r.kind === k).length : undefined,
+              }))}
+            />
           </div>
-        </>
-      )}
+        }
+        rows={shown}
+        columns={columns}
+        rowKey={(r) => r.id}
+        initialSort={{ key: 'paid', dir: 'desc' }}
+        empty={<EmptyState icon="wallet" title={t('admin.money.noPayouts')} />}
+      />
     </AdminShell>
   );
 }

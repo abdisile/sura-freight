@@ -5,11 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { AdminShell } from '@/components/admin/AdminShell';
+import { DataTable, FilterTabs, type Column } from '@/components/app/DataTable';
+import { EmptyState, Notice, StatusChip } from '@/components/app/ui';
 import { useAdminSession } from '@/lib/admin-session';
+import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
-import { formatDay } from '@/lib/format';
 
 const FILTERS = ['submitted', 'under_review', 'bidding_open', 'driver_selected', 'all'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -87,72 +89,80 @@ export function ShipmentQueue() {
       active = false;
     };
   }, [ready, filter, version]);
-  const day = (iso: string) => formatDay(iso, lang);
+
+  const href = (row: Row) => `/${lang}/admin/shipments/${row.id}`;
+  const columns: Column<Row>[] = [
+    {
+      key: 'reference',
+      header: t('admin.shipments.reference'),
+      mobile: 'title',
+      sortValue: (r) => r.reference,
+      cell: (r) => (
+        <Link href={href(r)} className="num whitespace-nowrap font-semibold text-ink hover:text-brand-600">
+          {r.reference}
+        </Link>
+      ),
+    },
+    { key: 'customer', header: t('admin.shipments.customer'), sortValue: (r) => r.customer, cell: (r) => <span className="whitespace-nowrap text-ink-2">{r.customer}</span> },
+    {
+      key: 'route',
+      header: t('admin.shipments.route'),
+      sortValue: (r) => `${r.pickup_city} ${r.delivery_city}`,
+      cell: (r) => (
+        <span className="text-ink-2">
+          {r.pickup_city} <span className="text-brand-500">→</span> {r.delivery_city}
+          {r.coords_missing && <span className="mt-1 block w-fit whitespace-nowrap rounded-full bg-danger-100 px-2 py-0.5 text-xs font-semibold text-danger">{t('admin.shipments.noCoords')}</span>}
+        </span>
+      ),
+    },
+    { key: 'weight', header: t('admin.shipments.weight'), align: 'right', sortValue: (r) => Number(r.weight_kg), cell: (r) => <span className="num whitespace-nowrap text-ink-2">{Number(r.weight_kg).toLocaleString()} kg</span> },
+    {
+      key: 'collection',
+      header: t('admin.shipments.collection'),
+      sortValue: (r) => r.preferred_collection_date,
+      cell: (r) => (
+        <span className="whitespace-nowrap text-ink-2">
+          {formatDay(r.preferred_collection_date, lang)} · {t(`request.windows.${r.preferred_window}`)}
+        </span>
+      ),
+    },
+    { key: 'created', header: t('admin.lists.received'), hideBelow: '2xl', sortValue: (r) => r.created_at, cell: (r) => <span className="whitespace-nowrap text-muted">{formatDay(r.created_at, lang)}</span> },
+    { key: 'bids', header: t('admin.shipments.bids'), align: 'right', sortValue: (r) => r.bids ?? -1, cell: (r) => <span className="num text-ink-2">{r.bids ?? '—'}</span> },
+    {
+      key: 'status',
+      header: t('admin.shipments.status'),
+      mobile: 'badge',
+      sortValue: (r) => r.status,
+      cell: (r) => <StatusChip status={r.status}>{t(`admin.shipments.statuses.${r.status}`)}</StatusChip>,
+    },
+  ];
 
   return (
-    <AdminShell active="shipments" title={t('admin.shipments.title')} subtitle={t('admin.shipments.subtitle')} path="/shipments">
-      <div role="tablist" aria-label={t('admin.drivers.filter')} className="flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            type="button"
-            role="tab"
-            aria-selected={f === filter}
-            onClick={() => {
-              setRows(null);
-              router.replace(`/${lang}/admin/shipments${f === 'submitted' ? '' : `?status=${f}`}`);
-            }}
-            className={`rounded-full px-4 py-1.5 text-sm ${f === filter ? 'bg-primary font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
-          >
-            {t(f === 'all' ? 'admin.shipments.all' : `admin.shipments.statuses.${f}`)}
-          </button>
-        ))}
-      </div>
-
-      {failed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
-      {!rows && !failed && <p className="mt-6 text-sm text-muted" aria-busy="true">…</p>}
-      {rows && rows.length === 0 && <p className="mt-6 text-sm text-muted">{t('admin.shipments.empty')}</p>}
-      {rows && rows.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-canvas text-muted">
-              <tr>
-                <th className="px-4 py-3 font-medium">{t('admin.shipments.reference')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.shipments.customer')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.shipments.route')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.shipments.weight')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.shipments.collection')}</th>
-                <th className="px-4 py-3 font-medium">{filter === 'all' ? t('admin.shipments.status') : t('admin.shipments.bids')}</th>
-                <th className="px-4 py-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.id} className="border-t border-line">
-                  <td className="px-4 py-3 font-semibold tabular-nums">{row.reference}</td>
-                  <td className="px-4 py-3">{row.customer}</td>
-                  <td className="px-4 py-3">
-                    {row.pickup_city} → {row.delivery_city}
-                    {row.coords_missing && (
-                      <span className="ml-2 rounded-full border border-danger/50 px-2 py-0.5 text-xs text-danger">{t('admin.shipments.noCoords')}</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-3 tabular-nums">{Number(row.weight_kg).toLocaleString()} kg</td>
-                  <td className="px-4 py-3">
-                    {day(row.preferred_collection_date)} · {t(`request.windows.${row.preferred_window}`)}
-                  </td>
-                  <td className="px-4 py-3">{filter === 'all' ? t(`admin.shipments.statuses.${row.status}`) : (row.bids ?? '—')}</td>
-                  <td className="px-4 py-3 text-right">
-                    <Link href={`/${lang}/admin/shipments/${row.id}`} className="rounded-full border border-line px-3 py-1.5 font-semibold hover:bg-brand-50">
-                      {t('admin.drivers.open')}
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+    <AdminShell active={filter === 'bidding_open' ? 'jobs' : 'shipments'} title={t('admin.shipments.title')} subtitle={t('admin.shipments.subtitle')} path="/shipments">
+      {failed && <Notice tone="error">{t('errors.network')}</Notice>}
+      <DataTable
+        key={filter}
+        label={t('admin.shipments.title')}
+        toolbar={
+          <div className="mr-auto max-w-full">
+            <FilterTabs
+              label={t('admin.drivers.filter')}
+              value={filter}
+              onChange={(f) => {
+                setRows(null);
+                router.replace(`/${lang}/admin/shipments${f === 'submitted' ? '' : `?status=${f}`}`);
+              }}
+              options={FILTERS.map((f) => ({ key: f, label: t(f === 'all' ? 'admin.shipments.all' : `admin.shipments.statuses.${f}`) }))}
+            />
+          </div>
+        }
+        rows={rows}
+        columns={columns}
+        rowKey={(r) => r.id}
+        rowHref={href}
+        initialSort={{ key: 'created', dir: filter === 'all' ? 'desc' : 'asc' }}
+        empty={<EmptyState icon="package" title={t('admin.shipments.empty')} />}
+      />
     </AdminShell>
   );
 }

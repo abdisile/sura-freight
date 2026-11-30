@@ -83,7 +83,10 @@
       "customers": "For customers",
       "drivers": "For drivers",
       "features": "Features",
-      "faq": "Questions"
+      "faq": "Questions",
+      "app": "The app",
+      "menu": "Menu",
+      "close": "Close menu"
     },
     "hero": {
       "badge": "Operator-managed freight across Ethiopia",
@@ -92,7 +95,27 @@
       "subtitle": "Tell us what you are sending. We find a verified driver, give you one clear price, and keep you updated until delivery.",
       "ctaPrimary": "Request transport",
       "ctaSecondary": "Drive with us",
-      "note": "Pay by bank transfer or mobile money."
+      "note": "Pay by bank transfer or mobile money.",
+      "illustration": "Illustration",
+      "mapLabel": "Illustration: the main freight routes between Ethiopian towns, and the four steps of a booking.",
+      "cards": {
+        "received": {
+          "title": "Request received",
+          "body": "Goods, weight and places"
+        },
+        "selected": {
+          "title": "Driver selected",
+          "body": "Chosen from private bids"
+        },
+        "verified": {
+          "title": "Payment verified",
+          "body": "Checked by our team"
+        },
+        "onTheWay": {
+          "title": "On the way",
+          "body": "Followed until delivery"
+        }
+      }
     },
     "how": {
       "title": "How it works",
@@ -215,7 +238,8 @@
       "languages": "Languages",
       "cargo": "Types of goods we carry",
       "vehicles": "Vehicle sizes",
-      "steps": "Steps from request to delivery"
+      "steps": "Steps from request to delivery",
+      "title": "At a glance"
     },
     "route": {
       "from": "Pickup",
@@ -321,6 +345,17 @@
           "a": "English, Afaan Oromoo and Amharic, on the website and in the app."
         }
       }
+    },
+    "cities": {
+      "addis": "Addis Ababa",
+      "adama": "Adama",
+      "direDawa": "Dire Dawa",
+      "hawassa": "Hawassa",
+      "jimma": "Jimma",
+      "bahirDar": "Bahir Dar",
+      "gondar": "Gondar",
+      "dessie": "Dessie",
+      "mekelle": "Mekelle"
     }
   },
   "account": {
@@ -783,7 +818,18 @@
       }
     },
     "staffOnly": "This sign-in is for staff accounts only.",
-    "staffMonitored": "Access to this area is monitored. Sign-ins and staff actions are recorded."
+    "staffMonitored": "Access to this area is monitored. Sign-ins and staff actions are recorded.",
+    "lists": {
+      "inList": "In this list",
+      "claimedTotal": "Claimed in this list",
+      "flagged": "With a warning",
+      "mismatch": "Claim differs from the quote",
+      "paidTotal": "Paid in total",
+      "advances": "Advances",
+      "balances": "Balances",
+      "reviewed": "Reviewed",
+      "received": "Received"
+    }
   },
   "errors": {
     "required": "This field is required.",
@@ -1339,7 +1385,8 @@
         "active": "Active",
         "needs": "Needs you",
         "done": "Completed"
-      }
+      },
+      "needsAction": "Open"
     },
     "driverHome": {
       "findJobs": "Find jobs",
@@ -1485,6 +1532,36 @@
       "loadMore": "Load more ({{shown}} of {{total}})",
       "closesIn": "Closes in {{time}}",
       "closesAt": "Bidding closes {{time}}"
+    },
+    "shell": {
+      "overview": "Overview",
+      "yourAccount": "Account and help",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "breadcrumb": "Breadcrumb",
+      "accountMenu": "Account menu"
+    },
+    "table": {
+      "open": "Open",
+      "range": "{{from}}–{{to}} of {{total}}",
+      "rowsPerPage": "Rows per page",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "cols": {
+      "reference": "Reference",
+      "route": "Route",
+      "collection": "Collection",
+      "status": "Status",
+      "requested": "Requested",
+      "goods": "Goods",
+      "weight": "Weight",
+      "closes": "Bidding closes",
+      "job": "Job",
+      "price": "Your price",
+      "sent": "Sent",
+      "agreedPrice": "Agreed price",
+      "published": "Published"
     }
   },
   "offline": {

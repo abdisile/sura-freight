@@ -11,6 +11,20 @@
 
 Sources: `apps/mobile/assets/brand/mark.svg` and `mark-on-blue.svg` (see that folder's README for the icon sizes). The website draws the same geometry. It stays a placeholder until the business name and logo are decided.
 
+## Website: premium look (2026-11-30, your request)
+
+The website no longer has to match the app. It keeps the logo, the blue brand, the amber call to action and the status colours, and adds:
+
+- **Night** sections, always dark in both themes: `night-950 #040714`, `night-900 #070C24`, `night-800 #0C1440`. They are used for the landing hero, the timeline, the call to action, the footer and the dashboard sidebar.
+- **Violet** (`#7C3AED` / `#8B5CF6`) for **aurora** gradients (blue → violet → aqua). Gradients are only used on dark backgrounds, where every stop is light enough for the text.
+- **Landing navigation:** a floating glass pill. Its fill keeps 4.5:1 for every control over anything behind it. On phones, a menu sheet.
+- **Dashboards:**
+  - A night sidebar (a drawer on phones) and a frosted top bar with the breadcrumb, theme, language, the bell and the account menu.
+  - Page content on a soft `wash` (`#F4F6FB` light).
+  - Plain page headers, with night-blue banners for home and detail pages.
+  - Tables for lists: sorting, pages, phone cards, loading shapes and empty states.
+- **Motion:** CSS and IntersectionObserver only. Animations pause off screen, and everything is drawn and still with reduced motion.
+
 ## Brand colours
 
 Blue as the brand, a warm amber as the accent, green only for "done", red only for problems.

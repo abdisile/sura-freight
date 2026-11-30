@@ -9,7 +9,7 @@ import { MenuButton } from './MenuButton';
 const ICON: Record<ThemeMode, IconName> = { light: 'sun', dark: 'moon', system: 'monitor' };
 
 /** Sun/moon button next to the language menu: Light, Dark or System (saved on this device). */
-export function ThemeMenu({ tone = 'default' }: { tone?: 'default' | 'onBlue' }) {
+export function ThemeMenu({ tone = 'default' }: { tone?: 'default' | 'onBlue' | 'ghost' }) {
   const { t } = useT();
   const mode = useThemeMode();
   const resolved = useResolvedTheme();

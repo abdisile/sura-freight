@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { AdminShell } from '@/components/admin/AdminShell';
+import { DataTable, FilterTabs, type Column } from '@/components/app/DataTable';
+import { Avatar, EmptyState, Notice, StatusChip } from '@/components/app/ui';
 import { useAdminSession } from '@/lib/admin-session';
+import { formatDay } from '@/lib/format';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
 import { createClient } from '@/lib/supabase/client';
-import { formatDay } from '@/lib/format';
 
 const FILTERS = ['pending', 'changes_requested', 'approved', 'suspended', 'rejected', 'draft'] as const;
 type Filter = (typeof FILTERS)[number];
@@ -78,60 +80,58 @@ export default function AdminDriversPage() {
   }, [session.status, filter, t, version]);
 
   const formatDate = (iso: string | null) => (iso ? formatDay(iso, lang) : '—');
+  const href = (r: Row) => `/${lang}/admin/drivers/${r.user_id}`;
+  const columns: Column<Row>[] = [
+    {
+      key: 'name',
+      header: t('admin.drivers.name'),
+      mobile: 'title',
+      sortValue: (r) => r.name,
+      cell: (r) => (
+        <Link href={href(r)} className="flex items-center gap-3 font-semibold text-ink hover:text-brand-600">
+          <Avatar name={r.name} size={32} />
+          {r.name}
+        </Link>
+      ),
+    },
+    { key: 'phone', header: t('admin.drivers.phone'), cell: (r) => <span className="num whitespace-nowrap text-ink-2">{r.phone ?? '—'}</span> },
+    { key: 'vehicle', header: t('admin.drivers.vehicle'), sortValue: (r) => r.vehicle, cell: (r) => <span className="text-ink-2">{r.vehicle ?? '—'}</span> },
+    { key: 'submitted', header: t('admin.drivers.submitted'), sortValue: (r) => r.submitted_at, cell: (r) => <span className="whitespace-nowrap text-ink-2">{formatDate(r.submitted_at)}</span> },
+    { key: 'reviewed', header: t('admin.lists.reviewed'), sortValue: (r) => r.reviewed_at, cell: (r) => <span className="whitespace-nowrap text-muted">{formatDate(r.reviewed_at)}</span> },
+    {
+      key: 'status',
+      header: t('admin.shipments.status'),
+      mobile: 'badge',
+      cell: (r) => <StatusChip status={r.approval_status}>{t(`admin.drivers.statuses.${r.approval_status}`)}</StatusChip>,
+    },
+  ];
 
   return (
     <AdminShell active="drivers" title={t('admin.drivers.title')} subtitle={t('admin.drivers.subtitle')} path="/drivers">
-      <div role="tablist" aria-label={t('admin.drivers.filter')} className="flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            type="button"
-            role="tab"
-            aria-selected={f === filter}
-            onClick={() => {
-              setRows(null);
-              setFilter(f);
-            }}
-            className={`rounded-full px-4 py-1.5 text-sm ${f === filter ? 'bg-primary font-semibold text-white' : 'border border-line hover:bg-brand-50'}`}
-          >
-            {t(`admin.drivers.statuses.${f}`)}
-          </button>
-        ))}
-      </div>
-
-      {failed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
-      {!rows && !failed && <p className="mt-6 text-sm text-muted" aria-busy="true">…</p>}
-      {rows && rows.length === 0 && <p className="mt-6 text-sm text-muted">{t('admin.drivers.empty')}</p>}
-      {rows && rows.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="bg-canvas text-muted">
-              <tr>
-                <th className="px-4 py-3 font-medium">{t('admin.drivers.name')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.drivers.phone')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.drivers.vehicle')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.drivers.submitted')}</th>
-                <th className="px-4 py-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.user_id} className="border-t border-line">
-                  <td className="px-4 py-3 font-semibold">{row.name}</td>
-                  <td className="px-4 py-3 tabular-nums">{row.phone ?? '—'}</td>
-                  <td className="px-4 py-3">{row.vehicle ?? '—'}</td>
-                  <td className="px-4 py-3">{formatDate(row.submitted_at)}</td>
-                  <td className="px-4 py-3 text-right">
-                    <Link href={`/${lang}/admin/drivers/${row.user_id}`} className="rounded-full border border-line px-3 py-1.5 font-semibold hover:bg-brand-50">
-                      {t('admin.drivers.open')}
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {failed && <Notice tone="error">{t('errors.network')}</Notice>}
+      <DataTable
+        key={filter}
+        label={t('admin.drivers.title')}
+        toolbar={
+          <div className="mr-auto max-w-full">
+            <FilterTabs
+              label={t('admin.drivers.filter')}
+              value={filter}
+              onChange={(f) => {
+                setRows(null);
+                setFilter(f);
+              }}
+              options={FILTERS.map((f) => ({ key: f, label: t(`admin.drivers.statuses.${f}`) }))}
+            />
+          </div>
+        }
+        rows={rows}
+        columns={columns}
+        rowKey={(r) => r.user_id}
+        rowHref={href}
+        initialSort={{ key: 'submitted', dir: 'asc' }}
+        empty={<EmptyState icon="truck" title={t('admin.drivers.empty')} />}
+      />
     </AdminShell>
   );
 }

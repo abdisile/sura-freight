@@ -91,7 +91,7 @@ export default function DriverVehiclePage() {
   const set = (k: keyof Form) => (v: string) => setForm((f) => (f ? { ...f, [k]: v } : f));
 
   return (
-    <UserShell role="driver" active="/driver" path="/driver/vehicle" back={{ href: '/driver', label: t('nav.driver.status') }} title={t('driver.vehicle.title')}>
+    <UserShell role="driver" active="/driver" path="/driver/vehicle" back={{ href: '/driver', label: t('web.shell.overview') }} title={t('driver.vehicle.title')}>
       {!form && !message && <Loading />}
       <div className="mb-5 grid gap-3 empty:hidden">
         {message && <Notice tone="error">{t(message)}</Notice>}

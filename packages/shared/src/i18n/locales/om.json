@@ -83,7 +83,10 @@
       "customers": "Maamiltootaaf",
       "drivers": "Konkolaachiftootaaf",
       "features": "Amaloota",
-      "faq": "Gaaffilee"
+      "faq": "Gaaffilee",
+      "app": "Appii",
+      "menu": "Baafata",
+      "close": "Baafata cufi"
     },
     "hero": {
       "badge": "Geejjiba fe'umsaa operaatarri bulchu, Itoophiyaa guutuu keessatti",
@@ -92,7 +95,27 @@
       "subtitle": "Maal akka ergitu nutti himi. Konkolaachisaa mirkanaa'e ni barbaadna, gatii ifa tokko siif kennina, hanga dhaqqabutti odeeffannoo siif kennina.",
       "ctaPrimary": "Geejjiba gaafadhu",
       "ctaSecondary": "Nu waliin konkolaachisi",
-      "note": "Dabarsa baankii ykn maallaqa moobaayilaan kaffali."
+      "note": "Dabarsa baankii ykn maallaqa moobaayilaan kaffali.",
+      "illustration": "Fakkii",
+      "mapLabel": "Fakkii: karaalee geejjibaa gurguddoo magaalota Itoophiyaa gidduu jiran, fi tarkaanfiilee ajaja tokkoo afran.",
+      "cards": {
+        "received": {
+          "title": "Gaaffiin fudhatame",
+          "body": "Meeshaa, ulfaatina fi bakkeewwan"
+        },
+        "selected": {
+          "title": "Konkolaachisaan filatame",
+          "body": "Gatii dhuunfaa keessaa filatame"
+        },
+        "verified": {
+          "title": "Kaffaltiin mirkanaa'e",
+          "body": "Garee keenyaan mirkanaa'e"
+        },
+        "onTheWay": {
+          "title": "Karaa irra jira",
+          "body": "Hanga dhaqqabutti hordofama"
+        }
+      }
     },
     "how": {
       "title": "Akkamitti hojjeta",
@@ -215,7 +238,8 @@
       "languages": "Afaanota",
       "cargo": "Gosoota meeshaa nuti geejjibnu",
       "vehicles": "Hammeenya konkolaataa",
-      "steps": "Tarkaanfiilee gaaffii irraa hanga geejjibaatti"
+      "steps": "Tarkaanfiilee gaaffii irraa hanga geejjibaatti",
+      "title": "Walumaagalatti"
     },
     "route": {
       "from": "Bakka fuudhaa",
@@ -321,6 +345,17 @@
           "a": "Afaan Ingiliffaa, Afaan Oromoo fi Afaan Amaaraa, weebsaayitii fi appii irratti."
         }
       }
+    },
+    "cities": {
+      "addis": "Finfinnee",
+      "adama": "Adaamaa",
+      "direDawa": "Dirre Dhawaa",
+      "hawassa": "Hawaasaa",
+      "jimma": "Jimmaa",
+      "bahirDar": "Baahir Daar",
+      "gondar": "Gondar",
+      "dessie": "Dessee",
+      "mekelle": "Maqalee"
     }
   },
   "account": {
@@ -783,7 +818,18 @@
       }
     },
     "staffOnly": "Seensi kun herrega hojjettootaa qofaaf.",
-    "staffMonitored": "Seensi kutaa kanaa ni hordofama. Seensonnii fi gochaaleen hojjettootaa ni galmaa'u."
+    "staffMonitored": "Seensi kutaa kanaa ni hordofama. Seensonnii fi gochaaleen hojjettootaa ni galmaa'u.",
+    "lists": {
+      "inList": "Tarree kana keessa",
+      "claimedTotal": "Tarree kana keessatti kan himame",
+      "flagged": "Akeekkachiisa qaban",
+      "mismatch": "Kan himame gatii kenname irraa adda",
+      "paidTotal": "Waliigalatti kan kaffalame",
+      "advances": "Kaffaltii duraa",
+      "balances": "Hambaa",
+      "reviewed": "Kan ilaalame",
+      "received": "Kan fudhatame"
+    }
   },
   "errors": {
     "required": "Bakki kun barbaachisaadha.",
@@ -1339,7 +1385,8 @@
         "active": "Hojii irra",
         "needs": "Si barbaada",
         "done": "Xumurame"
-      }
+      },
+      "needsAction": "Bani"
     },
     "driverHome": {
       "findJobs": "Hojii barbaadi",
@@ -1485,6 +1532,36 @@
       "loadMore": "Dabalataan fidi ({{shown}} {{total}} keessaa)",
       "closesIn": "Kan cufamu {{time}} keessatti",
       "closesAt": "Gatii dhiyeessuun {{time}} cufama"
+    },
+    "shell": {
+      "overview": "Waliigala",
+      "yourAccount": "Herrega fi gargaarsa",
+      "openMenu": "Baafata bani",
+      "closeMenu": "Baafata cufi",
+      "breadcrumb": "Karaa fuulaa",
+      "accountMenu": "Baafata herregaa"
+    },
+    "table": {
+      "open": "Bani",
+      "range": "{{from}}–{{to}} keessaa {{total}}",
+      "rowsPerPage": "Tarreewwan fuula tokkoon",
+      "previous": "Fuula duraa",
+      "next": "Fuula itti aanu"
+    },
+    "cols": {
+      "reference": "Lakkoofsa",
+      "route": "Karaa",
+      "collection": "Fudhachuu",
+      "status": "Haala",
+      "requested": "Kan gaafatame",
+      "goods": "Meeshaa",
+      "weight": "Ulfaatina",
+      "closes": "Gatii dhiyeessuun kan cufamu",
+      "job": "Hojii",
+      "price": "Gatii kee",
+      "sent": "Kan ergame",
+      "agreedPrice": "Gatii walii galame",
+      "published": "Kan maxxanfame"
     }
   },
   "offline": {

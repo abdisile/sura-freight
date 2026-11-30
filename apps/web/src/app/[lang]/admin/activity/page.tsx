@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { AdminShell } from '@/components/admin/AdminShell';
+import { DataTable, type Column } from '@/components/app/DataTable';
+import { EmptyState, Notice } from '@/components/app/ui';
+import { Icon } from '@/components/icons';
 import { useAdminSession } from '@/lib/admin-session';
 import { useT } from '@/lib/i18n-client';
 import { useLiveRefresh } from '@/lib/realtime';
@@ -86,100 +89,119 @@ export default function AdminActivityPage() {
       .map(([k, v]) => `${k}: ${typeof v === 'number' && /amount|price|fee|advance|received|total|balance/.test(k) ? formatSantim(v) : v}`)
       .join(' · ');
 
+  type Entry = Row & { actor: string };
+  const fieldClass = 'w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15';
+  const columns: Column<Entry>[] = [
+    { key: 'when', header: t('admin.activity.when'), cell: (r) => <span className="whitespace-nowrap text-muted">{formatMoment(r.at, lang)}</span> },
+    {
+      key: 'action',
+      header: t('admin.activity.action'),
+      mobile: 'title',
+      cell: (r) => <span className="rounded-md bg-wash px-1.5 py-0.5 font-mono text-xs text-ink">{r.action}</span>,
+    },
+    {
+      key: 'who',
+      header: t('admin.activity.who'),
+      cell: (r) => (
+        <span className="text-ink-2">
+          {r.actor}
+          {r.actor_role && <span className="block text-xs text-muted">{t(`role.${r.actor_role}`, { defaultValue: r.actor_role })}</span>}
+        </span>
+      ),
+    },
+    {
+      key: 'what',
+      header: t('admin.activity.what'),
+      className: 'min-w-[16rem]',
+      cell: (r) => {
+        const href = link(r);
+        const name = (r.details?.reference as string) ?? t(`admin.activity.entities.${r.entity}`, { defaultValue: r.entity });
+        return (
+          <span className="block text-left">
+            {href ? (
+              <Link href={href} className="font-semibold text-ink hover:text-brand-600">
+                {name}
+              </Link>
+            ) : (
+              <span className="font-semibold text-ink">{t(`admin.activity.entities.${r.entity}`, { defaultValue: r.entity })}</span>
+            )}
+            {r.reason && <span className="block text-xs text-ink-2">“{r.reason}”</span>}
+            {summary(r.details) && <span className="block text-xs text-muted">{summary(r.details)}</span>}
+          </span>
+        );
+      },
+    },
+  ];
+
   return (
     <AdminShell active="activity" title={t('admin.activity.title')} subtitle={t('admin.activity.subtitle')} path="/activity">
-      <div className="flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-sm">
-          <span className="text-muted">{t('admin.activity.area')}</span>
-          <select
-            value={filters.entity}
-            onChange={(e) => {
-              setPages(1);
-              setFilters({ ...filters, entity: e.target.value as Filters['entity'] });
-            }}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
-          >
-            {ENTITIES.map((e) => (
-              <option key={e} value={e}>
-                {t(`admin.activity.entities.${e}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm">
-          <span className="text-muted">{t('admin.activity.action')}</span>
-          <input
-            value={filters.action}
-            onChange={(e) => {
-              setPages(1);
-              setFilters({ ...filters, action: e.target.value });
-            }}
-            placeholder={t('admin.activity.actionHint')}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 placeholder:text-muted"
-          />
-        </label>
-        <label className="grid gap-1 text-sm">
-          <span className="text-muted">{t('admin.activity.from')}</span>
-          <input
-            type="date"
-            value={filters.from}
-            onChange={(e) => {
-              setPages(1);
-              setFilters({ ...filters, from: e.target.value });
-            }}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15"
-          />
-        </label>
-      </div>
-
-      {failed && <p role="alert" className="mt-6 text-sm text-danger">{t('errors.network')}</p>}
-      {!result && !failed && <p className="mt-6 text-sm text-muted">…</p>}
-      {result && result.rows.length === 0 && <p className="mt-6 text-sm text-muted">{t('admin.activity.empty')}</p>}
-      {result && result.rows.length > 0 && (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-surface shadow-soft">
-          <table className="w-full min-w-[820px] text-left text-sm">
-            <thead className="bg-canvas text-muted">
-              <tr>
-                <th className="px-4 py-3 font-medium">{t('admin.activity.when')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.activity.who')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.activity.action')}</th>
-                <th className="px-4 py-3 font-medium">{t('admin.activity.what')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {result.rows.map((r) => {
-                const href = link(r);
-                return (
-                  <tr key={r.id} className="border-t border-line align-top">
-                    <td className="whitespace-nowrap px-4 py-3 text-muted">{formatMoment(r.at, lang)}</td>
-                    <td className="px-4 py-3">
-                      {r.actor}
-                      {r.actor_role && <span className="block text-xs text-muted">{t(`role.${r.actor_role}`, { defaultValue: r.actor_role })}</span>}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-xs">{r.action}</td>
-                    <td className="px-4 py-3">
-                      {href ? (
-                        <Link href={href} className="font-semibold underline-offset-2 hover:underline">
-                          {(r.details?.reference as string) ?? t(`admin.activity.entities.${r.entity}`, { defaultValue: r.entity })}
-                        </Link>
-                      ) : (
-                        <span className="font-semibold">{t(`admin.activity.entities.${r.entity}`, { defaultValue: r.entity })}</span>
-                      )}
-                      {r.reason && <span className="block text-xs">“{r.reason}”</span>}
-                      {summary(r.details) && <span className="block text-xs text-muted">{summary(r.details)}</span>}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {result?.more && (
-        <button type="button" onClick={() => setPages((p) => p + 1)} className="mt-4 rounded-full border border-line px-4 py-2 text-sm font-semibold hover:bg-brand-50">
-          {t('admin.activity.more')}
-        </button>
-      )}
+      {failed && <Notice tone="error">{t('errors.network')}</Notice>}
+      <DataTable
+        label={t('admin.activity.title')}
+        toolbar={
+          <div className="mr-auto grid w-full gap-3 sm:grid-cols-3 lg:w-auto">
+            <label className="grid gap-1 text-xs font-semibold text-muted">
+              {t('admin.activity.area')}
+              <select
+                value={filters.entity}
+                onChange={(e) => {
+                  setPages(1);
+                  setFilters({ ...filters, entity: e.target.value as Filters['entity'] });
+                }}
+                className={fieldClass}
+              >
+                {ENTITIES.map((e) => (
+                  <option key={e} value={e}>
+                    {t(`admin.activity.entities.${e}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="grid gap-1 text-xs font-semibold text-muted">
+              {t('admin.activity.action')}
+              <input
+                value={filters.action}
+                onChange={(e) => {
+                  setPages(1);
+                  setFilters({ ...filters, action: e.target.value });
+                }}
+                placeholder={t('admin.activity.actionHint')}
+                className={fieldClass}
+              />
+            </label>
+            <label className="grid gap-1 text-xs font-semibold text-muted">
+              {t('admin.activity.from')}
+              <input
+                type="date"
+                value={filters.from}
+                onChange={(e) => {
+                  setPages(1);
+                  setFilters({ ...filters, from: e.target.value });
+                }}
+                className={fieldClass}
+              />
+            </label>
+          </div>
+        }
+        rows={result?.rows ?? null}
+        columns={columns}
+        rowKey={(r) => String(r.id)}
+        paginate={false}
+        skeletonRows={8}
+        footer={
+          result?.more ? (
+            <button
+              type="button"
+              onClick={() => setPages((p) => p + 1)}
+              className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink-2 transition hover:border-brand-500 hover:text-brand-600"
+            >
+              <Icon name="chevronDown" size={16} />
+              {t('admin.activity.more')}
+            </button>
+          ) : undefined
+        }
+        empty={<EmptyState icon="activity" title={t('admin.activity.empty')} />}
+      />
     </AdminShell>
   );
 }
