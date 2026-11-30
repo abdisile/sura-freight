@@ -62,7 +62,12 @@ export default function DriverBidsPage() {
       key: 'collection',
       header: t('web.cols.collection'),
       sortValue: (b) => b.job?.collection_date,
-      cell: (b) => (b.job ? <span className="whitespace-nowrap text-ink-2">{formatDay(b.job.collection_date, lang)}</span> : '—'),
+      cell: (b) =>
+        b.job ? (
+          <span className="whitespace-nowrap text-ink-2">{formatDay(b.job.collection_date, lang)}</span>
+        ) : (
+          '—'
+        ),
     },
     { key: 'sent', header: t('web.cols.sent'), sortValue: (b) => b.created_at, cell: (b) => <span className="whitespace-nowrap text-muted">{formatDay(b.created_at, lang)}</span> },
     { key: 'price', header: t('web.cols.price'), align: 'right', sortValue: (b) => b.price_santim, cell: (b) => <span className="num whitespace-nowrap font-semibold text-ink">{formatSantim(b.price_santim)}</span> },
