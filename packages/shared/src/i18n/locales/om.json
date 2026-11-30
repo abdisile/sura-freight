@@ -818,7 +818,18 @@
       }
     },
     "staffOnly": "Seensi kun herrega hojjettootaa qofaaf.",
-    "staffMonitored": "Seensi kutaa kanaa ni hordofama. Seensonnii fi gochaaleen hojjettootaa ni galmaa'u."
+    "staffMonitored": "Seensi kutaa kanaa ni hordofama. Seensonnii fi gochaaleen hojjettootaa ni galmaa'u.",
+    "lists": {
+      "inList": "Tarree kana keessa",
+      "claimedTotal": "Tarree kana keessatti kan himame",
+      "flagged": "Akeekkachiisa qaban",
+      "mismatch": "Kan himame gatii kenname irraa adda",
+      "paidTotal": "Waliigalatti kan kaffalame",
+      "advances": "Kaffaltii duraa",
+      "balances": "Hambaa",
+      "reviewed": "Kan ilaalame",
+      "received": "Kan fudhatame"
+    }
   },
   "errors": {
     "required": "Bakki kun barbaachisaadha.",

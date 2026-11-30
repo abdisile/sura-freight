@@ -818,7 +818,18 @@
       }
     },
     "staffOnly": "This sign-in is for staff accounts only.",
-    "staffMonitored": "Access to this area is monitored. Sign-ins and staff actions are recorded."
+    "staffMonitored": "Access to this area is monitored. Sign-ins and staff actions are recorded.",
+    "lists": {
+      "inList": "In this list",
+      "claimedTotal": "Claimed in this list",
+      "flagged": "With a warning",
+      "mismatch": "Claim differs from the quote",
+      "paidTotal": "Paid in total",
+      "advances": "Advances",
+      "balances": "Balances",
+      "reviewed": "Reviewed",
+      "received": "Received"
+    }
   },
   "errors": {
     "required": "This field is required.",
