@@ -98,12 +98,12 @@ export function ShipmentQueue() {
       mobile: 'title',
       sortValue: (r) => r.reference,
       cell: (r) => (
-        <Link href={href(r)} className="num font-semibold text-ink hover:text-brand-600">
+        <Link href={href(r)} className="num whitespace-nowrap font-semibold text-ink hover:text-brand-600">
           {r.reference}
         </Link>
       ),
     },
-    { key: 'customer', header: t('admin.shipments.customer'), sortValue: (r) => r.customer, cell: (r) => <span className="text-ink-2">{r.customer}</span> },
+    { key: 'customer', header: t('admin.shipments.customer'), sortValue: (r) => r.customer, cell: (r) => <span className="whitespace-nowrap text-ink-2">{r.customer}</span> },
     {
       key: 'route',
       header: t('admin.shipments.route'),
@@ -111,7 +111,7 @@ export function ShipmentQueue() {
       cell: (r) => (
         <span className="text-ink-2">
           {r.pickup_city} <span className="text-brand-500">→</span> {r.delivery_city}
-          {r.coords_missing && <span className="ml-2 whitespace-nowrap rounded-full bg-danger-100 px-2 py-0.5 text-xs font-semibold text-danger">{t('admin.shipments.noCoords')}</span>}
+          {r.coords_missing && <span className="mt-1 block w-fit whitespace-nowrap rounded-full bg-danger-100 px-2 py-0.5 text-xs font-semibold text-danger">{t('admin.shipments.noCoords')}</span>}
         </span>
       ),
     },
@@ -126,7 +126,7 @@ export function ShipmentQueue() {
         </span>
       ),
     },
-    { key: 'created', header: t('admin.lists.received'), sortValue: (r) => r.created_at, cell: (r) => <span className="whitespace-nowrap text-muted">{formatDay(r.created_at, lang)}</span> },
+    { key: 'created', header: t('admin.lists.received'), hideBelow: '2xl', sortValue: (r) => r.created_at, cell: (r) => <span className="whitespace-nowrap text-muted">{formatDay(r.created_at, lang)}</span> },
     { key: 'bids', header: t('admin.shipments.bids'), align: 'right', sortValue: (r) => r.bids ?? -1, cell: (r) => <span className="num text-ink-2">{r.bids ?? '—'}</span> },
     {
       key: 'status',

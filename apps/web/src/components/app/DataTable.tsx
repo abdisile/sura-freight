@@ -27,7 +27,11 @@ export type Column<R> = {
   className?: string;
   /** How the column shows in the phone card: the bold title, the badge on the right, a labelled line, or not at all. */
   mobile?: 'title' | 'badge' | 'line' | 'hide';
+  /** Leaves the column out of the table on narrower screens (it still shows in the phone cards). */
+  hideBelow?: 'xl' | '2xl';
 };
+
+const visibility = (c: { hideBelow?: 'xl' | '2xl' }) => (c.hideBelow === 'xl' ? 'hidden xl:table-cell' : c.hideBelow === '2xl' ? 'hidden 2xl:table-cell' : '');
 
 const PAGE_SIZES = [10, 25, 50];
 
@@ -129,7 +133,7 @@ export function DataTable<R>({
                         key={c.key}
                         scope="col"
                         aria-sort={sortedBy ? (sortedBy === 'asc' ? 'ascending' : 'descending') : c.sortValue ? 'none' : undefined}
-                        className={`whitespace-nowrap px-4 py-3 first:pl-5 ${c.align === 'right' ? 'text-right' : ''}`}
+                        className={`whitespace-nowrap px-4 py-3 first:pl-5 ${c.align === 'right' ? 'text-right' : ''} ${visibility(c)}`}
                       >
                         {c.sortValue ? (
                           <button
@@ -158,7 +162,7 @@ export function DataTable<R>({
                   ? shown.map((row) => (
                       <tr key={rowKey(row)} className="align-middle">
                         {columns.map((c) => (
-                          <td key={c.key} className={`px-4 py-3.5 first:pl-5 ${c.align === 'right' ? 'text-right' : ''} ${c.className ?? ''}`}>
+                          <td key={c.key} className={`px-4 py-3.5 first:pl-5 ${c.align === 'right' ? 'text-right' : ''} ${visibility(c)} ${c.className ?? ''}`}>
                             {c.cell(row)}
                           </td>
                         ))}
@@ -178,7 +182,7 @@ export function DataTable<R>({
                   : Array.from({ length: skeletonRows }, (_, i) => (
                       <tr key={i} aria-hidden>
                         {columns.map((c) => (
-                          <td key={c.key} className="px-4 py-4 first:pl-5">
+                          <td key={c.key} className={`px-4 py-4 first:pl-5 ${visibility(c)}`}>
                             <span className="skeleton block h-4 w-full max-w-[9rem] rounded-md" />
                           </td>
                         ))}

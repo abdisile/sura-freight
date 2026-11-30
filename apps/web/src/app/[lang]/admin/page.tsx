@@ -184,13 +184,14 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Key numbers, each with the change against the previous week or month (real data only). */}
-      <section aria-label={t('web.home.summary')} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
+      <section aria-label={t('web.home.summary')} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
         <StatCard
           icon="package"
           label={t('admin.analytics.kpi.bookings')}
           value={v(data?.bookingsThisWeek)}
           trend={data && <Trend current={data.bookingsThisWeek} previous={data.bookingsLastWeek} suffix={t('admin.analytics.vsLastWeek')} />}
           href={`/${lang}/admin/shipments?status=all`}
+          className="lg:col-span-2"
         />
         <StatCard
           icon="truck"
@@ -200,8 +201,18 @@ export default function AdminDashboardPage() {
           trend={data && <Trend current={data.approvalsThisWeek} previous={data.approvalsLastWeek} suffix={t('admin.analytics.vsLastWeek')} />}
           href={`/${lang}/admin/drivers`}
           delay={60}
+          className="lg:col-span-2"
         />
-        <StatCard icon="card" tone="sun" label={t('admin.analytics.kpi.payments')} value={v(data?.paymentsWaiting)} href={`/${lang}/admin/payments`} delay={120} />
+        <StatCard icon="card" tone="sun" label={t('admin.analytics.kpi.payments')} value={v(data?.paymentsWaiting)} href={`/${lang}/admin/payments`} delay={120} className="lg:col-span-2" />
+        <StatCard
+          icon="checkCircle"
+          tone="ink"
+          label={t('admin.analytics.kpi.deliveries')}
+          value={v(data?.deliveredThisMonth)}
+          trend={data && <Trend current={data.deliveredThisMonth} previous={data.deliveredLastMonth} suffix={t('admin.analytics.vsLastMonth')} />}
+          delay={180}
+          className="lg:col-span-3"
+        />
         <StatCard
           icon="wallet"
           tone="success"
@@ -209,17 +220,8 @@ export default function AdminDashboardPage() {
           value={v(data?.feesThisMonth)}
           format={(n) => formatSantim(n)}
           trend={data && <Trend current={data.feesThisMonth} previous={data.feesLastMonth} suffix={t('admin.analytics.vsLastMonth')} format={(n) => formatSantim(n)} />}
-          delay={180}
-          className="col-span-2 lg:col-span-1"
-        />
-        <StatCard
-          icon="checkCircle"
-          tone="ink"
-          label={t('admin.analytics.kpi.deliveries')}
-          value={v(data?.deliveredThisMonth)}
-          trend={data && <Trend current={data.deliveredThisMonth} previous={data.deliveredLastMonth} suffix={t('admin.analytics.vsLastMonth')} />}
           delay={240}
-          className="col-span-2 lg:col-span-1"
+          className="col-span-2 lg:col-span-3"
         />
       </section>
 

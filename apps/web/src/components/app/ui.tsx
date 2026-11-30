@@ -241,7 +241,7 @@ const dotClass: Record<Tone, string> = {
 export function StatusChip({ status, children, live }: { status: string; children: ReactNode; live?: boolean }) {
   const tone = toneFor(status);
   return (
-    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${toneClass[tone]}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${toneClass[tone]}`}>
       <span className="relative flex h-2 w-2">
         {live && <span className={`absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 ${dotClass[tone]}`} />}
         <span className={`relative inline-flex h-2 w-2 rounded-full ${dotClass[tone]}`} />
