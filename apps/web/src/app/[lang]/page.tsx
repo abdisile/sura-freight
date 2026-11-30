@@ -148,7 +148,7 @@ export default async function LandingPage() {
         </section>
 
         {/* ── The app: real screenshots, in their own section ──────────────── */}
-        <section id="app" className="relative isolate scroll-mt-24 overflow-hidden pb-20 pt-8 sm:pb-28">
+        <section id="app" className="relative isolate scroll-mt-24 overflow-hidden pb-6 pt-8 sm:pb-10">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 mx-auto h-[30rem] max-w-5xl rounded-full bg-[radial-gradient(closest-side,rgb(59_123_255/0.2),rgb(139_92_246/0.12)_55%,transparent)] blur-2xl"
@@ -220,14 +220,14 @@ export default async function LandingPage() {
               <StepTrack count={STEPS.length}>
                 <Spotlight as="ol" className="relative grid gap-5 pl-[4.5rem] lg:grid-cols-4 lg:pl-0">
                   {STEPS.map(([s, icon], i) => (
-                    <Reveal as="li" key={s} delay={i * 110} className="relative">
+                    <Reveal as="li" key={s} delay={i * 110} className="relative flex flex-col">
                       <span
                         data-step={i + 0.5}
                         className="step-dot absolute -left-[4.5rem] top-0 grid h-14 w-14 place-items-center rounded-2xl border border-line bg-night-900 text-brand-600 lg:static"
                       >
                         <Icon name={icon} size={24} />
                       </span>
-                      <div className="card spot p-6 lg:mt-6">
+                      <div className="card spot flex-1 p-6 lg:mt-6">
                         <span className="num text-sm font-semibold text-brand-600">{`0${i + 1}`}</span>
                         <h3 className="mt-2 font-display text-lg font-semibold text-ink">{t(`landing.how.${s}.title`)}</h3>
                         <p className="mt-2 text-[15px] leading-relaxed text-muted">{t(`landing.how.${s}.body`)}</p>
