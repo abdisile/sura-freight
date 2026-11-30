@@ -102,9 +102,11 @@ describe('who sees jobs (AT1, AT2, D-22)', () => {
     }
   });
 
+  // Checks scoped to this test's job, so real jobs open in the same project don't break them; "sees no
+  // jobs at all" (pending driver, expired licence) stays board-wide because that is the security rule.
   it('an approved driver with a fitting lorry sees the job; a small van does not; a pending driver sees nothing', async () => {
     expect((await lorryA.client.from('job_posts').select('id').eq('id', jobId)).data).toEqual([{ id: jobId }]);
-    expect((await vanDriver.client.from('job_posts').select('id')).data).toEqual([]);
+    expect((await vanDriver.client.from('job_posts').select('id').eq('id', jobId)).data).toEqual([]);
     expect((await pendingDriver.client.from('job_posts').select('id')).data).toEqual([]);
   });
 
@@ -152,16 +154,16 @@ describe('bids (AT2)', () => {
     const blocked = await lorryB.client.from('bids').insert({ job_post_id: jobId, vehicle_id: vehicles.lorryB, price_santim: 1, available_from: inDays(3) });
     expect(blocked.error?.code).toBe('42501');
     await serviceClient.from('driver_profiles').update({ licence_expiry: '2031-01-01' }).eq('user_id', lorryB.id);
-    expect((await lorryB.client.from('job_posts').select('id')).data).toEqual([{ id: jobId }]);
+    expect((await lorryB.client.from('job_posts').select('id').eq('id', jobId)).data).toEqual([{ id: jobId }]);
   });
 
   it('after the deadline the job disappears from the board and bids are refused', async () => {
     await serviceClient.from('job_posts').update({ bid_deadline: new Date(Date.now() - 60_000).toISOString() }).eq('id', jobId);
-    expect((await lorryB.client.from('job_posts').select('id')).data).toEqual([]);
+    expect((await lorryB.client.from('job_posts').select('id').eq('id', jobId)).data).toEqual([]);
     const late = await lorryB.client.from('bids').insert({ job_post_id: jobId, vehicle_id: vehicles.lorryB, price_santim: 1, available_from: inDays(3) });
     expect(late.error?.code).toBe('42501');
     // Driver A bid before the deadline and still sees the job.
-    expect((await lorryA.client.from('job_posts').select('id')).data).toEqual([{ id: jobId }]);
+    expect((await lorryA.client.from('job_posts').select('id').eq('id', jobId)).data).toEqual([{ id: jobId }]);
     await serviceClient.from('job_posts').update({ bid_deadline: new Date(Date.now() + 86_400_000).toISOString() }).eq('id', jobId);
   });
 
