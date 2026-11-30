@@ -1,0 +1,17 @@
+# Files uploaded by `vercel deploy` from this folder: only what the website build needs. Never env
+# files: the root .env holds the service role key, which must never leave this machine (CLAUDE.md).
+/*
+!/package.json
+!/package-lock.json
+!/apps
+/apps/*
+!/apps/web
+!/apps/mobile
+/apps/mobile/*
+!/apps/mobile/package.json
+!/packages
+**/.env
+**/.env.*
+**/node_modules
+**/.next
+**/.vercel

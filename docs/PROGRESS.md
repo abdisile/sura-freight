@@ -38,6 +38,10 @@
   - Landing page reworked (features, how it works, customers and drivers, trust, FAQ) with new app screenshots. Vercel settings are in `apps/web/README.md`.
 - **Android test app:** new EAS build started. `scripts/publish-apk.mjs` posts a build to a GitHub release as `Freight-Ethiopia-Preview-<version>-<build>.apk`, because EAS can't rename its downloads.
 - **Checks:** typecheck, lint, translations (1276 keys), web build, API tests (182/182) and pgTAP (119/119) all pass.
+- **Website demo on Vercel:** https://freight-ethiopia.vercel.app (project `freight-ethiopia`, root `apps/web`, Node 22). It holds only the three public values: Supabase URL, anon key and site URL.
+  - `.vercelignore` uploads only the website, the shared package and the root `package.json`/lockfile, so no env file ever leaves this machine.
+  - Checked live: every page loads, the security header allows Supabase, and a wrong-password sign-in reaches Supabase and is refused.
+- **Android test app:** EAS build 1.0.0 (1) at https://github.com/abdisile/sura-freight/releases/tag/app-preview-1.0.0-1 as `Freight-Ethiopia-Preview-1.0.0-1.apk`. Builds now number themselves.
 
 ### 2026-11-29 — M9 task 9.4 (website redesign merged) and the Android test build
 - **Website** (merged from `redesign-web`):
