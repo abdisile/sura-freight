@@ -105,7 +105,7 @@ export default function DriverDeliveriesPage() {
   return (
     <UserShell role="driver" active="/driver/deliveries" path="/driver/deliveries" title={t('nav.driver.deliveries')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
-      <section aria-label={t('web.home.summary')} className="mb-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+      <section aria-label={t('web.home.summary')} className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
         <StatCard icon="truck" label={t('web.driverHome.statActive')} value={count('active')} />
         <StatCard icon="checkCircle" tone="success" label={t('web.driverHome.statDone')} value={count('completed')} delay={60} />
       </section>

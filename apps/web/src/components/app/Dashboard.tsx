@@ -140,7 +140,10 @@ export function DashboardFrame({
 
   return (
     <div className="flex min-h-screen flex-1 bg-wash">
-      <aside className="sidebar sticky top-0 hidden h-screen w-[17rem] shrink-0 border-r border-white/5 lg:block">{sidebar(false)}</aside>
+      {/* The night column runs the full page height; the navigation inside it stays in view. */}
+      <div className="sidebar hidden w-[17rem] shrink-0 border-r border-white/5 lg:block">
+        <aside className="sticky top-0 h-screen">{sidebar(false)}</aside>
+      </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="topbar sticky top-0 z-30 border-b border-line">

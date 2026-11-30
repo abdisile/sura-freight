@@ -175,10 +175,10 @@ export default function DriverHomePage() {
       {!data && !failed && <Loading rows={3} />}
       {data && status && (
         <>
-          <section aria-label={t('web.home.summary')} className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          <section aria-label={t('web.home.summary')} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             <StatCard icon="search" label={t('web.driverHome.statJobs')} value={counts.jobs} href={`/${lang}/driver/jobs`} />
             <StatCard icon="list" tone="sun" label={t('web.driverHome.statBids')} value={counts.bids} href={`/${lang}/driver/bids`} delay={60} />
-            <StatCard icon="truck" tone="aqua" label={t('web.driverHome.statActive')} value={counts.active} href={`/${lang}/driver/deliveries`} delay={120} />
+            <StatCard icon="truck" tone="aqua" label={t('web.driverHome.statActive')} value={counts.active} href={`/${lang}/driver/deliveries`} delay={120} className="col-span-2 sm:col-span-1" />
           </section>
 
           {approved ? (

@@ -77,10 +77,10 @@ export default function DriverBidsPage() {
   return (
     <UserShell role="driver" active="/driver/bids" path="/driver/bids" title={t('nav.driver.bids')}>
       {failed && <Notice tone="error">{t('errors.network')}</Notice>}
-      <section aria-label={t('web.home.summary')} className="mb-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
+      <section aria-label={t('web.home.summary')} className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard icon="hourglass" tone="sun" label={t('jobs.bidStatus.submitted')} value={count('submitted')} />
         <StatCard icon="checkCircle" tone="success" label={t('jobs.bidStatus.selected')} value={count('selected')} delay={60} />
-        <StatCard icon="list" tone="ink" label={t('jobs.bidStatus.not_selected')} value={count('not_selected')} delay={120} />
+        <StatCard icon="list" tone="ink" label={t('jobs.bidStatus.not_selected')} value={count('not_selected')} delay={120} className="col-span-2 sm:col-span-1" />
       </section>
       <DataTable
         label={t('nav.driver.bids')}
