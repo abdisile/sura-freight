@@ -313,7 +313,7 @@ export function StatCard({
   trend?: ReactNode;
   hint?: ReactNode;
   href?: string;
-  tone?: 'brand' | 'sun' | 'danger' | 'ink' | 'aqua';
+  tone?: 'brand' | 'sun' | 'danger' | 'ink' | 'aqua' | 'success';
   delay?: number;
   className?: string;
 }) {
@@ -323,21 +323,29 @@ export function StatCard({
     danger: 'bg-danger-100 text-danger',
     ink: 'bg-line/60 text-ink-2',
     aqua: 'bg-aqua-50 text-aqua-700',
+    success: 'bg-success-100 text-success-ink',
   }[tone];
+  // Label first, the number large, then the change against the previous period (real data only).
   const body = (
     <>
-      <div className="flex items-start justify-between gap-2">
-        <span className={`grid h-11 w-11 place-items-center rounded-2xl ${chip}`}>
-          <Icon name={icon} size={22} />
+      <div className="flex items-start justify-between gap-3">
+        <p className="pt-0.5 text-sm font-medium leading-snug text-muted">{label}</p>
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${chip}`}>
+          <Icon name={icon} size={20} />
         </span>
-        {trend}
       </div>
-      <p className="num mt-4 text-3xl font-bold leading-none text-ink">{value === null ? <span className="skeleton inline-block h-7 w-16 align-middle" /> : <CountUp value={value} format={format} />}</p>
-      <p className="mt-1.5 text-sm font-medium text-muted">{label}</p>
-      {hint && <p className="mt-2 text-xs text-muted">{hint}</p>}
+      <p className="num mt-2 text-[1.9rem] font-bold leading-none tracking-tight text-ink">
+        {value === null ? <span className="skeleton inline-block h-8 w-20 align-middle" /> : <CountUp value={value} format={format} />}
+      </p>
+      {(trend || hint) && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+          {trend}
+          {hint}
+        </div>
+      )}
     </>
   );
-  const cls = `card card-hover animate-rise block p-5 ${className}`;
+  const cls = `card card-hover animate-rise relative block p-5 ${className}`;
   return href ? (
     <Link href={href} className={cls} style={{ animationDelay: `${delay}ms` }}>
       {body}

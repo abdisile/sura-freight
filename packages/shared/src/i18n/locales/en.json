@@ -1520,6 +1520,21 @@
       "loadMore": "Load more ({{shown}} of {{total}})",
       "closesIn": "Closes in {{time}}",
       "closesAt": "Bidding closes {{time}}"
+    },
+    "shell": {
+      "overview": "Overview",
+      "yourAccount": "Account and help",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "breadcrumb": "Breadcrumb",
+      "accountMenu": "Account menu"
+    },
+    "table": {
+      "open": "Open",
+      "range": "{{from}}–{{to}} of {{total}}",
+      "rowsPerPage": "Rows per page",
+      "previous": "Previous page",
+      "next": "Next page"
     }
   },
   "offline": {

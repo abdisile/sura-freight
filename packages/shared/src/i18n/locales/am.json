@@ -1520,6 +1520,21 @@
       "loadMore": "ተጨማሪ ጫን ({{shown}} ከ{{total}})",
       "closesIn": "በ{{time}} ውስጥ ይዘጋል",
       "closesAt": "ጨረታው {{time}} ይዘጋል"
+    },
+    "shell": {
+      "overview": "አጠቃላይ እይታ",
+      "yourAccount": "መለያ እና እገዛ",
+      "openMenu": "ምናሌውን ክፈት",
+      "closeMenu": "ምናሌውን ዝጋ",
+      "breadcrumb": "የገጽ መንገድ",
+      "accountMenu": "የመለያ ምናሌ"
+    },
+    "table": {
+      "open": "ክፈት",
+      "range": "ከ{{total}} {{from}}–{{to}}",
+      "rowsPerPage": "በገጽ ረድፎች",
+      "previous": "ቀዳሚ ገጽ",
+      "next": "ቀጣይ ገጽ"
     }
   },
   "offline": {

@@ -1520,6 +1520,21 @@
       "loadMore": "Dabalataan fidi ({{shown}} {{total}} keessaa)",
       "closesIn": "Kan cufamu {{time}} keessatti",
       "closesAt": "Gatii dhiyeessuun {{time}} cufama"
+    },
+    "shell": {
+      "overview": "Waliigala",
+      "yourAccount": "Herrega fi gargaarsa",
+      "openMenu": "Baafata bani",
+      "closeMenu": "Baafata cufi",
+      "breadcrumb": "Karaa fuulaa",
+      "accountMenu": "Baafata herregaa"
+    },
+    "table": {
+      "open": "Bani",
+      "range": "{{from}}–{{to}} keessaa {{total}}",
+      "rowsPerPage": "Tarreewwan fuula tokkoon",
+      "previous": "Fuula duraa",
+      "next": "Fuula itti aanu"
     }
   },
   "offline": {

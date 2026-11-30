@@ -8,10 +8,23 @@ import { Icon } from '@/components/icons';
 /** Back link for the header of the current page, set by the shell (UserShell `back`). */
 export const HeroBack = createContext<{ href: string; label: string } | null>(null);
 
+/** The banner's night gradient, with two soft glows and a faint grid (decoration only). */
+export function BannerBackdrop() {
+  return (
+    <>
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[#7c3aed]/45 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 left-1/4 h-64 w-96 rounded-full bg-[#06b6d4]/25 blur-3xl" />
+      <div aria-hidden className="grid-lines opacity-70" />
+    </>
+  );
+}
+
+export const bannerClass =
+  'night animate-rise relative isolate overflow-hidden rounded-3xl shadow-lift ring-1 ring-white/10 [background:linear-gradient(120deg,#0c1440_0%,#1640b8_58%,#5b3fd0_100%)]';
+
 /**
- * The blue header block, as in the app (apps/mobile/src/components/curved-header.tsx): brand
- * gradient, two faint circles, large rounded bottom corners. The shells pull the page's first
- * block up over its bottom edge.
+ * A page banner for detail and home pages (a booking, a job, the account): a night-blue gradient
+ * card with white text, so the white chips and labels pages put in it stay legible in both themes.
  */
 export function PageHero({
   eyebrow,
@@ -28,10 +41,8 @@ export function PageHero({
 }) {
   const back = useContext(HeroBack);
   return (
-    <section className="bg-hero hero-circles animate-rise relative overflow-hidden rounded-b-[2rem] rounded-t-[1.25rem] px-6 pb-16 pt-6 shadow-lift sm:px-9 sm:pb-20 sm:pt-8">
-      <div className="hero-dots pointer-events-none absolute inset-0 opacity-30" aria-hidden />
-      {/* A soft aqua glow (the third colour, used sparingly on role pages). */}
-      <div className="pointer-events-none absolute -bottom-28 -right-16 h-72 w-72 rounded-full bg-aqua-400/35 blur-3xl" aria-hidden />
+    <section className={`${bannerClass} px-6 py-7 sm:px-8 sm:py-8`}>
+      <BannerBackdrop />
       {back && (
         <Link
           href={back.href}
@@ -44,7 +55,7 @@ export function PageHero({
         </Link>
       )}
       <div className="relative flex flex-wrap items-center justify-between gap-6">
-        <div className="min-w-0 max-w-xl">
+        <div className="min-w-0 max-w-2xl">
           {eyebrow && <p className="text-sm font-semibold text-white/80">{eyebrow}</p>}
           <h1 className="mt-1 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">{title}</h1>
           {body && <p className="mt-2 text-sm text-white/85 sm:text-base">{body}</p>}
@@ -56,15 +67,7 @@ export function PageHero({
   );
 }
 
-/**
- * The page's content, its first block overlapping the header's rounded edge. With `sheet`, the
- * content sits on one white rounded sheet instead (pages that open with text or filters).
- */
-export function UnderHero({ children, sheet = false }: { children: ReactNode; sheet?: boolean }) {
-  if (sheet) {
-    return (
-      <div className="page-enter relative z-10 -mt-10 rounded-[1.75rem] border border-line bg-surface p-4 shadow-soft sm:mx-4 sm:p-6 [&>*:first-child]:mt-0">{children}</div>
-    );
-  }
-  return <div className="page-enter relative z-10 -mt-10 px-2 sm:px-4 [&>*:first-child]:mt-0">{children}</div>;
+/** The page's content under its header or banner. (`sheet` is kept for older callers; it no longer changes anything.) */
+export function UnderHero({ children }: { children: ReactNode; sheet?: boolean }) {
+  return <div className="page-enter relative mt-6 [&>*:first-child]:mt-0">{children}</div>;
 }
