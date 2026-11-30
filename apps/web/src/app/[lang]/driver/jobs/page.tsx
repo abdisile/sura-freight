@@ -127,7 +127,7 @@ export default function DriverJobsPage() {
                       <Icon name="route" size={20} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold text-ink">
+                      <span className="block font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
                         {job.pickup_city} <span className="text-brand-500">→</span> {job.delivery_city}
                       </span>
                       <span className="block truncate text-sm text-muted">

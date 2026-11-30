@@ -174,7 +174,7 @@ export default function AccountPage() {
 
 function ReadOnly({ icon, label, value, hint }: { icon: IconName; label: string; value: string; hint?: string }) {
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-1.5">
+    <div className="grid min-w-0 grid-cols-1 content-start gap-1.5">
       <span className="text-sm font-semibold text-ink-2">{label}</span>
       <span className="flex min-w-0 items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 text-ink-2">
         <Icon name={icon} size={16} className="text-muted" />
