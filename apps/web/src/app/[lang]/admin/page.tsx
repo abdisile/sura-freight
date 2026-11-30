@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
 import { AdminShell } from '@/components/admin/AdminShell';
-import { Card, CountUp, StatCard, Trend } from '@/components/app/ui';
+import { Card, CountUp, Loading, StatCard, Trend } from '@/components/app/ui';
 import { Icon, type IconName } from '@/components/icons';
 import { useAdminSession } from '@/lib/admin-session';
 import { formatDay, formatMoment } from '@/lib/format';
@@ -167,9 +167,13 @@ export default function AdminDashboardPage() {
   useLiveRefresh(ready ? [{ table: 'driver_profiles' }, { table: 'shipments' }, { table: 'payments' }] : null, load);
 
   const name = ready ? session.name.split(' ')[0] : '';
-  const max = Math.max(1, ...(data?.weeks.map((w) => w.count) ?? [1]));
+  const max = Math.max(0, ...(data?.weeks.map((w) => w.count) ?? [0]));
+  // A round top for the scale: 0, half and the top, so the gridlines carry whole numbers.
+  const top = max <= 4 ? 4 : Math.ceil(max / 4) * 4;
   const stageTotal = data ? Object.values(data.stages).reduce((a, b) => a + b, 0) : 0;
   const v = (n: number | undefined) => (data ? (n ?? 0) : null);
+  const weekLabel = (d: Date) => formatDay(d.toISOString(), lang).replace(/\s\d{4}$/, '');
+  const total = data ? data.weeks.reduce((a, w) => a + w.count, 0) : null;
 
   return (
     <AdminShell active="dashboard" title={t('admin.welcome', { name })} subtitle={t('admin.analytics.subtitle')} path="">
@@ -179,7 +183,8 @@ export default function AdminDashboardPage() {
         </p>
       )}
 
-      <section className="grid grid-flow-row-dense grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
+      {/* Key numbers, each with the change against the previous week or month (real data only). */}
+      <section aria-label={t('web.home.summary')} className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
         <StatCard
           icon="package"
           label={t('admin.analytics.kpi.bookings')}
@@ -189,6 +194,7 @@ export default function AdminDashboardPage() {
         />
         <StatCard
           icon="truck"
+          tone="aqua"
           label={t('admin.analytics.kpi.drivers')}
           value={v(data?.approvedDrivers)}
           trend={data && <Trend current={data.approvalsThisWeek} previous={data.approvalsLastWeek} suffix={t('admin.analytics.vsLastWeek')} />}
@@ -198,71 +204,117 @@ export default function AdminDashboardPage() {
         <StatCard icon="card" tone="sun" label={t('admin.analytics.kpi.payments')} value={v(data?.paymentsWaiting)} href={`/${lang}/admin/payments`} delay={120} />
         <StatCard
           icon="wallet"
-          tone="aqua"
+          tone="success"
           label={t('admin.analytics.kpi.fees')}
           value={v(data?.feesThisMonth)}
           format={(n) => formatSantim(n)}
           trend={data && <Trend current={data.feesThisMonth} previous={data.feesLastMonth} suffix={t('admin.analytics.vsLastMonth')} format={(n) => formatSantim(n)} />}
           delay={180}
-          className="col-span-2 2xl:col-span-1"
+          className="col-span-2 lg:col-span-1"
         />
         <StatCard
           icon="checkCircle"
+          tone="ink"
           label={t('admin.analytics.kpi.deliveries')}
           value={v(data?.deliveredThisMonth)}
           trend={data && <Trend current={data.deliveredThisMonth} previous={data.deliveredLastMonth} suffix={t('admin.analytics.vsLastMonth')} />}
           delay={240}
+          className="col-span-2 lg:col-span-1"
         />
       </section>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        {/* 8-week bookings chart */}
-        <section className="bg-hero hero-circles animate-rise relative overflow-hidden rounded-2xl p-6 shadow-lift">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="font-display text-lg font-semibold text-white">{t('admin.analytics.chart.title')}</h2>
-              <p className="text-sm text-white/80">{t('admin.analytics.chart.subtitle')}</p>
-            </div>
-            {data && (
-              <span className="rounded-full bg-white px-3 py-1 text-sm font-semibold text-[#1640b8]">
+        {/* Bookings per week: one series, one colour; the number shows on hover and in a table for screen readers. */}
+        <Card
+          title={
+            <span className="block">
+              {t('admin.analytics.chart.title')}
+              <span className="block font-sans text-sm font-normal text-muted">{t('admin.analytics.chart.subtitle')}</span>
+            </span>
+          }
+          action={
+            total !== null && (
+              <span className="shrink-0 rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700">
                 <span className="num">
-                  <CountUp value={data.weeks.reduce((a, w) => a + w.count, 0)} />
+                  <CountUp value={total} />
                 </span>{' '}
                 {t('admin.analytics.chart.total')}
               </span>
-            )}
+            )
+          }
+        >
+          <div className="relative h-60" aria-hidden>
+            <div className="absolute inset-x-0 bottom-7 top-2 flex flex-col justify-between">
+              {[top, top / 2, 0].map((tick) => (
+                <div key={tick} className="flex items-center gap-2">
+                  <span className="num w-6 text-right text-[11px] text-muted">{data ? tick : ''}</span>
+                  <span className={`h-px flex-1 ${tick === 0 ? 'bg-line' : 'border-t border-dashed border-line'}`} />
+                </div>
+              ))}
+            </div>
+            <div className="absolute inset-0 left-8 flex items-end gap-2 sm:gap-4">
+              {(data?.weeks ?? Array.from({ length: WEEKS }, () => null)).map((w, i) => (
+                <div key={i} className="group relative flex h-full min-w-0 flex-1 flex-col items-center justify-end">
+                  <div className="relative flex h-[calc(100%-2.25rem)] w-full items-end justify-center">
+                    {w ? (
+                      <>
+                        <span
+                          className="pointer-events-none absolute z-10 mb-1.5 whitespace-nowrap rounded-lg bg-ink px-2 py-1 text-xs font-semibold text-canvas opacity-0 shadow-lift transition group-hover:opacity-100"
+                          style={{ bottom: `${(w.count / top) * 100}%` }}
+                        >
+                          <span className="num">{w.count}</span> · {weekLabel(w.start)}
+                        </span>
+                        <div
+                          className={`w-full max-w-11 origin-bottom animate-grow rounded-t-[4px] transition-colors ${i === WEEKS - 1 ? 'bg-brand-600' : 'bg-brand-500/70 group-hover:bg-brand-600'}`}
+                          style={{ height: w.count ? `${(w.count / top) * 100}%` : '2px', animationDelay: `${i * 60}ms` }}
+                        />
+                      </>
+                    ) : (
+                      <div className="skeleton h-1/3 w-full max-w-11 rounded-t-[4px]" />
+                    )}
+                  </div>
+                  <span className="mt-2 h-5 whitespace-nowrap text-[10px] font-medium leading-5 text-muted sm:text-xs">{w ? weekLabel(w.start) : ''}</span>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="mt-6 flex h-48 items-end gap-1.5 sm:gap-3" role="img" aria-label={t('admin.analytics.chart.title')}>
-            {(data?.weeks ?? Array.from({ length: WEEKS }, () => null)).map((w, i) => (
-              <div key={i} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2">
-                {w && <span className="num text-xs font-semibold text-white/90">{w.count}</span>}
-                <div
-                  className={`w-full origin-bottom animate-grow rounded-t-xl ${i === WEEKS - 1 ? 'bg-sun' : 'bg-white/85'}`}
-                  style={{ height: w ? `${Math.max(4, (w.count / max) * 100)}%` : '20%', animationDelay: `${i * 70}ms`, opacity: w ? 1 : 0.25 }}
-                  title={w ? `${formatDay(w.start.toISOString(), lang)}: ${w.count}` : undefined}
-                />
-                <span className="whitespace-nowrap text-[10px] font-medium leading-none text-white/70 sm:text-xs">{w ? formatDay(w.start.toISOString(), lang).replace(/\s\d{4}$/, '') : ''}</span>
-              </div>
-            ))}
-          </div>
-        </section>
+          {data && (
+            <table className="sr-only">
+              <caption>{t('admin.analytics.chart.title')}</caption>
+              <tbody>
+                {data.weeks.map((w) => (
+                  <tr key={w.start.toISOString()}>
+                    <th scope="row">{formatDay(w.start.toISOString(), lang)}</th>
+                    <td>{w.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Card>
 
-        {/* Where bookings are now */}
+        {/* Where the bookings are now (every booking staff may read, by stage). */}
         <Card title={t('admin.analytics.funnel.title')}>
-          <ul className="grid gap-3">
+          <ul className="grid gap-3.5">
             {STAGES.map((s, i) => {
               const n = data?.stages[s.key] ?? 0;
+              const share = stageTotal ? Math.round((n / stageTotal) * 100) : 0;
               return (
                 <li key={s.key} className="animate-rise" style={{ animationDelay: `${i * 60}ms` }}>
-                  <div className="mb-1 flex items-center justify-between gap-3 text-sm">
-                    <span className="flex items-center gap-2 font-semibold text-ink-2">
-                      <Icon name={s.icon} size={16} className="text-brand-600" />
+                  <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
+                    <span className="flex items-center gap-2.5 font-medium text-ink-2">
+                      <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-50 text-brand-600">
+                        <Icon name={s.icon} size={15} />
+                      </span>
                       {t(`admin.analytics.funnel.${s.key}`)}
                     </span>
-                    <span className="num font-semibold text-ink">{data ? n : '—'}</span>
+                    <span className="flex items-baseline gap-2">
+                      <span className="num font-semibold text-ink">{data ? n : '—'}</span>
+                      {data && <span className="num w-9 text-right text-xs text-muted">{share}%</span>}
+                    </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-brand-50">
-                    <div className="h-full rounded-full bg-gradient-to-r from-brand-600 to-aqua-500 transition-[width] duration-700" style={{ width: `${stageTotal ? (n / stageTotal) * 100 : 0}%` }} />
+                    <div className="h-full rounded-full bg-brand-600 transition-[width] duration-700" style={{ width: `${share}%` }} />
                   </div>
                 </li>
               );
@@ -302,16 +354,19 @@ export default function AdminDashboardPage() {
         <Card
           title={t('admin.analytics.activity')}
           action={
-            <Link href={`/${lang}/admin/activity`} className="text-sm font-semibold text-brand-600 hover:underline">
+            <Link href={`/${lang}/admin/activity`} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline">
               {t('admin.analytics.viewAll')}
+              <Icon name="arrowRight" size={15} />
             </Link>
           }
         >
+          {!data && <Loading rows={3} />}
           {data && data.activity.length === 0 && <p className="text-sm text-muted">{t('admin.activity.empty')}</p>}
-          <ol className="grid gap-0">
-            {(data?.activity ?? []).map((a) => (
-              <li key={a.id} className="flex items-start gap-3 border-t border-line py-3 first:border-t-0 first:pt-0">
-                <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500 ring-4 ring-brand-50" />
+          <ol className="relative grid gap-0">
+            {(data?.activity ?? []).map((a, i, all) => (
+              <li key={a.id} className="relative flex items-start gap-3 pb-4 last:pb-0">
+                {i < all.length - 1 && <span aria-hidden className="absolute left-[5px] top-4 h-full w-px bg-line" />}
+                <span className="relative mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full bg-brand-500 ring-4 ring-brand-50" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-mono text-xs text-ink">{a.action}</span>
                   <span className="block text-xs text-muted">
