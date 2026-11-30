@@ -31,7 +31,7 @@ export default function DriverDocumentsPage() {
   const types = data ? [...data.documents.required, ...DRIVER_DOCUMENT_TYPES.filter((d) => !data.documents.required.includes(d))] : [];
 
   return (
-    <UserShell role="driver" active="/driver" path="/driver/documents" back={{ href: '/driver', label: t('nav.driver.status') }} title={t('driver.documents.title')} subtitle={t('driver.documents.subtitle')}>
+    <UserShell role="driver" active="/driver/documents" path="/driver/documents" back={{ href: '/driver', label: t('web.shell.overview') }} title={t('driver.documents.title')} subtitle={t('driver.documents.subtitle')}>
       {!data && <Loading />}
       {data && !editable && <Notice tone="info">{t('driver.details.locked')}</Notice>}
       {data && userId && (

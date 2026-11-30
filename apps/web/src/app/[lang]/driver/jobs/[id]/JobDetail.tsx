@@ -61,6 +61,7 @@ export function JobDetail() {
       active="/driver/jobs"
       path={`/driver/jobs/${id}`}
       back={{ href: '/driver/jobs', label: t('nav.driver.jobs') }}
+      crumb={job?.job_code}
       hero={
         job ? (
           <PageHero

@@ -63,6 +63,7 @@ export function BookingDetail() {
       active="/customer"
       path={`/customer/bookings/${id}`}
       back={{ href: '/customer', label: t('nav.customer.bookings') }}
+      crumb={booking?.reference}
       hero={
         booking ? (
           <PageHero

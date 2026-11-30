@@ -1374,7 +1374,8 @@
         "active": "Hojii irra",
         "needs": "Si barbaada",
         "done": "Xumurame"
-      }
+      },
+      "needsAction": "Bani"
     },
     "driverHome": {
       "findJobs": "Hojii barbaadi",
@@ -1535,6 +1536,20 @@
       "rowsPerPage": "Tarreewwan fuula tokkoon",
       "previous": "Fuula duraa",
       "next": "Fuula itti aanu"
+    },
+    "cols": {
+      "reference": "Lakkoofsa",
+      "route": "Karaa",
+      "collection": "Fudhachuu",
+      "status": "Haala",
+      "requested": "Kan gaafatame",
+      "goods": "Meeshaa",
+      "weight": "Ulfaatina",
+      "closes": "Gatii dhiyeessuun kan cufamu",
+      "job": "Hojii",
+      "price": "Gatii kee",
+      "sent": "Kan ergame",
+      "agreedPrice": "Gatii walii galame"
     }
   },
   "offline": {

@@ -1374,7 +1374,8 @@
         "active": "Active",
         "needs": "Needs you",
         "done": "Completed"
-      }
+      },
+      "needsAction": "Open"
     },
     "driverHome": {
       "findJobs": "Find jobs",
@@ -1535,6 +1536,20 @@
       "rowsPerPage": "Rows per page",
       "previous": "Previous page",
       "next": "Next page"
+    },
+    "cols": {
+      "reference": "Reference",
+      "route": "Route",
+      "collection": "Collection",
+      "status": "Status",
+      "requested": "Requested",
+      "goods": "Goods",
+      "weight": "Weight",
+      "closes": "Bidding closes",
+      "job": "Job",
+      "price": "Your price",
+      "sent": "Sent",
+      "agreedPrice": "Agreed price"
     }
   },
   "offline": {

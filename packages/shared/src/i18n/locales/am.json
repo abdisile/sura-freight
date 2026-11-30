@@ -1374,7 +1374,8 @@
         "active": "በሂደት ላይ",
         "needs": "እርስዎን የሚጠብቁ",
         "done": "የተጠናቀቁ"
-      }
+      },
+      "needsAction": "ክፈት"
     },
     "driverHome": {
       "findJobs": "ስራ ይፈልጉ",
@@ -1535,6 +1536,20 @@
       "rowsPerPage": "በገጽ ረድፎች",
       "previous": "ቀዳሚ ገጽ",
       "next": "ቀጣይ ገጽ"
+    },
+    "cols": {
+      "reference": "መለያ ቁጥር",
+      "route": "መስመር",
+      "collection": "መረከቢያ",
+      "status": "ሁኔታ",
+      "requested": "የተጠየቀበት",
+      "goods": "ዕቃ",
+      "weight": "ክብደት",
+      "closes": "ጨረታው የሚዘጋው",
+      "job": "ስራ",
+      "price": "የእርስዎ ዋጋ",
+      "sent": "የተላከበት",
+      "agreedPrice": "የተስማሙበት ዋጋ"
     }
   },
   "offline": {
