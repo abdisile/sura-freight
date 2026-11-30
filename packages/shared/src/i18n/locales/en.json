@@ -81,7 +81,9 @@
     "nav": {
       "how": "How it works",
       "customers": "For customers",
-      "drivers": "For drivers"
+      "drivers": "For drivers",
+      "features": "Features",
+      "faq": "Questions"
     },
     "hero": {
       "badge": "Operator-managed freight across Ethiopia",
@@ -110,7 +112,8 @@
         "title": "Track it to the door",
         "body": "Follow your goods on the map once the journey starts, until delivery is confirmed."
       },
-      "subtitle": "Four steps from your request to the delivery at the door."
+      "subtitle": "Four steps from your request to the delivery at the door.",
+      "heading": "From request to delivery in four steps"
     },
     "customers": {
       "title": "For customers",
@@ -146,14 +149,21 @@
       "languages": {
         "title": "Three languages",
         "body": "English, Afaan Oromoo and Amharic."
-      }
+      },
+      "eyebrow": "Trust and safety",
+      "lead": "Every booking passes through our team, so the important checks are made by people."
     },
     "final": {
       "title": "Ready to move something?",
       "body": "Send your request today. We handle the rest."
     },
     "footer": {
-      "rights": "Freight Ethiopia (working name)"
+      "rights": "Freight Ethiopia (working name)",
+      "service": "Service",
+      "forYou": "For you",
+      "account": "Account",
+      "language": "Language",
+      "staff": "Staff sign-in"
     },
     "mock": {
       "example": "Example",
@@ -210,6 +220,107 @@
     "route": {
       "from": "Pickup",
       "to": "Delivery"
+    },
+    "header": {
+      "dashboard": "My dashboard"
+    },
+    "screens": {
+      "home": {
+        "title": "Book in a few taps",
+        "body": "Start a request from the home screen and follow every booking."
+      },
+      "booking": {
+        "title": "Every step in view",
+        "body": "Status, price and payment for each booking in one place."
+      },
+      "tracking": {
+        "title": "Follow the truck",
+        "body": "The last position and when it was recorded, during the journey."
+      },
+      "jobs": {
+        "title": "Jobs for drivers",
+        "body": "Open jobs that fit the driver's vehicle, with a clear deadline."
+      }
+    },
+    "features": {
+      "eyebrow": "Why Freight Ethiopia",
+      "title": "Built for moving goods with confidence",
+      "lead": "Requests, prices, payments and tracking in one place, for customers and for drivers.",
+      "price": {
+        "title": "One clear price",
+        "body": "Verified drivers bid privately. Our team chooses the right driver for your load and sends you one total price to accept.",
+        "bid": "Private bid",
+        "yours": "What you see",
+        "one": "One total price"
+      },
+      "verified": {
+        "title": "Verified drivers",
+        "body": "Our team checks each driver's licence, vehicle and documents before they can bid.",
+        "licence": "Licence",
+        "vehicle": "Vehicle",
+        "documents": "Documents"
+      },
+      "pay": {
+        "title": "Pay your way",
+        "body": "Bank transfer or mobile money, with your booking reference. Our team confirms every payment.",
+        "bank": "Bank transfer",
+        "mobile": "Mobile money"
+      },
+      "track": {
+        "title": "Follow the journey",
+        "body": "See where the truck was last and when, from collection until delivery."
+      },
+      "privacy": {
+        "title": "Private by design",
+        "body": "Customers and drivers never see each other's phone numbers. Exact addresses go only to the chosen driver, after payment."
+      },
+      "languages": {
+        "title": "In your language",
+        "body": "Use the website and the app in English, Afaan Oromoo or Amharic."
+      }
+    },
+    "audience": {
+      "eyebrow": "Who it's for",
+      "title": "One service for the people who send and the people who drive"
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Questions and answers",
+      "lead": "The short version of how the service works today.",
+      "items": {
+        "pay": {
+          "q": "How do I pay?",
+          "a": "By bank transfer or mobile money into the business account shown on your booking, using your booking reference. Our team checks every payment before your goods are collected."
+        },
+        "price": {
+          "q": "How is the price set?",
+          "a": "Verified drivers bid privately on your request. Our team chooses the driver who fits your load and sends you one total price, which you accept before paying."
+        },
+        "address": {
+          "q": "When does the driver get my exact address?",
+          "a": "Only the driver chosen for your booking receives the exact pickup and delivery places, and only after your payment has been verified. Before that, drivers see the town and region only."
+        },
+        "phone": {
+          "q": "Will the driver see my phone number?",
+          "a": "No. Customers and drivers never see each other's contact details. Contact goes through our team."
+        },
+        "goods": {
+          "q": "What can I send?",
+          "a": "You choose the type of goods when you request transport: general goods, construction materials, agricultural produce, household goods and furniture, packaged food and drinks, electronics, or machinery and parts. Hazardous materials and live animals cannot be booked."
+        },
+        "tracking": {
+          "q": "Can I follow my goods?",
+          "a": "Yes. Once the driver has collected your goods, your booking shows the truck's last position and the time it was recorded, until the delivery is complete."
+        },
+        "drivers": {
+          "q": "How do drivers join, and when are they paid?",
+          "a": "Drivers register with their licence, vehicle and documents, and our team checks them before they can bid. The selected driver receives an advance before collection and the balance after the delivery is confirmed."
+        },
+        "languages": {
+          "q": "Which languages can I use?",
+          "a": "English, Afaan Oromoo and Amharic, on the website and in the app."
+        }
+      }
     }
   },
   "account": {

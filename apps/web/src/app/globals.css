@@ -144,12 +144,8 @@
   --ease-spring: var(--motion-spring);
 
   --animate-rise: rise 0.6s var(--motion-out) both;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 10s ease-in-out infinite reverse;
-  --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-pulse-ring: pulse-ring 2s var(--motion-out) infinite;
   --animate-dash: dash 1.4s linear infinite;
-  --animate-drive: drive 9s linear infinite;
   --animate-spin-slow: spin 14s linear infinite;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
   --animate-grow: grow 0.9s var(--motion-out) both;
@@ -159,24 +155,12 @@
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -12px; }
-}
-@keyframes drift {
-  from { transform: translate3d(-6%, -4%, 0) scale(1); }
-  to { transform: translate3d(8%, 6%, 0) scale(1.15); }
-}
 @keyframes pulse-ring {
   0% { transform: scale(0.6); opacity: 0.9; }
   100% { transform: scale(2.4); opacity: 0; }
 }
 @keyframes dash {
   to { stroke-dashoffset: -16; }
-}
-@keyframes drive {
-  0% { transform: translateX(-30%); }
-  100% { transform: translateX(130%); }
 }
 @keyframes shimmer {
   0% { background-position: -200% 0; }
@@ -369,49 +353,25 @@ h1, h2, h3 {
   to { opacity: 1; transform: none; }
 }
 
-/* ── Accent type and colour ─────────────────────────────────────────── */
-/* One or two highlighted words in a headline, in Instrument Serif italic. Ethiopic has no italic, so
-   Amharic keeps the upright display face. */
+/* ── Type scale (landing page) ───────────────────────────────────────── */
+.t-display { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 4.6vw + 1rem, 4.5rem); line-height: 1.04; letter-spacing: -0.03em; }
+.t-h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.875rem, 2.2vw + 1rem, 3rem); line-height: 1.1; letter-spacing: -0.022em; }
+.t-lead { font-size: clamp(1.0625rem, 0.35vw + 1rem, 1.25rem); line-height: 1.6; }
+.t-eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+:lang(am) .t-display, :lang(am) .t-h2 { letter-spacing: 0; line-height: 1.2; }
+
+/* One phrase in a headline, in Instrument Serif italic. Ethiopic has no italic, so Amharic keeps the
+   upright display face. */
 .accent-word { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
 :lang(am) .accent-word { font-family: var(--font-display); font-style: normal; font-weight: 700; }
-/* Gradient text: blue → aqua on white (both ends ≥ 5:1), white → pale aqua on blue. */
-.text-gradient {
-  background: linear-gradient(100deg, var(--brand-700) 10%, var(--brand-600) 45%, var(--aqua-700) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.text-gradient-light {
-  background: linear-gradient(100deg, #ffffff 0%, #cffafe 55%, #fde68a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-/* Soft blue → aqua glow (behind phones, on header blocks). */
-.glow-aqua { background: radial-gradient(closest-side, rgb(6 182 212 / 0.45), rgb(31 91 240 / 0.18) 60%, transparent); filter: blur(10px); }
-.bg-hero-aqua { background: linear-gradient(135deg, #1640b8 0%, #1f5bf0 50%, #0891b2 100%); color: #fff; }
+
+/* Device frames for the app screenshots: a faint edge so the dark frame still reads on dark pages. */
+:root[data-theme="dark"] .device { box-shadow: 0 34px 60px -26px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.1); }
+
+/* FAQ answers slide in when opened. */
+.faq[open] > p { animation: rise 0.35s var(--motion-out) both; }
 
 /* ── Landing motion (components/landing/Motion.tsx) ─────────────────── */
-/* Moving gradient mesh in the hero: three blurred blobs drifting slowly (transform only). */
-.mesh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.mesh span { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: 0.55; will-change: transform; }
-.mesh span:nth-child(1) { width: 38rem; height: 38rem; left: -12rem; top: 10%; background: #3b7bff; animation: mesh-a 22s ease-in-out infinite alternate; }
-.mesh span:nth-child(2) { width: 30rem; height: 30rem; right: -8rem; top: -6rem; background: #06b6d4; opacity: 0.45; animation: mesh-b 26s ease-in-out infinite alternate; }
-.mesh span:nth-child(3) { width: 24rem; height: 24rem; right: 20%; bottom: -10rem; background: #22d3ee; opacity: 0.3; animation: mesh-c 18s ease-in-out infinite alternate; }
-@keyframes mesh-a { to { transform: translate3d(18%, 12%, 0) scale(1.15); } }
-@keyframes mesh-b { to { transform: translate3d(-20%, 18%, 0) scale(0.9); } }
-@keyframes mesh-c { to { transform: translate3d(-30%, -14%, 0) scale(1.2); } }
-
-/* Headline words rising one after another. */
-.word { display: inline-block; opacity: 0; transform: translateY(0.45em); filter: blur(6px); animation: word-in 0.8s var(--motion-out) forwards; animation-delay: calc(var(--w) * 70ms + 120ms); }
-@keyframes word-in { to { opacity: 1; transform: none; filter: none; } }
-
-.tilt {
-  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0px));
-  transition: transform 0.6s var(--motion-out);
-  will-change: transform;
-}
-
 /* Road drawn by scroll (stroke-dashoffset set from script). */
 .route-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.15s linear; }
 .route-dash { opacity: 0.85; animation: road-dash 1.2s linear infinite; }
@@ -426,27 +386,6 @@ h1, h2, h3 {
 .step-dot { transition: background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--motion-spring); }
 .step-dot[data-reached="true"] { background: var(--hero); color: #fff; box-shadow: 0 10px 24px -10px rgb(var(--glow) / 0.9); transform: scale(1.06); }
 
-/* Marquee of cargo types and regions (duplicated row, moves left; pauses on hover). */
-.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; width: max-content; gap: 0.75rem; animation: marquee 40s linear infinite; }
-.marquee-track.reverse { animation-direction: reverse; animation-duration: 48s; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* Reading progress along the very top. */
-.scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--brand-600), var(--aqua-500), var(--sun)); }
-
-.magnetic { transition: transform 0.35s var(--motion-out); }
-
-/* Scroll-driven drift where the browser supports it (decoration only; content is never hidden). */
-@supports (animation-timeline: view()) {
-  .scroll-float { animation: scroll-float linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-  @keyframes scroll-float {
-    from { translate: 0 40px; }
-    to { translate: 0 -40px; }
-  }
-}
-
 /* Content entering on a role page (soft, short). */
 .page-enter { animation: rise 0.5s var(--motion-out) both; animation-delay: 60ms; }
 
@@ -459,12 +398,5 @@ h1, h2, h3 {
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
-  .tilt { transform: none !important; }
   .route-draw { stroke-dashoffset: 0; }
-  .scroll-float, .mesh span, .marquee-track { animation: none; }
-  .marquee-track { flex-wrap: wrap; width: auto; justify-content: center; }
-  .marquee-track .dup { display: none; }
-  .marquee { mask-image: none; }
-  .word { opacity: 1; transform: none; filter: none; animation: none; }
-  .scroll-progress { display: none; }
 }

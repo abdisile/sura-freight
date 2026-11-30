@@ -1,99 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+// The landing page's two purposeful animations: the route drawn by scroll with the truck driving
+// along it, and the "how it works" line that fills as you scroll. Both stay still with reduced motion.
+
+import { useEffect, useRef, type ReactNode } from 'react';
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** Runs `onVisible` once, the first time the element scrolls into view. */
-function useOnVisible<T extends Element>(onVisible: () => void) {
-  const ref = useRef<T | null>(null);
-  const callback = useRef(onVisible);
-  useEffect(() => {
-    callback.current = onVisible;
-  });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!('IntersectionObserver' in window)) return callback.current();
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          callback.current();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
-
-/**
- * Tilts its content a little towards the pointer and lifts it slightly as the page scrolls past.
- * Nothing moves for people who turn animations off, or on touch screens without a pointer.
- */
-export function Tilt({ children, strength = 6, className = '' }: { children: ReactNode; strength?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion()) return;
-    let frame = 0;
-    let pointer = { x: 0, y: 0 };
-    const paint = () => {
-      frame = 0;
-      const box = el.getBoundingClientRect();
-      // -1 (top of the screen) .. 1 (bottom): how far through the viewport the element is.
-      const through = Math.max(-1, Math.min(1, (box.top + box.height / 2 - window.innerHeight / 2) / window.innerHeight));
-      el.style.setProperty('--tilt-x', `${(-pointer.y * strength + through * strength * 0.6).toFixed(2)}deg`);
-      el.style.setProperty('--tilt-y', `${(pointer.x * strength).toFixed(2)}deg`);
-      el.style.setProperty('--lift', `${(through * -18).toFixed(1)}px`);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      pointer = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 };
-      schedule();
-    };
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('scroll', schedule, { passive: true });
-    schedule();
-    return () => {
-      window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('scroll', schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, [strength]);
-  return (
-    <div ref={ref} className={`tilt ${className}`}>
-      {children}
-    </div>
-  );
-}
-
-/** Counts up to a real number (never an invented one) when it scrolls into view. */
-export function CountOnView({ value }: { value: number }) {
-  const [shown, setShown] = useState(value);
-  const ref = useOnVisible<HTMLSpanElement>(() => {
-    if (reducedMotion()) return;
-    const start = performance.now();
-    const step = (now: number) => {
-      const p = Math.min(1, (now - start) / 1100);
-      setShown(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    setShown(0);
-    requestAnimationFrame(step);
-  });
-  return (
-    <span ref={ref} className="num">
-      {shown}
-    </span>
-  );
-}
 
 /**
  * 0 → 1 as the element travels up through the viewport (from 85% to 30% of the screen height).
@@ -198,58 +110,5 @@ export function StepTrack({ count, children }: { count: number; children: ReactN
       <span aria-hidden className="step-track-line" />
       {children}
     </div>
-  );
-}
-
-/** Thin bar at the very top showing how far down the page you are. */
-export function ScrollProgress() {
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.current?.style.setProperty('transform', `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    window.addEventListener('scroll', schedule, { passive: true });
-    schedule();
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-  return <div ref={bar} aria-hidden className="scroll-progress" />;
-}
-
-/** Pulls a main button a few pixels towards the mouse pointer (mouse only, animations on). */
-export function Magnetic({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion()) return;
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      const box = el.getBoundingClientRect();
-      const x = (e.clientX - box.left - box.width / 2) / box.width;
-      const y = (e.clientY - box.top - box.height / 2) / box.height;
-      el.style.transform = `translate(${(x * 10).toFixed(1)}px, ${(y * 8).toFixed(1)}px)`;
-    };
-    const leave = () => {
-      el.style.transform = '';
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    return () => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-    };
-  }, []);
-  return (
-    <span ref={ref} className="magnetic inline-flex">
-      {children}
-    </span>
   );
 }
