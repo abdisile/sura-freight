@@ -92,14 +92,14 @@ html:not([lang="am"]) .l-page :is([lang="am"], [lang="am"] *) {
   .nav-link:hover { color: var(--ink); background: var(--hover); }
   .nav-home .inline-grid { transition: transform 0.35s var(--motion-out); }
   .nav-home:hover .inline-grid { transform: rotate(-6deg) scale(1.04); }
-  /* How far down the page you are: a solid bar along the bottom of the pill. */
+  /* How far down the page you are: a solid bar along the bottom edge of the bar, inside its corners. */
   .nav-progress { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       .nav-progress {
         position: absolute;
-        left: 1.75rem;
-        right: 1.75rem;
+        left: 1.125rem;
+        right: 1.125rem;
         bottom: -1px;
         display: block;
         height: 2px;

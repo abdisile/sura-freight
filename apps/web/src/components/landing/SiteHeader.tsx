@@ -26,9 +26,11 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * The landing page's floating, rounded navigation bar, inset from the edges: solid white with a
- * hairline border and a soft shadow in the light theme, solid charcoal in the dark theme
- * (landing.css, .nav-bar), so it reads the same over every section. A thin solid bar along its
+ * The landing page's floating navigation bar, inset from the edges, its corners matched to the
+ * buttons (button radius 10px + the 6–8px gap around them = 16px / 18px, so both read as the same
+ * roundness; change them together): solid white with a hairline border and a soft shadow in the
+ * light theme, solid charcoal in the dark theme (landing.css, .nav-bar), so it reads the same over
+ * every section. A thin solid bar along its
  * bottom edge shows how far down the page you are (CSS scroll-driven animation where the browser has
  * it; nothing otherwise). The logo goes back to the top. On phones and tablets the links, theme and
  * language move into a menu sheet (a modal dialog: focus stays inside, Escape closes).
@@ -42,7 +44,7 @@ export function SiteHeader() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto relative mx-auto flex max-w-[1180px] items-center gap-2 rounded-full py-1.5 pl-2 pr-1.5 sm:py-2 sm:pl-3 sm:pr-2">
+      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto relative mx-auto flex max-w-[1180px] items-center gap-2 rounded-[16px] py-1.5 pl-2 pr-1.5 sm:rounded-[18px] sm:py-2 sm:pl-3 sm:pr-2">
         <span aria-hidden className="nav-progress" />
         <HomeLink className="nav-home flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-2">
           <BrandMark size={34} />
