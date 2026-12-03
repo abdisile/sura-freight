@@ -3,6 +3,10 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(11);
 
+-- These checks describe the real rule (D-49: staff need the authenticator code), whatever the shared
+-- dev project's admin.require_mfa happens to be right now; the transaction is rolled back.
+update public.app_settings set value = 'true' where key = 'admin.require_mfa';
+
 insert into public.pending_admins (email, claim) values
   ('admin.staffa@example.test', 'fake-claim-staff-a'),
   ('admin.staffb@example.test', 'fake-claim-staff-b');

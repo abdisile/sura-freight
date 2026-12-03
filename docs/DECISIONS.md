@@ -420,6 +420,7 @@ The brief uses three labels. **Confirmed** means the owner asked for it and it i
 - **Source:** Page 6: encryption in transit and at rest, restricted downloads, staff MFA, least privilege, audit logs.
 - **Suggested default:** Approve all of them. Admin sessions must be at MFA level `aal2` (TOTP, supported by self-hosted Supabase Auth) for any admin RPC or policy.
 - **Meanwhile:** `config: admin.require_mfa = true`. Dev seed admins enrol TOTP.
+- **Temporarily off on the dev project (your request, 2026-12-03):** `admin.require_mfa = false` so testers can use the staff area with the email and password only. The change is in the audit log. The website skips the code step only while this is off (`admin_mfa_required()`), and the database applies the same rule; it fails closed. Production starts with `true` from the migrations. **Turn it back on before any real use (launch gate).** To turn it on here: Settings → Security in the staff area, or `node mfa-setting.mjs true "reason"`.
 
 ### D-50 Third-party services that send data abroad
 - **Source:** Page 6, page 8 "Infrastructure". Full list in ARCHITECTURE.md §9.

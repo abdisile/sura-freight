@@ -8,7 +8,8 @@ import { createClient } from './supabase/client';
 /**
  * Where an admin is in the sign-in process. The admin pages use this to decide what to show.
  * This is for usability only: the database refuses admin data and actions unless the session is
- * an admin with a verified authenticator code (aal2), whatever the page shows (CLAUDE.md, D-49).
+ * an admin with a verified authenticator code (aal2) — or the code is switched off with
+ * admin.require_mfa = false — whatever the page shows (CLAUDE.md, D-49).
  */
 export type AdminState =
   | { status: 'loading' }
@@ -47,6 +48,12 @@ async function evaluateOnce(supabase: SupabaseClient): Promise<AdminState> {
   const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aalError) throw new TransientError(aalError.message);
   if (aal?.currentLevel === 'aal2') return { status: 'ready', userId: user.id, name: profile.full_name ?? '', email: user.email ?? '' };
+
+  // The authenticator step can be switched off (admin.require_mfa = false, D-49), e.g. so testers can
+  // use the dev project as staff. The database then accepts admins without it; it fails closed.
+  const { data: mfaRequired, error: mfaError } = await supabase.rpc('admin_mfa_required');
+  if (mfaError) throw new TransientError(mfaError.message);
+  if (mfaRequired === false) return { status: 'ready', userId: user.id, name: profile.full_name ?? '', email: user.email ?? '' };
 
   // `totp` lists verified authenticator apps only.
   const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();

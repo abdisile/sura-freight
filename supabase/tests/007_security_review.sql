@@ -1,7 +1,11 @@
 -- M8.1 security review: the fixed findings stay fixed (docs/SECURITY_REVIEW.md). Fake data, rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(14);
+
+-- These checks describe the real rule (D-49: staff need the authenticator code), whatever the shared
+-- dev project's admin.require_mfa happens to be right now; the transaction is rolled back.
+update public.app_settings set value = 'true' where key = 'admin.require_mfa';
 
 insert into public.pending_admins (email, claim) values ('admin.review@example.test', 'fake-claim-review');
 insert into auth.users (id, email, aud, role, raw_user_meta_data) values
@@ -38,6 +42,14 @@ reset role;
 update public.app_settings set value = '"true"' where key = 'admin.require_mfa';
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000a701","role":"authenticated","aal":"aal1"}', true);
 select is(app.is_admin(), false, 'a password-only staff session is not admin while MFA is required, even if the setting is text');
+update public.app_settings set value = 'true' where key = 'admin.require_mfa';
+
+-- D-49: the website asks whether the code step is needed (admin_mfa_required); it fails closed.
+select is(public.admin_mfa_required(), true, 'the authenticator code is required while the setting is on');
+select is(has_function_privilege('anon', 'public.admin_mfa_required()', 'execute'), false, 'anonymous visitors cannot ask');
+update public.app_settings set value = 'false' where key = 'admin.require_mfa';
+select is(public.admin_mfa_required(), false, 'switched off (testing), the code step is skipped');
+select is(app.is_admin(), true, 'switched off (testing), a password-only staff session counts as admin');
 update public.app_settings set value = 'true' where key = 'admin.require_mfa';
 
 -- S-02, S-04: settings are checked when saved.

@@ -4,6 +4,10 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(24);
 
+-- These checks describe the real rule (D-49: staff need the authenticator code), whatever the shared
+-- dev project's admin.require_mfa happens to be right now; the transaction is rolled back.
+update public.app_settings set value = 'true' where key = 'admin.require_mfa';
+
 -- The phone rule is checked at commit; check it per statement inside this test.
 set constraints profiles_phone_required immediate;
 
