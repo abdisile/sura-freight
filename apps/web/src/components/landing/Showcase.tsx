@@ -15,7 +15,8 @@ const SLIDE_MS = 6000;
  * everything). It pauses while the phone is hovered, while a tab has keyboard focus, off screen and
  * with the pause button, and never starts with reduced motion. One grid with named areas puts the
  * heading, the phone and the list in reading order on phones and side by side on wide screens. Screens cross-fade (opacity and transform only); the four icon tiles
- * around the phone light up with the current screen.
+ * around the phone light up with the current screen. Only the current screen and the next one are
+ * rendered (each loads once, then stays), so a phone downloads two screenshots up front, not four.
  */
 export function Showcase({
   head,
@@ -36,6 +37,7 @@ export function Showcase({
   const [held, setHeld] = useState(false); // hover or keyboard focus inside
   const [visible, setVisible] = useState(false);
   const [motion, setMotion] = useState(false); // false until we know reduced motion is off
+  const [loaded, setLoaded] = useState<ReadonlySet<number>>(() => new Set([0, 1]));
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,6 +53,10 @@ export function Showcase({
       query.removeEventListener('change', update);
     };
   }, []);
+
+  // Keep every screen shown so far, plus the one after the current screen, ready in the phone.
+  const upNext = (active + 1) % slides.length;
+  if (!loaded.has(active) || !loaded.has(upNext)) setLoaded(new Set([...loaded, active, upNext]));
 
   const auto = motion && !stopped;
   const running = auto && visible && !held;
@@ -153,7 +159,7 @@ export function Showcase({
             <div className="l-device-screen">
               {slides.map((slide, i) => (
                 <div key={slide.key} className="l-screen" data-active={i === active || undefined} aria-hidden={i !== active || undefined}>
-                  {slide.screen}
+                  {loaded.has(i) && slide.screen}
                 </div>
               ))}
             </div>

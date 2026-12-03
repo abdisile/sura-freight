@@ -17,11 +17,12 @@
  */
 
 /* Ethiopic on English and Afaan Oromoo pages: the few Amharic words here (language names, the
-   language card) use the device's own Ethiopic font, so these pages do not download Noto Sans
-   Ethiopic (about 190 KB) for one word. Amharic pages keep the full font stack. Unlayered on purpose,
-   so it beats font utilities. */
+   language card) use the device's own Ethiopic font (Ebrima or Nyala on Windows, Kefa on Apple
+   devices, the system Noto on Android), so these pages do not download the Noto Sans Ethiopic web
+   font (about 190 KB) for one word. The stack must not name "Noto Sans Ethiopic": that is the web
+   font's own family name. Amharic pages keep the full stack. Unlayered, so it beats font utilities. */
 html:not([lang="am"]) .l-page :is([lang="am"], [lang="am"] *) {
-  font-family: var(--font-body-latin), "Noto Sans Ethiopic", "Nyala", "Ebrima", "Kefa", system-ui, sans-serif;
+  font-family: var(--font-body-latin), "Ebrima", "Nyala", "Kefa", "Abyssinica SIL", system-ui, sans-serif;
 }
 
 /* Large call-to-action buttons (unlayered, like .btn in globals.css). */

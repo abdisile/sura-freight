@@ -72,11 +72,11 @@ export function Hero({ t, lang }: SectionProps) {
           </p>
 
           <div className="l-in mt-9 flex flex-wrap gap-3" style={vars({ '--in': 5 })}>
-            <Link href={signUp('customer')} className="btn btn-sun btn-lg">
+            <Link href={signUp('customer')} className="btn btn-sun btn-lg max-sm:flex-1">
               {t('landing.hero.ctaPrimary')}
               <Icon name="arrowRight" size={18} className="btn-arrow" />
             </Link>
-            <Link href={signUp('driver')} className="btn btn-outline btn-lg">
+            <Link href={signUp('driver')} className="btn btn-outline btn-lg max-sm:flex-1">
               <Icon name="truck" size={18} />
               {t('landing.hero.ctaSecondary')}
             </Link>
