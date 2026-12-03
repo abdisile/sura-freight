@@ -16,7 +16,7 @@ export type AdminState =
   | { status: 'notAdmin' }
   | { status: 'needsSetup' }
   | { status: 'needsVerify' }
-  | { status: 'ready'; name: string; email: string };
+  | { status: 'ready'; userId: string; name: string; email: string };
 
 /** A lookup that failed for a reason other than "not signed in" (e.g. a dropped connection). */
 class TransientError extends Error {}
@@ -46,7 +46,7 @@ async function evaluateOnce(supabase: SupabaseClient): Promise<AdminState> {
 
   const { data: aal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aalError) throw new TransientError(aalError.message);
-  if (aal?.currentLevel === 'aal2') return { status: 'ready', name: profile.full_name ?? '', email: user.email ?? '' };
+  if (aal?.currentLevel === 'aal2') return { status: 'ready', userId: user.id, name: profile.full_name ?? '', email: user.email ?? '' };
 
   // `totp` lists verified authenticator apps only.
   const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
@@ -67,50 +67,82 @@ export async function evaluateAdmin(supabase: SupabaseClient): Promise<AdminStat
 }
 
 /*
- * One shared admin state for all admin pages, instead of one per page. Next.js keeps recently
- * visited pages alive in the background with their old state; a per-page state could therefore
- * reappear stale (e.g. "signed out" from before sign-in) and redirect the wrong way. Here, every
- * recomputation first resets the state to `loading`, so pages only ever act on a fresh answer.
+ * One shared admin state for every staff page and the console frame, instead of one per page.
+ *
+ * Only the sign-in steps (password, code, sign-out) reset it to `loading` (recheckAdminSession), so
+ * the next page never acts on the answer from before. Everything else re-checks quietly in the
+ * background and only publishes a different answer: a page appearing (Next.js keeps recently
+ * visited pages alive and re-attaches them), the tab regaining focus (Supabase then reports
+ * SIGNED_IN again) or a refreshed token. Earlier, each of those flipped the whole console back to
+ * the loading screen, which looked like a full page reload on every menu click.
  */
 const LOADING: AdminState = { status: 'loading' };
 let current: AdminState = LOADING;
 let generation = 0;
 let listening = false;
+let checkedAt = 0;
 const listeners = new Set<() => void>();
+/** How often a page appearing may trigger a quiet re-check. */
+const QUIET_RECHECK_MS = 60_000;
 
 function publish(next: AdminState) {
   current = next;
   for (const listener of listeners) listener();
 }
 
+const same = (a: AdminState, b: AdminState) =>
+  a.status === b.status && (a.status !== 'ready' || (b.status === 'ready' && a.userId === b.userId && a.name === b.name && a.email === b.email));
+
 /**
  * Marks the admin state as `loading` right away and recomputes it. Call this after any sign-in
  * step (password, code, sign-out) and before navigating, so the next page never sees the old answer.
  */
 export function recheckAdminSession() {
-  refresh();
+  void refresh(true);
 }
 
-function refresh() {
+function refresh(reset: boolean): Promise<void> {
   const mine = ++generation;
-  if (current.status !== 'loading') publish(LOADING);
-  evaluateAdmin(createClient())
-    .then((next) => {
-      if (mine === generation) publish(next);
-    })
-    // Still failing after retries (e.g. offline): stay on the loading view, never sign out.
-    .catch(() => {});
+  checkedAt = Date.now();
+  if (reset && current.status !== 'loading') publish(LOADING);
+  return (
+    evaluateAdmin(createClient())
+      .then((next) => {
+        if (mine === generation && !same(current, next)) publish(next);
+      })
+      // Still failing after retries (e.g. offline): keep the last answer (or the loading view), never sign out.
+      .catch(() => {})
+  );
+}
+
+/** One quiet re-check at a time, whoever asks (the frame and the page often appear together). */
+let quietPending = false;
+function quietRefresh() {
+  if (quietPending) return;
+  quietPending = true;
+  setTimeout(() => {
+    void refresh(false).finally(() => {
+      quietPending = false;
+    });
+  }, 0);
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!listening) {
     listening = true;
-    // Supabase advises against awaiting other calls inside this callback.
-    createClient().auth.onAuthStateChange(() => setTimeout(refresh, 0));
+    // Supabase advises against awaiting other calls inside this callback. INITIAL_SESSION and
+    // TOKEN_REFRESHED never change who is signed in or their role.
+    createClient().auth.onAuthStateChange((event) => {
+      if (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') return;
+      quietRefresh();
+    });
+    // A first check that failed offline is retried when the connection returns.
+    window.addEventListener('online', () => {
+      if (current.status === 'loading') quietRefresh();
+    });
   }
-  // Each page (re)appearing gets a fresh answer.
-  setTimeout(refresh, 0);
+  if (current.status === 'loading' || Date.now() - checkedAt > QUIET_RECHECK_MS) quietRefresh();
   return () => {
     listeners.delete(listener);
   };

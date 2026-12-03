@@ -392,7 +392,8 @@
       "payouts": "Payouts",
       "activity": "Activity",
       "settings": "Settings",
-      "staff": "Staff"
+      "staff": "Staff",
+      "notifications": "Notifications"
     },
     "cards": {
       "drivers": "Drivers waiting for review",
@@ -418,7 +419,8 @@
         "approved": "Approved",
         "suspended": "Suspended",
         "rejected": "Rejected"
-      }
+      },
+      "documentsToCheck": "Documents to check"
     },
     "checklist": {
       "licence_valid": "Licence is valid",
@@ -556,7 +558,23 @@
       },
       "goods": "Goods",
       "description": "Description",
-      "yearsDriving": "{{n}} years driving"
+      "yearsDriving": "{{n}} years driving",
+      "views": {
+        "all": "All",
+        "action": "Needs action",
+        "new": "New",
+        "bidding": "Bidding",
+        "payment": "Payment",
+        "road": "On the road",
+        "delivery": "Delivery check",
+        "completed": "Completed"
+      },
+      "viewsLabel": "Show bookings",
+      "narrowedTo": "Showing only",
+      "clearFilter": "Show the whole tab",
+      "emptyAction": "Nothing needs your action here right now.",
+      "emptyHint": "Bookings appear here when they reach this stage.",
+      "showAll": "Show all bookings"
     },
     "money": {
       "title": "Money",
@@ -829,6 +847,115 @@
       "balances": "Balances",
       "reviewed": "Reviewed",
       "received": "Received"
+    },
+    "inbox": {
+      "subtitle": "Work waiting for you. Opening a notification marks it as read.",
+      "markAllRead": "Mark all as read",
+      "viewAll": "View all notifications",
+      "emptyTitle": "No notifications yet",
+      "emptyBody": "When a booking or a driver needs one of your steps, it appears here.",
+      "noneUnread": "You are all caught up",
+      "all": "All",
+      "unread": "Unread"
+    },
+    "work": {
+      "title": "What needs you now",
+      "subtitle": "Work waiting for one of your steps, most urgent first.",
+      "total": "{{count}} waiting",
+      "allClear": "Nothing is waiting for you right now.",
+      "clearLabel": "Nothing waiting:",
+      "open": "Open",
+      "oldest": "Oldest has waited {{time}}",
+      "nextStep": "Next step",
+      "inStatus": "Waiting",
+      "age": {
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "days": "{{n}} d"
+      },
+      "steps": {
+        "review": "Start the review",
+        "publish": "Publish the job",
+        "choose": "Choose a driver",
+        "quote": "Send the quote",
+        "verify": "Verify the payment",
+        "advance": "Pay the advance",
+        "delivery": "Confirm the delivery",
+        "balance": "Pay the balance"
+      },
+      "waiting": {
+        "bids": "Waiting for bids",
+        "customerQuote": "Customer to accept the price",
+        "customerPay": "Customer to pay",
+        "collection": "Driver to collect",
+        "journey": "Driver to start the journey",
+        "road": "On the road",
+        "done": "Completed"
+      },
+      "queue": {
+        "review": "New requests to review",
+        "publish": "Reviewed, ready to publish",
+        "choose": "Bids in: choose a driver",
+        "quote": "Quotes to send",
+        "verify": "Payments to verify",
+        "advance": "Advances to pay",
+        "delivery": "Deliveries to confirm",
+        "balance": "Balances to settle",
+        "drivers": "Driver registrations to review",
+        "documents": "Driver documents to check"
+      }
+    },
+    "detail": {
+      "stagesLabel": "Stages of this booking",
+      "stages": {
+        "review": "Review",
+        "driver": "Driver",
+        "payment": "Quote and payment",
+        "advance": "Advance",
+        "road": "On the road",
+        "check": "Delivery check",
+        "balance": "Balance",
+        "settled": "Settled"
+      },
+      "nextStep": "Next step for staff",
+      "nextStepWaiting": "Next step (not for staff)",
+      "waitingFor": "Waiting {{time}}",
+      "noPermission": "Your account doesn’t have the “{{permission}}” permission, so you can’t take this step. A colleague who has it can.",
+      "hint": {
+        "review": "Check the goods, photos, receipt and places, then start the review.",
+        "publish": "Write what drivers may see and set the bidding window, then publish the job.",
+        "choose": "Compare the bids and select the driver who fits the load best.",
+        "quote": "Set the business fee and the driver’s advance, then send the customer one total price.",
+        "verify": "Find this transfer in the business account, compare it with the proof, then verify or reject it.",
+        "advance": "Pay the driver’s advance from the business account, then record it so the driver can collect.",
+        "delivery": "Check the photos and who received the goods, then confirm the delivery or send it back.",
+        "balance": "Pay the driver’s balance from the business account, then record it to settle the booking."
+      },
+      "waitingBody": {
+        "bids": "Approved drivers with a suitable vehicle can bid until the deadline. Bids appear here as they arrive.",
+        "customerQuote": "The customer has the price and needs to accept it. You can still change the quote.",
+        "customerPay": "The customer accepted the price and needs to pay and send the proof.",
+        "collection": "The advance is paid. The driver collects the goods next.",
+        "journey": "The goods are collected. The driver starts the journey next.",
+        "road": "The goods are on the way. The driver sends the delivery proof at the destination.",
+        "done": "Delivered and paid in full. Nothing is left to do."
+      },
+      "collection": "Collection {{date}} · {{window}}",
+      "received": "Received {{date}}",
+      "closes": "closes {{at}}",
+      "lowest": "Lowest",
+      "aboveLowest": "+{{amount}} vs lowest",
+      "money": "Price and money",
+      "payment": "Customer payment",
+      "tracking": "Tracking",
+      "history": "History",
+      "driverVehicle": "Driver and vehicle",
+      "agreedPrice": "Agreed driver price",
+      "fee": "Business fee",
+      "advance": "Driver advance",
+      "quote": "Quote",
+      "noPaymentYet": "No payment reported yet.",
+      "noEvidence": "No delivery evidence yet."
     }
   },
   "errors": {

@@ -100,7 +100,7 @@ export function MenuButton({
           tone === 'onBlue'
             ? 'bg-white/15 text-white hover:bg-white/25'
             : tone === 'ghost'
-              ? 'text-ink-2 hover:bg-ink/7 hover:text-ink'
+              ? 'text-ink-2 hover:bg-hover hover:text-ink'
               : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
         }`}
       >

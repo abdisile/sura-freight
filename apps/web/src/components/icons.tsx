@@ -87,9 +87,9 @@ export function Icon({ name, size = 20, strokeWidth = 2, ...rest }: { name: Icon
  * The brand mark, "Route F" (apps/mobile/assets/brand/mark.svg, 48-unit grid): the letter F drawn as
  * a route, from the start ring at its foot to the amber arrow. PLACEHOLDER(D-02) until the business
  * name and logo are decided.
- * - `default` (white or dark backgrounds): blue-to-aqua tile, white F, amber arrow.
- * - `onBlue` (blue headers): white tile, blue F, deeper amber arrow (mark-on-blue.svg).
- * The tile is a CSS gradient, so several marks on one page never share an SVG gradient id.
+ * - `default` (white or dark backgrounds): solid blue tile, white F, amber arrow.
+ * - `onBlue` (blue panels): white tile, blue F, deeper amber arrow (mark-on-blue.svg).
+ * Solid colours only (no gradient), like the rest of the website.
  */
 export function BrandMark({ size = 36, variant = 'default', className = '' }: { size?: number; variant?: 'default' | 'onBlue'; className?: string }) {
   const onBlue = variant === 'onBlue';
@@ -98,12 +98,12 @@ export function BrandMark({ size = 36, variant = 'default', className = '' }: { 
   return (
     <span
       aria-hidden
-      className={`inline-grid shrink-0 overflow-hidden shadow-[0_8px_18px_-8px_rgb(10_27_77/0.45)] ${className}`}
+      className={`inline-grid shrink-0 overflow-hidden ${className}`}
       style={{
         width: size,
         height: size,
         borderRadius: (size * 14) / 48,
-        background: onBlue ? '#FFFFFF' : 'linear-gradient(135deg, #1640B8 0%, #1F5BF0 55%, #06B6D4 100%)',
+        background: onBlue ? '#FFFFFF' : '#1F5BF0',
       }}
     >
       <svg viewBox="0 0 48 48" width={size} height={size} fill="none">

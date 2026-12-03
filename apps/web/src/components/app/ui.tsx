@@ -122,7 +122,7 @@ export function Chips({
               aria-pressed={selected}
               onClick={() => onChange(multiple ? (selected ? value.filter((v) => v !== o.value) : [...value, o.value]) : selected ? [] : [o.value])}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition active:scale-95 ${
-                selected ? 'bg-primary text-white shadow-[0_6px_14px_-6px_rgb(var(--glow)/0.7)]' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
+                selected ? 'bg-primary text-white' : 'border border-line bg-surface text-ink-2 hover:border-brand-500 hover:text-brand-600'
               }`}
             >
               {o.label}
@@ -137,7 +137,7 @@ export function Chips({
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'sun';
 const variantClass: Record<Variant, string> = {
-  primary: 'bg-primary text-white shadow-[0_8px_20px_-10px_rgb(var(--glow)/0.8)] hover:bg-primary-hover',
+  primary: 'bg-primary text-white hover:bg-primary-hover',
   secondary: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   ghost: 'border border-line bg-surface text-ink hover:border-brand-500 hover:text-brand-600',
   danger: 'border border-danger/40 bg-danger-100 text-danger hover:border-danger',
