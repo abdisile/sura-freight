@@ -1446,7 +1446,10 @@
     "staleBody": "No new position for a while (weak signal or the phone is off). This is the last known position.",
     "justNow": "Just now",
     "minutesAgo": "{{count}} min ago",
-    "noPositionYet": "Waiting for the first position from the truck."
+    "noPositionYet": "Waiting for the first position from the truck.",
+    "hoursAgo": "{{h}} h {{m}} min ago",
+    "hoursOnlyAgo": "{{h}} h ago",
+    "daysAgo": "{{d}} d {{h}} h ago"
   },
   "assignment": {
     "title": "Delivery",

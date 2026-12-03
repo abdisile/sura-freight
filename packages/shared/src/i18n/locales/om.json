@@ -1446,7 +1446,10 @@
     "staleBody": "Yeroo dheeraaf bakki haaraan hin dhufne (sigiinaalli laafaa ykn bilbilli dhaamee). Kun bakka dhumaa beekamuu dha.",
     "justNow": "Amma",
     "minutesAgo": "Daqiiqaa {{count}} dura",
-    "noPositionYet": "Bakka jalqabaa konkolaataa irraa eeggachaa jira."
+    "noPositionYet": "Bakka jalqabaa konkolaataa irraa eeggachaa jira.",
+    "hoursAgo": "Sa'aatii {{h}} fi daqiiqaa {{m}} dura",
+    "hoursOnlyAgo": "Sa'aatii {{h}} dura",
+    "daysAgo": "Guyyaa {{d}} fi sa'aatii {{h}} dura"
   },
   "assignment": {
     "title": "Geessuu",

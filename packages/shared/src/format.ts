@@ -29,22 +29,37 @@ export function formatDay(iso: string, lang: string): string {
   );
 }
 
-/** "28 Nov 2026, 12:05" for a moment in time, in Ethiopian time. */
+/**
+ * "28 Nov 2026, 2:05 pm" for a moment in time, in Ethiopian time, on a 12-hour clock with am/pm
+ * (your request, 2026-12-03). The narrow space some engines put before am/pm becomes a normal one.
+ */
 export function formatMoment(iso: string, lang: string): string {
   const date = new Date(iso);
   return safely(
     () =>
-      date.toLocaleString(localeFor(lang), {
-        ...COMMON,
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'Africa/Addis_Ababa',
-      }),
+      date
+        .toLocaleString(localeFor(lang), {
+          ...COMMON,
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+          timeZone: 'Africa/Addis_Ababa',
+        })
+        .replace(/[  ]/g, ' '),
     () => date.toISOString().slice(0, 16).replace('T', ' '),
   );
+}
+
+/**
+ * How long ago something happened, in parts for a sentence: minutes under an hour, then hours and
+ * minutes, then days and hours (e.g. 312 minutes → 5 h 12 min).
+ */
+export function elapsedSince(iso: string, now: number): { days: number; hours: number; minutes: number } {
+  const total = Math.max(0, Math.floor((now - new Date(iso).getTime()) / 60_000));
+  return { days: Math.floor(total / 1440), hours: Math.floor((total % 1440) / 60), minutes: total % 60 };
 }
 
 /** "19 ኅዳር 2019" — the same day in the Ethiopian calendar (optional second line, D-47). */

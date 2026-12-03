@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { elapsedSince } from '@freight/shared';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
@@ -38,6 +39,18 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
   const minutes = position ? Math.max(0, Math.round((now - new Date(position.recorded_at).getTime()) / 60_000)) : 0;
   // Stale is decided by the server; it is re-checked here as time passes without a new position.
   const stale = position ? position.is_stale || minutes >= 10 : false;
+  // "Just now", "12 min ago", "5 h 12 min ago", "2 d 3 h ago" (not "312 min ago").
+  const ago = position ? elapsedSince(position.recorded_at, now) : { days: 0, hours: 0, minutes: 0 };
+  const agoText =
+    minutes === 0
+      ? t('tracking.justNow')
+      : ago.days > 0
+        ? t('tracking.daysAgo', { d: ago.days, h: ago.hours })
+        : ago.hours > 0
+          ? ago.minutes > 0
+            ? t('tracking.hoursAgo', { h: ago.hours, m: ago.minutes })
+            : t('tracking.hoursOnlyAgo', { h: ago.hours })
+          : t('tracking.minutesAgo', { count: ago.minutes });
 
   const open = () => {
     if (!position) return;
@@ -67,7 +80,7 @@ export function BookingTracking({ shipmentId, status, lastLocationAt }: { shipme
             <Ionicons name="time-outline" size={20} color={theme.primary} />
             <View style={styles.flex}>
               <Text style={[styles.ago, { color: theme.text, fontFamily: type.heading }]}>
-                {minutes === 0 ? t('tracking.justNow') : t('tracking.minutesAgo', { count: minutes })}
+                {agoText}
               </Text>
               <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{formatMoment(position.recorded_at, i18n.language)}</Text>
             </View>
