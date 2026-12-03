@@ -25,10 +25,10 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * The landing page's floating, rounded navigation: a frosted pill inset from the edges. Its fill is
- * opaque enough that every control keeps at least 4.5:1 contrast over the dark hero, the white
- * sections and the screenshots, in both themes (globals.css, .nav-pill). On phones and tablets the
- * links, theme and language move into a menu sheet (a modal dialog: focus stays inside, Escape closes).
+ * The landing page's floating, rounded navigation bar, inset from the edges: solid white with a
+ * hairline border and a soft shadow in the light theme, solid charcoal in the dark theme
+ * (globals.css, .nav-bar), so it reads the same over every section. On phones and tablets the links,
+ * theme and language move into a menu sheet (a modal dialog: focus stays inside, Escape closes).
  */
 export function SiteHeader() {
   const { lang, t } = useT();
@@ -39,9 +39,9 @@ export function SiteHeader() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div data-scrolled={scrolled} className="nav-pill pointer-events-auto mx-auto flex max-w-[1180px] items-center gap-2 rounded-full py-1.5 pl-1.5 pr-1.5 sm:py-2 sm:pl-2 sm:pr-2">
-        <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-2">
-          <BrandMark size={36} />
+      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto mx-auto flex max-w-[1180px] items-center gap-2 rounded-full py-1.5 pl-2 pr-1.5 sm:py-2 sm:pl-3 sm:pr-2">
+        <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-2">
+          <BrandMark size={34} />
           <span className="hidden whitespace-nowrap font-display text-[17px] font-bold tracking-tight text-ink min-[380px]:inline">{t('app.name')}</span>
         </Link>
 
@@ -66,7 +66,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-label={t('landing.nav.menu')}
             onClick={show}
-            className="grid h-10 w-10 place-items-center rounded-full text-ink-2 transition hover:bg-ink/7 hover:text-ink active:scale-95 lg:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full text-ink-2 transition-colors hover:bg-hover hover:text-ink lg:hidden"
           >
             <Icon name="menu" size={20} />
           </button>
@@ -92,7 +92,7 @@ export function SiteHeader() {
               type="button"
               onClick={close}
               aria-label={t('landing.nav.close')}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink-2 transition hover:border-brand-500 hover:text-brand-600"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink-2 transition-colors hover:border-line-strong hover:text-ink"
             >
               <Icon name="x" size={18} />
             </button>
@@ -104,7 +104,7 @@ export function SiteHeader() {
                 key={href}
                 href={href}
                 onClick={close}
-                className="flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold text-ink transition hover:bg-brand-50"
+                className="flex items-center justify-between rounded-xl px-4 py-3 font-display text-base font-semibold text-ink transition-colors hover:bg-hover"
               >
                 {t(key)}
                 <Icon name="chevronRight" size={18} className="text-muted" />

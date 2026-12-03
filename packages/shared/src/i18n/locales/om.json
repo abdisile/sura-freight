@@ -392,7 +392,8 @@
       "payouts": "Kaffaltii konkolaachiftootaa",
       "activity": "Sochii",
       "settings": "Qindaa'ina",
-      "staff": "Hojjettoota"
+      "staff": "Hojjettoota",
+      "notifications": "Beeksisa"
     },
     "cards": {
       "drivers": "Konkolaachiftoota madaallii eegan",
@@ -829,6 +830,16 @@
       "balances": "Hambaa",
       "reviewed": "Kan ilaalame",
       "received": "Kan fudhatame"
+    },
+    "inbox": {
+      "subtitle": "Hojii si eeggatu. Beeksisa tokko banuun akka dubbifametti mallatteessa.",
+      "markAllRead": "Hunda akka dubbifametti mallatteessi",
+      "viewAll": "Beeksisa hunda ilaali",
+      "emptyTitle": "Ammaaf beeksisni hin jiru",
+      "emptyBody": "Yeroo ajajni ykn konkolaachisaan tarkaanfii kee tokko barbaadu, asitti mul'ata.",
+      "noneUnread": "Waan hunda ilaalteetta",
+      "all": "Hunda",
+      "unread": "Kan hin dubbifamne"
     }
   },
   "errors": {

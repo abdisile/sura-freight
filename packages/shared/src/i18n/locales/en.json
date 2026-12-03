@@ -392,7 +392,8 @@
       "payouts": "Payouts",
       "activity": "Activity",
       "settings": "Settings",
-      "staff": "Staff"
+      "staff": "Staff",
+      "notifications": "Notifications"
     },
     "cards": {
       "drivers": "Drivers waiting for review",
@@ -829,6 +830,16 @@
       "balances": "Balances",
       "reviewed": "Reviewed",
       "received": "Received"
+    },
+    "inbox": {
+      "subtitle": "Work waiting for you. Opening a notification marks it as read.",
+      "markAllRead": "Mark all as read",
+      "viewAll": "View all notifications",
+      "emptyTitle": "No notifications yet",
+      "emptyBody": "When a booking or a driver needs one of your steps, it appears here.",
+      "noneUnread": "You are all caught up",
+      "all": "All",
+      "unread": "Unread"
     }
   },
   "errors": {

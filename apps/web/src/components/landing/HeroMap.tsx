@@ -6,14 +6,15 @@ import { Icon, type IconName } from '@/components/icons';
 import { useT } from '@/lib/i18n-client';
 
 /*
- * The hero illustration: a stylised map of Ethiopia with the main freight corridors from Addis Ababa
- * drawing in, trucks gliding along them, pulsing towns, and four glass cards showing the steps of a
- * booking. It is an illustration, not data: nothing here is labelled "live" and no position is real.
+ * The hero illustration: a simple map of Ethiopia with the main freight corridors from Addis Ababa,
+ * two trucks travelling along them, and the four steps of a booking beside it. It is an
+ * illustration, not data: it is labelled as one, nothing here says "live" and no position is real.
  *
- * Geometry: a simplified outline (Natural Earth, 1:110m) and town coordinates, projected with
- * x = (lon − 32.4) × 36 and y = (15.4 − lat) × 36 into a 572 × 446 box. Routes are smooth curves
- * through the towns they pass. Pure SVG and CSS; the trucks use SVG motion paths. The animations
- * pause while the map is off screen, and with reduced motion everything is drawn, still.
+ * Solid strokes only, in the page's own colours (light or dark theme): the country outline and the
+ * routes draw in once, the towns appear, then the trucks move. Geometry: a simplified outline
+ * (Natural Earth, 1:110m) and town coordinates, projected with x = (lon − 32.4) × 36 and
+ * y = (15.4 − lat) × 36 into a 572 × 446 box. The animations pause while the map is off screen, and
+ * with reduced motion everything is drawn and still.
  */
 
 const OUTLINE =
@@ -45,19 +46,18 @@ const CITIES: City[] = [
   { key: 'mekelle', x: 254.5, y: 68.4, anchor: 'start', dx: 11, dy: 5 },
 ];
 
-// Three trucks: the route they follow, one trip's length, a head start, and where the still drawing
+// Two trucks: the route they follow, one trip's length, a head start, and where the still drawing
 // shows them when animations are off.
 const TRUCKS = [
-  { route: 'east', dur: 9, begin: 0, at: [310, 220] },
-  { route: 'north', dur: 12, begin: 2.5, at: [260.5, 180] },
-  { route: 'northwest', dur: 10.5, begin: 5, at: [183.6, 160] },
+  { route: 'east', dur: 11, begin: 2.4, at: [300, 223] },
+  { route: 'north', dur: 14, begin: 4.2, at: [260.4, 176] },
 ] as const;
 
-const CARDS: { key: string; icon: IconName; place: string }[] = [
-  { key: 'received', icon: 'package', place: 'left-0 top-[3%] sm:-left-[3%]' },
-  { key: 'selected', icon: 'users', place: 'right-0 top-[16%] sm:-right-[2%]' },
-  { key: 'verified', icon: 'checkCircle', place: 'right-0 top-[63%] sm:right-[1%]' },
-  { key: 'onTheWay', icon: 'truck', place: 'left-0 bottom-[2%] sm:left-[2%]' },
+const STEPS: { key: string; icon: IconName; place: string }[] = [
+  { key: 'received', icon: 'package', place: 'left-0 top-[4%]' },
+  { key: 'selected', icon: 'users', place: 'right-0 top-[14%]' },
+  { key: 'verified', icon: 'checkCircle', place: 'right-0 top-[62%]' },
+  { key: 'onTheWay', icon: 'truck', place: 'left-0 bottom-[6%]' },
 ];
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,12 +65,11 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 function Truck() {
   return (
     <g>
-      <circle r="17" fill="#f59e0b" opacity="0.2" />
-      <circle r="11" fill="#0b1440" stroke="#fbbf24" strokeWidth="1.6" />
-      <g transform="translate(-6.5 -6.6) scale(0.54)">
-        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="#fde68a" strokeWidth="2.4" strokeLinejoin="round" />
-        <circle cx="7" cy="17.5" r="1.9" fill="#fde68a" />
-        <circle cx="17" cy="17.5" r="1.9" fill="#fde68a" />
+      <circle r="10.5" style={{ fill: 'var(--primary)', stroke: 'var(--canvas)' }} strokeWidth="2.5" />
+      <g transform="translate(-6.2 -6.4) scale(0.52)">
+        <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinejoin="round" />
+        <circle cx="7" cy="17.5" r="1.9" fill="#ffffff" />
+        <circle cx="17" cy="17.5" r="1.9" fill="#ffffff" />
       </g>
     </g>
   );
@@ -102,52 +101,34 @@ export function HeroMap() {
   }, []);
 
   return (
-    <figure ref={root} className="hero-map relative mx-auto w-full max-w-[36rem]">
+    <figure ref={root} className="hero-map relative mx-auto w-full max-w-[34rem]">
       <figcaption className="sr-only">{t('landing.hero.mapLabel')}</figcaption>
       <div className="relative aspect-[572/446]" aria-hidden>
-        {/* Soft glow behind the country. */}
-        <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(closest-side,rgb(59_123_255/0.35),rgb(124_58_237/0.12)_60%,transparent)] blur-2xl" />
         <svg ref={svg} viewBox="0 0 572 446" className="absolute inset-0 h-full w-full overflow-visible">
-          <defs>
-            <linearGradient id="hm-edge" x1="0" y1="0" x2="572" y2="446" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#6e9dff" />
-              <stop offset="0.55" stopColor="#a78bfa" />
-              <stop offset="1" stopColor="#22d3ee" />
-            </linearGradient>
-            <linearGradient id="hm-route" x1="160" y1="60" x2="350" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#67e8f9" />
-              <stop offset="0.5" stopColor="#7aa5ff" />
-              <stop offset="1" stopColor="#c4b5fd" />
-            </linearGradient>
-            <radialGradient id="hm-fill" cx="42%" cy="52%" r="62%">
-              <stop offset="0" stopColor="#3b7bff" stopOpacity="0.3" />
-              <stop offset="1" stopColor="#7c3aed" stopOpacity="0.06" />
-            </radialGradient>
-            <pattern id="hm-dots" width="10" height="10" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.1" fill="#c7d2fe" fillOpacity="0.28" />
-            </pattern>
-          </defs>
-
-          <g className="map-fill">
-            <path d={OUTLINE} fill="url(#hm-fill)" />
-            <path d={OUTLINE} fill="url(#hm-dots)" />
-          </g>
-          <path d={OUTLINE} fill="none" stroke="#a78bfa" strokeOpacity="0.18" strokeWidth="7" strokeLinejoin="round" className="map-fill" />
-          <path className="map-outline" d={OUTLINE} pathLength={1} fill="none" stroke="url(#hm-edge)" strokeWidth="1.7" strokeLinejoin="round" />
+          <path d={OUTLINE} style={{ fill: 'var(--map-land)' }} className="map-land" />
+          <path className="map-outline" d={OUTLINE} pathLength={1} fill="none" style={{ stroke: 'var(--map-edge)' }} strokeWidth="1.5" strokeLinejoin="round" />
 
           {ROUTES.map((r, i) => (
-            <g key={r.key} style={{ '--i': i } as CSSProperties}>
-              <path id={`hm-${r.key}`} d={r.d} fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="8" strokeLinecap="round" />
-              <path className="map-route" d={r.d} pathLength={1} fill="none" stroke="url(#hm-route)" strokeWidth="2.8" strokeLinecap="round" />
-              <path className="map-flow" d={r.d} pathLength={1} fill="none" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" />
-            </g>
+            <path
+              key={r.key}
+              id={`hm-${r.key}`}
+              className="map-route"
+              d={r.d}
+              pathLength={1}
+              fill="none"
+              style={{ stroke: 'var(--brand-600)', '--i': i } as CSSProperties}
+              strokeWidth="2.6"
+              strokeLinecap="round"
+            />
           ))}
 
           {CITIES.map((c, i) => (
             <g key={c.key} className="map-city" style={{ '--i': i } as CSSProperties}>
-              <circle className="map-pulse" cx={c.x} cy={c.y} r={c.hub ? 11 : 7} fill={c.hub ? '#22d3ee' : '#7aa5ff'} opacity="0.45" style={{ '--i': i } as CSSProperties} />
-              <circle cx={c.x} cy={c.y} r={c.hub ? 6.5 : 4.2} fill="#ffffff" />
-              {c.hub && <circle cx={c.x} cy={c.y} r="2.8" fill="#1f5bf0" />}
+              {c.hub ? (
+                <circle cx={c.x} cy={c.y} r="6.5" style={{ fill: 'var(--brand-600)', stroke: 'var(--canvas)' }} strokeWidth="3" />
+              ) : (
+                <circle cx={c.x} cy={c.y} r="4.2" style={{ fill: 'var(--canvas)', stroke: 'var(--brand-600)' }} strokeWidth="2" />
+              )}
               <text x={c.x + c.dx} y={c.y + c.dy} textAnchor={c.anchor} className={`map-label ${c.hub ? 'map-label-hub' : ''} ${c.minor ? 'map-label-minor' : ''}`}>
                 {t(`landing.cities.${c.key}`)}
               </text>
@@ -161,7 +142,7 @@ export function HeroMap() {
                   <animateMotion dur={`${truck.dur}s`} begin={`${truck.begin}s`} repeatCount="indefinite" calcMode="linear" keyPoints="0;1" keyTimes="0;1">
                     <mpath href={`#hm-${truck.route}`} />
                   </animateMotion>
-                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur={`${truck.dur}s`} begin={`${truck.begin}s`} repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.9;1" dur={`${truck.dur}s`} begin={`${truck.begin}s`} repeatCount="indefinite" />
                   <Truck />
                 </g>
               </g>
@@ -172,24 +153,21 @@ export function HeroMap() {
           ))}
         </svg>
 
-        {CARDS.map((card, i) => (
-          <div key={card.key} className={`map-card absolute ${card.place}`} style={{ '--i': i } as CSSProperties}>
-            <div className="map-card-inner glass flex items-center gap-2 rounded-2xl py-1.5 pl-1.5 pr-3 sm:gap-2.5 sm:py-2 sm:pl-2 sm:pr-3.5">
-              <span className="map-card-icon grid h-7 w-7 shrink-0 place-items-center rounded-xl bg-white/12 text-white sm:h-8 sm:w-8">
-                <Icon name={card.icon} size={16} />
+        {STEPS.map((step, i) => (
+          <div key={step.key} className={`map-card absolute ${step.place}`} style={{ '--i': i } as CSSProperties}>
+            <div className="map-card-inner flex items-center gap-2.5 rounded-xl border border-line bg-surface py-1.5 pl-1.5 pr-3 shadow-soft sm:py-2 sm:pl-2 sm:pr-3.5">
+              <span className="map-card-icon grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 sm:h-8 sm:w-8">
+                <Icon name={step.icon} size={16} />
               </span>
               <span className="min-w-0">
-                <span className="block whitespace-nowrap text-[11.5px] font-semibold leading-tight text-white sm:text-[13px]">{t(`landing.hero.cards.${card.key}.title`)}</span>
-                <span className="hidden whitespace-nowrap text-[11px] leading-tight text-white/80 sm:block">{t(`landing.hero.cards.${card.key}.body`)}</span>
+                <span className="block whitespace-nowrap text-[11.5px] font-semibold leading-tight text-ink sm:text-[13px]">{t(`landing.hero.cards.${step.key}.title`)}</span>
+                <span className="hidden whitespace-nowrap text-[11px] leading-tight text-muted sm:block">{t(`landing.hero.cards.${step.key}.body`)}</span>
               </span>
             </div>
           </div>
         ))}
 
-        <span className="glass absolute bottom-[1%] right-[1%] inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold text-white/85">
-          <Icon name="sparkle" size={12} />
-          {t('landing.hero.illustration')}
-        </span>
+        <span className="absolute bottom-0 right-0 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-muted">{t('landing.hero.illustration')}</span>
       </div>
     </figure>
   );

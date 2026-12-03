@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { SignOutDialog, type SignOutHandle } from '@/components/app/SignOutButton';
 import { Avatar } from '@/components/app/ui';
@@ -12,11 +12,13 @@ import { useModalDialog } from '@/components/useModalDialog';
 import { useT } from '@/lib/i18n-client';
 
 /*
- * The signed-in frame for every role (customer, driver, staff): a night sidebar with the navigation
- * (a drawer on phones and tablets), a frosted top bar with the breadcrumb, theme, language, any extra
- * buttons (the bell) and the account menu, and the page on a soft canvas. Signing out always asks
- * first (SignOutDialog). The frame only arranges things: what each person may see is decided by the
- * database (row security), and the shells keep their own redirects.
+ * The signed-in frame for every role (customer, driver, staff): a sidebar with the navigation (a
+ * drawer on phones and tablets), a top bar with the breadcrumb, theme, language, any extra buttons
+ * (the bell) and the account menu, and the page on a quiet canvas. It lives in each area's layout,
+ * so it stays mounted while people move between pages: only the page inside <main> changes.
+ * Solid surfaces only: white with hairline borders in the light theme, charcoal in the dark one.
+ * Signing out always asks first (SignOutDialog). What each person may see is decided by the
+ * database (row security); the frames keep their own redirects.
  */
 
 export type DashNavItem = { key: string; href: string; label: string; icon: IconName; active: boolean; badge?: number };
@@ -59,15 +61,15 @@ export function DashboardFrame({
   const drawerTitle = useId();
 
   const sidebar = (inDrawer: boolean) => (
-    <div className="flex h-full flex-col px-4 pb-4 pt-5">
-      <div className="flex items-center justify-between gap-2">
-        <Link href={`/${lang}`} onClick={inDrawer ? close : undefined} className="flex min-w-0 items-center gap-3 rounded-xl px-1.5 py-1">
-          <BrandMark size={38} />
+    <div className="flex h-full flex-col px-3 pb-3 pt-4">
+      <div className="flex items-center justify-between gap-2 px-2">
+        <Link href={`/${lang}`} onClick={inDrawer ? close : undefined} className="flex min-w-0 items-center gap-2.5 rounded-lg py-1">
+          <BrandMark size={34} />
           <span className="min-w-0">
-            <span id={inDrawer ? drawerTitle : undefined} className="block truncate font-display text-[17px] font-bold leading-tight text-white">
+            <span id={inDrawer ? drawerTitle : undefined} className="block truncate font-display text-[15px] font-bold leading-tight text-ink">
               {t('app.name')}
             </span>
-            <span className="mt-1 inline-block rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#a5f3fc]">{roleLabel}</span>
+            <span className="block truncate text-xs font-medium text-muted">{roleLabel}</span>
           </span>
         </Link>
         {inDrawer && (
@@ -75,7 +77,7 @@ export function DashboardFrame({
             type="button"
             onClick={close}
             aria-label={t('web.shell.closeMenu')}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[#c9d3ee] transition hover:bg-white/10 hover:text-white"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-hover hover:text-ink"
           >
             <Icon name="x" size={18} />
           </button>
@@ -87,25 +89,25 @@ export function DashboardFrame({
           href={cta.href}
           aria-current={cta.active ? 'page' : undefined}
           onClick={inDrawer ? close : undefined}
-          className="btn mt-6 w-full bg-[linear-gradient(135deg,#1f5bf0,#5b3fd0)] py-2.5 text-sm text-white shadow-[0_12px_26px_-12px_rgb(91_63_208/0.9)] hover:brightness-110"
+          className="mx-1 mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 font-display text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
         >
-          <Icon name={cta.icon} size={17} strokeWidth={2.5} />
+          <Icon name={cta.icon} size={16} strokeWidth={2.5} />
           {cta.label}
         </Link>
       )}
 
-      <nav aria-label={roleLabel} className="-mx-1 mt-6 grid flex-1 content-start gap-6 overflow-y-auto px-1">
+      <nav aria-label={roleLabel} className="mt-5 grid flex-1 content-start gap-5 overflow-y-auto">
         {nav.map((group) =>
           group.items.length ? (
             <div key={group.key}>
-              {group.label && <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#8b97bd]">{group.label}</p>}
+              {group.label && <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted">{group.label}</p>}
               <ul className="grid gap-0.5">
                 {group.items.map((item) => (
                   <li key={item.key}>
                     <Link href={item.href} aria-current={item.active ? 'page' : undefined} onClick={inDrawer ? close : undefined} className="sidebar-link">
                       <Icon name={item.icon} size={18} />
                       <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                      {!!item.badge && <span className="num min-w-5 rounded-full bg-sun px-1.5 text-center text-xs font-bold text-[#451a03]">{item.badge > 99 ? '99+' : item.badge}</span>}
+                      {!!item.badge && <span className="num min-w-5 rounded-full bg-primary px-1.5 text-center text-[11px] font-semibold leading-5 text-white">{item.badge > 99 ? '99+' : item.badge}</span>}
                     </Link>
                   </li>
                 ))}
@@ -115,11 +117,11 @@ export function DashboardFrame({
         )}
       </nav>
 
-      <div className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-2.5">
-        <Avatar name={user.name || user.email} size={36} />
+      <div className="mt-3 flex items-center gap-3 border-t border-line px-2 pt-3">
+        <Avatar name={user.name || user.email} size={34} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold text-white">{user.name || user.email}</span>
-          <span className="block truncate text-xs text-[#9aa7c7]">{user.email}</span>
+          <span className="block truncate text-sm font-semibold text-ink">{user.name || user.email}</span>
+          <span className="block truncate text-xs text-muted">{user.email}</span>
         </span>
         <button
           type="button"
@@ -130,7 +132,7 @@ export function DashboardFrame({
             if (inDrawer) close();
             signOut.current?.open(inDrawer ? trigger.current : button);
           }}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[#c9d3ee] transition hover:bg-white/10 hover:text-[#ff9ea1]"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-danger-100 hover:text-danger"
         >
           <Icon name="logout" size={17} />
         </button>
@@ -140,8 +142,7 @@ export function DashboardFrame({
 
   return (
     <div className="flex min-h-screen flex-1 bg-wash">
-      {/* The night column runs the full page height; the navigation inside it stays in view. */}
-      <div className="sidebar hidden w-[17rem] shrink-0 border-r border-white/5 lg:block">
+      <div className="sidebar hidden w-64 shrink-0 border-r border-line lg:block">
         <aside className="sticky top-0 h-screen">{sidebar(false)}</aside>
       </div>
 
@@ -155,12 +156,12 @@ export function DashboardFrame({
               aria-expanded={open}
               aria-label={t('web.shell.openMenu')}
               onClick={show}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink-2 transition hover:bg-ink/7 hover:text-ink lg:hidden"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-ink-2 transition-colors hover:bg-hover hover:text-ink lg:hidden"
             >
               <Icon name="menu" size={20} />
             </button>
             <Link href={`/${lang}`} aria-label={t('app.name')} className="shrink-0 lg:hidden">
-              <BrandMark size={32} />
+              <BrandMark size={30} />
             </Link>
             <Breadcrumbs crumbs={crumbs} />
             <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
@@ -172,7 +173,9 @@ export function DashboardFrame({
           </div>
         </header>
 
-        <main className={`mx-auto w-full min-w-0 flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-8 lg:px-8 ${wide ? 'max-w-[88rem]' : 'max-w-6xl'}`}>{children}</main>
+        <main id="content" className={`mx-auto w-full min-w-0 flex-1 px-4 pb-16 pt-6 sm:px-6 sm:pt-8 lg:px-8 ${wide ? 'max-w-[88rem]' : 'max-w-6xl'}`}>
+          {children}
+        </main>
       </div>
 
       <dialog ref={dialog} aria-labelledby={drawerTitle} onKeyDown={onKeyDown} onClick={onClick} className="drawer sidebar lock-scroll">
@@ -198,7 +201,7 @@ function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
                   {c.label}
                 </span>
               ) : c.href ? (
-                <Link href={c.href} className="truncate text-muted transition hover:text-ink">
+                <Link href={c.href} className="truncate text-muted transition-colors hover:text-ink">
                   {c.label}
                 </Link>
               ) : (
@@ -234,6 +237,8 @@ function AccountMenu({
   const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
+  // Closes if the frame is ever hidden (a page kept alive in the background).
+  useLayoutEffect(() => () => setOpen(false), []);
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => {
@@ -262,7 +267,7 @@ function AccountMenu({
     else if (e.key === 'Tab') setOpen(false);
   }
 
-  const itemClass = 'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-ink-2 outline-none transition hover:bg-brand-50 hover:text-ink focus-visible:bg-brand-50';
+  const itemClass = 'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-ink-2 outline-none transition-colors hover:bg-hover hover:text-ink focus-visible:bg-hover';
   return (
     <div ref={root} className="relative" onKeyDown={open ? onMenuKey : undefined}>
       <button
@@ -279,20 +284,20 @@ function AccountMenu({
             setOpen(true);
           }
         }}
-        className="ml-1 flex items-center gap-2 rounded-full p-1 transition hover:bg-ink/7 sm:pr-2.5"
+        className="ml-1 flex items-center gap-2 rounded-full p-1 transition-colors hover:bg-hover sm:pr-2.5"
       >
-        <Avatar name={user.name || user.email} size={34} />
+        <Avatar name={user.name || user.email} size={32} />
         <span className="hidden max-w-[10rem] truncate text-sm font-semibold text-ink md:inline">{user.name || user.email}</span>
         <Icon name="chevronDown" size={14} className={`hidden text-muted transition-transform sm:block ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div id={menuId} role="menu" aria-label={t('web.shell.accountMenu')} className="pop-menu absolute right-0 z-50 mt-2 w-72 rounded-2xl border border-line bg-surface p-1.5 shadow-lift">
-          <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-            <Avatar name={user.name || user.email} size={40} />
+        <div id={menuId} role="menu" aria-label={t('web.shell.accountMenu')} className="pop-menu absolute right-0 z-50 mt-2 w-72 rounded-xl border border-line bg-surface p-1.5 shadow-lift">
+          <div className="flex items-center gap-3 rounded-lg px-3 py-3">
+            <Avatar name={user.name || user.email} size={38} />
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold text-ink">{user.name || user.email}</span>
               <span className="block truncate text-xs text-muted">{user.email}</span>
-              <span className="mt-1 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">{roleLabel}</span>
+              <span className="mt-1 inline-block rounded-md bg-brand-50 px-1.5 py-0.5 text-[11px] font-semibold text-brand-700">{roleLabel}</span>
             </span>
           </div>
           {items.length > 0 && (
@@ -329,18 +334,47 @@ function AccountMenu({
 /** The page's title row: optional back link, title, subtitle, and actions on the right. */
 export function PageHeader({ title, subtitle, actions, back }: { title: ReactNode; subtitle?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } | null }) {
   return (
-    <div className="animate-rise flex flex-wrap items-end justify-between gap-4">
+    <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
         {back && (
-          <Link href={back.href} className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition hover:text-brand-600">
+          <Link href={back.href} className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-brand-600">
             <Icon name="arrowLeft" size={16} />
             {back.label}
           </Link>
         )}
-        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">{title}</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[1.7rem]">{title}</h1>
         {subtitle && <p className="mt-1.5 max-w-3xl text-sm text-muted sm:text-[15px]">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
+  );
+}
+
+/** What the content area shows while a page's code or data is on its way (loading.tsx). */
+export function ContentSkeleton() {
+  return (
+    <div aria-busy="true" className="grid gap-6">
+      <div className="grid gap-2">
+        <span className="skeleton block h-8 w-64 max-w-full" />
+        <span className="skeleton block h-4 w-96 max-w-full" />
+      </div>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className="skeleton block h-28" />
+        ))}
+      </div>
+      <span className="skeleton block h-72" />
+    </div>
+  );
+}
+
+/** The full-screen wait before anyone is known to be signed in (first visit only). */
+export function FrameLoading() {
+  return (
+    <main className="flex min-h-screen flex-1 items-center justify-center bg-wash" aria-busy="true">
+      <span className="animate-pulse">
+        <BrandMark size={44} />
+      </span>
+    </main>
   );
 }
