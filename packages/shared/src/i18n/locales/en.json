@@ -136,7 +136,25 @@
         "body": "Follow your goods on the map once the journey starts, until delivery is confirmed."
       },
       "subtitle": "Four steps from your request to the delivery at the door.",
-      "heading": "From request to delivery in four steps"
+      "heading": "From request to delivery in four steps",
+      "driver": {
+        "d1": {
+          "title": "Register and get approved",
+          "body": "Add your licence, vehicle and documents. Our team checks them before you can bid."
+        },
+        "d2": {
+          "title": "Bid on jobs privately",
+          "body": "See open jobs that fit your vehicle and offer your own price. Other drivers never see your bid."
+        },
+        "d3": {
+          "title": "Get the advance and collect",
+          "body": "Once you are chosen and the customer’s payment is verified, you get the exact pickup place and an advance."
+        },
+        "d4": {
+          "title": "Deliver and get paid",
+          "body": "Share the truck’s position during the trip, confirm the delivery with photos, and receive the balance."
+        }
+      }
     },
     "customers": {
       "title": "For customers",
@@ -153,7 +171,9 @@
       "p2": "Bid your own price, privately",
       "p3": "Advance paid before collection",
       "p4": "Balance paid after delivery",
-      "cta": "Register as a driver"
+      "cta": "Register as a driver",
+      "closesIn": "Bidding closes in",
+      "yourBid": "Your bid"
     },
     "trust": {
       "title": "Built on trust",
@@ -232,7 +252,9 @@
         "booking": "Booking details in the app",
         "tracking": "Live tracking in the app",
         "jobs": "Driver job board in the app"
-      }
+      },
+      "pause": "Pause the slideshow",
+      "play": "Play the slideshow"
     },
     "facts": {
       "languages": "Languages",
@@ -296,7 +318,8 @@
       },
       "privacy": {
         "title": "Private by design",
-        "body": "Customers and drivers never see each other's phone numbers. Exact addresses go only to the chosen driver, after payment."
+        "body": "Customers and drivers never see each other's phone numbers. Exact addresses go only to the chosen driver, after payment.",
+        "team": "Our team"
       },
       "languages": {
         "title": "In your language",

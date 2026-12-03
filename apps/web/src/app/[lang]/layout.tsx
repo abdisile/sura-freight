@@ -12,9 +12,13 @@ import '../globals.css';
 // so visitors' browsers never contact Google Fonts (ARCHITECTURE.md §9, the CSP allows 'self' only).
 // Headings and numbers: Sora (geometric). Body: Plus Jakarta Sans. Neither has Ethiopic letters, so
 // Amharic falls through to Noto Sans Ethiopic.
-const display = Sora({ variable: '--font-display-latin', subsets: ['latin', 'latin-ext'], weight: ['500', '600', '700', '800'] });
-const body = Plus_Jakarta_Sans({ variable: '--font-body-latin', subsets: ['latin', 'latin-ext'] });
-const notoSansEthiopic = Noto_Sans_Ethiopic({ variable: '--font-noto-sans-ethiopic', subsets: ['ethiopic'] });
+// Loading (display: swap, the default, so text never waits for a font): only the basic Latin files
+// are preloaded. The extended-Latin files still load by themselves if a page needs one of their
+// letters, and the Ethiopic font (about 190 KB) only on pages with Amharic text, instead of being
+// preloaded on every page in every language.
+const display = Sora({ variable: '--font-display-latin', subsets: ['latin'], weight: ['500', '600', '700', '800'] });
+const body = Plus_Jakarta_Sans({ variable: '--font-body-latin', subsets: ['latin'] });
+const notoSansEthiopic = Noto_Sans_Ethiopic({ variable: '--font-noto-sans-ethiopic', subsets: ['ethiopic'], preload: false });
 
 export const metadata: Metadata = {
   // Absolute links in metadata (NEXT_PUBLIC_SITE_URL on Vercel; localhost in development).
@@ -46,10 +50,6 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
-        {/* Without JavaScript the scroll-reveal never runs, so show everything. */}
-        <noscript>
-          <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
-        </noscript>
         <LangProvider lang={lang}>
           {children}
           <OfflineBanner lang={lang} />

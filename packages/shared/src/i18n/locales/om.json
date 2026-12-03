@@ -136,7 +136,25 @@
         "body": "Erga imalli jalqabee booda, hanga dhaqqabuun mirkanaa'utti meeshaa kee kaartaa irratti hordofi."
       },
       "subtitle": "Gaaffii kee irraa hanga balbalatti geessuutti tarkaanfii afur.",
-      "heading": "Gaaffii irraa hanga geejjibaatti tarkaanfii afuriin"
+      "heading": "Gaaffii irraa hanga geejjibaatti tarkaanfii afuriin",
+      "driver": {
+        "d1": {
+          "title": "Galmaa’i, mirkanaa’i",
+          "body": "Hayyama konkolaachisaa, konkolaataa fi galmeewwan kee galchi. Gareen keenya osoo gatii hin dhiyeessin dura ni mirkaneessa."
+        },
+        "d2": {
+          "title": "Hojiiwwaniif dhoksaan gatii dhiyeessi",
+          "body": "Hojiiwwan banaa konkolaataa kee waliin walsimatan ilaali, gatii mataa keetii dhiyeessi. Konkolaachiftoonni biroo gatii kee hin argan."
+        },
+        "d3": {
+          "title": "Kaffaltii duraa fudhadhuu fe’i",
+          "body": "Erga filatamtee kaffaltiin maamilaa mirkanaa’ee booda, bakka fe’umsaa sirrii fi kaffaltii duraa ni argatta."
+        },
+        "d4": {
+          "title": "Dhaqqabsiisii kaffaltii argadhu",
+          "body": "Yeroo imalaa bakka konkolaataan jiru qoodi, dhaqqabsiisuu suuraadhaan mirkaneessi, kaffaltii hafe argadhu."
+        }
+      }
     },
     "customers": {
       "title": "Maamiltootaaf",
@@ -153,7 +171,9 @@
       "p2": "Gatii mataa keetii dhoksaan dhiyeessi",
       "p3": "Kaffaltii duraa fe'uu dura",
       "p4": "Kaffaltii hafe erga dhaqqabsiisee booda",
-      "cta": "Akka konkolaachisaatti galmaa'i"
+      "cta": "Akka konkolaachisaatti galmaa'i",
+      "closesIn": "Gatiin dhiyeessuun kan cufamu",
+      "yourBid": "Gatii kee"
     },
     "trust": {
       "title": "Amanamummaa irratti kan ijaarame",
@@ -232,7 +252,9 @@
         "booking": "Odeeffannoo ajajaa appii keessatti",
         "tracking": "Hordoffii yeroo qabatamaa appii keessatti",
         "jobs": "Gabatee hojii konkolaachisaa appii keessatti"
-      }
+      },
+      "pause": "Agarsiisa suuraa dhaabi",
+      "play": "Agarsiisa suuraa jalqabi"
     },
     "facts": {
       "languages": "Afaanota",
@@ -296,7 +318,8 @@
       },
       "privacy": {
         "title": "Iccitiidhaaf kan qophaa'e",
-        "body": "Maamiltoonni fi konkolaachistonni lakkoofsa bilbilaa walii hin argan. Teessoon sirriin konkolaachisaa filatame qofaaf, kaffaltii booda kenname."
+        "body": "Maamiltoonni fi konkolaachistonni lakkoofsa bilbilaa walii hin argan. Teessoon sirriin konkolaachisaa filatame qofaaf, kaffaltii booda kenname.",
+        "team": "Garee keenya"
       },
       "languages": {
         "title": "Afaan keetiin",

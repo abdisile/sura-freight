@@ -54,9 +54,6 @@
   --banner: #1f5bf0;
   --sidebar: #ffffff;
   --topbar: #ffffff;
-  /* Map illustration on the landing page. */
-  --map-land: #f3f6fc;
-  --map-edge: #cbd5e1;
   --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.05);
   --shadow-lift: 0 12px 32px -12px rgb(16 24 40 / 0.18), 0 2px 6px rgb(16 24 40 / 0.05);
 
@@ -104,8 +101,6 @@
   --banner: #1d3c96;
   --sidebar: #101217;
   --topbar: #101217;
-  --map-land: #151922;
-  --map-edge: #353b46;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.5);
   --shadow-lift: 0 16px 40px -16px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.04);
 }
@@ -240,20 +235,6 @@ h1, h2, h3 {
   animation: breathe 1.6s ease-in-out infinite;
 }
 
-/* ── Scroll reveal (see components/Reveal.tsx): a short fade and rise, transform and opacity only ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.55s var(--motion-out),
-    transform 0.55s var(--motion-out);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
-}
-
 /* ── Buttons ───────────────────────────────────────────────────────────── */
 .btn {
   position: relative;
@@ -339,16 +320,6 @@ h1, h2, h3 {
 :lang(am) .t-display, :lang(am) .t-h2 { letter-spacing: 0; line-height: 1.22; }
 :lang(am) .t-eyebrow, :lang(om) .t-eyebrow { letter-spacing: 0.02em; }
 
-/* Device frames for the app screenshots. */
-:root[data-theme="dark"] .device { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 48px -24px rgb(0 0 0 / 0.8); }
-
-/* FAQ answers fade in when opened. */
-.faq[open] > div { animation: fade-in 0.25s ease-out both; }
-
-/* "How it works": a thin line under the step numbers that draws once when the section is shown. */
-.steps-line { transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--motion-out) 0.2s; }
-.steps[data-visible="true"] .steps-line { transform: scaleX(1); }
-
 /* Content entering the frame on a dashboard (one short fade; the menu and top bar never move). */
 .page-enter { animation: fade-in 0.22s ease-out both; }
 
@@ -373,48 +344,8 @@ h1, h2, h3 {
   color-scheme: dark;
 }
 
-/* ── Floating navigation bar (components/landing/SiteHeader.tsx) ───────────── */
-/* Solid: white with a hairline border and a soft shadow in the light theme, charcoal in the dark. */
-.nav-bar {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.12);
-  transition: box-shadow 0.25s ease;
-}
-.nav-bar[data-scrolled="true"] { box-shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 12px 32px -14px rgb(16 24 40 / 0.22); }
-:root[data-theme="dark"] .nav-bar { box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.8); }
-.nav-link { border-radius: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); transition: color 0.15s ease, background-color 0.15s ease; white-space: nowrap; }
-.nav-link:hover { color: var(--ink); background: var(--hover); }
-
-/* Phone menu: a native modal <dialog> that drops down under the bar. */
-.nav-sheet { margin: 0.75rem auto auto; width: calc(100% - 1.5rem); max-width: 34rem; max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lift); overflow-y: auto; }
-.nav-sheet::backdrop { background: rgb(10 13 18 / 0.45); }
-.nav-sheet[open] { animation: sheet-in 0.2s var(--motion-out) both; }
-@keyframes sheet-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+/* Modal sheets and drawers keep the page behind them still. */
 html:has(dialog[open].lock-scroll) { overflow: hidden; }
-
-/* ── Route map illustration (components/landing/HeroMap.tsx) ──────────────── */
-/* Solid strokes on the page colour: the outline and the routes draw in once, towns appear, and two
-   trucks travel the main corridors. It pauses off screen; with reduced motion it is drawn and still. */
-.map-land { opacity: 0; animation: fade-in 0.8s ease-out 0.15s forwards; }
-.map-outline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s var(--motion-out) 0.1s forwards; }
-.map-route { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--motion-out) forwards; animation-delay: calc(0.6s + var(--i, 0) * 0.18s); }
-.map-city { opacity: 0; animation: fade-in 0.4s ease-out forwards; animation-delay: calc(0.9s + var(--i, 0) * 0.08s); }
-.map-label { font-size: 12px; font-weight: 600; fill: var(--ink-2); paint-order: stroke; stroke: var(--canvas); stroke-width: 4px; stroke-linejoin: round; }
-.map-label-hub { font-size: 13px; font-weight: 700; fill: var(--ink); }
-@media (max-width: 640px) { .map-label { font-size: 16px; } .map-label-hub { font-size: 17px; } .map-label-minor { display: none; } }
-.map-truck { opacity: 0; animation: fade-in 0.4s ease-out 2.2s forwards; }
-.map-static { display: none; }
-.hero-map[data-paused="true"] *, .hero-map[data-paused="true"] { animation-play-state: paused !important; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-
-/* The booking steps beside the map: they appear one after another, then take turns being the
-   current step (a 12 s cycle, 3 s each): border and icon change colour only. */
-.map-card { opacity: 0; animation: rise 0.5s var(--motion-out) forwards; animation-delay: calc(1.1s + var(--i, 0) * 0.15s); }
-.map-card-inner { animation: card-current 12s ease-in-out infinite; animation-delay: calc(2.4s + var(--i, 0) * 3s); }
-.map-card-icon { animation: icon-current 12s ease-in-out infinite; animation-delay: calc(2.4s + var(--i, 0) * 3s); }
-@keyframes card-current { 0%, 25%, 100% { border-color: var(--line); } 3%, 22% { border-color: var(--brand-600); } }
-@keyframes icon-current { 0%, 25%, 100% { background-color: var(--brand-50); color: var(--brand-600); } 3%, 22% { background-color: var(--primary); color: #fff; } }
 
 /* ── Dashboards: sidebar, top bar, drawer, tables (components/app/Dashboard.tsx) ───────── */
 .sidebar { background: var(--sidebar); color: var(--ink-2); }
@@ -435,7 +366,8 @@ html:has(dialog[open].lock-scroll) { overflow: hidden; }
 .data-table tbody tr:hover { background: var(--hover); }
 
 /* ── Respect people who turn animations off ────────────────────────────── */
-/* Everything ends in its finished, readable state: routes drawn, cards shown, nothing moving. */
+/* Everything ends in its finished, readable state: routes drawn, cards shown, nothing moving.
+   (The landing page's own rules for this are in components/landing/landing.css.) */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -445,8 +377,4 @@ html:has(dialog[open].lock-scroll) { overflow: hidden; }
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .reveal { opacity: 1; transform: none; }
-  .steps-line { transform: none; }
-  .map-anim { display: none; }
-  .map-static { display: inline; }
 }
