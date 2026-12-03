@@ -25,7 +25,8 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * The landing page's floating, rounded navigation bar, inset from the edges: solid white with a
+ * The landing page's floating navigation bar, inset from the edges, its corners matched to the buttons
+ * (button radius 10px + the 6–8px gap around them, so both read as the same roundness): solid white with a
  * hairline border and a soft shadow in the light theme, solid charcoal in the dark theme
  * (globals.css, .nav-bar), so it reads the same over every section. On phones and tablets the links,
  * theme and language move into a menu sheet (a modal dialog: focus stays inside, Escape closes).
@@ -39,7 +40,7 @@ export function SiteHeader() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto mx-auto flex max-w-[1180px] items-center gap-2 rounded-full py-1.5 pl-2 pr-1.5 sm:py-2 sm:pl-3 sm:pr-2">
+      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto mx-auto flex max-w-[1180px] items-center gap-2 rounded-[16px] py-1.5 pl-2 pr-1.5 sm:rounded-[18px] sm:py-2 sm:pl-3 sm:pr-2">
         <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-2">
           <BrandMark size={34} />
           <span className="hidden whitespace-nowrap font-display text-[17px] font-bold tracking-tight text-ink min-[380px]:inline">{t('app.name')}</span>
