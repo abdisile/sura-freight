@@ -78,7 +78,7 @@ export function Odometer({ text, className = '' }: { text: string; className?: s
       <span aria-hidden className="l-odo-vis">
         {[...text].map((ch, i) =>
           /\d/.test(ch) ? (
-            <span key={i} className="l-odo-digit">
+            <span key={i} className="l-odo-digit" data-d={ch}>
               <span className="l-odo-strip l-loop" style={vars({ '--d': Number(ch), '--k': k++ })}>
                 {DIGITS.map((d) => (
                   <span key={d}>{d}</span>

@@ -63,7 +63,7 @@ function Card({
         <div aria-hidden className="l-card-visual">
           {children}
         </div>
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="flex flex-col p-6 sm:p-7">
           <div className="flex items-center gap-3">
             <IconTile icon={icon} size="sm" />
             <h3 className="t-h3 text-ink">{title}</h3>
