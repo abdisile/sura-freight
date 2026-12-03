@@ -3,6 +3,8 @@ import { forwardRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 
+import { useRevealOnFocus } from '@/components/keyboard-aware';
+
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -21,7 +23,7 @@ export type TextFieldProps = Omit<TextInputProps, 'style'> & {
  * errors show under the field and are announced to screen readers.
  */
 export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function TextField(
-  { label, error, hint, icon, secure = false, onFocus, onBlur, ...rest },
+  { label, error, hint, icon, secure = false, onFocus, onBlur, submitBehavior, returnKeyType, ...rest },
   ref,
 ) {
   const { t } = useTranslation();
@@ -29,6 +31,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
   const type = useTypeface();
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(true);
+  const reveal = useRevealOnFocus();
 
   const borderColor = error ? theme.danger : focused ? theme.accent : theme.backgroundSelected;
 
@@ -46,6 +49,7 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
           selectionColor={theme.accent}
           onFocus={(event) => {
             setFocused(true);
+            reveal();
             onFocus?.(event);
           }}
           onBlur={(event) => {
@@ -53,6 +57,9 @@ export const TextField = forwardRef<TextInputInstance, TextFieldProps>(function 
             onBlur?.(event);
           }}
           style={[styles.input, { color: theme.text, fontFamily: type.body }]}
+          returnKeyType={returnKeyType}
+          // "Next" moves to the following field without closing and reopening the keyboard.
+          submitBehavior={submitBehavior ?? (returnKeyType === 'next' ? 'submit' : undefined)}
           {...rest}
         />
         {secure && (

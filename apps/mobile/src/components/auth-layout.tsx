@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BrandMark } from '@/components/brand-mark';
 import { CurvedHeader, HeaderBack } from '@/components/curved-header';
+import { KeyboardAwareScrollView } from '@/components/keyboard-aware';
 import { Card } from '@/components/ui';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
@@ -13,8 +14,8 @@ import { LanguageSwitcher } from './language-switcher';
 
 /**
  * Shared frame for sign-in, sign-up and password screens (docs/DESIGN.md): a rounded blue header with
- * the brand mark, title and language picker, and the form in a white card that overlaps the curve and
- * stays above the keyboard.
+ * the brand mark, title and language picker, and the form in a white card that overlaps the curve. The
+ * field being typed in always scrolls into view above the keyboard (KeyboardAwareScrollView).
  */
 export function AuthLayout({
   title,
@@ -36,35 +37,29 @@ export function AuthLayout({
 
   return (
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
-      <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView
-          contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 32 }]}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          <CurvedHeader>
-            <View style={styles.topRow}>
-              {showBack ? <HeaderBack /> : <View />}
-              <LanguageSwitcher onDark />
-            </View>
-            <Animated.View entering={FadeInDown.duration(420).reduceMotion(ReduceMotion.System)} style={styles.brandRow}>
-              <BrandMark size={52} />
-            </Animated.View>
-            <Animated.View entering={FadeInDown.delay(80).duration(420).reduceMotion(ReduceMotion.System)} style={styles.heading}>
-              <Text accessibilityRole="header" style={[styles.title, { fontFamily: type.heading }]}>
-                {title}
-              </Text>
-              {subtitle && <Text style={[styles.subtitle, { fontFamily: type.body }]}>{subtitle}</Text>}
-            </Animated.View>
-            <View style={styles.overlapSpace} />
-          </CurvedHeader>
-
-          <Animated.View entering={FadeInDown.delay(160).duration(460).reduceMotion(ReduceMotion.System)} style={styles.body}>
-            <Card style={styles.form}>{children}</Card>
-            {footer && <View>{footer}</View>}
+      <KeyboardAwareScrollView contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 32 }]} showsVerticalScrollIndicator={false}>
+        <CurvedHeader>
+          <View style={styles.topRow}>
+            {showBack ? <HeaderBack /> : <View />}
+            <LanguageSwitcher onDark />
+          </View>
+          <Animated.View entering={FadeInDown.duration(420).reduceMotion(ReduceMotion.System)} style={styles.brandRow}>
+            <BrandMark size={52} />
           </Animated.View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+          <Animated.View entering={FadeInDown.delay(80).duration(420).reduceMotion(ReduceMotion.System)} style={styles.heading}>
+            <Text accessibilityRole="header" style={[styles.title, { fontFamily: type.heading }]}>
+              {title}
+            </Text>
+            {subtitle && <Text style={[styles.subtitle, { fontFamily: type.body }]}>{subtitle}</Text>}
+          </Animated.View>
+          <View style={styles.overlapSpace} />
+        </CurvedHeader>
+
+        <Animated.View entering={FadeInDown.delay(160).duration(460).reduceMotion(ReduceMotion.System)} style={styles.body}>
+          <Card style={styles.form}>{children}</Card>
+          {footer && <View>{footer}</View>}
+        </Animated.View>
+      </KeyboardAwareScrollView>
     </View>
   );
 }

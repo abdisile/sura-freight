@@ -23,6 +23,7 @@ import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming, Z
 import { formatDay } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
+import { KeyboardAwareScrollView } from '@/components/keyboard-aware';
 import { CurvedHeader, HeaderTitle } from '@/components/curved-header';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
@@ -444,13 +445,13 @@ function Screen({ children, scrollRef, header }: { children: ReactNode; scrollRe
   const theme = useTheme();
   return (
     <View style={[styles.flex, { backgroundColor: theme.background }]}>
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <KeyboardAwareScrollView ref={scrollRef} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
         <CurvedHeader>
           {header}
           <View style={styles.overlapSpace} />
         </CurvedHeader>
         <View style={styles.content}>{children}</View>
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </View>
   );
 }

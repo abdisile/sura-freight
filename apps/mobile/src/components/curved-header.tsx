@@ -7,7 +7,6 @@ import {
   FlatList,
   Pressable,
   RefreshControl,
-  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -17,6 +16,7 @@ import {
 import Animated, { FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { KeyboardAwareScrollView } from '@/components/keyboard-aware';
 import { DeepGradient, HeroGradient } from '@/constants/theme';
 import { useTypeface } from '@/constants/typography';
 import { useTheme } from '@/hooks/use-theme';
@@ -136,9 +136,8 @@ export function Screen({
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.flex, { backgroundColor: theme.background }]}>
-      <ScrollView
+      <KeyboardAwareScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}
-        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         refreshControl={
           onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor="#FFFFFF" colors={[theme.primary]} /> : undefined
@@ -146,7 +145,7 @@ export function Screen({
       >
         <ScreenTop overlap={overlap} {...top} />
         <View style={[styles.content, { marginTop: -overlap }, contentStyle]}>{children}</View>
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </View>
   );
 }
