@@ -19,6 +19,26 @@
 
 ## Log
 
+### 2026-12-03 — M9 round 4 (staff workflow, professional website, keyboard, iPhone)
+- **Staff notifications** (migrations `20261203100000`, `20261203101000`):
+  - Staff are told when work waits for them: new request, ready to publish, quote to send, payment to verify, advance to pay, delivery to confirm, balance to settle, new bid, driver registration or new document to check.
+  - Only staff holding the permission for that step are told, never the person who acted. Payloads carry only a reference, job code or status.
+  - Notifications are removed with their booking, job or driver, so test runs leave nothing in real accounts.
+  - API test `staff-notifications.test.ts`. Test users are now deleted one at a time to avoid deadlocks.
+- **Website** (merged from `web-pro`):
+  - Landing page: white in light mode and solid dark in dark mode, with no gradients or grid patterns anywhere, and a calmer, professional style.
+  - Dashboards: the frame (sidebar and top bar) stays mounted, so switching sections no longer reloads the whole page.
+  - Staff overview: "What needs you now", the urgent work with counts and waiting times, limited to the signed-in staff member's permissions.
+  - Shipments list: "All" first, counts on every tab, and tabs grouped by next step (the "New" tab showing empty is fixed).
+  - Staff shipment page: a stage stepper and one "Next step" panel, with bids, money, history, parties, goods and places.
+  - Staff bell and notifications page with links to the booking or driver.
+  - The full staff flow was walked end to end in a browser on fake data, which was then deleted.
+- **App:**
+  - Fields stay visible above the keyboard on Android (edge-to-edge) and iOS, with "Next" moving between fields. This is our own component, so it works in Expo Go and in builds.
+  - Android preview build 2 (versionCode 2) published: https://github.com/abdisile/sura-freight/releases/tag/app-preview-1.0.0-2
+- **iPhone:** an installable build needs a paid Apple Developer membership. The app is ready for TestFlight or ad hoc installs (`apps/mobile/README.md`); until then, iPhones use Expo Go.
+- **Checks:** typecheck, lint, translations (1448 keys), web build and pgTAP (119/119) pass; GitHub CI, portability and restore drill passed for the notifications migration.
+
 ### 2026-11-30 — M9 website: premium landing page and dashboards (branch `web-premium`, your requests of 2026-11-30)
 - **Navigation bar fixed:** a floating, rounded glass bar inset from the edges. It stays readable over the dark hero, white sections and screenshots, in light and dark (its fill alone keeps 4.5:1). On phones, a menu sheet with the links, theme, language and sign-in. Focus stays inside it and Escape closes it.
 - **Hero:** text on the left and an animated illustration on the right: a map of Ethiopia's main routes from Addis Ababa, trucks moving along them, and four cards showing the booking steps. It is labelled "Illustration" and never "Live".
