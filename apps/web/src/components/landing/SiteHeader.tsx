@@ -10,6 +10,7 @@ import { useModalDialog } from '@/components/useModalDialog';
 import { useT } from '@/lib/i18n-client';
 
 import { AccountLink } from './AccountLink';
+import { HomeLink } from './HomeLink';
 
 const LINKS = [
   ['#app', 'landing.nav.app'],
@@ -25,11 +26,14 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * The landing page's floating navigation bar, inset from the edges, its corners matched to the buttons
- * (button radius 10px + the 6–8px gap around them, so both read as the same roundness): solid white with a
- * hairline border and a soft shadow in the light theme, solid charcoal in the dark theme
- * (globals.css, .nav-bar), so it reads the same over every section. On phones and tablets the links,
- * theme and language move into a menu sheet (a modal dialog: focus stays inside, Escape closes).
+ * The landing page's floating navigation bar, inset from the edges, its corners matched to the
+ * buttons (button radius 10px + the 6–8px gap around them = 16px / 18px, so both read as the same
+ * roundness; change them together): solid white with a hairline border and a soft shadow in the
+ * light theme, solid charcoal in the dark theme (landing.css, .nav-bar), so it reads the same over
+ * every section. A thin solid bar along its
+ * bottom edge shows how far down the page you are (CSS scroll-driven animation where the browser has
+ * it; nothing otherwise). The logo goes back to the top. On phones and tablets the links, theme and
+ * language move into a menu sheet (a modal dialog: focus stays inside, Escape closes).
  */
 export function SiteHeader() {
   const { lang, t } = useT();
@@ -40,11 +44,12 @@ export function SiteHeader() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto mx-auto flex max-w-[1180px] items-center gap-2 rounded-[16px] py-1.5 pl-2 pr-1.5 sm:rounded-[18px] sm:py-2 sm:pl-3 sm:pr-2">
-        <Link href={`/${lang}`} className="flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-2">
+      <div data-scrolled={scrolled} className="nav-bar pointer-events-auto relative mx-auto flex max-w-[1180px] items-center gap-2 rounded-[16px] py-1.5 pl-2 pr-1.5 sm:rounded-[18px] sm:py-2 sm:pl-3 sm:pr-2">
+        <span aria-hidden className="nav-progress" />
+        <HomeLink className="nav-home flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pr-2">
           <BrandMark size={34} />
           <span className="hidden whitespace-nowrap font-display text-[17px] font-bold tracking-tight text-ink min-[380px]:inline">{t('app.name')}</span>
-        </Link>
+        </HomeLink>
 
         <nav aria-label={t('landing.footer.service')} className="mx-auto hidden items-center gap-0.5 lg:flex">
           {LINKS.map(([href, key]) => (

@@ -25,6 +25,20 @@ The website no longer has to match the app. It keeps the logo, the blue brand, t
   - Tables for lists: sorting, pages, phone cards, loading shapes and empty states.
 - **Motion:** CSS and IntersectionObserver only. Animations pause off screen, and everything is drawn and still with reduced motion.
 
+## Landing page (2026-12-03, your request)
+
+Replaces the night/aurora/glass ideas above for the landing page: solid colours only, no gradients, glows, blurred shapes, glass or grid/dot patterns.
+
+- **Colours:** white (charcoal in dark mode), hairline borders, soft neutral shadows, brand blue, amber only for "Request transport", and one solid dark "night" colour (`#0B1220`) for the trust band and the drivers card.
+- **Navigation bar:** corners = button radius + the gap around the button (10px + 6–8px = 16px / 18px), not a full pill. Change them together. A thin blue bar along its bottom edge shows how far down the page you are.
+- **Sections:** hero (headline, two buttons, product facts, the route map), a ticker of goods and promises, the app (four real screenshots in a phone, auto-advancing tabs), how it works (customer / driver switch), the feature grid with small moving pictures, customers and drivers, trust band, questions, the blue closing panel, footer.
+- **Motion** (code: `apps/web/src/components/landing/landing.css`): transform and opacity, plus a few short line drawings.
+  - The hero animates from the first paint with CSS only.
+  - Sections rise in as they scroll into view (CSS scroll-driven animations; browsers without them simply show the content, so nothing waits for JavaScript).
+  - Small loops run only while their section is on screen, and every loop starts and ends on its finished picture, which is also what reduced motion shows.
+- **Honest content:** product facts only (3 languages, 7 goods types, 3 vehicle sizes, 4 steps). Amounts and times in pictures are marked "Example"; the map is marked "Illustration".
+- **Speed:** screenshots go through the image optimiser at the size shown (about 15–50 KB each instead of 250 KB), and only two load up front. The Supabase client is only fetched for visitors with a session cookie. Only the basic Latin fonts are preloaded; the Ethiopic font loads on Amharic pages, and the odd Amharic word on English and Afaan Oromoo pages uses the device's own Ethiopic font.
+
 ## Brand colours
 
 Blue as the brand, a warm amber as the accent, green only for "done", red only for problems.

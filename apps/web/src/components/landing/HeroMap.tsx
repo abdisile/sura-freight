@@ -10,11 +10,12 @@ import { useT } from '@/lib/i18n-client';
  * two trucks travelling along them, and the four steps of a booking beside it. It is an
  * illustration, not data: it is labelled as one, nothing here says "live" and no position is real.
  *
- * Solid strokes only, in the page's own colours (light or dark theme): the country outline and the
- * routes draw in once, the towns appear, then the trucks move. Geometry: a simplified outline
- * (Natural Earth, 1:110m) and town coordinates, projected with x = (lon − 32.4) × 36 and
- * y = (15.4 − lat) × 36 into a 572 × 446 box. The animations pause while the map is off screen, and
- * with reduced motion everything is drawn and still.
+ * Solid strokes only, in the page's own colours (light or dark theme), on a framed panel: the
+ * country outline and the routes draw in once, the towns pop in, rings pulse out from the Addis Ababa
+ * hub, then the trucks move. The four booking steps take turns being the current one, with a thin
+ * bar filling under it. Geometry: a simplified outline (Natural Earth, 1:110m) and town coordinates,
+ * projected with x = (lon − 32.4) × 36 and y = (15.4 − lat) × 36 into a 572 × 446 box. The
+ * animations pause while the map is off screen, and with reduced motion everything is drawn and still.
  */
 
 const OUTLINE =
@@ -54,10 +55,10 @@ const TRUCKS = [
 ] as const;
 
 const STEPS: { key: string; icon: IconName; place: string }[] = [
-  { key: 'received', icon: 'package', place: 'left-0 top-[4%]' },
-  { key: 'selected', icon: 'users', place: 'right-0 top-[14%]' },
-  { key: 'verified', icon: 'checkCircle', place: 'right-0 top-[62%]' },
-  { key: 'onTheWay', icon: 'truck', place: 'left-0 bottom-[6%]' },
+  { key: 'received', icon: 'package', place: 'left-2 top-[3%] sm:-left-4' },
+  { key: 'selected', icon: 'users', place: 'right-2 top-[13%] sm:-right-4' },
+  { key: 'verified', icon: 'checkCircle', place: 'right-2 top-[63%] sm:-right-4' },
+  { key: 'onTheWay', icon: 'truck', place: 'left-2 bottom-[5%] sm:-left-4' },
 ];
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,7 +66,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 function Truck() {
   return (
     <g>
-      <circle r="10.5" style={{ fill: 'var(--primary)', stroke: 'var(--canvas)' }} strokeWidth="2.5" />
+      <circle r="10.5" style={{ fill: 'var(--primary)', stroke: 'var(--map-land)' }} strokeWidth="2.5" />
       <g transform="translate(-6.2 -6.4) scale(0.52)">
         <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinejoin="round" />
         <circle cx="7" cy="17.5" r="1.9" fill="#ffffff" />
@@ -101,9 +102,10 @@ export function HeroMap() {
   }, []);
 
   return (
-    <figure ref={root} className="hero-map relative mx-auto w-full max-w-[34rem]">
+    <figure ref={root} className="hero-map relative mx-auto w-full max-w-[36rem]">
       <figcaption className="sr-only">{t('landing.hero.mapLabel')}</figcaption>
-      <div className="relative aspect-[572/446]" aria-hidden>
+      <div className="hero-map-panel relative rounded-[1.75rem] border border-line px-3 py-6 sm:px-8 sm:py-9" aria-hidden>
+      <div className="relative aspect-[572/446]">
         <svg ref={svg} viewBox="0 0 572 446" className="absolute inset-0 h-full w-full overflow-visible">
           <path d={OUTLINE} style={{ fill: 'var(--map-land)' }} className="map-land" />
           <path className="map-outline" d={OUTLINE} pathLength={1} fill="none" style={{ stroke: 'var(--map-edge)' }} strokeWidth="1.5" strokeLinejoin="round" />
@@ -122,12 +124,17 @@ export function HeroMap() {
             />
           ))}
 
+          {/* Rings pulsing out from the hub (scale and opacity only). */}
+          {[0, 1].map((k) => (
+            <circle key={k} cx={229} cy={230} r="8" className="map-pulse map-anim" style={{ stroke: 'var(--brand-600)', '--k': k } as CSSProperties} fill="none" strokeWidth="1.5" />
+          ))}
+
           {CITIES.map((c, i) => (
             <g key={c.key} className="map-city" style={{ '--i': i } as CSSProperties}>
               {c.hub ? (
-                <circle cx={c.x} cy={c.y} r="6.5" style={{ fill: 'var(--brand-600)', stroke: 'var(--canvas)' }} strokeWidth="3" />
+                <circle cx={c.x} cy={c.y} r="6.5" className="map-dot" style={{ fill: 'var(--brand-600)', stroke: 'var(--map-land)' }} strokeWidth="3" />
               ) : (
-                <circle cx={c.x} cy={c.y} r="4.2" style={{ fill: 'var(--canvas)', stroke: 'var(--brand-600)' }} strokeWidth="2" />
+                <circle cx={c.x} cy={c.y} r="4.2" className="map-dot" style={{ fill: 'var(--map-land)', stroke: 'var(--brand-600)' }} strokeWidth="2" />
               )}
               <text x={c.x + c.dx} y={c.y + c.dy} textAnchor={c.anchor} className={`map-label ${c.hub ? 'map-label-hub' : ''} ${c.minor ? 'map-label-minor' : ''}`}>
                 {t(`landing.cities.${c.key}`)}
@@ -155,7 +162,7 @@ export function HeroMap() {
 
         {STEPS.map((step, i) => (
           <div key={step.key} className={`map-card absolute ${step.place}`} style={{ '--i': i } as CSSProperties}>
-            <div className="map-card-inner flex items-center gap-2.5 rounded-xl border border-line bg-surface py-1.5 pl-1.5 pr-3 shadow-soft sm:py-2 sm:pl-2 sm:pr-3.5">
+            <div className="map-card-inner relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-line bg-surface py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-3.5">
               <span className="map-card-icon grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 sm:h-8 sm:w-8">
                 <Icon name={step.icon} size={16} />
               </span>
@@ -163,11 +170,12 @@ export function HeroMap() {
                 <span className="block whitespace-nowrap text-[11.5px] font-semibold leading-tight text-ink sm:text-[13px]">{t(`landing.hero.cards.${step.key}.title`)}</span>
                 <span className="hidden whitespace-nowrap text-[11px] leading-tight text-muted sm:block">{t(`landing.hero.cards.${step.key}.body`)}</span>
               </span>
+              <span className="map-card-bar" />
             </div>
           </div>
         ))}
-
-        <span className="absolute bottom-0 right-0 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-muted">{t('landing.hero.illustration')}</span>
+      </div>
+      <span className="absolute bottom-3 right-3 rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] font-medium text-muted sm:bottom-4 sm:right-4">{t('landing.hero.illustration')}</span>
       </div>
     </figure>
   );
