@@ -1233,7 +1233,19 @@
     "advancePaid": "ለ{{job_code}} ቅድመ ክፍያዎ ተከፍሏል።",
     "deliveryConfirmed": "የ{{job_code}} ማድረስ ተረጋግጧል።",
     "deliveryRejected": "የ{{job_code}} ማድረስ ትኩረት ይፈልጋል፦ መተግበሪያውን ይመልከቱ።",
-    "balancePaid": "ለ{{job_code}} ቀሪዎ ተከፍሏል።"
+    "balancePaid": "ለ{{job_code}} ቀሪዎ ተከፍሏል።",
+    "staff": {
+      "requestSubmitted": "አዲስ ጥያቄ {{reference}} ለመገምገም እየጠበቀ ነው።",
+      "readyToPublish": "{{reference}} ተገምግሟል፤ እንደ ሥራ ለማውጣት ዝግጁ ነው።",
+      "quoteToSend": "ለ{{reference}} ሹፌር ተመርጧል። ዋጋውን ለደንበኛው ይላኩ።",
+      "paymentToVerify": "ደንበኛው ለ{{reference}} ከፍሏል። የክፍያ ማረጋገጫውን ይመልከቱ።",
+      "advanceToPay": "የ{{reference}} ክፍያ ተረጋግጧል። ለሹፌሩ ቅድመ ክፍያ ይክፈሉ።",
+      "deliveryToConfirm": "ሹፌሩ {{reference}}ን አድርሷል። የማድረስ ማስረጃውን ይመልከቱ።",
+      "balanceToPay": "{{reference}} ደርሷል። የሹፌሩን ቀሪ ክፍያ ይክፈሉ።",
+      "newBid": "በ{{job_code}} ({{reference}}) ላይ አዲስ ዋጋ ቀርቧል።",
+      "driverToReview": "አንድ ሹፌር ምዝገባውን ለግምገማ ልኳል።",
+      "documentToReview": "የጸደቀ ሹፌር ለመመርመር አዲስ ሰነድ ሰቅሏል።"
+    }
   },
   "money": {
     "yourPrice": "የእርስዎ ዋጋ",

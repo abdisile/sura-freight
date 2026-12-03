@@ -105,10 +105,14 @@ export async function upgradeToMfa(user: TestUser): Promise<void> {
   if (verifyError) throw new Error(`MFA verify failed: ${verifyError.message}`);
 }
 
-/** Deletes every user created in this test run (profiles cascade). */
+/**
+ * Deletes every user created in this test run (profiles cascade). One at a time: related accounts
+ * (e.g. a staff member and the driver they reviewed) share rows, and parallel deletes can deadlock.
+ */
 export async function deleteTestUsers(): Promise<void> {
   const ids = created.splice(0);
-  const results = await Promise.all(ids.map((id) => serviceClient.auth.admin.deleteUser(id)));
+  const results = [];
+  for (const id of ids) results.push(await serviceClient.auth.admin.deleteUser(id));
   const failed = results.filter((r) => r.error).map((r) => r.error?.message);
   if (failed.length) throw new Error(`Could not delete ${failed.length} test user(s): ${failed.join('; ')}`);
 }

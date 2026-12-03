@@ -1233,7 +1233,19 @@
     "advancePaid": "Kaffaltiin duraa kee {{job_code}}f kaffalameera.",
     "deliveryConfirmed": "Geessuun {{job_code}} mirkanaa’eera.",
     "deliveryRejected": "Geessuun {{job_code}} xiyyeeffannaa barbaada: appii ilaali.",
-    "balancePaid": "Hambaan kee {{job_code}}f kaffalameera."
+    "balancePaid": "Hambaan kee {{job_code}}f kaffalameera.",
+    "staff": {
+      "requestSubmitted": "Gaaffiin haaraa {{reference}} ilaalamuu eegaa jira.",
+      "readyToPublish": "{{reference}} ilaalameera, akka hojiitti maxxanfamuuf qophaa’eera.",
+      "quoteToSend": "Konkolaachisaan {{reference}}’f filatameera. Gatii maamilaaf ergi.",
+      "paymentToVerify": "Maamilli {{reference}}’f kaffaleera. Ragaa kaffaltii ilaali.",
+      "advanceToPay": "Kaffaltiin {{reference}} mirkanaa’eera. Kaffaltii duraa konkolaachisaaf kaffali.",
+      "deliveryToConfirm": "Konkolaachisaan {{reference}} geesseera. Ragaa geejjibaa ilaali.",
+      "balanceToPay": "{{reference}} ga’eera. Haftee konkolaachisaaf kaffali.",
+      "newBid": "Gatii haaraa {{job_code}} ({{reference}}) irratti.",
+      "driverToReview": "Konkolaachisaan tokko galmee isaa ilaalamuuf ergeera.",
+      "documentToReview": "Konkolaachisaan mirkanaa’e sanada haaraa ilaalamu fe’eera."
+    }
   },
   "money": {
     "yourPrice": "Gatii kee",

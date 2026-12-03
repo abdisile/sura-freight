@@ -1233,7 +1233,19 @@
     "advancePaid": "Your advance for {{job_code}} has been paid.",
     "deliveryConfirmed": "Delivery for {{job_code}} confirmed.",
     "deliveryRejected": "Delivery for {{job_code}} needs attention: check the app.",
-    "balancePaid": "Your balance for {{job_code}} has been paid."
+    "balancePaid": "Your balance for {{job_code}} has been paid.",
+    "staff": {
+      "requestSubmitted": "New request {{reference}} is waiting for review.",
+      "readyToPublish": "{{reference}} has been reviewed and is ready to publish as a job.",
+      "quoteToSend": "A driver was chosen for {{reference}}. Send the customer the quote.",
+      "paymentToVerify": "The customer paid for {{reference}}. Check the payment proof.",
+      "advanceToPay": "Payment for {{reference}} is verified. Pay the driver’s advance.",
+      "deliveryToConfirm": "The driver delivered {{reference}}. Check the delivery evidence.",
+      "balanceToPay": "{{reference}} is delivered. Pay the driver’s balance.",
+      "newBid": "New bid on {{job_code}} ({{reference}}).",
+      "driverToReview": "A driver sent their registration for review.",
+      "documentToReview": "An approved driver uploaded a new document to check."
+    }
   },
   "money": {
     "yourPrice": "Your price",
