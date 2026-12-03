@@ -904,6 +904,58 @@
         "drivers": "Galmee konkolaachiftootaa ilaalamuu qaban",
         "documents": "Sanadoota konkolaachiftootaa mirkanaa'uu qaban"
       }
+    },
+    "detail": {
+      "stagesLabel": "Sadarkaalee ajaja kanaa",
+      "stages": {
+        "review": "Ilaalcha",
+        "driver": "Konkolaachisaa",
+        "payment": "Gatii fi kaffaltii",
+        "advance": "Kaffaltii duraa",
+        "road": "Karaa irra",
+        "check": "Geessuu mirkaneessuu",
+        "balance": "Haftee",
+        "settled": "Xumurame"
+      },
+      "nextStep": "Tarkaanfii hojjettootaa itti aanu",
+      "nextStepWaiting": "Tarkaanfii itti aanu (kan hojjettootaa miti)",
+      "waitingFor": "{{time}} eeggachaa",
+      "noPermission": "Akkaawuntiin kee hayyama “{{permission}}” hin qabu, kanaaf tarkaanfii kana fudhachuu hin dandeessu. Hiriyaan hojii hayyama kana qabu ni danda'a.",
+      "hint": {
+        "review": "Meeshaa, suuraawwan, nagahee fi bakkeewwan ilaali, achiis ilaalcha jalqabi.",
+        "publish": "Wanta konkolaachiftoonni arguu danda'an barreessi, yeroo dorgommii murteessi, achiis hojii maxxansi.",
+        "choose": "Gatiiwwan dhiyaatan wal bira qabii konkolaachisaa fe'umsa kanaaf caalaa ta'u filadhu.",
+        "quote": "Kaffaltii tajaajilaa fi kaffaltii duraa konkolaachisaa murteessi, achiis maamilaaf gatii waliigalaa tokko ergi.",
+        "verify": "Kaffaltii kana akkaawuntii daldalaa keessatti barbaadi, ragaa wajjin wal bira qabi, achiis mirkaneessi ykn didi.",
+        "advance": "Kaffaltii duraa konkolaachisaa akkaawuntii daldalaa irraa kaffali, achiis akka konkolaachisaan fudhatuuf galmeessi.",
+        "delivery": "Suuraawwanii fi nama meeshaa fudhate ilaali, achiis geessuu mirkaneessi ykn deebisi.",
+        "balance": "Haftee konkolaachisaa akkaawuntii daldalaa irraa kaffali, achiis ajaja xumuruuf galmeessi."
+      },
+      "waitingBody": {
+        "bids": "Konkolaachiftoonni raggaasifamanii konkolaataa mijatu qaban hanga yeroo xumuraatti gatii dhiyeessuu danda'u. Gatiiwwan akkuma dhufaniin asitti mul'atu.",
+        "customerQuote": "Maamilli gatii argateera, fudhachuu qaba. Ammas gatii jijjiiruu ni dandeessa.",
+        "customerPay": "Maamilli gatii fudhateera, kaffaluu fi ragaa erguu qaba.",
+        "collection": "Kaffaltiin duraa kaffalameera. Itti aansee konkolaachisaan meeshaa fudhata.",
+        "journey": "Meeshaan fudhatameera. Itti aansee konkolaachisaan imala jalqaba.",
+        "road": "Meeshaan karaa irra jira. Konkolaachisaan bakka ga'umsaatti ragaa geessuu erga.",
+        "done": "Geeffameera, guutummaatti kaffalameera. Wanti hafe hin jiru."
+      },
+      "collection": "Fudhannaa {{date}} · {{window}}",
+      "received": "Kan fudhatame {{date}}",
+      "closes": "{{at}} cufama",
+      "lowest": "Gadi aanaa",
+      "aboveLowest": "+{{amount}} kan gadi aanaa caala",
+      "money": "Gatii fi maallaqa",
+      "payment": "Kaffaltii maamilaa",
+      "tracking": "Hordoffii",
+      "history": "Seenaa",
+      "driverVehicle": "Konkolaachisaa fi konkolaataa",
+      "agreedPrice": "Gatii konkolaachisaa waliigalame",
+      "fee": "Kaffaltii tajaajilaa",
+      "advance": "Kaffaltii duraa konkolaachisaa",
+      "quote": "Gatii",
+      "noPaymentYet": "Ammaaf kaffaltiin hin gabaafamne.",
+      "noEvidence": "Ammaaf ragaan geessuu hin jiru."
     }
   },
   "errors": {

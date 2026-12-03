@@ -215,11 +215,11 @@ export function ShipmentQueue() {
       sortValue: (r) => r.updated_at,
       cell: (r) => <span className="num whitespace-nowrap text-ink-2">{now && r.status !== 'settled' ? waitedFor(r.updated_at, now, t) : '—'}</span>,
     },
-    { key: 'weight', header: t('admin.shipments.weight'), align: 'right', hideBelow: 'xl', sortValue: (r) => Number(r.weight_kg), cell: (r) => <span className="num whitespace-nowrap text-ink-2">{Number(r.weight_kg).toLocaleString()} kg</span> },
+    { key: 'weight', header: t('admin.shipments.weight'), align: 'right', hideBelow: '2xl', sortValue: (r) => Number(r.weight_kg), cell: (r) => <span className="num whitespace-nowrap text-ink-2">{Number(r.weight_kg).toLocaleString()} kg</span> },
     {
       key: 'collection',
       header: t('admin.shipments.collection'),
-      hideBelow: 'xl',
+      hideBelow: '2xl',
       sortValue: (r) => r.preferred_collection_date,
       cell: (r) => (
         <span className="whitespace-nowrap text-ink-2">
@@ -227,7 +227,6 @@ export function ShipmentQueue() {
         </span>
       ),
     },
-    { key: 'created', header: t('admin.lists.received'), hideBelow: '2xl', sortValue: (r) => r.created_at, cell: (r) => <span className="whitespace-nowrap text-muted">{formatDay(r.created_at, lang)}</span> },
     { key: 'bids', header: t('admin.shipments.bids'), align: 'right', hideBelow: '2xl', sortValue: (r) => r.bids ?? -1, cell: (r) => <span className="num text-ink-2">{r.bids ?? '—'}</span> },
     {
       key: 'status',
@@ -275,7 +274,7 @@ export function ShipmentQueue() {
         columns={columns}
         rowKey={(r) => r.id}
         rowHref={href}
-        initialSort={view === 'all' || view === 'completed' ? { key: 'created', dir: 'desc' } : { key: 'waiting', dir: 'asc' }}
+        initialSort={{ key: 'waiting', dir: 'asc' }}
         empty={
           <EmptyState
             icon={view === 'action' ? 'checkCircle' : 'package'}
