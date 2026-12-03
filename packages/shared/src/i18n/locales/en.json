@@ -1772,73 +1772,28 @@
       "phoneLocked": "To change your phone number, contact support: a new number has to be checked first."
     },
     "support": {
-      "eyebrow": "We are here to help",
-      "subtitle": "Questions about a booking, a payment or a job? Find answers here or contact us.",
-      "contactTitle": "Contact us",
+      "subtitle": "Questions about a booking, a payment or a job? We are here to help.",
+      "contactTitle": "Talk to us",
       "call": "Call",
       "sms": "Message",
-      "notSetYet": "Our support line will be shown here soon. Until then, use the notes on your booking and our team will reach you.",
-      "howTitle": "How it works",
-      "how": {
-        "customer": {
-          "s1Title": "Send your request",
-          "s1Body": "Tell us what you are sending, from where to where and when.",
-          "s2Title": "We find a driver",
-          "s2Body": "Approved drivers bid on a summary of the job; we choose the best fit.",
-          "s3Title": "Accept and pay",
-          "s3Body": "You get one clear price. Pay to the business account shown, then upload the proof.",
-          "s4Title": "Follow it to delivery",
-          "s4Body": "See each step and the truck's position while your goods are on the way."
-        },
-        "driver": {
-          "s1Title": "Register",
-          "s1Body": "Add your details, vehicle and documents. Our team checks them.",
-          "s2Title": "Bid on jobs",
-          "s2Body": "See jobs that fit your vehicle and offer your price before the deadline.",
-          "s3Title": "Get selected",
-          "s3Body": "If chosen, you see the exact places after the customer has paid and your advance is sent.",
-          "s4Title": "Deliver and get paid",
-          "s4Body": "Share your position on the way, add delivery photos, and the balance follows."
-        }
-      },
-      "faqTitle": "Common questions",
+      "notSetYet": "Our phone line is coming soon. Until then, our team will contact you about your booking.",
+      "faqTitle": "Quick answers",
       "faq": {
         "customer": {
-          "q1": "How is my price calculated?",
-          "q1Answer": "It is the driver's price plus our service fee. You see one total before you accept.",
+          "q1": "How is my price set?",
+          "q1Answer": "The driver’s price plus our fee. You see one total before you accept.",
           "q2": "When is my booking paid?",
-          "q2Answer": "Only after our team has checked your transfer. Uploading a proof alone does not mark it paid.",
-          "q3": "Will the driver see my phone number?",
-          "q3Answer": "No. Customers and drivers never see each other's contact details. Our team passes messages on.",
-          "q4": "Can I change my request?",
-          "q4Answer": "While it is waiting for review, contact support with your booking reference.",
-          "q5": "What can I not send?",
-          "q5Answer": "Dangerous goods and live animals are not accepted. The request form shows the allowed types."
+          "q2Answer": "When our team has checked your transfer, not when you upload the proof.",
+          "q3": "Will the driver see my number?",
+          "q3Answer": "No. Customers and drivers never see each other’s phone numbers."
         },
         "driver": {
-          "q1": "Why can I not bid?",
+          "q1": "Why can’t I bid?",
           "q1Answer": "You need an approved registration, valid documents and a vehicle that fits the job.",
           "q2": "When do I see the exact address?",
-          "q2Answer": "After you are selected and the customer's payment is verified.",
+          "q2Answer": "After you are chosen and the customer’s payment is checked.",
           "q3": "How am I paid?",
-          "q3Answer": "An advance before collection and the balance after delivery is confirmed. Our team pays you by bank transfer or mobile money.",
-          "q4": "Is my location shared all the time?",
-          "q4Answer": "No. Only during an active journey, and sharing stops at delivery.",
-          "q5": "My document expired. What now?",
-          "q5Answer": "Upload the new one under Documents. Bidding is paused until it is approved."
-        }
-      },
-      "safetyTitle": "How we keep you safe",
-      "safety": {
-        "customer": {
-          "r1": "Pay only to the business accounts shown in the app.",
-          "r2": "We never share your phone number or name with drivers.",
-          "r3": "Every step of your booking is recorded with a time."
-        },
-        "driver": {
-          "r1": "We never share your phone number with customers.",
-          "r2": "Your documents are private: only reviewing staff can open them, and every opening is logged.",
-          "r3": "Your position is shared only during an active journey."
+          "q3Answer": "An advance before pickup, and the rest after the delivery is confirmed."
         }
       }
     },
@@ -1891,6 +1846,18 @@
       "title": "Sign out?",
       "body": "You'll need to sign in again to see your bookings and jobs.",
       "cancel": "Cancel"
+    },
+    "select": {
+      "placeholder": "Choose",
+      "goodsPlaceholder": "Choose the type of goods",
+      "regionPlaceholder": "Choose a region",
+      "regionsPlaceholder": "Choose the regions you know",
+      "search": "Search",
+      "done": "Done",
+      "selected_one": "{{count}} selected",
+      "selected_other": "{{count}} selected",
+      "noMatch": "Nothing matches your search",
+      "close": "Close"
     }
   }
 }

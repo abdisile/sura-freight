@@ -23,6 +23,8 @@ import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming, Z
 import { formatDay } from '@/components/booking-status';
 import { Button } from '@/components/button';
 import { ChoiceChips } from '@/components/choice-chips';
+import { cargoLook } from '@/components/job-card';
+import { SelectField } from '@/components/select-field';
 import { KeyboardAwareScrollView } from '@/components/keyboard-aware';
 import { CurvedHeader, HeaderTitle } from '@/components/curved-header';
 import { DateField } from '@/components/date-field';
@@ -258,9 +260,10 @@ export default function NewRequestScreen() {
             error={err('description')}
             multiline
           />
-          <ChoiceChips
+          <SelectField
             label={t('request.goods.category')}
-            options={options.categories.map((code) => ({ value: code, label: t(`cargo.${code}`) }))}
+            placeholder={t('mobile.select.goodsPlaceholder')}
+            options={options.categories.map((code) => ({ value: code, label: t(`cargo.${code}`), ...cargoLook(code) }))}
             value={goods.cargoCategory ? [goods.cargoCategory] : []}
             onChange={(v) => setGoods({ ...goods, cargoCategory: v[0] ?? '' })}
             error={err('cargoCategory')}
@@ -536,8 +539,10 @@ function PlaceStep({
   return (
     <View style={[styles.form, styles.formCard, { backgroundColor: theme.surface, borderColor: theme.line }, cardShadow(theme)]}>
       <Text style={[styles.small, { color: theme.textSecondary, fontFamily: type.body }]}>{t(`request.place.${kind}Intro`)}</Text>
-      <ChoiceChips
+      <SelectField
         label={t('request.place.region')}
+        placeholder={t('mobile.select.regionPlaceholder')}
+        leadingIcon="map-outline"
         options={regions.map((code) => ({ value: code, label: t(`region.${code}`) }))}
         value={value.region ? [value.region] : []}
         onChange={(v) => set('region')(v[0] ?? '')}

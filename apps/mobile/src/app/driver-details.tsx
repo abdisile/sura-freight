@@ -7,7 +7,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Screen } from '@/components/curved-header';
 import { SkeletonList } from '@/components/ui';
 import { Button } from '@/components/button';
-import { ChoiceChips } from '@/components/choice-chips';
+import { SelectField } from '@/components/select-field';
 import { DateField } from '@/components/date-field';
 import { FormMessage } from '@/components/form-message';
 import { TextField } from '@/components/text-field';
@@ -145,8 +145,10 @@ export default function DriverDetailsScreen() {
             error={errors.freightExperience}
             multiline
           />
-          <ChoiceChips
+          <SelectField
             label={t('driver.details.regions')}
+            placeholder={t('mobile.select.regionsPlaceholder')}
+            leadingIcon="map-outline"
             multiple
             options={regionOptions.map((code) => ({ value: code, label: t(`region.${code}`) }))}
             value={form.regions}

@@ -1772,73 +1772,28 @@
       "phoneLocked": "Lakkoofsa bilbilaa jijjiiruuf deeggarsa qunnami: lakkoofsi haaraan dursee mirkanaa'uu qaba."
     },
     "support": {
-      "eyebrow": "Si gargaaruuf asi jirra",
-      "subtitle": "Waa'ee ajaja, kaffaltii ykn hojii gaaffii qabdaa? Deebii asitti argadhu ykn nu qunnami.",
-      "contactTitle": "Nu qunnamaa",
+      "subtitle": "Waa’ee ajajaa, kaffaltii ykn hojii gaaffii qabdaa? Si gargaaruuf jirra.",
+      "contactTitle": "Nu dubbisi",
       "call": "Bilbili",
       "sms": "Ergaa",
-      "notSetYet": "Sarari deeggarsa keenyaa dhiyootti asitti ni mul'ata. Hanga sanaatti, yaada ajaja keetii fayyadami, gareen keenya si qunnama.",
-      "howTitle": "Akkamitti hojjeta",
-      "how": {
-        "customer": {
-          "s1Title": "Gaaffii kee ergi",
-          "s1Body": "Maal akka ergitu, eessaa gara eessaatti fi yoom akka ta'e nutti himi.",
-          "s2Title": "Konkolaachisaa ni barbaanna",
-          "s2Body": "Konkolaachiftoonni mirkanaa'an cuunfaa hojii irratti gatii dhiyeessu; nuti isa caalu filanna.",
-          "s3Title": "Fudhadhu fi kaffali",
-          "s3Body": "Gatii ifa ta'e tokko argatta. Herrega daldalaa mul'ate irratti kaffaliitii ragaa fe'i.",
-          "s4Title": "Hanga geejjibaatti hordofi",
-          "s4Body": "Tarkaanfii tokkoon tokkoon fi bakka konkolaataa yeroo meeshaan kee karaa irra jiru ilaali."
-        },
-        "driver": {
-          "s1Title": "Galmaa'i",
-          "s1Body": "Odeeffannoo kee, konkolaataa fi sanadoota dabaluu. Gareen keenya ni sakatta'a.",
-          "s2Title": "Hojiiwwan irratti gatii dhiyeessi",
-          "s2Body": "Hojiiwwan konkolaataa keetiif ta'an ilaaliitii yeroo xumuraa dura gatii kee dhiyeessi.",
-          "s3Title": "Filatamuu",
-          "s3Body": "Yoo filatamte, erga maamilli kaffalee fi beellamni kee ergamee booda bakka sirrii ilaalta.",
-          "s4Title": "Geessi fi kaffaltii argadhu",
-          "s4Body": "Karaa irratti bakka kee qoodi, suuraa geejjibaa dabali, hafteen ni dhufa."
-        }
-      },
-      "faqTitle": "Gaaffilee yeroo baay'ee gaafataman",
+      "notSetYet": "Sarara bilbilaa keenya dhiyootti ni dhufa. Hanga sanaatti gareen keenya waa’ee ajaja keetii si quunnama.",
+      "faqTitle": "Deebii saffisaa",
       "faq": {
         "customer": {
-          "q1": "Gatiin koo akkamitti shallagama?",
-          "q1Answer": "Gatii konkolaachisaa dabalata kaffaltii tajaajila keenyaati. Osoo hin fudhatin dura waliigala tokko argatta.",
-          "q2": "Ajajni koo yoom kaffalame?",
-          "q2Answer": "Erga gareen keenya dabarsa kee mirkaneessee booda qofa. Ragaa fe'uun qofti kaffalameera hin jedhu.",
-          "q3": "Konkolaachisaan lakkoofsa bilbila koo ni arga?",
-          "q3Answer": "Lakki. Maamiltoonnii fi konkolaachiftoonni odeeffannoo quunnamtii walii hin argan. Gareen keenya ergaa ni dabarsa.",
-          "q4": "Gaaffii koo jijjiiruu nan danda'aa?",
-          "q4Answer": "Yeroo sakatta'insa eegaa jiru, lakkoofsa ajajaa keetiin deeggarsa qunnami.",
-          "q5": "Maal erguu hin danda'u?",
-          "q5Answer": "Meeshaaleen balaa qaban fi bineensonni lubbuu qaban hin fudhataman. Unkaan gaaffii gosoota hayyamaman ni agarsiisa."
+          "q1": "Gatiin koo akkamitti murtaa’a?",
+          "q1Answer": "Gatii konkolaachisaa fi kaffaltii tajaajila keenyaa. Osoo hin fudhatin dura waliigala tokko argita.",
+          "q2": "Ajajni koo yoom akka kaffalametti lakkaa’ama?",
+          "q2Answer": "Yeroo gareen keenya kaffaltii kee mirkaneessu, yeroo ragaa feetu miti.",
+          "q3": "Konkolaachisaan lakkoofsa koo ni arga?",
+          "q3Answer": "Lakki. Maamiltootni fi konkolaachistootni lakkoofsa bilbilaa walii hin argan."
         },
         "driver": {
-          "q1": "Maaliif gatii dhiyeessuu hin danda'u?",
-          "q1Answer": "Galmee mirkanaa'e, sanadoota hojii irra jiran fi konkolaataa hojichaaf ta'u si barbaachisa.",
-          "q2": "Teessoo sirrii yoom nan arga?",
-          "q2Answer": "Erga filatamtee fi kaffaltiin maamilaa mirkanaa'ee booda.",
-          "q3": "Akkamitti kaffaltii argadha?",
-          "q3Answer": "Beellama fudhannaa dura fi hafteen erga geejjibni mirkanaa'ee booda. Gareen keenya baankii ykn maallaqa moobaayilaatiin si kaffala.",
-          "q4": "Bakki koo yeroo hunda ni qoodamaa?",
-          "q4Answer": "Lakki. Imala hojii irra jiru qofa keessatti, qoodiinsi geejjiba irratti ni dhaabata.",
-          "q5": "Sanadni koo yeroon isaa darbe. Maal haa godhu?",
-          "q5Answer": "Isa haaraa Sanadoota jalatti fe'i. Hanga mirkanaa'utti gatii dhiyeessuun ni dhaabata."
-        }
-      },
-      "safetyTitle": "Akkamitti nageenya kee eegnu",
-      "safety": {
-        "customer": {
-          "r1": "Herrega daldalaa appii keessatti mul'atan qofa irratti kaffali.",
-          "r2": "Lakkoofsa bilbilaa fi maqaa kee konkolaachiftootaaf gonkumaa hin qoodnu.",
-          "r3": "Tarkaanfiin ajaja keetii hundi yeroo waliin galmaa'a."
-        },
-        "driver": {
-          "r1": "Lakkoofsa bilbila keetii maamiltootaaf gonkumaa hin qoodnu.",
-          "r2": "Sanadoonni kee dhuunfaa dha: hojjettoota sakatta'an qofatu bana, banamuun hundi ni galmaa'a.",
-          "r3": "Bakki kee imala hojii irra jiru qofa keessatti qoodama."
+          "q1": "Maaliif gatii erguu hin danda’u?",
+          "q1Answer": "Galmee mirkanaa’e, sanadoota hin dhumne fi konkolaataa hojicha danda’u si barbaachisa.",
+          "q2": "Teessoo sirrii yoom argadha?",
+          "q2Answer": "Erga filatamtee fi kaffaltiin maamilaa mirkanaa’ee booda.",
+          "q3": "Akkamitti naaf kaffalama?",
+          "q3Answer": "Kaffaltii duraa fe’umsa dura, hafteen immoo erga geejjibni mirkanaa’ee booda."
         }
       }
     },
@@ -1891,6 +1846,18 @@
       "title": "Ba'uu?",
       "body": "Ajajawwan fi hojiiwwan kee ilaaluuf irra deebitee seenuu qabda.",
       "cancel": "Haqi"
+    },
+    "select": {
+      "placeholder": "Filadhu",
+      "goodsPlaceholder": "Gosa meeshaa filadhu",
+      "regionPlaceholder": "Naannoo filadhu",
+      "regionsPlaceholder": "Naannolee beektu filadhu",
+      "search": "Barbaadi",
+      "done": "Xumurame",
+      "selected_one": "{{count}} filatame",
+      "selected_other": "{{count}} filataman",
+      "noMatch": "Barbaacha kee wajjin kan walsimu hin jiru",
+      "close": "Cufi"
     }
   }
 }
