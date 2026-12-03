@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
-import { DashboardFrame, FrameLoading, type Crumb, type DashNavGroup } from '@/components/app/Dashboard';
+import { DashboardFrame, type Crumb, type DashNavGroup } from '@/components/app/Dashboard';
+import { useFramePath } from '@/components/app/frame-path';
 import { PageMetaProvider, usePageMetaState } from '@/components/app/page-meta';
 import { UnreadContext } from '@/components/app/shell-context';
 import { Icon, type IconName } from '@/components/icons';
@@ -14,9 +15,10 @@ import { createClient } from '@/lib/supabase/client';
 import { homeFor, recheckUserSession, useUserSession } from '@/lib/user-session';
 
 type NavItem = { key: string; path: string; icon: IconName };
+type Role = 'customer' | 'driver';
 
 /** Each role's sidebar: the work first, then their account and help. */
-const NAV: Record<'customer' | 'driver', { main: NavItem[]; account: NavItem[] }> = {
+const NAV: Record<Role, { main: NavItem[]; account: NavItem[] }> = {
   customer: {
     main: [
       { key: 'nav.customer.bookings', path: '/customer', icon: 'home' },
@@ -44,41 +46,32 @@ const NAV: Record<'customer' | 'driver', { main: NavItem[]; account: NavItem[] }
 };
 
 /**
- * The customer and driver frame around every signed-in page (app/[lang]/(app)/layout.tsx). It sends
- * signed-out visitors to sign-in and people of another role to their own area; the database
- * enforces the same rules whatever the page shows. It stays mounted while people move between
- * pages, so the menu, the top bar and the unread count never reload: only the page inside changes.
- * /customer/… is for customers and /driver/… for drivers; notifications, account and support follow
- * the signed-in person's role.
+ * The customer and driver frame around every signed-in page (app/[lang]/(app)/layout.tsx). It stays
+ * mounted while people move between pages, so the menu, the top bar and the unread count never
+ * reload: only the page inside changes. /customer/… is for customers and /driver/… for drivers;
+ * notifications, account and support follow the signed-in person's role. Signed-out visitors go to
+ * sign-in, people of another role to their own area; until the session is known the frame shows
+ * placeholders and pages load nothing of their own. The database enforces the same rules.
  */
 export function UserFrame({ children }: { children: ReactNode }) {
-  const { lang } = useT();
+  const { lang, t } = useT();
   const router = useRouter();
-  const pathname = usePathname();
   const session = useUserSession();
-  const path = pathname.slice(`/${lang}`.length) || '/';
-  const wanted = path.startsWith('/customer') ? 'customer' : path.startsWith('/driver') ? 'driver' : null;
-  const role = session.status === 'ready' && session.role !== 'admin' ? session.role : null;
+  const [pathname, pathReporter] = useFramePath();
+  const [unread, setUnread] = useState(0);
+  const [meta, setMeta] = usePageMetaState();
+
+  const path = pathname ? pathname.slice(`/${lang}`.length) || '/' : '';
+  const wanted: Role | null = path.startsWith('/customer') ? 'customer' : path.startsWith('/driver') ? 'driver' : null;
+  const role: Role | null = session.status === 'ready' && session.role !== 'admin' ? session.role : null;
   const ready = role !== null && (!wanted || wanted === role);
+  const userId = ready && session.status === 'ready' ? session.userId : null;
 
   useEffect(() => {
+    if (!path) return;
     if (session.status === 'signedOut') router.replace(`/${lang}/sign-in?next=${encodeURIComponent(path)}`);
     if (session.status === 'ready' && (session.role === 'admin' || (wanted && session.role !== wanted))) router.replace(`/${lang}${homeFor(session.role)}`);
   }, [session, wanted, lang, router, path]);
-
-  if (!ready || session.status !== 'ready' || !role) return <FrameLoading />;
-  return (
-    <Area role={role} userId={session.userId} name={session.name} email={session.email} path={path}>
-      {children}
-    </Area>
-  );
-}
-
-function Area({ role, userId, name, email, path, children }: { role: 'customer' | 'driver'; userId: string; name: string; email: string; path: string; children: ReactNode }) {
-  const { lang, t } = useT();
-  const router = useRouter();
-  const [unread, setUnread] = useState(0);
-  const [meta, setMeta] = usePageMetaState();
 
   const countUnread = useCallback(() => {
     createClient()
@@ -90,9 +83,9 @@ function Area({ role, userId, name, email, path, children }: { role: 'customer' 
       });
   }, []);
   useEffect(() => {
-    countUnread();
+    if (userId) countUnread();
   }, [countUnread, userId]);
-  useLiveRefresh([{ table: 'notifications', filter: `user_id=eq.${userId}` }], countUnread);
+  useLiveRefresh(userId ? [{ table: 'notifications', filter: `user_id=eq.${userId}` }] : null, countUnread);
 
   const signOut = async () => {
     await createClient().auth.signOut({ scope: 'local' });
@@ -100,8 +93,10 @@ function Area({ role, userId, name, email, path, children }: { role: 'customer' 
     router.replace(`/${lang}/sign-in`);
   };
 
+  // While the session is checked, show the menu of the area in the address (shared pages: none yet).
+  const navRole = ready ? role : wanted;
+  const items = navRole ? [...NAV[navRole].main, ...NAV[navRole].account] : [];
   // The highlighted item: the page's own choice, else the menu entry the address starts with.
-  const items = [...NAV[role].main, ...NAV[role].account];
   const fromPath = items.filter((i) => path === i.path || path.startsWith(`${i.path}/`)).sort((a, b) => b.path.length - a.path.length)[0]?.path;
   const active = meta?.active ?? fromPath ?? '';
 
@@ -113,18 +108,23 @@ function Area({ role, userId, name, email, path, children }: { role: 'customer' 
     active: item.path === active,
     badge: item.path === '/notifications' ? unread : undefined,
   });
-  const groups: DashNavGroup[] = [
-    { key: 'main', items: NAV[role].main.map(toItem) },
-    { key: 'account', label: t('web.shell.yourAccount'), items: NAV[role].account.map(toItem) },
-  ];
+  const groups: DashNavGroup[] = navRole
+    ? [
+        { key: 'main', items: NAV[navRole].main.map(toItem) },
+        { key: 'account', label: t('web.shell.yourAccount'), items: NAV[navRole].account.map(toItem) },
+      ]
+    : [];
 
   // Breadcrumb: role home › section (or the page's parent) › this page.
-  const home = NAV[role].main[0]!;
-  const section = items.find((i) => i.path === active);
-  const crumbs: Crumb[] = [{ label: t(`role.${role}`), href: `/${lang}${home.path}` }];
-  if (meta?.back) crumbs.push({ label: meta.back.label, href: `/${lang}${meta.back.href}` });
-  else if (section && section !== home) crumbs.push({ label: t(section.key), href: `/${lang}${section.path}` });
-  if (meta?.crumb && meta.crumb !== crumbs[crumbs.length - 1]?.label) crumbs.push({ label: meta.crumb });
+  const crumbs: Crumb[] = [];
+  if (navRole) {
+    const home = NAV[navRole].main[0]!;
+    const section = items.find((i) => i.path === active);
+    crumbs.push({ label: t(`role.${navRole}`), href: `/${lang}${home.path}` });
+    if (meta?.back) crumbs.push({ label: meta.back.label, href: `/${lang}${meta.back.href}` });
+    else if (section && section !== home) crumbs.push({ label: t(section.key), href: `/${lang}${section.path}` });
+    if (meta?.crumb && meta.crumb !== crumbs[crumbs.length - 1]?.label) crumbs.push({ label: meta.crumb });
+  }
 
   const bell = (
     <Link
@@ -144,12 +144,13 @@ function Area({ role, userId, name, email, path, children }: { role: 'customer' 
 
   return (
     <PageMetaProvider value={setMeta}>
+      {pathReporter}
       <UnreadContext.Provider value={unread}>
         <DashboardFrame
-          roleLabel={t(`role.${role}`)}
+          roleLabel={navRole ? t(`role.${navRole}`) : ''}
           nav={groups}
-          cta={role === 'customer' ? { href: `/${lang}/customer/new`, label: t('nav.customer.newRequest'), icon: 'plus', active: path === '/customer/new' } : undefined}
-          user={{ name, email }}
+          cta={navRole === 'customer' ? { href: `/${lang}/customer/new`, label: t('nav.customer.newRequest'), icon: 'plus', active: path === '/customer/new' } : undefined}
+          user={ready && session.status === 'ready' ? { name: session.name, email: session.email } : null}
           accountItems={[
             { key: 'account', href: `/${lang}/account`, label: t('nav.customer.account'), icon: 'user' },
             { key: 'notifications', href: `/${lang}/notifications`, label: t('notifications.title'), icon: 'bell' },
@@ -158,7 +159,7 @@ function Area({ role, userId, name, email, path, children }: { role: 'customer' 
           onSignOut={signOut}
           crumbs={crumbs}
           switcherPath={path === '/' ? '' : path}
-          extras={bell}
+          extras={ready ? bell : null}
         >
           {children}
         </DashboardFrame>

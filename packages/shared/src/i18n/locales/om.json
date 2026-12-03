@@ -419,7 +419,8 @@
         "approved": "Raggaasifame",
         "suspended": "Dhaabame",
         "rejected": "Didame"
-      }
+      },
+      "documentsToCheck": "Sanadoota mirkanaa'uu qaban"
     },
     "checklist": {
       "licence_valid": "Hayyamni seera qabeessa",
@@ -557,7 +558,23 @@
       },
       "goods": "Meeshaa",
       "description": "Ibsa",
-      "yearsDriving": "Waggaa {{n}} konkolaachise"
+      "yearsDriving": "Waggaa {{n}} konkolaachise",
+      "views": {
+        "all": "Hunda",
+        "action": "Tarkaanfii barbaadu",
+        "new": "Haaraa",
+        "bidding": "Dorgommii",
+        "payment": "Kaffaltii",
+        "road": "Karaa irra",
+        "delivery": "Geessuu mirkaneessuu",
+        "completed": "Xumurame"
+      },
+      "viewsLabel": "Ajajawwan agarsiisi",
+      "narrowedTo": "Kan qofa agarsiifamu",
+      "clearFilter": "Kutaa guutuu agarsiisi",
+      "emptyAction": "Amma asitti wanti tarkaanfii kee barbaadu hin jiru.",
+      "emptyHint": "Ajajawwan sadarkaa kana yeroo ga'an asitti mul'atu.",
+      "showAll": "Ajajawwan hunda agarsiisi"
     },
     "money": {
       "title": "Maallaqa",
@@ -840,6 +857,53 @@
       "noneUnread": "Waan hunda ilaalteetta",
       "all": "Hunda",
       "unread": "Kan hin dubbifamne"
+    },
+    "work": {
+      "title": "Amma maaltu si barbaada",
+      "subtitle": "Hojii tarkaanfii kee eeggatu, kan ariifachiisu jalqaba.",
+      "total": "{{count}} eeggachaa jiru",
+      "allClear": "Amma wanti si eeggatu hin jiru.",
+      "clearLabel": "Wanti eeggatu hin jiru:",
+      "open": "Bani",
+      "oldest": "Inni durii {{time}} eeggate",
+      "nextStep": "Tarkaanfii itti aanu",
+      "inStatus": "Eeggachaa",
+      "age": {
+        "minutes": "daq. {{n}}",
+        "hours": "sa'a. {{n}}",
+        "days": "guyyaa {{n}}"
+      },
+      "steps": {
+        "review": "Ilaalcha jalqabi",
+        "publish": "Hojii maxxansi",
+        "choose": "Konkolaachisaa filadhu",
+        "quote": "Gatii ergi",
+        "verify": "Kaffaltii mirkaneessi",
+        "advance": "Kaffaltii duraa kaffali",
+        "delivery": "Geessuu mirkaneessi",
+        "balance": "Haftee kaffali"
+      },
+      "waiting": {
+        "bids": "Gatii dhiyeeffamu eeggachaa",
+        "customerQuote": "Maamilli gatii akka fudhatu",
+        "customerPay": "Maamilli akka kaffalu",
+        "collection": "Konkolaachisaan akka fudhatu",
+        "journey": "Konkolaachisaan imala akka jalqabu",
+        "road": "Karaa irra",
+        "done": "Xumurame"
+      },
+      "queue": {
+        "review": "Gaaffiiwwan haaraa ilaalamuu qaban",
+        "publish": "Ilaalame, maxxansuuf qophaa'e",
+        "choose": "Gatiin dhiyaate: konkolaachisaa filadhu",
+        "quote": "Gatiiwwan ergamuu qaban",
+        "verify": "Kaffaltiiwwan mirkanaa'uu qaban",
+        "advance": "Kaffaltiiwwan duraa kaffalamuu qaban",
+        "delivery": "Geessuuwwan mirkanaa'uu qaban",
+        "balance": "Hafteewwan kaffalamuu qaban",
+        "drivers": "Galmee konkolaachiftootaa ilaalamuu qaban",
+        "documents": "Sanadoota konkolaachiftootaa mirkanaa'uu qaban"
+      }
     }
   },
   "errors": {

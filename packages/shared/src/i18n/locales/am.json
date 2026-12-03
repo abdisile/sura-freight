@@ -419,7 +419,8 @@
         "approved": "ጸድቋል",
         "suspended": "ታግዷል",
         "rejected": "ውድቅ ተደርጓል"
-      }
+      },
+      "documentsToCheck": "የሚፈተሹ ሰነዶች"
     },
     "checklist": {
       "licence_valid": "መንጃ ፈቃዱ የሚሰራ ነው",
@@ -557,7 +558,23 @@
       },
       "goods": "ዕቃ",
       "description": "መግለጫ",
-      "yearsDriving": "{{n}} ዓመት የመንዳት ልምድ"
+      "yearsDriving": "{{n}} ዓመት የመንዳት ልምድ",
+      "views": {
+        "all": "ሁሉም",
+        "action": "እርምጃ የሚጠብቁ",
+        "new": "አዲስ",
+        "bidding": "ጨረታ",
+        "payment": "ክፍያ",
+        "road": "በጉዞ ላይ",
+        "delivery": "የማድረስ ማረጋገጫ",
+        "completed": "የተጠናቀቁ"
+      },
+      "viewsLabel": "ትዕዛዞችን አሳይ",
+      "narrowedTo": "የሚታየው ብቻ",
+      "clearFilter": "ሙሉውን ትር አሳይ",
+      "emptyAction": "አሁን እዚህ የእርስዎን እርምጃ የሚጠብቅ ነገር የለም።",
+      "emptyHint": "ትዕዛዞች ይህ ደረጃ ላይ ሲደርሱ እዚህ ይታያሉ።",
+      "showAll": "ሁሉንም ትዕዛዞች አሳይ"
     },
     "money": {
       "title": "ገንዘብ",
@@ -840,6 +857,53 @@
       "noneUnread": "ሁሉንም አይተዋል",
       "all": "ሁሉም",
       "unread": "ያልተነበቡ"
+    },
+    "work": {
+      "title": "አሁን እርስዎን የሚጠብቀው",
+      "subtitle": "ከእርምጃዎችዎ አንዱን የሚጠብቅ ሥራ፣ አስቸኳዩ መጀመሪያ።",
+      "total": "{{count}} በመጠበቅ ላይ",
+      "allClear": "አሁን እርስዎን የሚጠብቅ ነገር የለም።",
+      "clearLabel": "የሚጠብቅ የለም፦",
+      "open": "ክፈት",
+      "oldest": "የቆየው {{time}} ጠብቋል",
+      "nextStep": "ቀጣይ እርምጃ",
+      "inStatus": "የጠበቀው",
+      "age": {
+        "minutes": "{{n}} ደቂቃ",
+        "hours": "{{n}} ሰዓት",
+        "days": "{{n}} ቀን"
+      },
+      "steps": {
+        "review": "ግምገማ ይጀምሩ",
+        "publish": "ሥራውን ያትሙ",
+        "choose": "አሽከርካሪ ይምረጡ",
+        "quote": "ዋጋውን ይላኩ",
+        "verify": "ክፍያውን ያረጋግጡ",
+        "advance": "ቅድመ ክፍያውን ይክፈሉ",
+        "delivery": "ማድረሱን ያረጋግጡ",
+        "balance": "ቀሪውን ይክፈሉ"
+      },
+      "waiting": {
+        "bids": "ጨረታ በመጠበቅ ላይ",
+        "customerQuote": "ደንበኛው ዋጋውን እንዲቀበል",
+        "customerPay": "ደንበኛው እንዲከፍል",
+        "collection": "አሽከርካሪው እንዲጭን",
+        "journey": "አሽከርካሪው ጉዞ እንዲጀምር",
+        "road": "በጉዞ ላይ",
+        "done": "ተጠናቋል"
+      },
+      "queue": {
+        "review": "የሚገመገሙ አዲስ ጥያቄዎች",
+        "publish": "ተገምግሞ ለማተም ዝግጁ",
+        "choose": "ጨረታ ገብቷል፦ አሽከርካሪ ይምረጡ",
+        "quote": "የሚላኩ ዋጋዎች",
+        "verify": "የሚረጋገጡ ክፍያዎች",
+        "advance": "የሚከፈሉ ቅድመ ክፍያዎች",
+        "delivery": "የሚረጋገጡ ማድረሶች",
+        "balance": "የሚከፈሉ ቀሪ ሂሳቦች",
+        "drivers": "የሚገመገሙ የአሽከርካሪ ምዝገባዎች",
+        "documents": "የሚፈተሹ የአሽከርካሪ ሰነዶች"
+      }
     }
   },
   "errors": {

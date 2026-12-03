@@ -40,7 +40,8 @@ type Inbox = {
 const InboxContext = createContext<Inbox | null>(null);
 const LATEST = 8;
 
-export function StaffInboxProvider({ userId, children }: { userId: string; children: ReactNode }) {
+/** `userId` is null until the staff session is confirmed: nothing is loaded before that. */
+export function StaffInboxProvider({ userId, children }: { userId: string | null; children: ReactNode }) {
   const { lang } = useT();
   const router = useRouter();
   const [latest, setLatest] = useState<StaffNotification[] | null>(null);
@@ -58,9 +59,9 @@ export function StaffInboxProvider({ userId, children }: { userId: string; child
     );
   }, []);
   useEffect(() => {
-    reload();
+    if (userId) reload();
   }, [reload, userId]);
-  useLiveRefresh([{ table: 'notifications', filter: `user_id=eq.${userId}` }], reload);
+  useLiveRefresh(userId ? [{ table: 'notifications', filter: `user_id=eq.${userId}` }] : null, reload);
 
   const open = useCallback(
     (n: StaffNotification) => {

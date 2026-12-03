@@ -3,6 +3,7 @@ import { Noto_Sans_Ethiopic, Plus_Jakarta_Sans, Sora } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { BRAND_NAME, isLanguage, LANGUAGES } from '@freight/shared';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { LangProvider } from '@/lib/i18n-client';
 import { SITE_URL } from '@/lib/supabase/env';
 import { THEME_SCRIPT } from '@/lib/theme-script';
 import '../globals.css';
@@ -49,8 +50,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
         <noscript>
           <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
         </noscript>
-        {children}
-        <OfflineBanner lang={lang} />
+        <LangProvider lang={lang}>
+          {children}
+          <OfflineBanner lang={lang} />
+        </LangProvider>
       </body>
     </html>
   );

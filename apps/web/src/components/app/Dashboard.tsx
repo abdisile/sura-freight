@@ -43,7 +43,8 @@ export function DashboardFrame({
   nav: DashNavGroup[];
   /** A prominent action at the top of the sidebar (customers: new request). */
   cta?: { href: string; label: string; icon: IconName; active: boolean };
-  user: { name: string; email: string };
+  /** Null while the session is still being checked (the frame shows placeholders meanwhile). */
+  user: { name: string; email: string } | null;
   accountItems?: AccountItem[];
   onSignOut: () => Promise<void>;
   crumbs: Crumb[];
@@ -117,26 +118,36 @@ export function DashboardFrame({
         )}
       </nav>
 
-      <div className="mt-3 flex items-center gap-3 border-t border-line px-2 pt-3">
-        <Avatar name={user.name || user.email} size={34} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold text-ink">{user.name || user.email}</span>
-          <span className="block truncate text-xs text-muted">{user.email}</span>
-        </span>
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          aria-label={t('auth.signOut')}
-          onClick={(event) => {
-            const button = event.currentTarget;
-            if (inDrawer) close();
-            signOut.current?.open(inDrawer ? trigger.current : button);
-          }}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-danger-100 hover:text-danger"
-        >
-          <Icon name="logout" size={17} />
-        </button>
-      </div>
+      {!user ? (
+        <div className="mt-3 flex items-center gap-3 border-t border-line px-2 pt-3" aria-hidden>
+          <span className="skeleton h-[34px] w-[34px] rounded-full" />
+          <span className="grid flex-1 gap-1.5">
+            <span className="skeleton block h-3 w-24" />
+            <span className="skeleton block h-2.5 w-32" />
+          </span>
+        </div>
+      ) : (
+        <div className="mt-3 flex items-center gap-3 border-t border-line px-2 pt-3">
+          <Avatar name={user.name || user.email} size={34} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold text-ink">{user.name || user.email}</span>
+            <span className="block truncate text-xs text-muted">{user.email}</span>
+          </span>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-label={t('auth.signOut')}
+            onClick={(event) => {
+              const button = event.currentTarget;
+              if (inDrawer) close();
+              signOut.current?.open(inDrawer ? trigger.current : button);
+            }}
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-danger-100 hover:text-danger"
+          >
+            <Icon name="logout" size={17} />
+          </button>
+        </div>
+      )}
     </div>
   );
 
@@ -168,7 +179,11 @@ export function DashboardFrame({
               <ThemeMenu tone="ghost" />
               <LanguageSwitcher current={lang} path={switcherPath} label={t('language.label')} tone="ghost" />
               {extras}
-              <AccountMenu user={user} roleLabel={roleLabel} items={accountItems} onSignOut={(button) => signOut.current?.open(button)} />
+              {user ? (
+                <AccountMenu user={user} roleLabel={roleLabel} items={accountItems} onSignOut={(button) => signOut.current?.open(button)} />
+              ) : (
+                <span aria-hidden className="skeleton ml-1 h-8 w-8 rounded-full" />
+              )}
             </div>
           </div>
         </header>

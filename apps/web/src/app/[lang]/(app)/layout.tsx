@@ -1,6 +1,5 @@
-import { Suspense, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-import { FrameLoading } from '@/components/app/Dashboard';
 import { UserFrame } from '@/components/app/UserFrame';
 
 /**
@@ -9,10 +8,5 @@ import { UserFrame } from '@/components/app/UserFrame';
  * change any address (/customer, /driver, /notifications, /account, /support).
  */
 export default function SignedInLayout({ children }: { children: ReactNode }) {
-  return (
-    // The frame reads the address (usePathname), which detail pages only know per request.
-    <Suspense fallback={<FrameLoading />}>
-      <UserFrame>{children}</UserFrame>
-    </Suspense>
-  );
+  return <UserFrame>{children}</UserFrame>;
 }

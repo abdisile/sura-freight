@@ -1,10 +1,11 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 
 import { StaffBell, StaffInboxProvider, useStaffInbox } from '@/components/admin/StaffInbox';
-import { DashboardFrame, FrameLoading, type Crumb } from '@/components/app/Dashboard';
+import { DashboardFrame, type Crumb } from '@/components/app/Dashboard';
+import { useFramePath } from '@/components/app/frame-path';
 import { PageMetaProvider, usePageMetaState } from '@/components/app/page-meta';
 import type { IconName } from '@/components/icons';
 import { adminPathFor, recheckAdminSession, useAdminSession } from '@/lib/admin-session';
@@ -49,11 +50,13 @@ const GROUPS: { key: string; items: NavItem[] }[] = [
 ];
 
 /**
- * The staff console around every staff page (app/[lang]/admin/(console)/layout.tsx). It opens only
- * for an admin with a verified authenticator code (aal2), otherwise it sends them to the right
- * sign-in step; the database enforces the same rule regardless. It stays mounted while staff move
- * between pages, so the menu, the top bar and the notification count never reload: only the page
- * inside changes, and it shows a skeleton (loading.tsx) while it arrives.
+ * The staff console around every staff page (app/[lang]/admin/(console)/layout.tsx). It stays
+ * mounted while staff move between pages, so the menu, the top bar and the notification count never
+ * reload: only the page inside changes, with a skeleton (loading.tsx) while it arrives.
+ *
+ * Only an admin with a verified authenticator code (aal2) gets past it: anyone else is sent to the
+ * right sign-in step, and until the session is known the frame shows placeholders and the pages
+ * load nothing (they wait for `ready`). The database enforces the same rule on every read and action.
  */
 export function AdminFrame({ children }: { children: ReactNode }) {
   const { lang } = useT();
@@ -66,21 +69,19 @@ export function AdminFrame({ children }: { children: ReactNode }) {
     }
   }, [session, lang, router]);
 
-  if (session.status !== 'ready') return <FrameLoading />;
+  const ready = session.status === 'ready';
   return (
-    <StaffInboxProvider userId={session.userId}>
-      <Console name={session.name} email={session.email}>
-        {children}
-      </Console>
+    <StaffInboxProvider userId={ready ? session.userId : null}>
+      <Console user={ready ? { name: session.name, email: session.email } : null}>{children}</Console>
     </StaffInboxProvider>
   );
 }
 
-function Console({ name, email, children }: { name: string; email: string; children: ReactNode }) {
+function Console({ user, children }: { user: { name: string; email: string } | null; children: ReactNode }) {
   const { lang, t } = useT();
   const router = useRouter();
-  const pathname = usePathname();
-  const permissions = useStaffPermissions(true);
+  const [pathname, pathReporter] = useFramePath();
+  const permissions = useStaffPermissions(!!user);
   const { unread } = useStaffInbox();
   const [meta, setMeta] = usePageMetaState();
 
@@ -94,8 +95,8 @@ function Console({ name, email, children }: { name: string; email: string; child
   const href = (item: NavItem) => `/${lang}/admin${item.path}`;
 
   // The section comes from the address (/admin/<section>/…); a page may say otherwise (the bidding view).
-  const section = pathname.slice(`/${lang}/admin`.length).split('/')[1] ?? '';
-  const active = meta?.active ?? (section || 'dashboard');
+  const section = pathname ? (pathname.slice(`/${lang}/admin`.length).split('/')[1] ?? '') || 'dashboard' : null;
+  const active = meta?.active ?? section;
   const group = GROUPS.find((g) => g.items.some((i) => i.key === active));
   const item = group?.items.find((i) => i.key === active);
   const crumbs: Crumb[] = [{ label: t('role.admin'), href: `/${lang}/admin` }];
@@ -105,6 +106,7 @@ function Console({ name, email, children }: { name: string; email: string; child
 
   return (
     <PageMetaProvider value={setMeta}>
+      {pathReporter}
       <DashboardFrame
         roleLabel={t('role.admin')}
         nav={GROUPS.map((g) => ({
@@ -119,11 +121,11 @@ function Console({ name, email, children }: { name: string; email: string; child
             badge: i.unread ? unread : undefined,
           })),
         }))}
-        user={{ name, email }}
+        user={user}
         onSignOut={signOut}
         crumbs={crumbs}
         switcherPath={pathname.slice(`/${lang}`.length)}
-        extras={<StaffBell />}
+        extras={user ? <StaffBell /> : null}
         wide
       >
         {children}

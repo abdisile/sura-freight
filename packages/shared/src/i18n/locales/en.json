@@ -419,7 +419,8 @@
         "approved": "Approved",
         "suspended": "Suspended",
         "rejected": "Rejected"
-      }
+      },
+      "documentsToCheck": "Documents to check"
     },
     "checklist": {
       "licence_valid": "Licence is valid",
@@ -557,7 +558,23 @@
       },
       "goods": "Goods",
       "description": "Description",
-      "yearsDriving": "{{n}} years driving"
+      "yearsDriving": "{{n}} years driving",
+      "views": {
+        "all": "All",
+        "action": "Needs action",
+        "new": "New",
+        "bidding": "Bidding",
+        "payment": "Payment",
+        "road": "On the road",
+        "delivery": "Delivery check",
+        "completed": "Completed"
+      },
+      "viewsLabel": "Show bookings",
+      "narrowedTo": "Showing only",
+      "clearFilter": "Show the whole tab",
+      "emptyAction": "Nothing needs your action here right now.",
+      "emptyHint": "Bookings appear here when they reach this stage.",
+      "showAll": "Show all bookings"
     },
     "money": {
       "title": "Money",
@@ -840,6 +857,53 @@
       "noneUnread": "You are all caught up",
       "all": "All",
       "unread": "Unread"
+    },
+    "work": {
+      "title": "What needs you now",
+      "subtitle": "Work waiting for one of your steps, most urgent first.",
+      "total": "{{count}} waiting",
+      "allClear": "Nothing is waiting for you right now.",
+      "clearLabel": "Nothing waiting:",
+      "open": "Open",
+      "oldest": "Oldest has waited {{time}}",
+      "nextStep": "Next step",
+      "inStatus": "Waiting",
+      "age": {
+        "minutes": "{{n}} min",
+        "hours": "{{n}} h",
+        "days": "{{n}} d"
+      },
+      "steps": {
+        "review": "Start the review",
+        "publish": "Publish the job",
+        "choose": "Choose a driver",
+        "quote": "Send the quote",
+        "verify": "Verify the payment",
+        "advance": "Pay the advance",
+        "delivery": "Confirm the delivery",
+        "balance": "Pay the balance"
+      },
+      "waiting": {
+        "bids": "Waiting for bids",
+        "customerQuote": "Customer to accept the price",
+        "customerPay": "Customer to pay",
+        "collection": "Driver to collect",
+        "journey": "Driver to start the journey",
+        "road": "On the road",
+        "done": "Completed"
+      },
+      "queue": {
+        "review": "New requests to review",
+        "publish": "Reviewed, ready to publish",
+        "choose": "Bids in: choose a driver",
+        "quote": "Quotes to send",
+        "verify": "Payments to verify",
+        "advance": "Advances to pay",
+        "delivery": "Deliveries to confirm",
+        "balance": "Balances to settle",
+        "drivers": "Driver registrations to review",
+        "documents": "Driver documents to check"
+      }
     }
   },
   "errors": {
